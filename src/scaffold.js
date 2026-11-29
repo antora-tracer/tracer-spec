@@ -44,11 +44,16 @@ export function scaffold(opts = {}) {
   const rawName = (opts.name ?? basename(target)).trim();
   const name = slugify(rawName);
   const title = humanize(rawName);
+  // The AsciiDoc content root is configurable so a project can put its content
+  // outside `docs/` (for example, `specs/` or `documentation/`). It is written
+  // into `tspec.yml` as `docsRoot`, so the workflow skills and the `tspec` CLI
+  // read one source of truth rather than a hardcoded `docs/`.
+  const docsRoot = (opts.docsRoot ?? "docs").trim().replace(/^\/+|\/+$/g, "");
   // npm never ships a literal `.gitignore`, so the template is stored as
   // `gitignore` and renamed here.
   const write = (rel, content) => {
     const relMapped = rel === "gitignore" ? ".gitignore" : rel;
-    const relOut = relMapped.split("__PROJECT__").join(name);
+    const relOut = relMapped.split("__PROJECT__").join(name).split("__DOCS__").join(docsRoot);
     const dest = join(target, relOut);
     for (let parent = dirname(dest); parent !== target; parent = dirname(parent)) {
       if (lstatSync(parent, { throwIfNoEntry: false })?.isSymbolicLink()) {
@@ -76,7 +81,10 @@ export function scaffold(opts = {}) {
   const skipped = [];
 
   const render = (content) =>
-    content.replace(/\{\{name\}\}/g, name).replace(/\{\{title\}\}/g, title);
+    content
+      .replace(/\{\{name\}\}/g, name)
+      .replace(/\{\{title\}\}/g, title)
+      .replace(/\{\{docsRoot\}\}/g, docsRoot);
 
 
   const walk = (dir, base) => {
@@ -107,7 +115,7 @@ export function scaffold(opts = {}) {
     }
   }
 
-  return { name, title, created, skipped };
+  return { name, title, docsRoot, created, skipped };
 }
 
 /**

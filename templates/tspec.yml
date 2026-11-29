@@ -1,6 +1,11 @@
 # Tracer Spec Workflow configuration.
 # Provider settings are user-owned; tracer-spec never creates tickets or changes ticket lifecycle state.
 
+# AsciiDoc content root. The workflow skills and the `tspec` CLI read this
+# instead of assuming `docs/`, so content may live elsewhere (for example,
+# `specs/`). Change it here and in antora-playbook.yml's content source.
+docsRoot: {{docsRoot}}
+
 tracker:
   # none | github | jira | forgejo
   provider: none

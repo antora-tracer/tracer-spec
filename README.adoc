@@ -49,6 +49,13 @@ Related graph items may share optional `externalId=<id>` metadata when associate
 The durable graph includes requirements, changes, arc42-organized architecture items, per-change designs, domain/business decisions, and ADRs. Change refinement creates a design before temporary tasks; archive retains it and reconciles the architecture baseline to the implemented system.
 `tspec-track --read <feature-ticket-id>` reads the ticket. Its `--update-refinement` operation writes only the user-approved `TSPEC refinement` section; the ticket remains authoritative for backlog position, status, and estimate.
 
+== Content root
+
+The AsciiDoc content root is recorded as `docsRoot` in `tspec.yml` (default `docs`).
+The workflow skills and `tspec status`, `tspec check`, and `tspec coverage` read it, so content may live outside `docs/`.
+To relocate it, set `docsRoot` in `tspec.yml` and `content.sources[].start_path` in `antora-playbook.yml` to the same value and move the tree.
+A new project sets it at scaffold time with `tspec init --docs-root <path>`.
+
 == Build the docs site
 
 [source,bash]

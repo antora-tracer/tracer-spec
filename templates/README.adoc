@@ -7,7 +7,7 @@ A Tracer Spec Workflow project (spec-driven development on Antora Tracer).
 [source,bash]
 ----
 npm install
-antora-tracer validate -i docs --config traceability.yml
+antora-tracer validate -i {{docsRoot}} --config traceability.yml
 ----
 
 == Workflow

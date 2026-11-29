@@ -13,6 +13,7 @@ import {
 } from "../src/scaffold.js";
 
 import { readChangeStatus, checkChangeReadiness, readCoverage } from "../src/change-status.js";
+import { resolveDocsRoot } from "../src/docs-root.js";
 
 const pkg = JSON.parse(
   readFileSync(new URL("../package.json", import.meta.url), "utf8"),
@@ -115,6 +116,10 @@ program
   )
   .option("--dry-run", "Preview actions without writing files")
   .option(
+    "--docs-root <path>",
+    "AsciiDoc content root, recorded as docsRoot in tspec.yml (default: docs)",
+  )
+  .option(
     "--tools <ids>",
     `Agent harnesses to install skills for (comma-separated, 'all', 'none'). Valid: ${TOOL_IDS}`,
   )
@@ -126,6 +131,7 @@ program
     const result = scaffold({
       name,
       directory: process.cwd(),
+      docsRoot: options.docsRoot,
       force: options.force === true,
       skipSkills: options.skipSkills === true,
       dryRun: options.dryRun === true,
@@ -221,7 +227,10 @@ program
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
   .option("--docs <path>", "AsciiDoc source directory (default: docs)")
   .action((changeId, options) => {
-    const result = readChangeStatus(process.cwd(), changeId, options);
+    const result = readChangeStatus(process.cwd(), changeId, {
+      ...options,
+      docs: resolveDocsRoot(process.cwd(), options.docs),
+    });
     console.log(
       `${result.id} status=${result.status} actionable=${result.actionable} finished=${result.finished}`,
     );
@@ -233,7 +242,10 @@ program
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
   .option("--docs <path>", "AsciiDoc source directory (default: docs)")
   .action((changeId, options) => {
-    const result = checkChangeReadiness(process.cwd(), changeId, options);
+    const result = checkChangeReadiness(process.cwd(), changeId, {
+      ...options,
+      docs: resolveDocsRoot(process.cwd(), options.docs),
+    });
     if (!result.checked) {
       console.log(`${result.id} check=skipped (${result.reason})`);
       return;
@@ -255,7 +267,10 @@ program
   .option("--docs <path>", "AsciiDoc source directory (default: docs/)")
   .option("--list", "List every uncovered requirement ID")
   .action((options) => {
-    const result = readCoverage(process.cwd(), options);
+    const result = readCoverage(process.cwd(), {
+      ...options,
+      docs: resolveDocsRoot(process.cwd(), options.docs),
+    });
     const pct = result.total === 0 ? 0 : ((result.covered / result.total) * 100).toFixed(1);
     console.log(
       `requirements=${result.total} covered=${result.covered} uncovered=${result.uncovered.length} coverage=${pct}%`,

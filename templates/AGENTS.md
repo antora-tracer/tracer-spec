@@ -2,13 +2,16 @@
 
 This project uses the **Tracer Spec Workflow** (spec-driven development on
 Antora Tracer). Durable artifacts are traceable Antora/AsciiDoc items written
-as partials under `docs/modules/specs/partials/`, included by their role page
-under `docs/modules/specs/pages/`, and validated with `antora-tracer`.
+as partials under `{{docsRoot}}/modules/specs/partials/`, included by their role page
+under `{{docsRoot}}/modules/specs/pages/`, and validated with `antora-tracer`.
 
 ## Durable Artifacts Directory
 
 Durable artifacts (requirements, changes, architecture items, change designs, decisions, and ADRs) are written to
-`docs/modules/specs/partials/<role>/` and included by `docs/modules/specs/pages/<role>.adoc`; temporary execution tasks go in `tspec/<change-id>/`.
+`{{docsRoot}}/modules/specs/partials/<role>/` and included by `{{docsRoot}}/modules/specs/pages/<role>.adoc`; temporary execution tasks go in `tspec/<change-id>/`.
+
+The AsciiDoc content root is `{{docsRoot}}`, recorded as `docsRoot` in `tspec.yml`.
+The workflow skills and the `tspec` CLI read it from there, so to relocate the content (for example, to `specs/`), change `docsRoot` in `tspec.yml` and `content.sources[].start_path` in `antora-playbook.yml` together, and move the tree.
 
 ## Skills
 
@@ -39,7 +42,7 @@ tspec-explore → tspec-refine-feature → tspec-new-change → tspec-refine-cha
 One existing feature ticket may be associated with many independent changes through shared optional `externalId=<id>` metadata. `tspec-new-change` requires applicable approved requirements but does not author detailed software requirements or design items.
 Run `tspec-refine-change` to create software requirements and a durable design item before its temporary checklist.
 - The graph is the source of truth for specifications. It includes architecture items, change designs, ADRs, requirements, and decisions; the external feature ticket remains authoritative for ticket status, backlog position, and estimate.
-  Durable items are partials under `docs/modules/specs/partials/<role>/`; temporary tasks go in `tspec/<change-id>/`.
+  Durable items are partials under `{{docsRoot}}/modules/specs/partials/<role>/`; temporary tasks go in `tspec/<change-id>/`.
 - `tspec-track --read <feature-ticket-id>` reads an existing ticket.
   `--update-refinement` requires approval of the exact section preview and
   changes only the unique `TSPEC refinement` section, preserving all other
@@ -47,7 +50,7 @@ Run `tspec-refine-change` to create software requirements and a durable design i
   backlog position, or estimates.
 - Take role names, relation types, and ID prefixes from `traceability.yml`
   (or its `extends:` preset) — never invent them.
-- Allocate every identifier with `antora-tracer next-id --prefix <PREFIX> -i docs`;
+- Allocate every identifier with `antora-tracer next-id --prefix <PREFIX> -i {{docsRoot}}`;
   never assign one by hand or by incrementing a known ID. That command scans
   local files unless `traceability.yml` sets `idAllocation.endpoint`, in which
   case it requests the ID from a shared allocator. Configure the allocator when

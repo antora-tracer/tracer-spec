@@ -12,22 +12,22 @@ roles:
 
 roleGuidance:
   change:
-    page: docs/modules/specs/pages/guidance/change.adoc
+    page: {{docsRoot}}/modules/specs/pages/guidance/change.adoc
     idPrefix: CHG
   decision:
-    page: docs/modules/specs/pages/guidance/decision.adoc
+    page: {{docsRoot}}/modules/specs/pages/guidance/decision.adoc
     idPrefix: DEC
   use_case:
-    page: docs/modules/specs/pages/guidance/use-case.adoc
+    page: {{docsRoot}}/modules/specs/pages/guidance/use-case.adoc
     idPrefix: UC
   architecture:
-    page: docs/modules/specs/pages/guidance/architecture.adoc
+    page: {{docsRoot}}/modules/specs/pages/guidance/architecture.adoc
     idPrefix: ARC
   design:
-    page: docs/modules/specs/pages/guidance/design.adoc
+    page: {{docsRoot}}/modules/specs/pages/guidance/design.adoc
     idPrefix: DSN
   adr:
-    page: docs/modules/specs/pages/guidance/adr.adoc
+    page: {{docsRoot}}/modules/specs/pages/guidance/adr.adoc
     idPrefix: ADR
 
 relations:

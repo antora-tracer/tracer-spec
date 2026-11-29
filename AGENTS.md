@@ -10,6 +10,8 @@ listing page, validated with `antora-tracer`.
 Durable artifacts (requirements, changes, architecture items, change designs, decisions, and ADRs) are written to
 `docs/modules/specs/partials/<role>/` and included by `docs/modules/specs/pages/<role>.adoc`.
 
+The AsciiDoc content root is `docs`, recorded as `docsRoot` in `tspec.yml`. The workflow skills and the `tspec` CLI read it from there; to relocate the content, change `docsRoot` in `tspec.yml` and `content.sources[].start_path` in `antora-playbook.yml` together.
+
 ## Skills
 
 `tspec init` installs the workflow skills into your agent harness

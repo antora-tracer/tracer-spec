@@ -11,9 +11,10 @@ Validate the traceability graph.
 
 ## Behavior
 
-1. Run `antora-tracer validate -i docs --config traceability.yml`.
-2. Report the summary: items, relationships, and any errors or warnings.
-3. If there are errors, list each with its file and line, and suggest the fix.
+1. Resolve the AsciiDoc content root: read `tspec.yml` at the project root and use its `docsRoot` (default `docs`).
+2. Run `antora-tracer validate -i <docsRoot> --config traceability.yml`.
+3. Report the summary: items, relationships, and any errors or warnings.
+4. If there are errors, list each with its file and line, and suggest the fix.
 
 ## Notes
 

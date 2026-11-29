@@ -10,7 +10,7 @@ Document each view with a diagram: a system context diagram in Context and Scope
 
 Write diagrams as text in a `[c4plantuml]`, `[plantuml]`, or `[mermaid]` block; the build renders them and embeds the result in the page. Each view in xref:architecture.adoc[Architecture] carries a commented slot showing where a diagram goes.
 
-Keep each diagram's source in its own file under `docs/modules/specs/examples/diagrams/` and reference it from the view:
+Keep each diagram's source in its own file under `{{docsRoot}}/modules/specs/examples/diagrams/` and reference it from the view:
 
 [source,asciidoc]
 -----

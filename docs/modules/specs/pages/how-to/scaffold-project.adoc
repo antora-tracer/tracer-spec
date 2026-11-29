@@ -37,6 +37,16 @@ Running `npm install` after `init` is what puts the renderer in place.
 
 Omit the name to use the current directory name.
 
+The AsciiDoc content root defaults to `docs`.
+Put it elsewhere with `--docs-root`, which records the value as `docsRoot` in `tspec.yml` and uses it as the playbook's content source:
+
+[source,bash]
+----
+tspec init "My Project" --docs-root specs   # content lives in specs/, not docs/
+----
+
+The workflow skills and `tspec status`, `tspec check`, and `tspec coverage` read `docsRoot`, so the root stays one value across the scaffold, the playbook, and the commands.
+
 == 3. Pick the agent harnesses
 
 `init` installs the workflow skills into your agent harness directories.

@@ -13,7 +13,7 @@ Put `tracer:links[]` in the item body when its links should be displayed.
 
 == Placement
 
-Write each use case as its own partial under `docs/modules/specs/partials/use-cases/` and include it from `docs/modules/specs/pages/use-cases.adoc` under `== Items`.
+Write each use case as its own partial under `{{docsRoot}}/modules/specs/partials/use-cases/` and include it from `{{docsRoot}}/modules/specs/pages/use-cases.adoc` under `== Items`.
 A superseded use case moves to `partials/use-cases/superseded.adoc` instead of staying among the live items.
 
 A use case leads to requirements rather than being filed with them; keep it out of the requirement areas.

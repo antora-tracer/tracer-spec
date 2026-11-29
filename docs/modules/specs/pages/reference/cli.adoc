@@ -47,6 +47,8 @@ This option changes skill and agent destinations; scaffolding and slash commands
 
 | `--dry-run` | Preview actions without writing any file.
 Prints the component name, title, selected harnesses, and every file that would be created.
+| `--docs-root <path>` | The AsciiDoc content root, written as `docsRoot` in `tspec.yml` and used as the playbook's `content.sources[].start_path`.
+Defaults to `docs`.
 
 | `--tools <ids>` | Agent harnesses to install for: a comma-separated list, `all`, or `none`.
 When omitted and the terminal is interactive, shows a picker; when not a terminal, defaults to `oh-my-pi,claude,agents`.
@@ -138,10 +140,11 @@ tspec status <change-id> [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--docs <path>` | AsciiDoc source directory. Defaults to `docs/`.
+| `--docs <path>` | AsciiDoc source directory. Defaults to `tspec.yml`'s `docsRoot`, or `docs` when it is unset.
 |===
 
 Both paths resolve independently relative to the command's current working directory. When running outside the project root, pass both paths.
+`--docs` overrides the configured `docsRoot`.
 
 The command reads the selected configuration and AsciiDoc source paths and prints one line containing only the change ID, its stored lifecycle status, and `actionable` and `finished` results. It never writes graph or task files or contacts a tracker.
 
@@ -161,7 +164,7 @@ tspec check <change-id> [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--docs <path>` | AsciiDoc source directory. Defaults to `docs/`.
+| `--docs <path>` | AsciiDoc source directory. Defaults to `tspec.yml`'s `docsRoot`, or `docs` when it is unset.
 |===
 
 The command answers whether a change that has a temporary task checklist at `tspec/<change-id>/tasks.md` also has a durable design item recording it in the graph. Execution tasks are files rather than graph items — `validate` never sees them — so a rule about their ordering spans the filesystem and the graph and needs a command that reads both.
@@ -191,7 +194,7 @@ tspec coverage [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--docs <path>` | AsciiDoc source directory. Defaults to `docs/`.
+| `--docs <path>` | AsciiDoc source directory. Defaults to `tspec.yml`'s `docsRoot`, or `docs` when it is unset.
 | `--list` | Also print every uncovered requirement ID, one per line.
 |===
 

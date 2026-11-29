@@ -18,7 +18,7 @@ Record one independently deliverable implementation change.
 4. Prepare one proposed change item with `addresses:REQ-NNN[]` links to only applicable approved requirements. Include `externalId=<existing-id>` only if the change is associated with an existing external item. 
 5. Show the complete proposed change item and any decision items, IDs, requirement links, and destinations. Ask before writing. Record domain or business choices as `decision` items. For Costly-to-reverse architecture choices use ADRs; unresolved material choices are resolved during change design refinement, not chosen or placeholder-recorded here.
 6. Propose to hand the change off to a cold agent for review.
-7. After approval, write only the previewed item(s), then propose to run `antora-tracer validate -i docs --config traceability.yml`. Fix validation errors before reporting the identifier and path.
+7. After approval, write only the previewed item(s), then propose to run `antora-tracer validate -i <docsRoot> --config traceability.yml`, where `<docsRoot>` is `tspec.yml`'s `docsRoot` (default `docs`). Fix validation errors before reporting the identifier and path.
 
 ## Fallback change format
 

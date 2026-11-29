@@ -13,20 +13,21 @@ Write one item of any declared role.
 ## Behavior
 
 1. Confirm the role is declared in `traceability.yml` and resolve its guidance page and ID prefix with `antora-tracer role-guidance <role> --config traceability.yml --content`. Declared roles include `change`, `requirement`, `decision`, `test`, `use_case`, `architecture`, `design`, and `adr`.
-2. Generate the next ID with `antora-tracer next-id --prefix <PREFIX> -i docs`; prefixes come from role guidance and are not reserved. Never assign an ID by hand or by incrementing a known one. That command scans local files, unless the project configures `idAllocation.endpoint` in `traceability.yml`, in which case it requests the identifier from a shared allocator so concurrent authors cannot claim the same ID. If a duplicate ID is reported by a later `validate`, the allocator is the remedy, not a retry.
-3. Locate destination of the item:
-  * if antora-tracer query by-role <role> --json -i docs returns items, use the directory of their sourceFile; 
+2. Resolve the AsciiDoc content root: read `tspec.yml` and use its `docsRoot` (default `docs`), called `<docsRoot>` below.
+3. Generate the next ID with `antora-tracer next-id --prefix <PREFIX> -i <docsRoot>`; prefixes come from role guidance and are not reserved. Never assign an ID by hand or by incrementing a known one. That command scans local files, unless the project configures `idAllocation.endpoint` in `traceability.yml`, in which case it requests the identifier from a shared allocator so concurrent authors cannot claim the same ID. If a duplicate ID is reported by a later `validate`, the allocator is the remedy, not a retry.
+4. Locate destination of the item:
+  * if antora-tracer query by-role <role> --json -i <docsRoot> returns items, use the directory of their sourceFile; 
   * otherwise use the destination named in antora-tracer role-guidance <role> --config traceability.yml --content; 
-  * otherwise default to docs/modules/specs/partials/<role>/ and its listing page docs/modules/specs/pages/<role>.adoc. Add include::partial$<role>/<file>.adoc[] to the listing page (blank line before it).
-4. Write the item under the resolved location with the status and fields from that role's guidance, and place its include in the listing section the role uses:
+  * otherwise default to <docsRoot>/modules/specs/partials/<role>/ and its listing page <docsRoot>/modules/specs/pages/<role>.adoc. Add include::partial$<role>/<file>.adoc[] to the listing page (blank line before it).
+5. Write the item under the resolved location with the status and fields from that role's guidance, and place its include in the listing section the role uses:
   * `requirement` — one partial per level and functional area named `<level>-<area>.adoc`; the listing nests areas under container headings (`==` container, `===` area), so place a new area include under the container from the xref:architecture.adoc[Building Block View] that the item belongs to. Do not split one area across files.
   * `use_case`, `change` — one partial per item, appended under `== Items`.
   * `test`, `adr` — one partial per item, appended directly under the page title with no section heading.
   * `decision` — one partial per item, under `== Accepted` or `== Proposed` matching the item's status.
   * `design` — one partial per item, under a `== CHG-NNN — <change>` section titled with the change it records.
   * `architecture` — one partial per item; the architecture page includes it from the relevant arc42 section.
-5. Route a superseded item to `docs/modules/specs/partials/<role>/superseded.adoc` instead of leaving it among the live items, and include that file from the listing page with `[opts=optional]`. Never keep a `status=superseded` item in a normal collection partial.
-6. Add only configured relation macros to existing IDs. Use a configured reverse relation when the canonical edge points from another role.
+6. Route a superseded item to `<docsRoot>/modules/specs/partials/<role>/superseded.adoc` instead of leaving it among the live items, and include that file from the listing page with `[opts=optional]`. Never keep a `status=superseded` item in a normal collection partial.
+7. Add only configured relation macros to existing IDs. Use a configured reverse relation when the canonical edge points from another role.
 
 ## Roles, prefixes, initial status
 
