@@ -18,5 +18,6 @@ Validate the traceability graph.
 
 ## Notes
 
-- Validation checks roles, relations, statuses, and the `accepted`-requires-`requirement` gate.
+- Validation checks roles, relations, statuses, and dangling references.
+- The `accepted`-requires-`requirement` rule is workflow discipline: `validation.change.accepted.requiresRoles` is declared but not enforced by the pinned core, so an accepted change with no addressed requirement still validates.
 - It never changes item state.

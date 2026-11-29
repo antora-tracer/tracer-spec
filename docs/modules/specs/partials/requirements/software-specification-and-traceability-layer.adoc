@@ -131,3 +131,17 @@ The repository and the scaffold SHALL exclude `tspec/` from version control, so 
 refines:REQ-004[]
 tracer:links[]
 --
+
+[#REQ-133, item, role=requirement, level=software, status=approved, title="Describe validation's actual checks in the shipped workflow files"]
+--
+The shipped workflow skills, commands, and agent definitions SHALL describe what `antora-tracer validate` actually checks.
+
+tracer:links[]
+--
+
+[#REQ-134, item, role=requirement, level=software, status=approved, title="Do not present an unenforced configuration key as a gate"]
+--
+The shipped workflow files SHALL NOT present a declarative configuration key, such as `validation.change.accepted.requiresRoles`, as a check that validation performs.
+
+tracer:links[]
+--

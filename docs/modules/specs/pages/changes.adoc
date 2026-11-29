@@ -64,4 +64,6 @@ include::partial$changes/CHG-023-reconcile-arc42-baseline.adoc[]
 
 include::partial$changes/CHG-024-untrack-temporary-tasks.adoc[]
 
+include::partial$changes/CHG-025-validate-skill-claim.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

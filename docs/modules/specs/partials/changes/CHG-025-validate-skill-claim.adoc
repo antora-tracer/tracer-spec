@@ -1,0 +1,11 @@
+[#CHG-025, item, role=change, status=closed, title="Correct the validation claim in the shipped workflow files"]
+--
+Rationale:: The `tspec-validate` skill tells the reader that validation checks "the `accepted`-requires-`requirement` gate". That key, `validation.change.accepted.requiresRoles`, is declared in `traceability.yml` and read by nothing in the pinned `@antora-tracer/core@0.35.0`: an accepted change that addresses no requirement validates with exit 0. CHG-023 corrected the same claim on five documentation pages but swept `docs/modules/specs/pages/`, so the skill that runs validation kept it.
+Outcome:: `skills/tspec-validate/SKILL.md` states what validation actually checks and records that the acceptance gate is workflow discipline the pinned core does not enforce.
+Out-of-scope:: Changing validation behaviour or the `requiresRoles` key; correcting the pre-existing superseded-relation warnings.
+
+addresses:REQ-133[]
+addresses:REQ-134[]
+records:DSN-011[]
+tracer:links[]
+--

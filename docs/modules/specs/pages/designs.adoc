@@ -45,4 +45,8 @@ include::partial$designs/DSN-009-reconcile-arc42-baseline.adoc[]
 
 include::partial$designs/DSN-010-untrack-temporary-tasks.adoc[]
 
+== CHG-025 — Correct the validation claim in the shipped workflow files
+
+include::partial$designs/DSN-011-validate-skill-claim.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

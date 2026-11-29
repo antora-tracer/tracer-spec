@@ -1,0 +1,12 @@
+[#TST-015, item, role=test, title="Shipped workflow files describe validation accurately"]
+--
+Test method: Read `skills/tspec-validate/SKILL.md` and grep the shipped `skills/`, `commands/`, and `agents/` trees for a sentence asserting that validation enforces the acceptance gate or checks `requiresRoles`. Reproduce the underlying behaviour with a fixture: an `accepted` change addressing no requirement, validated under the pinned bin.
+
+Expected evidence: No shipped workflow file asserts that validation enforces the acceptance gate; the only `requiresRoles` mention in the shipped files is the negative statement that the pinned core does not enforce it; the `tspec-validate` note names the real checks; the fixture validates with exit 0.
+
+Automated test path: `node_modules/.bin/antora-tracer validate -i docs --config traceability.yml` on a fixture with an accepted change and no requirement; `rg -i 'requiresRoles|acceptance gate' skills/ commands/ agents/` and confirm each hit is a negative or explanatory statement, not a claim that validation performs the check.
+
+verifies:REQ-133[]
+verifies:REQ-134[]
+tracer:links[]
+--

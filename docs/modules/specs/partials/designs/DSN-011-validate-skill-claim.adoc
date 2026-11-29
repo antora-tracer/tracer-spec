@@ -1,0 +1,15 @@
+[#DSN-011, item, role=design, status=accepted, title="Design for CHG-025: Correct the validation claim in the shipped workflow files"]
+--
+Context:: `skills/tspec-validate/SKILL.md` stated that validation checks the `accepted`-requires-`requirement` gate. The pinned core does not enforce `validation.change.accepted.requiresRoles`, so an accepted change addressing no requirement validates with exit 0. CHG-023 fixed the same sentence on five pages but searched `docs/modules/specs/pages/`, not `skills/`.
+
+Approach:: Rewrite the skill's note to name what validation actually checks (roles, relations, statuses, dangling references) and add a line stating that the acceptance rule is workflow discipline the pinned core does not enforce. Keep the change to the skill text; no behaviour changes.
+
+Architecture impact:: None. No ARC item is added, replaced, or superseded, and no component boundary changes. One skill file's prose changes.
+
+Alternatives and trade-offs:: Correcting the text is the only option available here: making the claim true would require the core to enforce the key, which is an upstream change tracked by REQ-084. Deleting the note entirely would leave the reader with no statement about the gate, and the gate is real workflow policy even though validation does not enforce it. Restating it as discipline preserves the rule while removing the false guarantee.
+
+recorded_by:CHG-025[]
+realizes:REQ-133[]
+realizes:REQ-134[]
+tracer:links[]
+--
