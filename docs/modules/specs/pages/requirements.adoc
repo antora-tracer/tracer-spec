@@ -73,6 +73,8 @@ The rendered documentation: pages, matrices, and diagrams.
 
 include::partial$requirements/component-documentation-site.adoc[]
 
+include::partial$requirements/software-documentation-site.adoc[]
+
 === Architecture diagrams
 
 include::partial$requirements/software-architecture-diagrams.adoc[]

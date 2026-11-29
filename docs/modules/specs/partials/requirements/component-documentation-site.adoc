@@ -1,7 +1,15 @@
+[#REQ-129, item, role=requirement, level=component, status=approved, title="Every role guidance page declares its item template"]
+--
+Each role guidance page the project provides SHALL declare the role's item template under an `== Item template` heading.
+
+tracer:links[]
+--
+
 [#REQ-008, item, role=requirement, level=component, status=draft, title="Change guidance declares an item template"]
 --
 The change guidance page SHALL declare its item fields as an `Item template` block with the labeled-list fields Rationale, Outcome, and Out-of-scope.
 
+refines:REQ-129[]
 tracer:links[]
 --
 
@@ -9,6 +17,7 @@ tracer:links[]
 --
 The decision guidance page SHALL declare an `Item template` whose labeled-list fields are Context, Options (each alternative with its advantages and disadvantages), Decision, Rationale (why the chosen option won), and Consequences.
 
+refines:REQ-129[]
 supersedes:REQ-009[]
 tracer:links[]
 --

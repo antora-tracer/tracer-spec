@@ -25,7 +25,7 @@ ADRs preserve costly-to-reverse software architecture choices, while DEC items r
 * *Refine feature* turns an existing ticket into product-level behavior, use cases, and requirements. Related graph items may carry shared optional `externalId=<id>` metadata for that ticket; this is metadata, not a graph relation.
 * *Record change* uses `tspec-new-change` to create one proposed implementation change against approved requirements. `externalId` is optional; detailed software requirements and tasks remain in change refinement.
 * *Refine change* defines detailed software requirements and the execution tasks for that particular change. Tasks therefore follow change refinement, not proposal.
-* *Accept* is a human gate, not a tool step. Validation enforces it structurally — an accepted change must address a requirement — but a person decides.
+* *Accept* is a human gate, not a tool step. The workflow requires an accepted change to address a requirement, but a person decides.
 * *Apply* implements tasks and records verification evidence against requirements.
 * *Archive* verifies conformance independently, then removes only the temporary task checklist.
 
@@ -33,9 +33,9 @@ The relationship is intentionally one-to-many: one external ticket can support s
 
 == The acceptance gate
 
-The `accepted` state is the one state validation polices. Everything upstream (proposed, refined) is free-form drafting; everything downstream (implemented, verified, closed) presumes the proposal was sound.
+The `accepted` state is the state the workflow polices. Everything upstream (proposed, refined) is free-form drafting; everything downstream (implemented, verified, closed) presumes the proposal was sound.
 
-One structural rule — an accepted change addresses at least one requirement — catches a change with no specification intent, without trying to police semantic quality, which is unreviewable by a linter.
+One structural rule — an accepted change addresses at least one requirement — catches a change with no specification intent, without trying to police semantic quality, which is unreviewable by a linter. It is declared in `validation.change.accepted.requiresRoles`, which the pinned core does not yet enforce, so treat the rule as workflow discipline rather than a validation guarantee.
 
 == The tracker boundary
 

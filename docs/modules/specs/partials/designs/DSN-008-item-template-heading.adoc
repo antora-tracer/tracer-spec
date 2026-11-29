@@ -1,0 +1,15 @@
+[#DSN-008, item, role=design, status=accepted, title="Design for CHG-022: Declare an item template in every role guidance page"]
+--
+Context:: REQ-129 requires each project-provided role guidance page to declare its item template under an `== Item template` heading. Five pages do; `use-case` and `documentation` carry the block unlabeled. The heading is an authoring and agent convention: `antora-tracer role-guidance <role> --content` prints the whole page, so nothing parses the heading.
+
+Approach:: Add the `== Item template` heading above the existing block in `docs/modules/specs/pages/guidance/use-case.adoc` and `documentation.adoc`, and mirror it in `templates/__DOCS__/modules/specs/pages/guidance/use-case.adoc`. Change no template field, and add no scaffold `documentation` guidance page.
+
+Architecture impact:: None. Two guidance pages and one scaffold page change; no ARC item or component boundary is affected.
+
+Alternatives and trade-offs:: Relabeling matches the five sibling pages with a three-line diff. A validation rule that parses the heading would enforce it mechanically, but nothing reads the heading today, so it would create a machine contract where an authoring convention suffices, and DEC-012 places requirement-defect enforcement at authoring. Splitting each role's template into its own file would make the heading unnecessary, but no consumer needs that separation.
+
+recorded_by:CHG-022[]
+realizes:REQ-130[]
+realizes:REQ-131[]
+tracer:links[]
+--

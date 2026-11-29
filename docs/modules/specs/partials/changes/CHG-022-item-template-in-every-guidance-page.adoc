@@ -1,0 +1,10 @@
+[#CHG-022, item, role=change, status=closed, title="Declare an item template in every role guidance page"]
+--
+Rationale:: Five of the seven role guidance pages declare their item fields under an `== Item template` heading, but `use-case.adoc` and `documentation.adoc` carry their template block unlabeled. An author or agent that resolves a role's template by that heading finds five roles and silently misses two, even though the skills read guidance content to write items.
+Outcome:: Every role guidance page the project provides declares its item template under an `== Item template` heading, and the scaffold's use-case guidance matches.
+Out-of-scope:: Changing any template's fields; adding the `documentation` role to the scaffold; a validation or lint rule for the heading.
+
+addresses:REQ-129[]
+records:DSN-008[]
+tracer:links[]
+--

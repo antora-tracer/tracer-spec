@@ -44,7 +44,7 @@ Refine the change into detailed software requirements and create one durable DSN
 
 == 5. Accept and apply the change
 
-A human reviews the refined change and approves it before implementation. Validation enforces that an accepted change addresses at least one requirement.
+A human reviews the refined change and approves it before implementation. The workflow requires an accepted change to address at least one requirement.
 
 [source,bash]
 ----
@@ -69,7 +69,7 @@ tspec-archive CHG-001
 tspec-validate
 ----
 
-Validation checks roles, relations, statuses, and the acceptance gate. It runs at any time and never changes state.
+Validation checks roles, relations, statuses, and dangling links. It runs at any time and never changes state.
 
 == Read or update the feature ticket
 
@@ -90,7 +90,7 @@ The update preserves all content outside that section (a GitHub or Forgejo Markd
 tspec-write-item decision DEC-001
 ----
 
-Use `tspec-write-item` to author one item of any declared role outside the propose/refine/apply cycle, wiring its relations directly.
+Use `tspec-write-item` to author one item of any declared role outside the change lifecycle, wiring its relations directly.
 
 == Next
 

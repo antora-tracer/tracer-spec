@@ -1,0 +1,7 @@
+[#REQ-130, item, role=requirement, level=software, status=draft, title="Declare the use-case and documentation templates under the Item template heading"]
+--
+The `use-case` and `documentation` guidance pages SHALL declare their existing item template blocks under an `== Item template` heading, matching the five role guidance pages that already do.
+
+refines:REQ-129[]
+tracer:links[]
+--

@@ -29,7 +29,7 @@ A clean run prints no findings:
 ----
 Validating requirements traceability...
 No validation errors found
-Summary: 198 items, 435 relationships
+Summary: <items> items, <relationships> relationships
 ----
 
 == The supersession review

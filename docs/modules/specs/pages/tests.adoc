@@ -18,4 +18,8 @@ include::partial$tests/TST-010-externalized-diagram-source.adoc[]
 
 include::partial$tests/TST-011-one-obligation-per-requirement.adoc[]
 
+include::partial$tests/TST-012-item-template-heading.adoc[]
+
+include::partial$tests/TST-013-arc42-baseline-current.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

@@ -1,0 +1,12 @@
+[#TST-013, item, role=test, title="The arc42 baseline and reference pages match the as-built system"]
+--
+Test method: Read the architecture page's §2 constraints, §10 quality requirements, and §11 risks; read the building-block diagram source; read the CLI reference's introduction and `validate` row; read the workflow how-to, the workflow explanation, and the roles reference for the acceptance-gate claim; run `npx antora-tracer validate -i docs --config traceability.yml` and `npx antora antora-playbook.yml`; confirm the rendered container diagram carries the full CLI description and the implemented stage list.
+
+Expected evidence: §2 names `partials/` for the item partials; §10 lists no requirement whose status is not `approved`; §11 carries no duplicate-ID defect note and points at the pinned core version for the open REQ-084 risk; the CLI reference introduction names all five commands and matches `bin/tspec.js`; no page claims `validate` enforces the acceptance gate; the skill-evaluation commands invoke `node scripts/evaluate-skills.js`; the building-block SVG text names change status, rule checks, coverage, and the implemented stages; validation and the build exit 0.
+
+Automated test path: `npx antora-tracer validate -i docs --config traceability.yml`; `npx antora antora-playbook.yml`; a grep over `docs/modules/specs/pages/` for the acceptance-gate claim and the `eval:skills` script.
+
+verifies:REQ-087[]
+verifies:REQ-096[]
+tracer:links[]
+--

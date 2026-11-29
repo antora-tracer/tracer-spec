@@ -33,4 +33,12 @@ include::partial$designs/DSN-006-one-obligation-per-requirement.adoc[]
 
 include::partial$designs/DSN-007-split-grandfathered-requirements.adoc[]
 
+== CHG-022 — Declare an item template in every role guidance page
+
+include::partial$designs/DSN-008-item-template-heading.adoc[]
+
+== CHG-023 — Reconcile the arc42 baseline with the as-built system
+
+include::partial$designs/DSN-009-reconcile-arc42-baseline.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

@@ -166,7 +166,7 @@ Use the `status` attribute to mark progression.
 | documentation | No configured lifecycle states; a page is edited in place and rechecked via the requirements it documents.
 |===
 
-The `accepted` gate is enforced by validation: an accepted change must address at least one requirement.
+The workflow requires an accepted change to address at least one requirement, declared in `validation.change.accepted.requiresRoles`; the pinned core does not yet enforce that key, so the rule is workflow discipline rather than a validation guarantee.
 Other transitions are declarative and reviewed via Git.
 
 == Guidance pairs

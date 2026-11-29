@@ -4,3 +4,11 @@ The system SHALL resolve each `roleGuidance.<role>.page` value to the guidance f
 
 tracer:links[]
 --
+
+[#REQ-131, item, role=requirement, level=software, status=draft, title="Scaffold the use-case guidance with its item template heading"]
+--
+The scaffold's `use-case` guidance page SHALL declare its item template block under an `== Item template` heading.
+
+refines:REQ-129[]
+tracer:links[]
+--

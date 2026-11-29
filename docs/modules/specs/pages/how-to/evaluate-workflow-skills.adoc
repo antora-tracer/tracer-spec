@@ -17,14 +17,14 @@ Run the selected skill's default suite:
 
 [source,bash]
 ----
-npm run eval:skills -- --skill tspec-explore
+node scripts/evaluate-skills.js --skill tspec-explore
 ----
 
 Select a different suite, output directory, model, or Claude executable with the runner options:
 
 [source,bash]
 ----
-npm run eval:skills -- --skill tspec-explore --scenario skills/tspec-explore/evals/evals.json --output /tmp/tspec-explore-results --model sonnet
+node scripts/evaluate-skills.js --skill tspec-explore --scenario skills/tspec-explore/evals/evals.json --output /tmp/tspec-explore-results --model sonnet
 ----
 
 The runner executes each scenario once with the skill installed and once with Claude Code skill commands disabled.

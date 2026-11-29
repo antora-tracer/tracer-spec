@@ -48,6 +48,8 @@ Stamp one item per documented page, or one per section when the page covers seve
 Name the page's subject in the title, so a stale-link warning identifies the reader-facing page.
 Link every requirement the page describes, and no others.
 
+== Item template
+
 [source,asciidoc]
 ----
 [#DOC-NNN, item, role=documentation, title="<the page's subject>"]

@@ -1,0 +1,12 @@
+[#TST-012, item, role=test, title="Role guidance pages declare their item template under the Item template heading"]
+--
+Test method: Read each role guidance page the project provides under `docs/modules/specs/pages/guidance/` and confirm it declares its item template under an `== Item template` heading. Run `npx antora-tracer validate -i docs --config traceability.yml` and `npx antora antora-playbook.yml`, then confirm the rendered `use-case` and `documentation` pages carry the section.
+
+Expected evidence: All seven guidance pages (`adr`, `architecture`, `change`, `decision`, `design`, `documentation`, `use-case`) carry one `== Item template` heading; the scaffold's `templates/__DOCS__/modules/specs/pages/guidance/use-case.adoc` carries it too; validation and the site build exit 0 and both pages render an `Item template` section.
+
+Automated test path: `npx antora-tracer validate -i docs --config traceability.yml`; `npx antora antora-playbook.yml`; a heading count over `docs/modules/specs/pages/guidance/*.adoc` and the scaffold guidance page.
+
+verifies:REQ-130[]
+verifies:REQ-131[]
+tracer:links[]
+--

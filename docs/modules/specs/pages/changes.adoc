@@ -58,4 +58,8 @@ include::partial$changes/CHG-020-one-obligation-per-requirement.adoc[]
 
 include::partial$changes/CHG-021-split-grandfathered-requirements.adoc[]
 
+include::partial$changes/CHG-022-item-template-in-every-guidance-page.adoc[]
+
+include::partial$changes/CHG-023-reconcile-arc42-baseline.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

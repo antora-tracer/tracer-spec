@@ -31,6 +31,8 @@ Start each alternate flow with its condition and describe the resulting path or 
 Do not put implementation details such as API calls, field types, or internal events in use cases; capture those as requirements or design instead.
 Record realistic priority, frequency, and any open assumptions or references.
 
+== Item template
+
 [source,asciidoc]
 ----
 [#UC-001, item, role=use_case, title="<Specific actor> <action> <outcome>"]

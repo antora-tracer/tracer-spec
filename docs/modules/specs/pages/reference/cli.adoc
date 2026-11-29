@@ -7,8 +7,8 @@ The traceability model itself is the `antora-tracer` CLI, covered for the comman
 
 == tspec
 
-`tspec` scaffolds a project and installs the workflow skills.
-It ships three commands: `init`, `install`, and `status`.
+`tspec` scaffolds a project, installs the workflow skills, and reports on the graph.
+It ships five commands: `init`, `install`, `status`, `check`, and `coverage`.
 
 === init
 
@@ -200,7 +200,7 @@ tspec coverage [options]
 
 [source,text]
 ----
-requirements=107 covered=46 uncovered=61 coverage=43.0%
+requirements=<total> covered=<with a verifying test> uncovered=<without one> coverage=<percent>
 ----
 
 A test declares `verifies:REQ-NNN[]`, which the graph stores with the requirement as source, so coverage counts requirements whose own relationships carry a test link. Superseded requirements are excluded from `requirements` and from `uncovered`: a requirement kept only for audit is not expected to have a test. The figure matches the site's `requirements-tests` matrix.
@@ -216,7 +216,7 @@ The workflow uses these commands directly.
 |===
 | Command | Purpose
 
-| `validate -i docs --config traceability.yml` | Check roles, relations, statuses, and the acceptance gate.
+| `validate -i docs --config traceability.yml` | Check roles, relations, statuses, and dangling links.
 | `next-id --prefix CHG -i docs` | Return the next unused ID for a role prefix.
 | `role-guidance <role> --config traceability.yml --content` | Print a role's item template and prefix, resolved from `traceability.yml`.
 |===
@@ -225,12 +225,12 @@ The full `antora-tracer` CLI is documented in its own reference; this workflow d
 See xref:reference/validation.adoc[Validation Reference] for what `validate` checks, refuses, and does not enforce.
 == Skill evaluation
 
-`npm run eval:skills --` runs one skill's scenario suite with Claude Code.
+`node scripts/evaluate-skills.js` runs one skill's scenario suite with Claude Code.
 Each scenario runs once with the skill and once with skill commands disabled, against separate copies of the same fixture.
 
 [source,bash]
 ----
-npm run eval:skills -- --skill <name> [options]
+node scripts/evaluate-skills.js --skill <name> [options]
 ----
 
 Options:
