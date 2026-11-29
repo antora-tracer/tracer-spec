@@ -1,0 +1,14 @@
+[#DSN-010, item, role=design, status=accepted, title="Design for CHG-024: Exclude the temporary task directory from version control"]
+--
+Context:: REQ-004 keeps execution tasks as temporary Markdown under `tspec/`, and ARC-003 states archive removes `tspec/<change-id>/`. Neither `.gitignore` nor `templates/gitignore` lists `tspec/`, so the task checklists for CHG-012 and CHG-018 were committed and survived their changes, turning a disposable artifact into tracked content whose archive-time deletion shows up as a diff.
+
+Approach:: Add `tspec/` to both `.gitignore` files beside the existing `.tspec-baseline/` entry, and remove the two already-committed task files from the index. The files themselves are already gone from the working tree; only the index entries remain.
+
+Architecture impact:: None. No ARC item is added, replaced, or superseded, and no component boundary changes. The change edits two ignore files and untracks two files.
+
+Alternatives and trade-offs:: Ignoring the directory matches how `.tspec-baseline/`, `build/`, and `public/` already treat disposable output, so no new convention is introduced. Committing the checklists would preserve an audit trail of what each change did, but the durable graph already records the change, its design, and its requirements, so the checklist adds no information a later reader cannot get from the graph; keeping it tracked contradicts ARC-003. Deleting the historical commits is unnecessary — untracking stops the recurrence without rewriting history.
+
+recorded_by:CHG-024[]
+realizes:REQ-132[]
+tracer:links[]
+--

@@ -41,4 +41,8 @@ include::partial$designs/DSN-008-item-template-heading.adoc[]
 
 include::partial$designs/DSN-009-reconcile-arc42-baseline.adoc[]
 
+== CHG-024 — Exclude the temporary task directory from version control
+
+include::partial$designs/DSN-010-untrack-temporary-tasks.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

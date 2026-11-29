@@ -22,4 +22,6 @@ include::partial$tests/TST-012-item-template-heading.adoc[]
 
 include::partial$tests/TST-013-arc42-baseline-current.adoc[]
 
+include::partial$tests/TST-014-untracked-tasks.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

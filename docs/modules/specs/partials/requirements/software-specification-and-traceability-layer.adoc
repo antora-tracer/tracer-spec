@@ -123,3 +123,11 @@ Example: Given 106 current requirements and 46 with a verifying test, when `tspe
 
 tracer:links[]
 --
+
+[#REQ-132, item, role=requirement, level=software, status=approved, title="Keep the temporary task directory out of version control"]
+--
+The repository and the scaffold SHALL exclude `tspec/` from version control, so the temporary task checklists stay untracked like the other disposable artifacts.
+
+refines:REQ-004[]
+tracer:links[]
+--

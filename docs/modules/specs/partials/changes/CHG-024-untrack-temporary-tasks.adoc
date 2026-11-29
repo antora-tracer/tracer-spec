@@ -1,0 +1,10 @@
+[#CHG-024, item, role=change, status=closed, title="Exclude the temporary task directory from version control"]
+--
+Rationale:: `tspec/<change-id>/tasks.md` is temporary by design: ARC-003 and the workflow explanation state that archive removes it, and REQ-004 keeps execution tasks out of the durable graph. But `tspec/` is absent from both `.gitignore` files, so the checklists for CHG-012 and CHG-018 were committed and outlived their changes. A tracked temporary file invites authors to keep it, and archive's deletion then shows up as a deletion of tracked content.
+Outcome:: The repository `.gitignore` and the scaffold `templates/gitignore` both list `tspec/`, and the two already-committed task directories are removed from the index.
+Out-of-scope:: Changing the durable-versus-temporary model; moving task checklists into the graph; adding ignore rules for any other path.
+
+addresses:REQ-132[]
+records:DSN-010[]
+tracer:links[]
+--

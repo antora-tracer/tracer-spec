@@ -1,4 +1,4 @@
-[#CHG-018, item, role=change, status=verified, title="Add architecture diagrams to the arc42 views"]
+[#CHG-018, item, role=change, status=closed, title="Add architecture diagrams to the arc42 views"]
 --
 Rationale:: The arc42 baseline describes the architecture in prose only. Sections 3, 5, 6, 7, and 8 are exactly where a diagram conveys structure that prose states weakly: readers currently reconstruct the change flow and the harness layout from text, and the building-block relationships have no visual form at all.
 
