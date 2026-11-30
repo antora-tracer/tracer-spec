@@ -26,6 +26,13 @@ The reverse name is derived for queries, so `addresses` from a change is `addres
 `antora-tracer` reads the item blocks from the AsciiDoc pages and builds the graph from the role attributes and relation macros.
 There is no separate database: the documentation *is* the model.
 
+== The graph source
+
+The workflow commands build the graph from the project's Antora playbook when one exists, so the graph they report on is the one the site publishes: every content source, with each item scoped by component and version.
+`--docs <path>` reads a single directory instead, and a project with no playbook falls back to the `docsRoot` walk.
+The playbook is the one place the content roots are declared; the workflow does not keep a second copy of them.
+A playbook harvest needs a git worktree with at least one commit, and a harvest that yields no items is an error rather than an empty pass.
+
 == Matrices and coverage
 
 A matrix in `traceability.yml` declares which relation counts as coverage:

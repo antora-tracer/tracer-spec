@@ -431,3 +431,168 @@ workflow:
   assert.equal(result.status, 1)
   assert.match(result.stderr, /CHG-004 .*carries no status.*\[status-state\]/)
 })
+
+// ---------------------------------------------------------------------------
+// Graph source selection (CHG-027)
+// ---------------------------------------------------------------------------
+
+function playbookProject (t, { commit = true } = {}) {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-playbook-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs/modules/specs/pages'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), config)
+  writeFileSync(join(directory, 'docs/antora.yml'), 'name: proj\nversion: ~\nnav: []\n')
+  writeFileSync(join(directory, 'docs/modules/specs/pages/changes.adoc'), [
+    change('CHG-PLAYBOOK', 'refined'),
+    change('CHG-LOCAL-ONLY', 'closed')
+  ].join('\n'))
+  writeFileSync(join(directory, 'antora-playbook.yml'), `site:
+  title: Proj
+  start_page: proj:specs:changes.adoc
+content:
+  sources:
+    - url: .
+      start_path: docs
+      branches: HEAD
+antora:
+  extensions:
+    - require: '@antora-tracer/core/antora-extension'
+      config:
+        configPath: traceability.yml
+ui:
+  bundle:
+    url: ./unused-ui-bundle.zip
+output:
+  dir: ./build/site
+`)
+  spawnSync('git', ['init', '-q', '.'], { cwd: directory })
+  if (commit) {
+    spawnSync('git', ['add', '-A'], { cwd: directory })
+    spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'init'], { cwd: directory })
+  }
+  return directory
+}
+
+test('status reads the playbook by default and --docs overrides it', (t) => {
+  const directory = playbookProject(t)
+  // The playbook is the default source: an item only it can see is found.
+  const viaPlaybook = run(directory, 'CHG-PLAYBOOK')
+  assert.equal(viaPlaybook.status, 0, viaPlaybook.stderr)
+  assert.match(viaPlaybook.stdout, /CHG-PLAYBOOK status=refined/)
+
+  // --docs reads the one directory instead, bypassing the playbook.
+  const viaDocs = spawnSync(process.execPath, [cli, 'status', 'CHG-PLAYBOOK', '--docs', 'docs'], {
+    cwd: directory,
+    encoding: 'utf8'
+  })
+  assert.equal(viaDocs.status, 0, viaDocs.stderr)
+  assert.match(viaDocs.stdout, /CHG-PLAYBOOK status=refined/)
+})
+
+test('a project with no playbook falls back to the local walk', (t) => {
+  const directory = project(t, change('CHG-LOCAL', 'refined'))
+  const result = run(directory, 'CHG-LOCAL')
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /CHG-LOCAL status=refined/)
+})
+
+test('an empty harvest fails instead of reporting a pass', (t) => {
+  // A git repository with no commit resolves to no files; the command must
+  // name the playbook rather than report a graph of nothing.
+  const directory = playbookProject(t, { commit: false })
+  const result = run(directory, 'CHG-PLAYBOOK')
+  assert.notEqual(result.status, 0)
+  assert.equal(result.stdout, '')
+  assert.match(result.stderr, /harvested no items/i)
+})
+
+test('coverage uses the playbook by default', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-cov-playbook-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs/modules/specs/pages'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), 'extends: minimal\n')
+  writeFileSync(join(directory, 'docs/antora.yml'), 'name: proj\nversion: ~\nnav: []\n')
+  writeFileSync(join(directory, 'docs/modules/specs/pages/items.adoc'), [
+    '[#REQ-A, item, role=requirement, level=software, status=approved, title="Covered"]',
+    '--', 'The system SHALL do A.', '--',
+    '[#TST-A, item, role=test, title="Verifies A"]',
+    '--', 'Test method:: Check A.', 'verifies:REQ-A[]', '--'
+  ].join('\n'))
+  writeFileSync(join(directory, 'antora-playbook.yml'), `site:
+  title: Proj
+  start_page: proj:specs:items.adoc
+content:
+  sources:
+    - url: .
+      start_path: docs
+      branches: HEAD
+antora:
+  extensions:
+    - require: '@antora-tracer/core/antora-extension'
+      config:
+        configPath: traceability.yml
+ui:
+  bundle:
+    url: ./unused-ui-bundle.zip
+output:
+  dir: ./build/site
+`)
+  spawnSync('git', ['init', '-q', '.'], { cwd: directory })
+  spawnSync('git', ['add', '-A'], { cwd: directory })
+  spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'init'], { cwd: directory })
+
+  const result = spawnSync(process.execPath, [cli, 'coverage'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /requirements=1 covered=1 uncovered=0 coverage=100\.0%/)
+})
+
+test('the playbook holds same-ID items from two components that the local walk rejects', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-multi-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  writeFileSync(join(directory, 'traceability.yml'), config)
+  for (const [name, status] of [['alpha', 'refined'], ['beta', 'closed']]) {
+    mkdirSync(join(directory, name, 'modules/specs/pages'), { recursive: true })
+    writeFileSync(join(directory, name, 'antora.yml'), `name: ${name}\nversion: ~\nnav: []\n`)
+    writeFileSync(join(directory, name, 'modules/specs/pages/changes.adoc'), change('CHG-SHARED', status))
+  }
+  writeFileSync(join(directory, 'antora-playbook.yml'), `site:
+  title: Multi
+  start_page: alpha:specs:changes.adoc
+content:
+  sources:
+    - url: .
+      start_path: alpha
+      branches: HEAD
+    - url: .
+      start_path: beta
+      branches: HEAD
+antora:
+  extensions:
+    - require: '@antora-tracer/core/antora-extension'
+      config:
+        configPath: traceability.yml
+ui:
+  bundle:
+    url: ./unused-ui-bundle.zip
+output:
+  dir: ./build/site
+`)
+  spawnSync('git', ['init', '-q', '.'], { cwd: directory })
+  spawnSync('git', ['add', '-A'], { cwd: directory })
+  spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'init'], { cwd: directory })
+
+  // The playbook scopes identity by component, so both items are present and a
+  // bare-ID lookup is ambiguous rather than silently resolving to one of them.
+  const scoped = run(directory, 'CHG-SHARED')
+  assert.notEqual(scoped.status, 0)
+  assert.equal(scoped.stdout, '')
+  assert.match(scoped.stderr, /ambiguous across components: alpha, beta/)
+
+  // The single-directory walk holds only its own component's item.
+  const local = spawnSync(process.execPath, [cli, 'status', 'CHG-SHARED', '--docs', 'alpha'], {
+    cwd: directory,
+    encoding: 'utf8'
+  })
+  assert.equal(local.status, 0, local.stderr)
+  assert.match(local.stdout, /CHG-SHARED status=refined/)
+})

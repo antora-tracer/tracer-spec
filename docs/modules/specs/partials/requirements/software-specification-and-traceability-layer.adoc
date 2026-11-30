@@ -160,3 +160,11 @@ WHEN the graph-wide rule check runs, the system SHALL report every change whose 
 refines:REQ-084[]
 tracer:links[]
 --
+
+[#REQ-137, item, role=requirement, level=software, status=approved, title="Build the workflow graph from the project's playbook"]
+--
+WHEN a project root contains an Antora playbook, the workflow commands `tspec status`, `tspec check`, and `tspec coverage` SHALL build the graph they report on from that playbook's content sources, so the graph is scoped by component and version and includes every content source.
+
+refines:REQ-001[]
+tracer:links[]
+--

@@ -3,7 +3,9 @@ import { join, resolve } from "node:path";
 import {
   ConfigLoader,
   RequirementsTraceabilityExtension,
+  harvestIntoGraph,
 } from "@antora-tracer/core";
+import { resolveDocsRoot } from "./docs-root.js";
 
 const SKIP_DIRS = new Set(["node_modules", "build", "public", ".git", ".pnpm-store"]);
 
@@ -81,11 +83,69 @@ function assertAcyclicChangeRefinements(graph) {
   for (const item of graph.getItemsByRole("change")) visit(item);
 }
 
-function loadGraph(projectDirectory, options = {}) {
+/**
+ * Build the graph from an Antora playbook's content sources.
+ *
+ * A playbook is the project's own description of where its content lives, so
+ * harvesting it yields the graph the site publishes: every content source, with
+ * each item scoped by component and version. That is the only way to hold two
+ * same-ID items from different components, which the single-directory walk
+ * reports as a duplicate. `harvestIntoGraph` canonicalizes once after the last
+ * file, so the graph is complete when this returns.
+ *
+ * A harvest that yields no items is an error, not an empty pass: a git
+ * repository with no commit matching the playbook's branch resolves to no
+ * files, and reporting a graph of nothing would read as "no problems found".
+ */
+async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath) {
   const configLoader = new ConfigLoader();
-  configLoader.load(resolve(projectDirectory, options.config ?? "traceability.yml"));
+  configLoader.load(configPath);
   const extension = new RequirementsTraceabilityExtension(configLoader);
-  const parsed = extension.processFiles(collectAdocFiles(resolve(projectDirectory, options.docs ?? "docs")));
+  await harvestIntoGraph(extension, resolve(projectDirectory, playbookPath));
+  if (extension.getAllItems().length === 0) {
+    throw new Error(
+      `Playbook '${playbookPath}' harvested no items. ` +
+        "Check that its content sources match a commit and that the content defines items.",
+    );
+  }
+  // The graph reports a duplicate per component version, which is the identity
+  // a harvested graph uses. Scanning every item by bare ID would report the
+  // same ID in two components as a duplicate — the false positive a playbook
+  // exists to avoid.
+  const duplicates = extension.graph.getDuplicateWarnings();
+  if (duplicates.length > 0) {
+    throw new Error(`Duplicate item ID in project graph: ${duplicates[0].message}`);
+  }
+  return { graph: extension.graph, config: configLoader.getConfig() };
+}
+
+/**
+ * Build the graph for a workflow command.
+ *
+ * The source is chosen so the graph is the one the project publishes:
+ *
+ * 1. An explicit `--docs` path keeps the local walk, so a caller can still
+ *    point at one directory.
+ * 2. Otherwise, an Antora playbook at `options.playbook` (default
+ *    `antora-playbook.yml`) is harvested, which spans every content source.
+ * 3. Otherwise, the local walk over the configured `docsRoot` runs, so a
+ *    project with no playbook still works.
+ */
+async function loadGraph(projectDirectory, options = {}) {
+  const configPath = resolve(projectDirectory, options.config ?? "traceability.yml");
+
+  if (options.docs === undefined) {
+    const playbookPath = options.playbook ?? "antora-playbook.yml";
+    if (existsSync(resolve(projectDirectory, playbookPath))) {
+      return loadGraphFromPlaybook(projectDirectory, playbookPath, configPath);
+    }
+  }
+
+  const configLoader = new ConfigLoader();
+  configLoader.load(configPath);
+  const extension = new RequirementsTraceabilityExtension(configLoader);
+  const docsRoot = resolveDocsRoot(projectDirectory, options.docs);
+  const parsed = extension.processFiles(collectAdocFiles(resolve(projectDirectory, docsRoot)));
   const duplicateIds = duplicateItemIds(parsed);
   if (duplicateIds.size > 0) {
     throw new Error(`Duplicate item ID in project graph: ${duplicateIds.values().next().value}`);
@@ -123,8 +183,8 @@ function reachableStates(start, transitions = {}) {
  * `traceability.yml` and would otherwise be inert, so this reports them from
  * the same graph core produces. Read-only; the caller decides what to do.
  */
-export function checkGraphRules(projectDirectory, options = {}) {
-  const { graph, config } = loadGraph(projectDirectory, options);
+export async function checkGraphRules(projectDirectory, options = {}) {
+  const { graph, config } = await loadGraph(projectDirectory, options);
   const violations = [];
 
   for (const item of graph.getAllItems()) {
@@ -163,10 +223,27 @@ export function checkGraphRules(projectDirectory, options = {}) {
   return { violations };
 }
 
-export function readChangeStatus(projectDirectory, changeId, options = {}) {
-  const { graph } = loadGraph(projectDirectory, options);
+/**
+ * Resolve one item by ID, rejecting an ID that names more than one item.
+ *
+ * A harvested graph may hold the same ID in several components, and the
+ * workflow commands take a bare ID. Resolving silently to one of them would
+ * report the wrong item's status, so an ambiguous ID is an error that names the
+ * components, not a "not found".
+ */
+function resolveOne(graph, id) {
+  const matches = graph.getAllItems().filter((item) => item.id === id);
+  if (matches.length > 1) {
+    const scopes = matches.map((item) => item.component ?? "(unscoped)").join(", ");
+    throw new Error(`Item ID '${id}' is ambiguous across components: ${scopes}`);
+  }
+  return matches[0];
+}
+
+export async function readChangeStatus(projectDirectory, changeId, options = {}) {
+  const { graph } = await loadGraph(projectDirectory, options);
   assertAcyclicChangeRefinements(graph);
-  const item = graph.getItem(changeId);
+  const item = resolveOne(graph, changeId);
   if (item?.role !== "change") throw new Error(`Change not found: ${changeId}`);
 
   return {
@@ -185,14 +262,14 @@ export function readChangeStatus(projectDirectory, changeId, options = {}) {
  * filesystem and the graph together. The check is read-only and reports rather
  * than fixes: creating the missing design is the author's call.
  */
-export function checkChangeReadiness(projectDirectory, changeId, options = {}) {
+export async function checkChangeReadiness(projectDirectory, changeId, options = {}) {
   const tasksFile = resolve(projectDirectory, "tspec", changeId, "tasks.md");
   if (!existsSync(tasksFile)) {
     return { id: changeId, checked: false, reason: `No task checklist at tspec/${changeId}/tasks.md` };
   }
 
-  const { graph } = loadGraph(projectDirectory, options);
-  const item = graph.getItem(changeId);
+  const { graph } = await loadGraph(projectDirectory, options);
+  const item = resolveOne(graph, changeId);
   if (item?.role !== "change") throw new Error(`Change not found: ${changeId}`);
 
   // A design records its change through `records:DSN-NNN[]` on the change or the
@@ -223,8 +300,8 @@ export function checkChangeReadiness(projectDirectory, changeId, options = {}) {
  * are excluded from the total and reported separately, since a requirement kept
  * only for audit is not expected to have a test.
  */
-export function readCoverage(projectDirectory, options = {}) {
-  const { graph } = loadGraph(projectDirectory, options);
+export async function readCoverage(projectDirectory, options = {}) {
+  const { graph } = await loadGraph(projectDirectory, options);
   const current = graph.getCurrentItemsByRole("requirement");
   const covered = current.filter((requirement) =>
     graph.getRelationships(requirement.id).some((relation) => relation.type === "verified_by"),

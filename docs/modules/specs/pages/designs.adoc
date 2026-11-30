@@ -53,4 +53,8 @@ include::partial$designs/DSN-011-validate-skill-claim.adoc[]
 
 include::partial$designs/DSN-012-graph-rule-check.adoc[]
 
+== CHG-027 — Read the graph from the playbook instead of one docs directory
+
+include::partial$designs/DSN-013-playbook-graph-source.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

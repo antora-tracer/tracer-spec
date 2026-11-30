@@ -68,4 +68,6 @@ include::partial$changes/CHG-025-validate-skill-claim.adoc[]
 
 include::partial$changes/CHG-026-graph-rule-check.adoc[]
 
+include::partial$changes/CHG-027-playbook-graph-source.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

@@ -196,7 +196,7 @@ asciidoc:
 |===
 
 `content.sources[].start_path` is the AsciiDoc content root, which `tspec init --docs-root` sets from the same value as `tspec.yml`'s `docsRoot`.
-Keep the two in step when relocating the content tree; the playbook is what Antora reads, `docsRoot` is what the workflow skills and the `tspec` CLI read.
+Keep the two in step when relocating the content tree. The playbook is what Antora reads and the first source `tspec status`, `tspec check`, and `tspec coverage` harvest; `docsRoot` is the fallback the workflow uses when a project has no playbook, and the root `--docs` selects explicitly.
 
 `asciidoctor-kroki` is pinned to the `0.18.2` line: the `2.x` line requires `@asciidoctor/core` 4, while Antora 3.2 uses `~2.2`.
 
@@ -230,7 +230,7 @@ tracker:
 |===
 | Key | Purpose
 
-| `docsRoot` | The AsciiDoc content root, relative to the project root. Defaults to `docs`. The workflow skills and `tspec status`, `tspec check`, and `tspec coverage` resolve it, so content may live outside `docs/`; keep it in step with `content.sources[].start_path` in `antora-playbook.yml`.
+| `docsRoot` | The AsciiDoc content root, relative to the project root. Defaults to `docs`. It is the fallback the workflow skills and `tspec status`, `tspec check`, and `tspec coverage` read when the project has no Antora playbook; with a playbook, they harvest its `content.sources` first and `--docs` overrides both. Keep it in step with `content.sources[].start_path` in `antora-playbook.yml`.
 | `tracker.provider` | The issue-ticket provider: `none` (default), `github`, `jira`, or `forgejo`. `none` disables external ticket access.
 | `tracker.github.repo` | For `github`: the `owner/repo` reached by authenticated `gh`.
 | `tracker.jira.url` | For Jira Cloud: the REST base URL; authenticate with the user's existing `~/.netrc` entry for that host.

@@ -13,7 +13,6 @@ import {
 } from "../src/scaffold.js";
 
 import { readChangeStatus, checkChangeReadiness, checkGraphRules, readCoverage } from "../src/change-status.js";
-import { resolveDocsRoot } from "../src/docs-root.js";
 
 const pkg = JSON.parse(
   readFileSync(new URL("../package.json", import.meta.url), "utf8"),
@@ -225,12 +224,10 @@ program
   .command("status <changeId>")
   .description("Report a change's lifecycle status and readiness")
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
-  .option("--docs <path>", "AsciiDoc source directory (default: docs)")
-  .action((changeId, options) => {
-    const result = readChangeStatus(process.cwd(), changeId, {
-      ...options,
-      docs: resolveDocsRoot(process.cwd(), options.docs),
-    });
+  .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
+  .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
+  .action(async (changeId, options) => {
+    const result = await readChangeStatus(process.cwd(), changeId, options);
     console.log(
       `${result.id} status=${result.status} actionable=${result.actionable} finished=${result.finished}`,
     );
@@ -240,12 +237,12 @@ program
   .command("check [changeId]")
   .description("Check a change against the graph rules that span files and items")
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
-  .option("--docs <path>", "AsciiDoc source directory (default: docs)")
+  .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
+  .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
   .option("--all", "Check every item against the declared workflow and validation rules")
-  .action((changeId, options) => {
-    const docs = resolveDocsRoot(process.cwd(), options.docs);
+  .action(async (changeId, options) => {
     if (options.all) {
-      const { violations } = checkGraphRules(process.cwd(), { ...options, docs });
+      const { violations } = await checkGraphRules(process.cwd(), options);
       if (violations.length === 0) {
         console.log("graph rules=ok");
         return;
@@ -260,7 +257,7 @@ program
       console.error("Error: pass a change id or --all.");
       process.exit(1);
     }
-    const result = checkChangeReadiness(process.cwd(), changeId, { ...options, docs });
+    const result = await checkChangeReadiness(process.cwd(), changeId, options);
     if (!result.checked) {
       console.log(`${result.id} check=skipped (${result.reason})`);
       return;
@@ -279,13 +276,11 @@ program
   .command("coverage")
   .description("Report how many current requirements a test item verifies")
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
-  .option("--docs <path>", "AsciiDoc source directory (default: docs/)")
+  .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
+  .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
   .option("--list", "List every uncovered requirement ID")
-  .action((options) => {
-    const result = readCoverage(process.cwd(), {
-      ...options,
-      docs: resolveDocsRoot(process.cwd(), options.docs),
-    });
+  .action(async (options) => {
+    const result = await readCoverage(process.cwd(), options);
     const pct = result.total === 0 ? 0 : ((result.covered / result.total) * 100).toFixed(1);
     console.log(
       `requirements=${result.total} covered=${result.covered} uncovered=${result.uncovered.length} coverage=${pct}%`,

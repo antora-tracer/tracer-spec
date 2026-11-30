@@ -140,13 +140,21 @@ tspec status <change-id> [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--docs <path>` | AsciiDoc source directory. Defaults to `tspec.yml`'s `docsRoot`, or `docs` when it is unset.
+| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
+| `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
 |===
 
-Both paths resolve independently relative to the command's current working directory. When running outside the project root, pass both paths.
-`--docs` overrides the configured `docsRoot`.
+The graph source is chosen so the graph is the one the site publishes:
 
-The command reads the selected configuration and AsciiDoc source paths and prints one line containing only the change ID, its stored lifecycle status, and `actionable` and `finished` results. It never writes graph or task files or contacts a tracker.
+. `--docs <path>` reads that one directory, exactly as before.
+. Otherwise, a playbook at `--playbook` (default `antora-playbook.yml`) is harvested, so the graph spans every content source and each item is scoped by component and version.
+. Otherwise, the local walk over `tspec.yml`'s `docsRoot` (default `docs`) runs, so a project with no playbook still works.
+
+`--config` and `--docs` resolve independently relative to the command's current working directory. When running outside the project root, pass both paths.
+
+A playbook harvest needs a git worktree with at least one commit; a harvest that yields no items exits nonzero naming the playbook rather than reporting an empty pass.
+
+The command reads the selected graph and prints one line containing only the change ID, its stored lifecycle status, and `actionable` and `finished` results. It never writes graph or task files or contacts a tracker.
 
 A leaf is actionable when its status is `refined` or `accepted`; it is finished only when `closed`. A closed or rejected parent is not actionable. An unclosed parent is actionable when every child linked through `refines:CHG-parent[]` is actionable; this is evaluated recursively. Any cycle in change refinement links, duplicate item IDs in the scanned graph, or an ID that does not resolve to a change exit nonzero with an error and no status line.
 
@@ -165,7 +173,8 @@ tspec check --all [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--docs <path>` | AsciiDoc source directory. Defaults to `tspec.yml`'s `docsRoot`, or `docs` when it is unset.
+| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
+| `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
 | `--all` | Check every item against the declared `workflow` and `validation` rules instead of one change.
 |===
 
@@ -216,7 +225,8 @@ tspec coverage [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--docs <path>` | AsciiDoc source directory. Defaults to `tspec.yml`'s `docsRoot`, or `docs` when it is unset.
+| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
+| `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
 | `--list` | Also print every uncovered requirement ID, one per line.
 |===
 

@@ -1,0 +1,10 @@
+[#CHG-027, item, role=change, status=closed, title="Read the graph from the playbook instead of one docs directory"]
+--
+Rationale:: `tspec status`, `tspec check`, and `tspec coverage` build the graph by walking one directory (`src/change-status.js` `loadGraph` → `collectAdocFiles(resolve(projectDirectory, options.docs ?? "docs"))`), and every workflow skill runs `antora-tracer validate -i <docsRoot>`. That is the only graph the workflow can see. A project whose content spans more than one Antora content source cannot check it in one pass: `docsRoot` is a single path, pointing `-i` at a common parent ingests whatever else sits under it, and the two-root case with a shared ID is a duplicate-ID error locally while the same two components are distinct items under a playbook. `antora-tracer validate` cannot read a playbook, and `tspec status`/`check`/`coverage` cannot either. Measured on this repository: `validate -i docs` and a playbook harvest both yield 231 items and 515 relationships, but only the harvest scopes every item by `component` and `version` (`tracer-spec\0\0REQ-040`), and only the harvest can hold two same-ID items from different components. The workflow is the single-source half of a tool that already has a multi-source graph.
+Outcome:: `tspec status`, `tspec check`, and `tspec coverage` build their graph from the project's Antora playbook by default, so the graph they report on is the one the site publishes, scoped by component and version. A project with one content source and a playbook sees the same items as before; a project with several sees all of them. The skills say to read the playbook when one exists and to keep `-i <docsRoot>` as the fallback, and `traceability.yml` carries no second copy of the content-root list.
+Out-of-scope:: Changing `@antora-tracer/core`; adding a playbook form to `antora-tracer validate` (tracked in core as `playbook-input-for-validate`); removing the `--docs` local walk, which stays as the fallback for a project with no playbook; reading a snapshot instead of a playbook.
+
+addresses:REQ-137[]
+records:DSN-013[]
+tracer:links[]
+--

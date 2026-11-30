@@ -45,7 +45,7 @@ Put it elsewhere with `--docs-root`, which records the value as `docsRoot` in `t
 tspec init "My Project" --docs-root specs   # content lives in specs/, not docs/
 ----
 
-The workflow skills and `tspec status`, `tspec check`, and `tspec coverage` read `docsRoot`, so the root stays one value across the scaffold, the playbook, and the commands.
+The workflow skills and `tspec status`, `tspec check`, and `tspec coverage` read the playbook's `content.sources` first and fall back to `docsRoot`, so the root stays one value across the scaffold, the playbook, and the commands.
 
 == 3. Pick the agent harnesses
 
