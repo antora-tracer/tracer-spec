@@ -26,4 +26,6 @@ include::partial$tests/TST-014-untracked-tasks.adoc[]
 
 include::partial$tests/TST-015-validation-claims-accurate.adoc[]
 
+include::partial$tests/TST-016-graph-rule-check.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

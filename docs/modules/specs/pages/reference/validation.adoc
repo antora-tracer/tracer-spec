@@ -71,8 +71,16 @@ complete, or correct — that is a human review.
 declarative configuration.
 Core does not enforce them as workflow gates, so an accepted change with no
 addressed requirement passes validation as this repository configures it.
-Treat the field as a statement of intent that a consumer may act on, not as a
-guarantee that validation blocks the transition.
+Neither does core read `workflow.<role>.states`, so an item whose `status` is
+not a declared state also passes.
+Treat both blocks as declarations a consumer must act on, not as guarantees that
+validation blocks anything.
+
+This repository acts on them with `tspec check --all`, which reads the same
+`traceability.yml` and reports every item that breaks a declared `workflow` or
+`validation` rule. `npm run validate` runs it after `antora-tracer validate`, so
+the repository's validation entrypoint covers both; a bare `antora-tracer
+validate` still does not. See xref:reference/cli.adoc#check[the `check` command].
 
 == Performance
 

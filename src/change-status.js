@@ -90,11 +90,81 @@ function loadGraph(projectDirectory, options = {}) {
   if (duplicateIds.size > 0) {
     throw new Error(`Duplicate item ID in project graph: ${duplicateIds.values().next().value}`);
   }
-  return extension.graph;
+  return { graph: extension.graph, config: configLoader.getConfig() };
+}
+
+/**
+ * Expand a set of states through a role's declared transitions.
+ *
+ * `validation.<role>.<status>.requiresRoles` names the state a rule starts at,
+ * but the rule binds every state reachable from it: a change that slipped past
+ * `accepted` into `verified` is still bound by the acceptance requirement.
+ */
+function reachableStates(start, transitions = {}) {
+  const seen = new Set([start]);
+  const queue = [start];
+  while (queue.length > 0) {
+    for (const next of transitions[queue.shift()] ?? []) {
+      if (!seen.has(next)) {
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+  }
+  return seen;
+}
+
+/**
+ * Check the rules `antora-tracer validate` does not enforce.
+ *
+ * Core parses and validates the graph's roles, relations, and dangling
+ * references, but reads neither `workflow.<role>.states` nor
+ * `validation.<role>.<status>.requiresRoles`. Both are declared in
+ * `traceability.yml` and would otherwise be inert, so this reports them from
+ * the same graph core produces. Read-only; the caller decides what to do.
+ */
+export function checkGraphRules(projectDirectory, options = {}) {
+  const { graph, config } = loadGraph(projectDirectory, options);
+  const violations = [];
+
+  for (const item of graph.getAllItems()) {
+    const states = config.workflow?.[item.role]?.states;
+    if (!states) continue;
+    if (!states.includes(item.status)) {
+      violations.push({
+        rule: "status-state",
+        id: item.id,
+        message: item.status
+          ? `status '${item.status}' is not a declared state for role '${item.role}' (${states.join(", ")})`
+          : `role '${item.role}' declares states (${states.join(", ")}) but the item carries no status`,
+      });
+    }
+  }
+
+  const requiredRoles = config.validation?.change?.accepted?.requiresRoles;
+  if (requiredRoles?.length) {
+    const bound = reachableStates("accepted", config.workflow?.change?.transitions);
+    const label = requiredRoles.join(" or ");
+    for (const change of graph.getItemsByRole("change")) {
+      if (!bound.has(change.status)) continue;
+      const addressed = graph
+        .getRelationships(change.id, "addresses")
+        .some((relation) => requiredRoles.includes(graph.getItem(relation.targetId)?.role));
+      if (!addressed) {
+        violations.push({
+          rule: "accepted-requires-role",
+          id: change.id,
+          message: `status '${change.status}' requires an addressed ${label}, but it addresses none`,
+        });
+      }
+    }
+  }
+
+  return { violations };
 }
 
 export function readChangeStatus(projectDirectory, changeId, options = {}) {
-  const graph = loadGraph(projectDirectory, options);
+  const { graph } = loadGraph(projectDirectory, options);
   assertAcyclicChangeRefinements(graph);
   const item = graph.getItem(changeId);
   if (item?.role !== "change") throw new Error(`Change not found: ${changeId}`);
@@ -121,7 +191,7 @@ export function checkChangeReadiness(projectDirectory, changeId, options = {}) {
     return { id: changeId, checked: false, reason: `No task checklist at tspec/${changeId}/tasks.md` };
   }
 
-  const graph = loadGraph(projectDirectory, options);
+  const { graph } = loadGraph(projectDirectory, options);
   const item = graph.getItem(changeId);
   if (item?.role !== "change") throw new Error(`Change not found: ${changeId}`);
 
@@ -154,7 +224,7 @@ export function checkChangeReadiness(projectDirectory, changeId, options = {}) {
  * only for audit is not expected to have a test.
  */
 export function readCoverage(projectDirectory, options = {}) {
-  const graph = loadGraph(projectDirectory, options);
+  const { graph } = loadGraph(projectDirectory, options);
   const current = graph.getCurrentItemsByRole("requirement");
   const covered = current.filter((requirement) =>
     graph.getRelationships(requirement.id).some((relation) => relation.type === "verified_by"),

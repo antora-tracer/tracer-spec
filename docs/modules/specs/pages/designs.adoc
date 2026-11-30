@@ -49,4 +49,8 @@ include::partial$designs/DSN-010-untrack-temporary-tasks.adoc[]
 
 include::partial$designs/DSN-011-validate-skill-claim.adoc[]
 
+== CHG-026 — Enforce the declared workflow and validation rules in tspec
+
+include::partial$designs/DSN-012-graph-rule-check.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

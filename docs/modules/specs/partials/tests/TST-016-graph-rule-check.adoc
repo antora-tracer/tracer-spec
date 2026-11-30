@@ -1,0 +1,12 @@
+[#TST-016, item, role=test, title="tspec check --all reports the rules core does not enforce"]
+--
+Test method: Run `node --test test/change-status.test.js`, which covers six cases: a status outside the declared states, a change past acceptance addressing no required role, a graph with no violations, `check` with neither an id nor `--all`, a config whose `requiresRoles` names a role other than `requirement`, and an item with a declared-state role but no `status`. Then run `tspec check --all` on this repository's graph.
+
+Expected evidence: The status case exits 1 and names the item with `[status-state]`, and so does the no-status case; the requirement case exits 1 with `[accepted-requires-role]`, including for a status reachable from `accepted` rather than only `accepted` itself; the rule honours the role named by `requiresRoles` rather than assuming `requirement`; the clean graph prints `graph rules=ok` and exits 0; the missing-argument case exits 1 with a usage error; this repository prints `graph rules=ok`.
+
+Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
+
+verifies:REQ-135[]
+verifies:REQ-136[]
+tracer:links[]
+--

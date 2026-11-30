@@ -145,3 +145,18 @@ The shipped workflow files SHALL NOT present a declarative configuration key, su
 
 tracer:links[]
 --
+
+[#REQ-135, item, role=requirement, level=software, status=approved, title="Report an item whose status is not a declared workflow state"]
+--
+WHEN the graph-wide rule check runs, the system SHALL report every item whose `status` is not among the states declared for its role in `workflow.<role>.states`.
+
+tracer:links[]
+--
+
+[#REQ-136, item, role=requirement, level=software, status=approved, title="Report a change past acceptance that addresses no requirement"]
+--
+WHEN the graph-wide rule check runs, the system SHALL report every change whose status is `accepted` or reachable from it in `workflow.change.transitions` that addresses no requirement named by `validation.change.accepted.requiresRoles`.
+
+refines:REQ-084[]
+tracer:links[]
+--

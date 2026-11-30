@@ -287,3 +287,147 @@ test('coverage counts current requirements a test verifies, not superseded ones'
   assert.match(result.stdout, /REQ-B/)
   assert.doesNotMatch(result.stdout, /REQ-C\n/)
 })
+
+test('check --all reports a status outside the declared workflow states', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), `extends: minimal
+roles: [change]
+workflow:
+  change:
+    states: [proposed, accepted, closed]
+    transitions:
+      proposed: [accepted]
+      accepted: [closed]
+      closed: []
+`)
+  writeFileSync(join(directory, 'docs/items.adoc'), change('CHG-001', 'no_such_status'))
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /CHG-001 .*not a declared state.*\[status-state\]/)
+})
+
+test('check --all reports a change past acceptance that addresses no requirement', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), `extends: minimal
+roles: [change]
+workflow:
+  change:
+    states: [proposed, refined, accepted, verified, closed]
+    transitions:
+      proposed: [refined]
+      refined: [accepted]
+      accepted: [verified]
+      verified: [closed]
+      closed: []
+validation:
+  change:
+    accepted:
+      requiresRoles: [requirement]
+`)
+  // `verified` is reachable from `accepted`, so the rule still binds it.
+  writeFileSync(join(directory, 'docs/items.adoc'), change('CHG-002', 'verified'))
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /CHG-002 .*requires an addressed requirement.*\[accepted-requires-role\]/)
+})
+
+test('check --all passes a graph with no rule violations', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), `extends: minimal
+roles: [change]
+workflow:
+  change:
+    states: [proposed, accepted, closed]
+    transitions:
+      proposed: [accepted]
+      accepted: [closed]
+      closed: []
+validation:
+  change:
+    accepted:
+      requiresRoles: [requirement]
+`)
+  // Proposed is not bound by the acceptance rule and is a declared state.
+  writeFileSync(join(directory, 'docs/items.adoc'), change('CHG-003', 'proposed'))
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /graph rules=ok/)
+})
+
+test('check with neither a change id nor --all fails with a usage error', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), 'extends: minimal\nroles: [change]\n')
+
+  const result = spawnSync(process.execPath, [cli, 'check'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /pass a change id or --all/)
+})
+
+test('check --all honours the roles named by requiresRoles, not a fixed role', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), `extends: minimal
+roles: [change, architecture]
+relations:
+  change:
+    architecture:
+      addresses:
+        reverse: addressed_by
+workflow:
+  change:
+    states: [proposed, accepted, closed]
+    transitions:
+      proposed: [accepted]
+      accepted: [closed]
+      closed: []
+validation:
+  change:
+    accepted:
+      requiresRoles: [architecture]
+`)
+  // Addresses an architecture item, which is what this config requires.
+  writeFileSync(join(directory, 'docs/items.adoc'), [
+    change('CHG-001', 'accepted', 'addresses:ARC-001[]'),
+    '[#ARC-001, item, role=architecture, status=accepted, title="Element"]',
+    '--', 'Summary:: An element.', '--',
+    ''
+  ].join('\n'))
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /graph rules=ok/)
+})
+
+test('check --all reports an item with a declared-state role but no status', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), `extends: minimal
+roles: [change]
+workflow:
+  change:
+    states: [proposed, accepted, closed]
+    transitions:
+      proposed: [accepted]
+      accepted: [closed]
+      closed: []
+`)
+  writeFileSync(join(directory, 'docs/items.adoc'),
+    '[#CHG-004, item, role=change, title="No status"]\n--\nRationale:: x\nOutcome:: y\nOut-of-scope:: z\n--\n')
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /CHG-004 .*carries no status.*\[status-state\]/)
+})

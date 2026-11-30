@@ -1,0 +1,11 @@
+[#CHG-026, item, role=change, status=closed, title="Enforce the declared workflow and validation rules in tspec"]
+--
+Rationale:: `traceability.yml` declares two blocks that nothing reads. `workflow.<role>.states` was not even declared for the change role, so an item whose `status` is `no_such_status` validates with exit 0; `validation.change.accepted.requiresRoles` is declared and, as CHG-023 and CHG-025 recorded, read by nothing, so an accepted change with no requirement passes. Core is an external dependency that reads neither block, so `antora-tracer validate` cannot be fixed in this repository.
+Outcome:: `tspec check --all` reads `traceability.yml` and reports every item whose `status` is not a declared state for its role, and every change past acceptance that addresses no requirement; it exits nonzero on a violation. `workflow.change` is declared in `traceability.yml` and mirrored into the scaffold, `npm run validate` runs the check after `antora-tracer validate`, and the reference pages and `tspec-validate` skill describe the split. The stale `tspec-propose` next-step in the scaffold banner and `setup-tracer-spec.sh` is corrected to `tspec-new-change`.
+Out-of-scope:: Changing core or `antora-tracer validate`; enforcing transition legality (a static graph cannot see the previous status); the `closed` counterpart of `requiresRoles`.
+
+addresses:REQ-135[]
+addresses:REQ-136[]
+records:DSN-012[]
+tracer:links[]
+--

@@ -6,7 +6,7 @@
     "tspec": "./bin/tspec.js"
   },
   "scripts": {
-    "validate": "antora-tracer validate -i docs --config traceability.yml",
+    "validate": "antora-tracer validate -i docs --config traceability.yml && tspec check --all",
     "build": "npx antora antora-playbook.yml"
   },
   "dependencies": {

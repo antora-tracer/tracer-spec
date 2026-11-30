@@ -16,7 +16,7 @@
     ],
     "scripts": {
       "install": "npm install",
-      "validate": "antora-tracer validate -i docs --config traceability.yml",
+      "validate": "antora-tracer validate -i docs --config traceability.yml && tspec check --all",
       "build": "npx antora antora-playbook.yml",
       "test": "node --test"
     }

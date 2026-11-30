@@ -1,0 +1,15 @@
+[#DSN-012, item, role=design, status=accepted, title="Design for CHG-026: Enforce the declared workflow and validation rules in tspec"]
+--
+Context:: `traceability.yml` declares `workflow.<role>.states` and `validation.<role>.<status>.requiresRoles`, but the pinned `@antora-tracer/core@0.35.0` reads neither — it is an external dependency with no patches or overrides, so `antora-tracer validate` cannot enforce them from this repository. The change lifecycle was not even declared: `workflow` listed only architecture, design, decision, and adr.
+
+Approach:: Declare `workflow.change` with its seven states and transitions. Add `checkGraphRules` to `src/change-status.js`, reusing the existing `loadGraph`, and expose it as `tspec check --all`: it reports every item whose `status` is outside `workflow.<role>.states`, and every change whose status is `accepted` or reachable from it through `workflow.change.transitions` that addresses no requirement named by `validation.change.accepted.requiresRoles`. Exit nonzero on any violation. Run it from `npm run validate` after `antora-tracer validate`.
+
+Architecture impact:: None. No ARC item is added, replaced, or superseded, and no component boundary changes. One `tspec` subcommand mode, one configuration block, and one npm script line change.
+
+Alternatives and trade-offs:: Patching core, or vendoring it, would put the rule where `antora-tracer validate` already runs, but core is an external dependency and this repository does not carry patches; forking it for two checks would take on its whole maintenance. A separate `tspec rules` command keeps the new surface clean but splits the graph-wide rule from `tspec check`, which already owns rules that span files and items. Reachability through `transitions` rather than a fixed state list means a project that reorders its lifecycle still gets the rule, and it catches a change that slipped past `accepted` into `verified`; the cost is that a declared transition cycle would over-approximate, which the acyclicity of a sane lifecycle rules out. Transition legality itself is left unchecked: a static graph has no previous status to compare against, so only the resulting state can be judged.
+
+recorded_by:CHG-026[]
+realizes:REQ-135[]
+realizes:REQ-136[]
+tracer:links[]
+--

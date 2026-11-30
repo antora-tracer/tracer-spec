@@ -12,7 +12,7 @@ import {
   parseTools,
 } from "../src/scaffold.js";
 
-import { readChangeStatus, checkChangeReadiness, readCoverage } from "../src/change-status.js";
+import { readChangeStatus, checkChangeReadiness, checkGraphRules, readCoverage } from "../src/change-status.js";
 import { resolveDocsRoot } from "../src/docs-root.js";
 
 const pkg = JSON.parse(
@@ -172,9 +172,9 @@ program
     console.log("");
     console.log("Next steps:");
     console.log("  1. Install dependencies:  npm install");
-    console.log('  2. Propose a change:      tspec-propose "your feature"');
+    console.log('  2. Record a change:       tspec-new-change "your feature"');
     console.log(
-      "  3. Validate:             antora-tracer validate -i docs --config traceability.yml",
+      "  3. Validate:             npm run validate",
     );
     console.log("  4. Build docs:           npm run build");
   });
@@ -237,15 +237,30 @@ program
   });
 
 program
-  .command("check <changeId>")
+  .command("check [changeId]")
   .description("Check a change against the graph rules that span files and items")
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
   .option("--docs <path>", "AsciiDoc source directory (default: docs)")
+  .option("--all", "Check every item against the declared workflow and validation rules")
   .action((changeId, options) => {
-    const result = checkChangeReadiness(process.cwd(), changeId, {
-      ...options,
-      docs: resolveDocsRoot(process.cwd(), options.docs),
-    });
+    const docs = resolveDocsRoot(process.cwd(), options.docs);
+    if (options.all) {
+      const { violations } = checkGraphRules(process.cwd(), { ...options, docs });
+      if (violations.length === 0) {
+        console.log("graph rules=ok");
+        return;
+      }
+      for (const violation of violations) {
+        console.error(`Error: ${violation.id} ${violation.message} [${violation.rule}]`);
+      }
+      console.error(`graph rules=${violations.length} violation(s)`);
+      process.exit(1);
+    }
+    if (!changeId) {
+      console.error("Error: pass a change id or --all.");
+      process.exit(1);
+    }
+    const result = checkChangeReadiness(process.cwd(), changeId, { ...options, docs });
     if (!result.checked) {
       console.log(`${result.id} check=skipped (${result.reason})`);
       return;

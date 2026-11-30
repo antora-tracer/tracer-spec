@@ -120,6 +120,16 @@ matrices:
       requirement: [realizes]
 
 workflow:
+  change:
+    states: [proposed, refined, accepted, implemented, verified, closed, rejected]
+    transitions:
+      proposed: [refined, rejected]
+      refined: [accepted, proposed]
+      accepted: [implemented, rejected]
+      implemented: [verified, accepted]
+      verified: [closed, implemented]
+      closed: []
+      rejected: []
   architecture:
     states: [accepted, superseded]
     transitions:

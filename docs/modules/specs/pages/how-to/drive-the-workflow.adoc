@@ -69,7 +69,7 @@ tspec-archive CHG-001
 tspec-validate
 ----
 
-Validation checks roles, relations, statuses, and dangling links. It runs at any time and never changes state.
+Validation checks roles, relations, and dangling links; `tspec check --all` adds the declared `workflow` and `validation` rules. Both run at any time and never change state.
 
 == Read or update the feature ticket
 

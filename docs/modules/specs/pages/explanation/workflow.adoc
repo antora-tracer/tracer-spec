@@ -35,7 +35,7 @@ The relationship is intentionally one-to-many: one external ticket can support s
 
 The `accepted` state is the state the workflow polices. Everything upstream (proposed, refined) is free-form drafting; everything downstream (implemented, verified, closed) presumes the proposal was sound.
 
-One structural rule — an accepted change addresses at least one requirement — catches a change with no specification intent, without trying to police semantic quality, which is unreviewable by a linter. It is declared in `validation.change.accepted.requiresRoles`, which the pinned core does not yet enforce, so treat the rule as workflow discipline rather than a validation guarantee.
+One structural rule — an accepted change addresses at least one requirement — catches a change with no specification intent, without trying to police semantic quality, which is unreviewable by a linter. It is declared in `validation.change.accepted.requiresRoles`; the pinned core does not enforce that key, but `tspec check --all` does, and `npm run validate` runs it, so the repository's own validation entrypoint enforces the rule.
 
 == The tracker boundary
 
