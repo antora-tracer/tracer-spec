@@ -134,7 +134,7 @@ tracer:links[]
 
 [#REQ-133, item, role=requirement, level=software, status=approved, title="Describe validation's actual checks in the shipped workflow files"]
 --
-The shipped workflow skills, commands, and agent definitions SHALL describe what `antora-tracer validate` actually checks.
+The shipped workflow skills, commands, and agent definitions SHALL describe what `antora-tracer validate` checks.
 
 tracer:links[]
 --

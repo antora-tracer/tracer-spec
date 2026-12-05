@@ -2,7 +2,7 @@
 --
 Context:: `skills/tspec-validate/SKILL.md` stated that validation checks the `accepted`-requires-`requirement` gate. The pinned core does not enforce `validation.change.accepted.requiresRoles`, so an accepted change addressing no requirement validates with exit 0. CHG-023 fixed the same sentence on five pages but searched `docs/modules/specs/pages/`, not `skills/`.
 
-Approach:: Rewrite the skill's note to name what validation actually checks (roles, relations, statuses, dangling references) and add a line stating that the acceptance rule is workflow discipline the pinned core does not enforce. Keep the change to the skill text; no behaviour changes.
+Approach:: Rewrite the skill's note to name what validation checks (roles, relations, statuses, dangling references) and add a line stating that the acceptance rule is workflow discipline the pinned core does not enforce. Keep the change to the skill text; no behaviour changes.
 
 Architecture impact:: None. No ARC item is added, replaced, or superseded, and no component boundary changes. One skill file's prose changes.
 

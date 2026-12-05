@@ -21,7 +21,7 @@ Use only configured relations and real target IDs, and link a requirement only w
 
 `documents` is deliberately absent from every coverage matrix.
 It is an engineering-hygiene trace — it tells an author which page to recheck — not a design-control artifact, so it must not enter a coverage or compliance figure.
-The relation still lives in the graph and still triggers the stale-link warning; it simply counts toward no coverage percentage.
+The relation still lives in the graph and still triggers the stale-link warning; it counts toward no coverage percentage.
 
 == Placement
 

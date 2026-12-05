@@ -13,6 +13,12 @@ antora:
         configPath: traceability.yml
         generateMatrices: true
         generateCoverage: true
+    # Lint this repository's own prose. The styles ship with the package the
+    # traceability extension above already comes from, so the rule set is
+    # shared with the parent project rather than copied here.
+    - require: '@antora-tracer/core/antora-vale'
+      valeConfig: .vale.ini
+      minLevel: warning
 asciidoc:
   extensions:
     - asciidoctor-kroki
