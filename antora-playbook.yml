@@ -13,11 +13,12 @@ antora:
         configPath: traceability.yml
         generateMatrices: true
         generateCoverage: true
-    # Lint this repository's own prose. The styles ship with the package the
-    # traceability extension above already comes from, so the rule set is
-    # shared with the parent project rather than copied here.
+    # Lint this repository's own prose with the configuration shipped by the
+    # package the traceability extension above already comes from: one rule
+    # set and one config, shared rather than copied. Vale reads exactly one
+    # `.vale.ini`, so the path is explicit — it does not search node_modules.
     - require: '@antora-tracer/core/antora-vale'
-      valeConfig: .vale.ini
+      valeConfig: node_modules/@antora-tracer/core/lib/src/vale/.vale.ini
       minLevel: warning
 asciidoc:
   extensions:
