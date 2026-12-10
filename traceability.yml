@@ -131,6 +131,13 @@ matrices:
       requirement: [realizes]
 
 workflow:
+  requirement:
+    states: [draft, approved, superseded]
+    transitions:
+      draft: [approved]
+      approved: [superseded]
+      superseded: []
+    baselined: [approved]
   change:
     states: [proposed, refined, accepted, implemented, verified, closed, rejected]
     transitions:
@@ -145,6 +152,7 @@ workflow:
     states: [accepted, superseded]
     transitions:
       accepted: [superseded]
+    baselined: [accepted]
   design:
     states: [proposed, accepted, superseded]
     transitions:
@@ -155,11 +163,13 @@ workflow:
     transitions:
       proposed: [accepted, rejected, superseded]
       accepted: [superseded]
+    baselined: [accepted]
   adr:
     states: [proposed, accepted, rejected, superseded]
     transitions:
       proposed: [accepted, rejected, superseded]
       accepted: [superseded]
+    baselined: [accepted]
 validation:
   change:
     accepted:

@@ -131,6 +131,7 @@ workflow:
     states: [accepted, superseded]
     transitions:
       accepted: [superseded]
+    baselined: [accepted]
   design:
     states: [proposed, accepted, superseded]
     transitions:
@@ -141,11 +142,13 @@ workflow:
     transitions:
       proposed: [accepted, rejected, superseded]
       accepted: [superseded]
+    baselined: [accepted]
   adr:
     states: [proposed, accepted, rejected, superseded]
     transitions:
       proposed: [accepted, rejected, superseded]
       accepted: [superseded]
+    baselined: [accepted]
 validation:
   change:
     accepted:
@@ -164,6 +167,7 @@ validation:
 | `matrices` | Cross-role coverage views. In addition to changes and use cases, architecture items and change designs are traceable to the requirements they realize; inherited `requirements-tests` remains.
 | `workflow.<role>.states` | The ordered, declarative states a role may occupy; they do not enforce state transitions.
 | `workflow.<role>.transitions` | Configured state-to-state moves, available to consumers as metadata.
+| `workflow.<role>.baselined` | States whose items are frozen: a body change requires a new superseding item, never an in-place edit. `antora-tracer diff` reports a baselined item whose `content` or `title` changed without a successor; `tspec archive` shows the report before it closes a change.
 | `validation` | Structural validation settings. Core does not enforce `requiresRoles` workflow gates.
 | `idAllocation` | Optional remote ID allocation. With an `endpoint` set, `antora-tracer next-id` requests the next identifier from an allocator service instead of scanning local files, so concurrent authors cannot claim the same ID. `--local` forces a local scan anyway.
 |===

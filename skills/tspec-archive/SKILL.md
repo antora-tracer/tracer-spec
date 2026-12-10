@@ -20,7 +20,7 @@ Archive (close) a verified change.
 
   a. Capture a baseline of the committed graph: `git worktree add --detach .tspec-baseline HEAD`
   b. Compute the delta of your edits: `antora-tracer diff --from .tspec-baseline/<docsRoot> --to <docsRoot>`
-  c. Show that delta to the user and ask for approval. `added`, `removed`, and `modified` rows are the graph items being changed; a `modified` row lists the fields that differ (`content`, `status`, `title`, relations).
+  c. Show that delta to the user and ask for approval. `added`, `removed`, and `modified` rows are the graph items being changed; a `modified` row lists the fields that differ (`content`, `status`, `title`, relations). A `Baselined items edited in place` section names any item that was in a baselined state (`workflow.<role>.baselined`) and had its body changed without a superseding successor — treat each as a change of meaning to rework into a supersession, not a silent edit.
   d. Remove the baseline: `git worktree remove --force .tspec-baseline`
   e. Save only approved updates, then rerun `antora-tracer validate -i <docsRoot> --config traceability.yml`.
 
