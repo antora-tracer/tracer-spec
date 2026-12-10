@@ -436,16 +436,16 @@ workflow:
 // Graph source selection (CHG-027)
 // ---------------------------------------------------------------------------
 
-function playbookProject (t, { commit = true } = {}) {
+function playbookProject (t, { commit = true, items } = {}) {
   const directory = mkdtempSync(join(tmpdir(), 'tracer-playbook-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   mkdirSync(join(directory, 'docs/modules/specs/pages'), { recursive: true })
   writeFileSync(join(directory, 'traceability.yml'), config)
   writeFileSync(join(directory, 'docs/antora.yml'), 'name: proj\nversion: ~\nnav: []\n')
-  writeFileSync(join(directory, 'docs/modules/specs/pages/changes.adoc'), [
-    change('CHG-PLAYBOOK', 'refined'),
-    change('CHG-LOCAL-ONLY', 'closed')
-  ].join('\n'))
+  writeFileSync(
+    join(directory, 'docs/modules/specs/pages/changes.adoc'),
+    items ?? [change('CHG-PLAYBOOK', 'refined'), change('CHG-LOCAL-ONLY', 'closed')].join('\n')
+  )
   writeFileSync(join(directory, 'antora-playbook.yml'), `site:
   title: Proj
   start_page: proj:specs:changes.adoc
@@ -496,10 +496,19 @@ test('a project with no playbook falls back to the local walk', (t) => {
   assert.match(result.stdout, /CHG-LOCAL status=refined/)
 })
 
-test('an empty harvest fails instead of reporting a pass', (t) => {
-  // A git repository with no commit resolves to no files; the command must
-  // name the playbook rather than report a graph of nothing.
+test('a commit-less content source is rejected before harvesting', (t) => {
+  // Antora 3.2 reads a local source's working tree even with no commit, so the
+  // "matches a commit" guarantee is asserted by the workflow, not borrowed from
+  // Antora. A repo with no commit must fail rather than report a working-tree graph.
   const directory = playbookProject(t, { commit: false })
+  const result = run(directory, 'CHG-PLAYBOOK')
+  assert.notEqual(result.status, 0)
+  assert.equal(result.stdout, '')
+  assert.match(result.stderr, /no commit at HEAD/i)
+})
+
+test('a committed but item-less source fails instead of reporting a pass', (t) => {
+  const directory = playbookProject(t, { commit: true, items: '' })
   const result = run(directory, 'CHG-PLAYBOOK')
   assert.notEqual(result.status, 0)
   assert.equal(result.stdout, '')

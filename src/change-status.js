@@ -1,9 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
 import {
   ConfigLoader,
   RequirementsTraceabilityExtension,
-  harvestIntoGraph,
+  harvestFilesIntoGraph,
+  harvestSiteFiles,
 } from "@antora-tracer/core";
 import { resolveDocsRoot } from "./docs-root.js";
 
@@ -84,24 +86,74 @@ function assertAcyclicChangeRefinements(graph) {
 }
 
 /**
+ * The git worktree enclosing a path, or undefined when none does.
+ */
+function gitWorktreeOf(start) {
+  let directory = resolve(start);
+  for (;;) {
+    if (existsSync(join(directory, ".git"))) return directory;
+    const parent = resolve(directory, "..");
+    if (parent === directory) return undefined;
+    directory = parent;
+  }
+}
+
+/**
+ * Assert every harvested content source resolves to a commit.
+ *
+ * Antora 3.2's content aggregator reads a local source's working tree even when
+ * the repository has no commit, where 3.1 resolved no files. The workflow's
+ * "the graph matches a commit" guarantee — the `HEAD` baseline `tspec archive`
+ * diffs against — must not rest on that incidental behaviour, so it is asserted
+ * here: every source's worktree must have a resolvable `HEAD`.
+ */
+function assertSourcesAreCommitted(files, projectDirectory) {
+  const roots = new Set();
+  for (const file of files) {
+    if (file.sourceRoot) roots.add(file.sourceRoot);
+  }
+  if (roots.size === 0) roots.add(resolve(projectDirectory));
+  for (const root of roots) {
+    const worktree = gitWorktreeOf(root);
+    if (!worktree) {
+      throw new Error(
+        `Content source '${root}' is not inside a git worktree; the graph must match a commit.`,
+      );
+    }
+    try {
+      execFileSync("git", ["-C", worktree, "rev-parse", "--verify", "HEAD"], {
+        stdio: "ignore",
+      });
+    } catch {
+      throw new Error(
+        `Content source '${root}' has no commit at HEAD. Commit the content before harvesting, so the graph matches a commit.`,
+      );
+    }
+  }
+}
+
+/**
  * Build the graph from an Antora playbook's content sources.
  *
  * A playbook is the project's own description of where its content lives, so
  * harvesting it yields the graph the site publishes: every content source, with
  * each item scoped by component and version. That is the only way to hold two
  * same-ID items from different components, which the single-directory walk
- * reports as a duplicate. `harvestIntoGraph` canonicalizes once after the last
- * file, so the graph is complete when this returns.
+ * reports as a duplicate. `harvestFilesIntoGraph` canonicalizes once after the
+ * last file, so the graph is complete when this returns.
  *
- * A harvest that yields no items is an error, not an empty pass: a git
- * repository with no commit matching the playbook's branch resolves to no
- * files, and reporting a graph of nothing would read as "no problems found".
+ * The harvest is rejected unless every content source resolves to a commit (see
+ * `assertSourcesAreCommitted`), and a harvest that yields no items is an error,
+ * not an empty pass: reporting a graph of nothing would read as "no problems
+ * found".
  */
 async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath) {
   const configLoader = new ConfigLoader();
   configLoader.load(configPath);
   const extension = new RequirementsTraceabilityExtension(configLoader);
-  await harvestIntoGraph(extension, resolve(projectDirectory, playbookPath));
+  const files = await harvestSiteFiles(resolve(projectDirectory, playbookPath));
+  assertSourcesAreCommitted(files, projectDirectory);
+  harvestFilesIntoGraph(extension, files);
   if (extension.getAllItems().length === 0) {
     throw new Error(
       `Playbook '${playbookPath}' harvested no items. ` +
