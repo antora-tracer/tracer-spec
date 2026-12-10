@@ -15,7 +15,7 @@ Archive (close) a verified change.
 1. Resolve the graph source: prefer the project's Antora playbook (`antora-playbook.yml`) so the graph spans every content source; fall back to `tspec.yml`'s `docsRoot` (default `docs`) when there is no playbook.
 2. Run `antora-tracer validate -i <docsRoot> --config traceability.yml` and fix any validation errors before continuing. Use `<docsRoot>` for the baseline diff below, which compares files, not the playbook.
 3. Read the change's durable DSN design and its linked ARC and ADR items.
-4. If the design records architecture impact, update the arc42 baseline and affected ARC items to describe the implemented system. Create new ARC items for materially new elements; mark replaced items `superseded` rather than repurposing their identities. Preserve the design and decision links.
+4. If the design records architecture impact, reconcile the arc42 baseline and affected ARC items with the implemented system. **Supersede** a replaced ARC item — create a new ARC item with its own identifier and a `supersedes` link to the old one — rather than editing the old item into a new meaning. Update only the baseline prose and any item whose description is still accurate. Preserve the design and decision links.
 5. Show the exact baseline and graph-item changes and ask for approval before writing:
 
   a. Capture a baseline of the committed graph: `git worktree add --detach .tspec-baseline HEAD`

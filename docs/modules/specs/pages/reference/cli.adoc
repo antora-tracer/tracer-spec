@@ -152,7 +152,7 @@ The graph source is chosen so the graph is the one the site publishes:
 
 `--config` and `--docs` resolve independently relative to the command's current working directory. When running outside the project root, pass both paths.
 
-A playbook harvest needs a git worktree with at least one commit; a harvest that yields no items exits nonzero naming the playbook rather than reporting an empty pass.
+A playbook harvest needs a git worktree with at least one commit. The workflow asserts this itself rather than relying on Antora: a content source outside a git worktree, or one whose repository has no commit at `HEAD`, exits nonzero before the graph is built. A harvest that resolves to a commit but yields no items exits nonzero naming the playbook, rather than reporting an empty pass.
 
 The command reads the selected graph and prints one line containing only the change ID, its stored lifecycle status, and `actionable` and `finished` results. It never writes graph or task files or contacts a tracker.
 
@@ -249,7 +249,7 @@ The workflow uses these commands directly.
 | Command | Purpose
 
 | `validate -i docs --config traceability.yml` | Check roles, relations, and dangling links. Pair with `tspec check --all` for the declared `workflow` and `validation` rules.
-| `next-id --prefix CHG -i docs` | Return the next unused ID for a role prefix.
+| `next-id --prefix CHG antora-playbook.yml` | Return the next unused ID for a role prefix, loading the project configuration so a configured allocator is used.
 | `role-guidance <role> --config traceability.yml --content` | Print a role's item template and prefix, resolved from `traceability.yml`.
 |===
 
