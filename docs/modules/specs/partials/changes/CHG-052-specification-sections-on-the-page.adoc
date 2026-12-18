@@ -1,4 +1,4 @@
-[#CHG-052, item, role=change, status=refined, title="Give each specification its own section on the design-specifications page"]
+[#CHG-052, item, role=change, status=verified, title="Give each specification its own section on the design-specifications page"]
 --
 Rationale:: `pages/design-specs.adoc` carries no `==` heading, and only `pages/tests.adoc` and `pages/adrs.adoc` share that shape: `architecture.adoc` groups by arc42 view, `requirements.adoc` by container and area, `decisions.adoc` by status, and `designs.adoc` by one `== CHG-NNN — <title>` section per item.
 REQ-196 states that a specification's diagram renders "in the specification's section of the design-specifications page", and no such section exists: the three current specifications are flat includes, so the requirement names a home the page does not have.

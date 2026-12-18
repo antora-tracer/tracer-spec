@@ -70,4 +70,6 @@ include::partial$tests/TST-036-scaffolded-role-set-guard.adoc[]
 
 include::partial$tests/TST-037-arc-deployment-role-set.adoc[]
 
+include::partial$tests/TST-038-specification-page-sections.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

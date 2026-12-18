@@ -1,4 +1,4 @@
-[#DSN-038, item, role=design, status=proposed, architecture=none, title="Design for CHG-052: Give each specification its own section on the design-specifications page"]
+[#DSN-038, item, role=design, status=accepted, architecture=none, title="Design for CHG-052: Give each specification its own section on the design-specifications page"]
 --
 Context:: REQ-196 states that a specification's diagram renders "in the specification's section of the design-specifications page", and the page has no such section: `docs/modules/specs/pages/design-specs.adoc` carries no `==` heading and renders the current specifications as three flat includes, with the superseded include inside the last one and the note about `src/docs-root.js` trailing the page preface.
 `designs.adoc` shows the sibling convention the page lacks, one `== CHG-NNN — <title>` section per item, and `tests.adoc` and `adrs.adoc` share the flat shape outside this change's scope.
