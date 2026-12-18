@@ -1,0 +1,20 @@
+[#DEC-028, item, role=decision, status=accepted, kind=business, title="Leave the design specification role opt-in for a scaffolded project"]
+--
+Context:: `templates/traceability.yml` declares `change`, `decision`, `use_case`, `architecture`, `design`, and the retired `adr`, and no `design_spec` or `documentation`, while `skills/tspec-write-item/SKILL.md` lists `design_spec` among the roles it can write and this repository's own configuration adds it.
+A conformance review of `CHG-048` read that difference as drift in two places: a specification convention present in this repository's guidance and absent from the scaffolded `architecture.adoc`, and a role the skill names beside a configuration that does not declare it.
+Nothing recorded whether the difference is a lag to close or a choice.
+
+Options::
+* Scaffold `design_spec` and `documentation` with their guidance pages.
+** Good: a new project starts with every role the shipped skills name, and the scaffolded pages never read as a subset.
+** Bad: a project that never writes module design specifications carries a role, a listing page, and a guidance page it does not use, and the scaffold grows with every role this repository adds.
+* Declare only the roles a project needs, and let the skill's reader check the configuration.
+** Good: the scaffold stays a starting point rather than this repository's configuration, and `roles.adoc` already states that the other roles are declared when a project needs them.
+** Bad: a reviewer comparing the two configurations can read the smaller one as stale, which happened here.
+
+Decision:: Leave the role set opt-in. The scaffold declares the roles a project needs, and the shipped material tells a reader how to tell the two configurations apart.
+Rationale:: `tspec-write-item` opens by telling the writer to confirm the role is declared, and `pages/reference/roles.adoc` names the growth roles as declared on demand, so an undeclared `design_spec` is the documented case rather than a gap. Scaffolding it would make every new project carry a role, a listing page, and a guidance page for a module design format that a small project has no modules worth specifying for.
+Consequences:: A scaffolded project does not carry the `DSP-<id>-<slug>` diagram axis, because it has no design specifications to draw; its `architecture.adoc` names three axes, which is correct for that project. A comparison between `templates/` and this repository's own content will differ by design, and a change that finds such a difference states which configuration it is judging before calling it drift.
+
+tracer:links[]
+--
