@@ -415,3 +415,12 @@ The deployment element for the CLI SHALL name the configuration that defines the
 refines:REQ-199[]
 tracer:links[]
 --
+
+[#REQ-203, item, role=requirement, level=software, status=reviewed, title="Present each current design specification in its own page section"]
+--
+The design-specifications page SHALL present each current design-specification item within its own section, headed with the item's identifier and title.
+
+Scenario:: Given a contributor records a specification for a module, when the site is built, then the design-specifications page renders that specification under its own section.
+
+tracer:links[]
+--

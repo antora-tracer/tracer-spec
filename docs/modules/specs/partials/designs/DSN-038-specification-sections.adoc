@@ -1,0 +1,21 @@
+[#DSN-038, item, role=design, status=proposed, architecture=none, title="Design for CHG-052: Give each specification its own section on the design-specifications page"]
+--
+Context:: REQ-196 states that a specification's diagram renders "in the specification's section of the design-specifications page", and the page has no such section: `docs/modules/specs/pages/design-specs.adoc` carries no `==` heading and renders the current specifications as three flat includes, with the superseded include inside the last one and the note about `src/docs-root.js` trailing the page preface.
+`designs.adoc` shows the sibling convention the page lacks, one `== CHG-NNN — <title>` section per item, and `tests.adoc` and `adrs.adoc` share the flat shape outside this change's scope.
+
+Approach:: Give each current specification one `== DSP-NNN — <title>` section above its include, keeping the page's existing order (007, 002, 003), and name the module it describes in the section text.
+Move the `src/docs-root.js` note under `== Modules with no specification` and the superseded include under `== Superseded`, so history and current specifications read apart.
+Set `:toc:` on the page, as `requirements.adoc` does.
+No partial moves, no field changes, and the `[#DSP-NNN]` item anchors and the page anchor stay as they are, so the xrefs from `reference/roles.adoc`, `guidance/design-spec.adoc`, and `architecture.adoc` keep resolving.
+
+Architecture impact:: None. One page partial changes; no ARC item, component boundary, or module design specification is affected, and DSP-002, DSP-003, and DSP-007 keep their bodies.
+
+Alternatives and trade-offs:: `== Current` and `== Superseded` alone is two headings with no per-specification section, which leaves REQ-196's wording false and a specification unreachable by heading.
+Nesting a module level under `== Current` adds a third level for three items, and no sibling page nests that way.
+A table of contents over flat includes lists nothing, since a section is what a table of contents names.
+
+recorded_by:CHG-052[]
+realizes:REQ-196[]
+realizes:REQ-203[]
+tracer:links[]
+--

@@ -149,4 +149,8 @@ include::partial$designs/DSN-035-scaffolded-role-set-guard.adoc[]
 
 include::partial$designs/DSN-036-arc-deployment-role-set.adoc[]
 
+== CHG-052 — Give each specification its own section on the design-specifications page
+
+include::partial$designs/DSN-038-specification-sections.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
