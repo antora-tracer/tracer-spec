@@ -1,4 +1,4 @@
-[#CHG-008, item, role=change, status=verified, title="Configurable issue tracker bridge for the workflow"]
+[#CHG-008, item, role=change, status=closed, title="Configurable issue tracker bridge for the workflow"]
 --
 Rationale:: Changes belong in the traceability graph; backlog, assignment, priority, and reporting belong in an issue tracker such as Jira or GitHub.
 Today, people connect the two by pasting a tracker URL into change prose, leaving the graph and board out of sync.
