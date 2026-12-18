@@ -1,0 +1,16 @@
+[#CHG-052, item, role=change, status=proposed, title="Give each specification its own section on the design-specifications page"]
+--
+Rationale:: `pages/design-specs.adoc` carries no `==` heading, and only `pages/tests.adoc` and `pages/adrs.adoc` share that shape: `architecture.adoc` groups by arc42 view, `requirements.adoc` by container and area, `decisions.adoc` by status, and `designs.adoc` by one `== CHG-NNN — <title>` section per item.
+REQ-196 states that a specification's diagram renders "in the specification's section of the design-specifications page", and no such section exists: the three current specifications are flat includes, so the requirement names a home the page does not have.
+The superseded include renders inside the last specification's section, so a reader cannot tell a historical specification from a current one without reading each body, and the module that has no specification trails the page preface as a third paragraph.
+
+Outcome:: Each current specification renders under its own `== DSP-NNN — <title>` section, mirroring `designs.adoc`, with the module it describes named beside it.
+The `src/docs-root.js` note moves under `== Modules with no specification` and the superseded include under `== Superseded`, so history and current specifications read apart.
+The page sets `:toc:`, as `requirements.adoc` does, so the inventory is visible without scrolling the bodies.
+The `[#DSP-NNN]` item anchors and the page anchor are unchanged, so the xrefs from `reference/roles.adoc`, `guidance/design-spec.adoc`, and `architecture.adoc` keep resolving; `npm run build` renders the page and `npm run validate` stays green.
+
+Out-of-scope:: The specification bodies and their field vocabulary, including replacing `Description::` with named sections; the same flat shape on `pages/tests.adoc` and `pages/adrs.adoc`; the `Placement` and `Item template` prose of `guidance/design-spec.adoc`; any rule that reports a page structure.
+
+addresses:REQ-196[]
+tracer:links[]
+--
