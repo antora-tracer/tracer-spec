@@ -385,3 +385,19 @@ The drift check SHALL compare the newest commit touching a specification's `desc
 refines:REQ-178[]
 tracer:links[]
 --
+
+[#REQ-182, item, role=requirement, level=software, status=approved, title="Compare playbook and directory findings over one content source"]
+--
+The command tests SHALL compare the findings `tspec check --all` reports from a project's playbook with those `--docs` reports over the same content source, where that source is outside `docsRoot`.
+
+refines:REQ-181[]
+tracer:links[]
+--
+
+[#REQ-183, item, role=requirement, level=software, status=approved, title="Declare two components that share an item ID"]
+--
+The command tests SHALL declare two components that share an item ID.
+
+refines:REQ-181[]
+tracer:links[]
+--

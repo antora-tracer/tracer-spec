@@ -97,4 +97,6 @@ include::partial$changes/CHG-041-accepted-requirement-transition-drift.adoc[]
 
 include::partial$changes/CHG-042-design-specification-drift.adoc[]
 
+include::partial$changes/CHG-043-playbook-graph-source-tests.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

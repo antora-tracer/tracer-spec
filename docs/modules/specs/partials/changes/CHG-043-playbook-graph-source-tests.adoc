@@ -1,0 +1,18 @@
+[#CHG-043, item, role=change, status=closed, title="Exercise the playbook graph source in the command tests"]
+--
+Rationale:: `src/change-status.js` builds the graph from the project's playbook whenever the root has one, and this repository always does.
+`test/change-status.test.js` exercises that branch for graph selection, the refusal of a source that resolves to no commit, and the harvest that yields no items, but it covers neither the harvest's component scoping nor the `sourceRoot` field `checkDesignSpecDrift` resolves its paths from.
+`CHG-042`'s review found exactly one untested branch there: the drift check's join assumed `docsRoot`, and a playbook whose `start_path` differs would have skipped every specification silently.
+A regression in the harvest leaves every command reporting a graph no test touched.
+
+Outcome:: A test builds a project with an Antora playbook and asserts that `tspec check --all` reports the same findings from the playbook harvest as from `--docs` over the same items, including a content source whose `start_path` is not `docsRoot`, so the drift check's path resolution is exercised on the source this repository uses.
+The fixture also asserts component scoping, so two items sharing an ID in different components are not reported as duplicates.
+
+Out-of-scope:: Testing `antora-tracer`'s own harvest or Antora's render output.
+A fixture committed to the repository.
+Changing which graph source a command prefers.
+
+addresses:REQ-181[]
+records:DSN-030[]
+tracer:links[]
+--

@@ -121,4 +121,8 @@ include::partial$designs/DSN-028-transition-declared-rule.adoc[]
 
 include::partial$designs/DSN-029-design-specification-drift.adoc[]
 
+== CHG-043 — Exercise the playbook graph source in the command tests
+
+include::partial$designs/DSN-030-playbook-graph-source-tests.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

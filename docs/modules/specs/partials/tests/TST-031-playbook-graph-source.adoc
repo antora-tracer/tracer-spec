@@ -1,0 +1,14 @@
+[#TST-031, item, role=test, title="The playbook graph source is exercised beside a directory walk"]
+--
+Test method: Run `node --test test/playbook-graph-source.test.js`, whose cases build a temporary git repository with one commit and an `antora-playbook.yml` whose content source is `specs`, outside `docsRoot`. Case one carries a design specification declaring `describes=src/mod.js`, commits a module change after it, then runs `tspec check --all` once from the playbook and once with `--docs specs`, comparing the two reports verbatim. Case two declares `REQ-1` in two components and runs the same pair.
+
+Expected evidence: The harvested run exits 1 naming `[design-spec-drift]` for `DSP-1`, and its report is byte-identical to the walk's. That equality is only reachable when item paths resolve from each item's own content source root, so the `sourceRoot` preference is exercised: removing it makes case one fail. The harvested run in case two exits 0 while the walk reports `Duplicate item ID`, so the harvest scopes by component rather than rejecting the pair. `tspec coverage` on the same fixture reports `requirements=2`, so both components' items reach the graph and a harvest that dropped one source would fail.
+
+Limit: the fixture playbook is minimal — a UI bundle URL, the tracer extension named by string, and no site theme or diagram service — so it exercises the harvest's aggregation, not Antora's rendering. Each case commits its fixture, because the harvest refuses a source that resolves to no commit.
+
+Automated test path: `node --test test/playbook-graph-source.test.js`.
+
+verifies:REQ-182[]
+verifies:REQ-183[]
+tracer:links[]
+--
