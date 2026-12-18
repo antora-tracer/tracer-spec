@@ -5,15 +5,15 @@ Today, people connect the two by pasting a tracker URL into change prose, leavin
 Projects need a stable reference between each change and its tracker issue, a way to configure the tracker, and skills that update issues at lifecycle transitions.
 
 Outcome:: The tracer-spec-owned `tspec.yml` file configures an optional tracker.
-It defaults to `none` and supports `github` and `jira`, with reachability and an optional status map.
-The `trackerId` attribute in a change item header points to its tracker issue; the traceability grammar stays the same.
-One `tspec-track` skill links or creates an issue when a change is proposed, imports a tracker-first issue as a seeded change, and pushes status at accepted, implemented, and closed transitions.
-Updates go from the graph to the tracker; the skill never reconciles tracker state back into the graph.
+It defaults to `none` and supports the `github`, `jira`, and `forgejo` providers read-only, storing no credentials and declaring no status map.
+One `tspec-track` skill reads a ticket and, only after the user approves the exact section preview, updates its unique `TSPEC refinement` section; it never creates or imports tickets, and never writes ticket status, backlog position, or estimates.
+A change or related item associates with a ticket through shared optional `externalId=<id>` metadata, not a graph relation, and a legacy `trackerId` attribute is preserved where it already appears.
+Updates go from the graph to the tracker description section; the skill never reconciles tracker state back into the graph.
 
 Out-of-scope:: Bidirectional synchronization.
 Webhooks.
 Comment mirroring.
-Providers beyond GitHub and Jira.
+Providers beyond GitHub, Jira, and Forgejo, which shipped later as a provider rather than in this change.
 
 addresses:REQ-014[]
 addresses:REQ-105[]
