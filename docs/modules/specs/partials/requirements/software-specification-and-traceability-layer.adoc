@@ -416,7 +416,7 @@ refines:REQ-199[]
 tracer:links[]
 --
 
-[#REQ-203, item, role=requirement, level=software, status=reviewed, title="Present each current design specification in its own page section"]
+[#REQ-203, item, role=requirement, level=software, status=approved, title="Present each current design specification in its own page section"]
 --
 The design-specifications page SHALL present each current design-specification item within its own section, headed with the item's identifier and title.
 
