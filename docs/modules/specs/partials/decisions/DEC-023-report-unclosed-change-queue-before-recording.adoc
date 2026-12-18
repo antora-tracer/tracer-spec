@@ -1,0 +1,32 @@
+[#DEC-023, item, role=decision, status=proposed, title="Report the unclosed change queue before recording a new change"]
+--
+Context:: `tspec status --all` reports every unclosed change with its next workflow action, and in this repository it listed seven rows at once, three of them at `verified` with nothing left but `archive`.
+No workflow skill reads that queue, so `tspec-new-change` records a further change while earlier ones sit one step from closed, and `tspec-refine-feature` shapes a new change sketch with the same blind spot.
+Every shipped command is read-only and no command writes a change item, so a precondition on recording one can only be guidance in the skills: there is no call to refuse and no CI rule to fail.
+
+Options::
+* Report the queue at the start of `tspec-new-change` and prefer finishing an archivable or acceptable row first.
+** Good: shows the work already in flight at the moment the decision is made, from a report the CLI already prints; the user can still overrule.
+** Bad: skill prose does not stop a determined start, and only an eval case measures whether the guidance holds.
+* Fail `tspec check --all` while more than one change is unclosed.
+** Good: enforced, deterministic, and covered by the existing rule tests.
+** Bad: independent slices legitimately run in parallel — this repository ran three at once — so the rule would fail a normal day.
+* Widen `actionable` to mean any change that can still move, and gate on that flag.
+** Good: reuses the `actionable` column the overview already prints.
+** Bad: redefines the term REQ-142 and REQ-148 use, while the flag is true only for `refined` and `accepted`, so the cheapest rows to finish report false.
+* Leave the queue to habit.
+** Bad: that is what left three changes at `verified`.
+
+Decision:: A change skill reports the unclosed change queue before a new change is recorded, and prefers closing an archivable row first; recording the idea as a `proposed` change with no design and no tasks stays available when the user overrules.
+The gate reads the `next` action the overview prints, not the `actionable` flag.
+
+Rationale:: A row whose next action is `archive` is the cheapest finish available and the only one an agent completes alone, so it is worth doing before new work starts.
+The `actionable` flag covers `refined` and `accepted`, which need a human accept or reject, so keying off it would nag about the rows a skill cannot finish and stay silent about the rows it can.
+A `proposed` change already is the parking lot — no design, no task checklist — so capturing an idea there loses nothing and adds no work in flight.
+
+Consequences:: `tspec-new-change` and `tspec-explore` carry the queue report; the create gate is prose plus one eval case, and the repository states that ceiling rather than implying enforcement.
+Implementing the guidance requires an approved requirement anchor and REQ-033 is `draft`, so its approval precedes the skill edit, and this decision stays `proposed` until that change lands.
+
+leads_to:REQ-033[]
+tracer:links[]
+--
