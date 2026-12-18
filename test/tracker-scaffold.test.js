@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
+import { load as yamlLoad } from 'js-yaml'
 
 const cli = fileURLToPath(new URL('../bin/tspec.js', import.meta.url))
+const templatesDir = fileURLToPath(new URL('../templates', import.meta.url))
 
 function projectDir (t) {
   const dir = mkdtempSync(join(tmpdir(), 'tracer-spec-'))
@@ -163,4 +165,23 @@ test('scaffolded role pages build without include errors', (t) => {
       }
     }
   }
+})
+
+test('the scaffolded role set matches the guidance pages it ships', () => {
+  // The scaffolder substitutes the placeholder before the file is valid YAML.
+  const config = yamlLoad(readFileSync(join(templatesDir, 'traceability.yml'), 'utf8').replace(/\{\{docsRoot\}\}/g, 'docs'))
+  const declared = new Set(config.roles ?? [])
+  const guidanceDir = join(templatesDir, '__DOCS__', 'modules', 'specs', 'pages', 'guidance')
+  const served = new Set(
+    readdirSync(guidanceDir)
+      .filter((entry) => entry.endsWith('.adoc'))
+      .map((entry) => entry.slice(0, -'.adoc'.length).replace(/-/g, '_'))
+  )
+  const missingPage = [...declared].filter((role) => !served.has(role))
+  const orphanPage = [...served].filter((role) => !declared.has(role))
+  assert.deepEqual(
+    { missingPage, orphanPage },
+    { missingPage: [], orphanPage: [] },
+    `templates/traceability.yml declares ${[...declared].join(', ')}; the guidance directory serves ${[...served].join(', ')}`
+  )
 })

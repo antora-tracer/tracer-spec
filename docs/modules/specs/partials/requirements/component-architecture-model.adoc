@@ -90,3 +90,11 @@ WHEN a design specification's description turns on relations between parts, the 
 refines:REQ-153[]
 tracer:links[]
 --
+
+[#REQ-197, item, role=requirement, level=component, status=approved, title="Declare a scaffolded role for each guidance page it ships"]
+--
+WHEN a project is scaffolded, the workflow SHALL declare the same set of roles as the guidance pages it ships.
+
+refines:REQ-051[]
+tracer:links[]
+--

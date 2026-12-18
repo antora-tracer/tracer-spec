@@ -66,4 +66,6 @@ include::partial$tests/TST-034-diagram-conventions.adoc[]
 
 include::partial$tests/TST-035-design-specification-diagrams.adoc[]
 
+include::partial$tests/TST-036-scaffolded-role-set-guard.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

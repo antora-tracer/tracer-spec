@@ -141,4 +141,8 @@ include::partial$designs/DSN-032-one-decision-role.adoc[]
 
 include::partial$designs/DSN-034-design-specification-diagrams.adoc[]
 
+== CHG-049 — Report a scaffolded role set that disagrees with the guidance pages
+
+include::partial$designs/DSN-035-scaffolded-role-set-guard.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

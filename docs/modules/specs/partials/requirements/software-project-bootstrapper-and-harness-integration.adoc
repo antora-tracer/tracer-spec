@@ -12,3 +12,11 @@ The scaffold's `use-case` guidance page SHALL declare its item template block un
 refines:REQ-129[]
 tracer:links[]
 --
+
+[#REQ-198, item, role=requirement, level=software, status=approved, title="Fail a test when the scaffolded roles and guidance pages disagree"]
+--
+WHEN the test suite runs, the system SHALL fail, naming the role or the page, if the roles `templates/traceability.yml` declares and the roles `templates/__DOCS__/modules/specs/pages/guidance/` serves are not the same set.
+
+refines:REQ-197[]
+tracer:links[]
+--

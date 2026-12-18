@@ -108,4 +108,6 @@ include::partial$changes/CHG-047-reverse-relation-rule.adoc[]
 
 include::partial$changes/CHG-048-design-specification-diagrams.adoc[]
 
+include::partial$changes/CHG-049-scaffolded-role-set-guard.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

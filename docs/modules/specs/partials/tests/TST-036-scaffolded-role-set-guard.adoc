@@ -1,0 +1,12 @@
+[#TST-036, item, role=test, title="A desynchronized scaffolded role set fails the suite"]
+--
+`node --test test/tracker-scaffold.test.js` passes on the current tree with seven cases, and the role-set case fails when either side moves.
+
+A guidance page added for no declared role fails naming `orphanPage`, and a declared role whose page is removed fails naming `missingPage`; both were exercised by adding `zzz-orphan.adoc` to the guidance directory and by moving `use-case.adoc` aside, then restoring the tree.
+
+The comparison substitutes `{{docsRoot}}` before parsing the configuration, because the template is not valid YAML until the scaffolder does.
+
+verifies:REQ-197[]
+verifies:REQ-198[]
+tracer:links[]
+--

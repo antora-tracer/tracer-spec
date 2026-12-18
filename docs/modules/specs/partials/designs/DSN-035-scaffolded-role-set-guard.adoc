@@ -1,0 +1,15 @@
+[#DSN-035, item, role=design, status=accepted, architecture=none, title="Design for CHG-049: report a scaffolded role set that disagrees with the guidance pages"]
+--
+Context:: `templates/traceability.yml` declares `change`, `decision`, `use_case`, `architecture`, `design`, and `adr`, and its `roleGuidance` maps each to a page under `{{docsRoot}}/modules/specs/pages/guidance/`. The directory holds six files whose names hyphenate the one role that carries an underscore.
+No test reads both sides. `guidance-page` guards the repository's own pages by their `== Item template` heading, and it reads the graph's content root, which the scaffold is not.
+Approach:: One test in `test/tracker-scaffold.test.js`, beside the tests that already scaffold into a temporary directory. It reads the packaged `templates/traceability.yml` role list and the entry names under `templates/__DOCS__/modules/specs/pages/guidance/`, maps each filename to a role by replacing hyphens with underscores, and asserts the two sets are equal, reporting the roles missing a page and the pages serving no role in one message.
+The test compares the scaffold against itself rather than against `docs/`, which `DEC-028` records as a deliberate difference.
+Architecture impact:: None. One test file gains a case; no module, command, rule, or graph relation changes.
+Alternatives and trade-offs:: A graph rule in `tspec check --all` was rejected: the scaffold is this repository's content on disk, not items in a project's graph, so a rule would read files outside the graph a project configures.
+A test that scaffolds into a temporary directory and inspects the result was rejected as the primary check, because it proves the same sets through the filesystem after `init` and hides which side disagreed. It stays covered by the existing scaffold tests.
+Comparing the scaffolded role set against this repository's configuration was rejected: the smaller set is the choice `DEC-028` records.
+
+recorded_by:CHG-049[]
+realizes:REQ-198[]
+tracer:links[]
+--
