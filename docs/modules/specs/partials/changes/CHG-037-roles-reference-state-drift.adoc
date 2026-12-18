@@ -1,0 +1,9 @@
+[#CHG-037, item, role=change, status=closed, title="Report a workflow state the roles reference does not match"]
+--
+Rationale:: The state table in `pages/reference/roles.adoc` lists `draft → reviewed → approved → superseded · withdrawn` for `requirement`, while `traceability.yml` declares `[draft, approved, superseded]`, so a reader who follows the reference authors a status the `status-state` rule rejects. Every other row matches the configuration: `change`, `decision, adr`, `architecture`, `design`, and `design_spec` agree, and `test` and `documentation` declare no states. Nothing compares the reference's state list with the configuration: `relations-documented` (`REQ-138`) covers the relation table, and `status-state` (`REQ-135`) compares an item's status with the configuration rather than the reference with it.
+Outcome:: `tspec check --all` reports every workflow state the roles reference's state table and `traceability.yml` do not both declare, in both directions, as `relations-documented` does for relations. The `requirement` row lists `draft → approved → superseded`, and `npm run validate` stays green.
+Out-of-scope:: Declaring `reviewed` or `withdrawn` in the configuration instead of correcting the reference, since no skill, transition, or rule implements them; the rows that already match; the `status-state` and `relations-documented` rules; roles that declare no states.
+
+addresses:REQ-164[]
+tracer:links[]
+--

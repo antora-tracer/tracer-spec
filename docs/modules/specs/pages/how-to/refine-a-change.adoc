@@ -1,0 +1,54 @@
+= How to Refine a Change
+
+include::partial$documentation/DOC-019-refine-a-change.adoc[]
+
+This guide turns one implementation change into a bounded, estimatable slice: testable software-level requirements, one durable design item, and any ADR the design needs.
+
+== 1. Start from the change
+
+[source,bash]
+----
+tspec-refine-change <change-id>
+----
+
+`tspec-refine-change` refines exactly one change per invocation.
+It reads the change and links only the applicable approved product or component requirements with `addresses:REQ-NNN[]`.
+
+== 2. Write software requirements and the design
+
+Each software-level requirement refines the approved requirement it realises with `refines:REQ-NNN[]`.
+Software-level requirements are created only here; product and component requirements belong to feature refinement.
+
+Read the arc42 baseline and the linked architecture and ADR items, then create one durable design item before the task list.
+State the approach, the architecture impact, and the material alternatives and trade-offs, or say the change has no architecture impact.
+Link the requirements the design realizes with `realizes:REQ-NNN[]` and each ADR it rests on with `references:ADR-NNN[]`.
+
+If a costly-to-reverse architecture choice is still open, ask the user to select an option, and do not finalize the design or create tasks until they decide.
+Record the selected choice as an ADR linked to the change, the relevant requirements, and the affected architecture items; keep domain or business choices as decisions.
+
+== 3. Review the refinement
+
+Before you ask for approval, run one pass over the whole candidate set.
+Report only failures, one line per check, with the item IDs and the evidence; an empty result means no findings.
+
+* No two new requirements state the same obligation at the same level.
+* No new requirement contradicts another requirement, the addressed requirement it refines, or the design.
+* Each `refines` child is narrower than the addressed requirement it refines, not a restatement of it.
+* No template placeholder or literal `REQ-NNN` remains in a new item.
+
+Per-item writing rules are in xref:guidance/design.adoc[Writing Change Designs]; this pass covers only cross-item findings.
+Per-requirement satisfaction against the implementation is the archive-time `tspec-conformance-reviewer`'s job, not this pass.
+
+== 4. Confirm and estimate
+
+Mark the change `refined` only when the user confirms the scope and testable requirements are complete enough to estimate.
+The workflow does not infer estimatability; if gaps remain, keep the prior status and report them.
+
+Only after the change is `refined`, create `tspec/<change-id>/tasks.md` from the accepted requirements and the durable design.
+`tspec check <change-id>` must report `check=ok design=DSN-NNN`; a nonzero result means the task checklist exists without a recorded design.
+
+The tasks stay temporary — `tspec/` is removed at archive — while the design and ADR items remain in the graph.
+
+== Next
+
+Implement the tasks with `tspec-apply-change`, then validate and close the change with `tspec-archive`.

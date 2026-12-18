@@ -1,4 +1,4 @@
-[#DSN-012, item, role=design, status=accepted, title="Design for CHG-026: Enforce the declared workflow and validation rules in tspec"]
+[#DSN-012, item, role=design, status=accepted, architecture=none, title="Design for CHG-026: Enforce the declared workflow and validation rules in tspec"]
 --
 Context:: `traceability.yml` declares `workflow.<role>.states` and `validation.<role>.<status>.requiresRoles`, but the pinned `@antora-tracer/core@0.35.0` reads neither — it is an external dependency with no patches or overrides, so `antora-tracer validate` cannot enforce them from this repository. The change lifecycle was not even declared: `workflow` listed only architecture, design, decision, and adr.
 

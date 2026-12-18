@@ -89,3 +89,11 @@ Example: Given an explicit docs path that does not exist, when the user requests
 refines:REQ-039[]
 tracer:links[]
 --
+
+[#REQ-148, item, role=requirement, level=software, status=approved, title="List every unclosed change with its next action"]
+--
+WHEN `tspec status --all` runs, the system SHALL print one line per change that is neither closed nor rejected, naming its lifecycle status, whether it is actionable, and its next workflow action.
+
+refines:REQ-142[]
+tracer:links[]
+--

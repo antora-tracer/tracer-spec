@@ -1,0 +1,16 @@
+[#CHG-028, item, role=change, status=refined, title="Check the configuration and the prose against each other"]
+--
+Rationale:: `traceability.yml`, the roles reference, and the role guidance pages restate the same facts, and nothing in the graph reads prose, so a change on either side leaves them silently disagreeing.
+The relation table named the change as the author of `records` and `updates` while four guidance templates authored the reverse names instead, `cli.adoc` stated that reverse "is not authored", REQ-129's `== Item template` heading was enforced by nothing, and five declared relation types are authored by no item at all.
+`antora-tracer lint` already reports the last of those, and nothing ran it.
+Outcome:: `npm run validate` also runs `antora-tracer lint`, so the repository's validation entrypoint reports a declared relation that no item authors.
+`tspec check --all` reports every relation the relation table and `traceability.yml` do not both declare, compared at relation level, and every guidance page under the guidance directory that declares no `== Item template` heading.
+The relation table gains the `leads_to` row a decision authors and the `refines` row a change authors, the roles reference's scaffold path and requirement states match the repository, and the reference pages that list the check's rules name all of them.
+The roles reference states what each relation asserts, where it is authored, what coverage counts it, and what supersession does to it, and states the obligation-versus-solution test that decides whether a user-experience statement is a requirement.
+Out-of-scope:: Changing `@antora-tracer/core` or `antora-tracer validate`; removing the reverse-authored relations that the write-item skill permits; migrating the items that already author one; adding a role, a relation, or a user-experience artifact type.
+
+addresses:REQ-129[]
+addresses:REQ-138[]
+records:DSN-014[]
+tracer:links[]
+--

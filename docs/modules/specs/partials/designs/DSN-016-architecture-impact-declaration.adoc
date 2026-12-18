@@ -1,0 +1,12 @@
+[#DSN-016, item, role=design, status=accepted, architecture=none, title="Design for CHG-033: Declare and report a design's architecture impact"]
+--
+Context:: REQ-092 and REQ-093 state a design's architecture-impact obligations in prose that no command reads. `checkGraphRules` (`src/change-status.js`) already carries rules over the graph's own items and relations — `status-state`, `accepted-requires-role`, `stale-link` — and over the pages the configuration names, so it is the surface for a rule the pinned core does not enforce. Before this change one design declared `affects` links — DSN-001 to ARC-001 through ARC-003 — and no item carried an `affected_by` link.
+Approach:: Declare the impact in one of two machine-readable forms: an `affects:ARC-NNN[]` link from the design, or the `architecture=none` header attribute, which reaches `item.attributes` because the parser keeps every non-relation header key as item metadata. Add a `design-architecture-impact` rule to `checkGraphRules` that reports a design declaring neither form and one declaring both, binding every design whose `status` is a state declared in `workflow.design.states`; a status outside those states is already the `status-state` rule's finding. Backfill every design that predates the rule so each declares exactly one form, and document the attribute in the design guidance page, its scaffold template, the CLI reference's rule table, and the validation reference.
+Architecture impact:: None. No architecture item is added, replaced, or superseded, and no component boundary changes; the check gains one rule and the design guidance gains one header attribute.
+Alternatives and trade-offs:: Reading the `Architecture impact` section and reporting a design whose prose names an ARC item its links do not is possible, because the graph holds each item's resolved body, but prose cannot distinguish a declaration from a sentence about one, and the rule would report correct designs. A `designs-to-architecture` coverage matrix fails in the other direction: most designs affect no architecture item, so coverage would nag for links that should not exist. A sentinel relation such as `affects:ARC-NONE[]` needs a fake architecture item, which pollutes `query` results, `realizes` coverage, and the architecture listing. The attribute records the absence without inventing an item. Binding the rule to accepted designs alone would leave a proposed design unchecked until the review that acceptance is meant to gate.
+
+recorded_by:CHG-033[]
+realizes:REQ-143[]
+realizes:REQ-144[]
+tracer:links[]
+--

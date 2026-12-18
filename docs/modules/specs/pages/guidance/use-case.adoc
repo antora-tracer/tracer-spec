@@ -7,7 +7,21 @@ Keep the flow at a business level; requirements state detailed system obligation
 
 A use case may link to one or more requirements with `leads_to:REQ-NNN[]`.
 The inverse relation is `is_derived_from` when linking from a requirement to a use case.
+`leads_to` records provenance: the requirement exists because of this use case's goal.
+It is not a claim that the use case's flow fulfills the requirement, so pair it with a semantic association, which says how the requirement participates in the behaviour:
+
+| Association | Relation | Meaning |
+|---|---|---|
+| Realization | `realizes:REQ-NNN[]` | The flow describes externally observable behaviour that fulfills the requirement |
+| Constraint | `constrained_by:REQ-NNN[]` | The requirement bounds execution: a quality, security, reliability, or interface limit |
+| Governance | `governed_by:REQ-NNN[]` | A business, legal, regulatory, or policy requirement controls permitted behaviour |
+| Dependency | `relies_on:REQ-NNN[]` | Execution depends on an interface, data contract, external resource, or prerequisite |
+
+A requirement that no use case flow can reach — a regulatory, conformance, or resource requirement — is not associated by force; trace it through the architecture element, decision, or external structure that handles it instead.
+A more detailed requirement does not inherit its parent's association: a latency bound or a regulatory restriction under a functional parent constrains rather than realizes, so record the association the child has.
+`tspec check --all` reports an approved requirement a use case leads to without an association to it.
 A requirement may refine a more general requirement with `refines:REQ-NNN[]`; the reverse relation is `refined_by`.
+Use cases do not refine other use cases: a use case's obligations are decomposed into the requirements it leads to, and those requirements carry the refinement relation.
 Use only configured relations and real target IDs; omit a link when no relevant target exists yet.
 Put `tracer:links[]` in the item body when its links should be displayed.
 
@@ -24,10 +38,12 @@ An area with no use case leading to it carries no `Goals served` line.
 
 Identify a specific primary actor, preferably one defined by a project persona; generic labels such as "User" or "Author" hide important context.
 State the actor's goal and stakeholder benefit in the title and goal.
-Describe the trigger, preconditions, successful basic flow, meaningful alternate flows, and verifiable postconditions.
+Describe the trigger, preconditions, successful basic flow, meaningful alternate flows, exception flows, and verifiable postconditions.
 Write preconditions and postconditions as testable statements about state, and distinguish what is true before the trigger from what changes after success.
-Number the basic flow in present tense, one observable actor action or system response per step.
-Start each alternate flow with its condition and describe the resulting path or outcome.
+Write the basic flow as an ordered AsciiDoc list (one `.` entry per step) in present tense, one observable actor action or system response per step, naming the actor or system that acts. The list marker supplies the numbering; do not type step numbers into the text. Keep the basic flow free of conditional branches; a branch belongs in an alternate flow.
+Start each alternate flow with its condition and describe the resulting path or outcome. An alternate flow still reaches the goal; a path that fails, aborts, or is cancelled is an exception flow.
+State the success postcondition as the state after the basic flow or an alternate flow completes, and the minimal guarantee as what holds when no path reaches the goal, so a failed or abandoned run still leaves a defined state.
+Every success postcondition must follow from the basic flow or a stated alternate flow; do not state a postcondition no path reaches.
 Do not put implementation details such as API calls, field types, or internal events in use cases; capture those as requirements or design instead.
 Record realistic priority, frequency, and any open assumptions or references.
 
@@ -51,7 +67,10 @@ Record realistic priority, frequency, and any open assumptions or references.
 . <observable actor action or system response>
 | Alternate Flows |
 . <condition>: <alternate steps and outcome>
-| Postconditions | <testable state after successful completion>
+| Exception Flows |
+. <condition>: <failure path and resulting state>
+| Success Postconditions | <testable state after successful completion>
+| Minimal Guarantee | <testable state that holds when no path reaches the goal>
 | Priority | High / Medium / Low
 | Frequency | <how often>
 | Notes | <open questions, assumptions, or references>

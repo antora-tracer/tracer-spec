@@ -41,8 +41,8 @@ its source or its target depending on how the configuration declares it, and
 both are reported.
 
 ```
-Relation 'verifies' between 'TST-008' and 'REQ-062' requires review:
-'REQ-062' is superseded by REQ-068.
+Relation 'refines' between 'REQ-086' and 'REQ-054' requires review:
+'REQ-054' is superseded by REQ-096, REQ-097, REQ-098.
 ```
 
 The item does not disappear when superseded.
@@ -61,26 +61,36 @@ Error creating extension: Configuration 'traceability.yml':
   - Relation target role 'notdeclared' is not defined in roles (in relations for 'change')
 ----
 
-== What validation does not enforce
+== What the core enforces and what this repository adds
 
 The acceptance gate is structural only.
 Validation does not judge whether the requirements themselves are sound,
 complete, or correct — that is a human review.
 
-`validation.change.accepted.requiresRoles` and its `closed` counterpart are
-declarative configuration.
-Core does not enforce them as workflow gates, so an accepted change with no
-addressed requirement passes validation as this repository configures it.
-Neither does core read `workflow.<role>.states`, so an item whose `status` is
-not a declared state also passes.
-Treat both blocks as declarations a consumer must act on, not as guarantees that
-validation blocks anything.
+The pinned `@antora-tracer/core` `^0.42.0` enforces the declared blocks, and this
+repository adds the rules that reach further:
 
-This repository acts on them with `tspec check --all`, which reads the same
-`traceability.yml` and reports every item that breaks a declared `workflow` or
-`validation` rule. `npm run validate` runs it after `antora-tracer validate`, so
-the repository's validation entrypoint covers both; a bare `antora-tracer
-validate` still does not. See xref:reference/cli.adoc#check[the `check` command].
+[cols="45a,55a"]
+|===
+| Rule | Enforced by
+
+| `validation.<role>.<status>.requiresRoles` for the declared state | `antora-tracer validate`
+| An item whose `status` is outside `workflow.<role>.states` | `antora-tracer lint`
+| `accepted-requires-role`, for every state reachable from `accepted` | `tspec check --all`
+| `status-state`, which duplicates `antora-tracer lint` | `tspec check --all`
+| `relations-documented`, `states-documented`, `guidance-page`, `stale-link`, `design-architecture-impact`, `use-case-association` | `tspec check --all`
+|===
+
+`tspec check --all` reads the same `traceability.yml` and reports every item
+that breaks a declared `workflow` or `validation` rule, every trace link
+declared by an item that is not superseded to an item that is superseded and
+that no successor carries, every design whose architecture impact is not
+declared as exactly one of `affects:ARC-NNN[]` or the `architecture=none`
+attribute, and every approved requirement a use case leads to without a
+semantic association. `npm run validate` runs `antora-tracer validate`,
+`antora-tracer lint --max-warnings 0`, and then it, so the repository's
+validation entrypoint covers all three. See
+xref:reference/cli.adoc#check[the `check` command].
 
 == Performance
 

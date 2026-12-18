@@ -1,5 +1,6 @@
 = Requirements
 :traceability-links: true
+:toc:
 
 Requirements are grouped by architectural container, then by functional area.
 The containers are those of the xref:architecture.adoc[Building Block View]; each area is one grouped partial.

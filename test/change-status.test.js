@@ -605,3 +605,522 @@ output:
   assert.equal(local.status, 0, local.stderr)
   assert.match(local.stdout, /CHG-SHARED status=refined/)
 })
+
+// ---------------------------------------------------------------------------
+// Configuration and prose drift
+// ---------------------------------------------------------------------------
+
+test('check --all reports relations the reference page and the config disagree on', (t) => {
+  const directory = project(t, change('CHG-004', 'proposed'))
+  mkdirSync(join(directory, 'docs/modules/specs/pages/reference'), { recursive: true })
+  writeFileSync(
+    join(directory, 'docs/modules/specs/pages/reference/roles.adoc'),
+    `= Roles
+
+|===
+| Macro | Asserts
+| \`refines:REQ-NNN[]\` | a narrower obligation
+| \`bogus_relation:REQ-NNN[]\` | documented, declared nowhere
+|===
+`
+  )
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 1)
+  // Declared by the config, absent from the page.
+  assert.match(result.stderr, /depends_on .*does not document it.*\[relations-documented\]/)
+  // Present on the page, declared by nothing.
+  assert.match(result.stderr, /bogus_relation .*traceability.yml declares no such relation.*\[relations-documented\]/)
+})
+
+test('check --all reports a guidance page without an item template or with an undeclared role', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs/modules/specs/pages/guidance'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), `extends: minimal
+roles: [change]
+roleGuidance:
+  change:
+    page: docs/modules/specs/pages/guidance/change.adoc
+    idPrefix: CHG
+`)
+  writeFileSync(join(directory, 'docs/items.adoc'), change('CHG-005', 'proposed'))
+  writeFileSync(
+    join(directory, 'docs/modules/specs/pages/guidance/change.adoc'),
+    `= Change
+
+records:XYZ-NNN[]
+`
+  )
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /role 'change' declares no '== Item template' heading.*\[guidance-page\]/)
+  assert.match(result.stderr, /names ID prefix 'XYZ', which no role in traceability.yml declares.*\[guidance-page\]/)
+})
+
+function requirement (id, status, body = '') {
+  return `[#${id}, item, role=requirement, status=${status}, title="${id}"]\n--\n${body}\n--\n`
+}
+
+function testItem (id, body = '') {
+  return `[#${id}, item, role=test, title="${id}"]\n--\n${body}\n--\n`
+}
+
+function checkAll (directory) {
+  return spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+}
+
+test('check --all reports a link to a superseded item that no successor carries', (t) => {
+  const directory = project(t, [
+    requirement('REQ-A', 'approved'),
+    requirement('REQ-B', 'approved', 'supersedes:REQ-A[]'),
+    testItem('TST-1', 'verifies:REQ-A[]')
+  ].join('\n'))
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /TST-1 link 'verified_by' to 'REQ-A' is stale.*\[stale-link\]/)
+})
+
+test('check --all accepts a link the direct successor carries', (t) => {
+  const directory = project(t, [
+    requirement('REQ-A', 'approved'),
+    requirement('REQ-B', 'approved', 'supersedes:REQ-A[]'),
+    testItem('TST-1', 'verifies:REQ-A[]\nverifies:REQ-B[]')
+  ].join('\n'))
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all accepts a link the end of a two-step supersession chain carries', (t) => {
+  const directory = project(t, [
+    requirement('REQ-A', 'approved'),
+    requirement('REQ-B', 'approved', 'supersedes:REQ-A[]'),
+    requirement('REQ-C', 'approved', 'supersedes:REQ-B[]'),
+    testItem('TST-1', 'verifies:REQ-A[]\nverifies:REQ-C[]')
+  ].join('\n'))
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all reports the intermediate link a two-step chain leaves behind', (t) => {
+  const directory = project(t, [
+    requirement('REQ-A', 'approved'),
+    requirement('REQ-B', 'approved', 'supersedes:REQ-A[]'),
+    requirement('REQ-C', 'approved', 'supersedes:REQ-B[]'),
+    testItem('TST-1', 'verifies:REQ-A[]\nverifies:REQ-B[]')
+  ].join('\n'))
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /TST-1 link 'verified_by' to 'REQ-B' is stale.*\[stale-link\]/)
+  assert.doesNotMatch(result.stderr, /to 'REQ-A' is stale/)
+})
+
+test('check --all exempts a link declared by a superseded item\'s own record', (t) => {
+  const directory = project(t, [
+    requirement('REQ-PARENT', 'approved'),
+    requirement('REQ-A', 'superseded', 'depends_on:REQ-PARENT[]'),
+    requirement('REQ-B', 'approved', 'supersedes:REQ-A[]')
+  ].join('\n'))
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+// ---------------------------------------------------------------------------
+// Design architecture impact
+// ---------------------------------------------------------------------------
+
+const designConfig = `extends: minimal
+roles: [design, architecture]
+relations:
+  design:
+    architecture:
+      affects:
+        reverse: affected_by
+workflow:
+  design:
+    states: [proposed, accepted]
+    transitions:
+      proposed: [accepted]
+      accepted: []
+`
+
+function designProject (t, items) {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-design-rules-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), designConfig)
+  writeFileSync(join(directory, 'docs/items.adoc'), items)
+  return directory
+}
+
+function design (id, attributes = '', body = '') {
+  return `[#${id}, item, role=design, status=accepted${attributes}, title="${id}"]\n--\n${body}\n--\n`
+}
+
+const arcItem = '[#ARC-001, item, role=architecture, status=accepted, title="An element"]\n--\nSummary:: An element.\n--\n'
+
+test('check --all reports a design that declares its architecture impact neither way or both ways', (t) => {
+  const directory = designProject(t, [
+    arcItem,
+    design('DSN-UNDECLARED'),
+    design('DSN-CONTRADICTORY', ', architecture=none', 'affects:ARC-001[]')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /DSN-UNDECLARED declares neither.*\[design-architecture-impact\]/)
+  assert.match(result.stderr, /DSN-CONTRADICTORY declares .*exactly one is required.*\[design-architecture-impact\]/)
+})
+
+test('check --all accepts a design that declares its architecture impact either way', (t) => {
+  const directory = designProject(t, [
+    arcItem,
+    design('DSN-AFFECTS', '', 'affects:ARC-001[]'),
+    design('DSN-NONE', ', architecture=none')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+const associationConfig = `extends: minimal
+roles:
+  - use_case
+  - decision
+workflow:
+  requirement:
+    states: [draft, reviewed, approved, superseded]
+    transitions:
+      draft: [reviewed]
+      reviewed: [approved]
+      approved: [superseded]
+      superseded: []
+    baselined: [approved]
+relations:
+  use_case:
+    requirement:
+      leads_to:
+        reverse: is_derived_from
+      realizes:
+        reverse: realized_by
+      constrained_by:
+        reverse: constrains
+      governed_by:
+        reverse: governs
+      relies_on:
+        reverse: relied_on_by
+  decision:
+    requirement:
+      leads_to:
+        reverse: influenced_by
+`
+
+function associationProject (t, items) {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-status-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), associationConfig)
+  writeFileSync(join(directory, 'docs/items.adoc'), items)
+  return directory
+}
+
+function useCase (id, body = '') {
+  return `[#${id}, item, role=use_case, title="${id}"]\n--\n${body}\n--\n`
+}
+
+test('check --all reports a provenance link without a semantic association', (t) => {
+  const directory = associationProject(t, [
+    useCase('UC-A', 'leads_to:REQ-1[]'),
+    requirement('REQ-1', 'approved')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /UC-A leads to 'REQ-1' without a semantic association: add realizes, constrained_by, governed_by, relies_on.*\[use-case-association\]/)
+})
+
+test('check --all accepts each semantic association', (t) => {
+  const directory = associationProject(t, [
+    useCase('UC-A', 'leads_to:REQ-1[]\nleads_to:REQ-2[]\nleads_to:REQ-3[]\nleads_to:REQ-4[]\nrealizes:REQ-1[]\nconstrained_by:REQ-2[]\ngoverned_by:REQ-3[]\nrelies_on:REQ-4[]'),
+    requirement('REQ-1', 'approved'),
+    requirement('REQ-2', 'approved'),
+    requirement('REQ-3', 'approved'),
+    requirement('REQ-4', 'approved')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all accepts an association authored from the requirement side', (t) => {
+  const directory = associationProject(t, [
+    useCase('UC-A', 'leads_to:REQ-1[]'),
+    requirement('REQ-1', 'approved', 'realized_by:UC-A[]')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all ignores a provenance link from a decision', (t) => {
+  const directory = associationProject(t, [
+    '[#DEC-1, item, role=decision, status=proposed, title="DEC-1"]\n--\nleads_to:REQ-1[]\n--\n',
+    requirement('REQ-1', 'approved')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all ignores a provenance link to a draft requirement', (t) => {
+  const directory = associationProject(t, [
+    useCase('UC-A', 'leads_to:REQ-1[]'),
+    requirement('REQ-1', 'draft')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all does not count an association made by another use case', (t) => {
+  const directory = associationProject(t, [
+    useCase('UC-A', 'leads_to:REQ-1[]'),
+    useCase('UC-B', 'realizes:REQ-1[]'),
+    requirement('REQ-1', 'approved')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /UC-A leads to 'REQ-1' without a semantic association.*\[use-case-association\]/)
+})
+
+test('check --all does not inherit an association through refines', (t) => {
+  const directory = associationProject(t, [
+    useCase('UC-A', 'leads_to:REQ-1[]\nleads_to:REQ-2[]\nrealizes:REQ-1[]'),
+    requirement('REQ-1', 'approved'),
+    requirement('REQ-2', 'approved', 'refines:REQ-1[]')
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /UC-A leads to 'REQ-2' without a semantic association.*\[use-case-association\]/)
+  assert.doesNotMatch(result.stderr, /to 'REQ-1' without a semantic association/)
+})
+
+const overviewConfig = `extends: minimal
+roles:
+  - change
+workflow:
+  change:
+    states: [proposed, refined, accepted, implemented, verified, closed, rejected]
+    transitions:
+      proposed: [refined, rejected]
+      refined: [accepted, proposed]
+      accepted: [implemented, rejected]
+      implemented: [verified, accepted]
+      verified: [closed, implemented]
+      closed: []
+      rejected: []
+relations:
+  change:
+    change:
+      refines:
+        reverse: refined_by
+`
+
+function overviewProject (t, items) {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-status-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), overviewConfig)
+  writeFileSync(join(directory, 'docs/items.adoc'), items)
+  return directory
+}
+
+function runOverview (directory, ...args) {
+  return spawnSync(process.execPath, [cli, 'status', ...args], { cwd: directory, encoding: 'utf8' })
+}
+
+test('status --all lists every unclosed change in lifecycle order', (t) => {
+  const directory = overviewProject(t, [
+    change('CHG-CLOSED', 'closed'),
+    change('CHG-PROPOSED', 'proposed'),
+    change('CHG-VERIFIED', 'verified'),
+    change('CHG-REFINED', 'refined'),
+    change('CHG-REJECTED', 'rejected'),
+    change('CHG-IMPLEMENTED', 'implemented'),
+    change('CHG-ACCEPTED', 'accepted')
+  ].join('\n'))
+
+  const result = runOverview(directory, '--all')
+  assert.equal(result.status, 0, result.stderr)
+  assert.deepEqual(result.stdout.trim().split('\n'), [
+    'CHG-PROPOSED status=proposed actionable=false next=refine-change',
+    'CHG-REFINED status=refined actionable=true next=accept',
+    'CHG-ACCEPTED status=accepted actionable=true next=apply-change',
+    'CHG-IMPLEMENTED status=implemented actionable=false next=verify',
+    'CHG-VERIFIED status=verified actionable=false next=archive'
+  ])
+})
+
+test('status --all reports a parent as actionable only when every child is', (t) => {
+  const directory = overviewProject(t, [
+    change('CHG-PARENT', 'accepted'),
+    change('CHG-CHILD', 'proposed', 'refines:CHG-PARENT[]'),
+    change('CHG-OTHER', 'accepted'),
+    change('CHG-GRANDCHILD', 'refined', 'refines:CHG-OTHER[]')
+  ].join('\n'))
+
+  const result = runOverview(directory, '--all')
+  assert.equal(result.status, 0, result.stderr)
+  assert.deepEqual(result.stdout.trim().split('\n'), [
+    'CHG-CHILD status=proposed actionable=false next=refine-change',
+    'CHG-GRANDCHILD status=refined actionable=true next=accept',
+    'CHG-OTHER status=accepted actionable=true next=apply-change',
+    'CHG-PARENT status=accepted actionable=false next=apply-change'
+  ])
+})
+
+test('status rejects an invocation with neither a change ID nor --all', (t) => {
+  const directory = overviewProject(t, change('CHG-A', 'accepted'))
+
+  const result = runOverview(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /Pass one change ID, or --all to report every unclosed change/)
+})
+
+test('status rejects an invocation with both a change ID and --all', (t) => {
+  const directory = overviewProject(t, change('CHG-A', 'accepted'))
+
+  const result = runOverview(directory, 'CHG-A', '--all')
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /Pass one change ID, or --all to report every unclosed change/)
+})
+
+const statesConfig = `extends: minimal
+roles:
+  - requirement
+  - decision
+  - adr
+workflow:
+  requirement:
+    states: [draft, approved]
+    transitions:
+      draft: [approved]
+      approved: []
+  decision:
+    states: [proposed, accepted]
+    transitions:
+      proposed: [accepted]
+      accepted: []
+  adr:
+    states: [proposed, accepted]
+    transitions:
+      proposed: [accepted]
+      accepted: []
+relations:
+  requirement:
+    requirement:
+      refines:
+        reverse: refined_by
+`
+
+function statesProject (t, referenceRows) {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-status-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs/modules/specs/pages/reference'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), statesConfig)
+  writeFileSync(
+    join(directory, 'docs/modules/specs/pages/reference/roles.adoc'),
+    `= Roles\n\n[width=100%, cols="20h,80a"]\n|===\n| Role | States or status convention\n${referenceRows}\n|===\n\n` +
+      `[cols="30a,70a"]\n|===\n| Relation | Meaning\n\n` +
+      `| \`depends_on:REQ-NNN[]\` | Prerequisite.\n` +
+      `| \`supersedes:REQ-NNN[]\` | Replacement.\n` +
+      `| \`verified_by:REQ-NNN[]\` | Evidence.\n` +
+      `| \`covers:REQ-NNN[]\` | Exercise.\n` +
+      `| \`refines:REQ-NNN[]\` | Narrower obligation.\n` +
+      `|===\n`,
+  )
+  writeFileSync(join(directory, 'docs/items.adoc'), requirement('REQ-1', 'approved'))
+  return directory
+}
+
+const allRows = [
+  '| requirement | `draft` → `approved`',
+  '| decision, adr | `proposed` → `accepted`'
+].join('\n')
+
+test('check --all reports a state the reference documents but the configuration does not declare', (t) => {
+  const directory = statesProject(t, `${allRows}\n| change | \`proposed\` · \`withdrawn\``)
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /state 'withdrawn' is documented for role 'change'.*\[states-documented\]/)
+})
+
+test('check --all reports a declared state the reference does not document', (t) => {
+  const directory = statesProject(t, [
+    '| requirement | `draft`',
+    '| decision, adr | `proposed` → `accepted`'
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /state 'approved' is declared in workflow\.requirement\.states.*\[states-documented\]/)
+})
+
+test('check --all compares every role a row lists', (t) => {
+  const directory = statesProject(t, [
+    '| requirement | `draft` → `approved`',
+    '| decision, adr | `proposed` · `rejected`'
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /state 'rejected' is documented for role 'decision'/)
+  assert.match(result.stderr, /state 'rejected' is documented for role 'adr'/)
+})
+
+test('check --all reports a configured role the reference omits', (t) => {
+  const directory = statesProject(t, '| requirement | `draft` → `approved`')
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /state 'proposed' is declared in workflow\.decision\.states/)
+  assert.match(result.stderr, /state 'accepted' is declared in workflow\.adr\.states/)
+})
+
+test('check --all ignores a relation name a state row names', (t) => {
+  const directory = statesProject(t, [
+    '| requirement | `draft` → `approved`, whose successor declares `refines`',
+    '| decision, adr | `proposed` → `accepted`'
+  ].join('\n'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all accepts a reference that matches the configuration', (t) => {
+  const directory = statesProject(t, allRows)
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+

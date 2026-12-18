@@ -7,7 +7,7 @@ Alternatives and trade-offs:: One role with `kind` metadata avoids a role for ev
 
 recorded_by:CHG-012[]
 realizes:REQ-091[]
-realizes:REQ-092[]
+realizes:REQ-161[]
 realizes:REQ-093[]
 realizes:REQ-094[]
 realizes:REQ-095[]

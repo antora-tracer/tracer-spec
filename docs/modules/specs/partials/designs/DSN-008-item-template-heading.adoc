@@ -1,4 +1,4 @@
-[#DSN-008, item, role=design, status=accepted, title="Design for CHG-022: Declare an item template in every role guidance page"]
+[#DSN-008, item, role=design, status=accepted, architecture=none, title="Design for CHG-022: Declare an item template in every role guidance page"]
 --
 Context:: REQ-129 requires each project-provided role guidance page to declare its item template under an `== Item template` heading. Five pages do; `use-case` and `documentation` carry the block unlabeled. The heading is an authoring and agent convention: `antora-tracer role-guidance <role> --content` prints the whole page, so nothing parses the heading.
 

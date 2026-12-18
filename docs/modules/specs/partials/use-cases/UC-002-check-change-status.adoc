@@ -5,20 +5,22 @@
 |===
 | ID | UC-002
 | Title | Change owner checks actionability and completion
-| Goal | Change owner determines whether an implementation change is actionable or finished.
+| Goal | Change owner determines whether an implementation change is actionable or finished, and what its next step is.
 | Primary Actor | Implementation change owner (assumption)
-| Preconditions | The local traceability graph contains the target change.
-| Trigger | The change owner needs to check readiness or completion.
+| Preconditions | The local traceability graph contains the changes to report.
+| Trigger | The change owner needs to check readiness or completion, or to plan what to do next.
 | Basic Flow |
 . The change owner requests status for a change ID.
 . The CLI reports the change's lifecycle status and whether it is actionable or finished.
 . For an upper-level change, the CLI derives actionability from its linked child changes.
 | Alternate Flows |
 . At least one linked child change is not actionable: the upper-level change is not reported as actionable.
-| Postconditions | The CLI reports status fields without changing graph or tracker state.
+. The change owner needs the whole queue rather than one change: the CLI lists every change that is not closed or rejected with its lifecycle status, whether it is actionable, and its next action.
+| Success Postconditions | The CLI reports the status fields of the requested changes.
+| Minimal Guarantee | No graph or tracker state changes.
 | Priority | Unspecified by the source request
 | Frequency | During planning or status review
-| Notes | The initial user request is the local feature source. No external ticket or externalId was supplied. Assumptions: accepted changes are actionable; closed changes are finished; a child change links to its parent through `refines`.
+| Notes | The initial user request is the local feature source. No external ticket or externalId was supplied. Assumptions: accepted changes are actionable; closed changes are finished; a child change links to its parent through `refines`; the next action is a hint derived from the lifecycle state, not a separate record.
 |===
 
 leads_to:REQ-035[]
@@ -27,5 +29,16 @@ leads_to:REQ-037[]
 leads_to:REQ-085[]
 leads_to:REQ-039[]
 leads_to:REQ-040[]
+leads_to:REQ-142[]
+leads_to:REQ-148[]
+
+realizes:REQ-035[]
+realizes:REQ-036[]
+realizes:REQ-037[]
+realizes:REQ-085[]
+realizes:REQ-142[]
+realizes:REQ-148[]
+constrained_by:REQ-039[]
+constrained_by:REQ-040[]
 tracer:links[]
 --

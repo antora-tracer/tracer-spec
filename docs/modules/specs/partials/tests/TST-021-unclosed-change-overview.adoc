@@ -1,0 +1,12 @@
+[#TST-021, item, role=test, title="The unclosed change overview lists a next action per change"]
+--
+Test method: Run `node --test test/change-status.test.js`, which covers four cases for this mode: one change per lifecycle state with closed and rejected filtered out and the rows in declared order, a parent whose actionability follows its children, and the usage error for neither a change ID nor `--all` and for both. Then run `tspec status --all` in this repository.
+
+Expected evidence: The listing prints `<id> status=<state> actionable=<bool> next=<token>` for each unclosed change, in `workflow.change.states` order then by ID, with `next` naming the advancing action; closed and rejected changes are absent; a parent with an unactionable child reports `actionable=false`; both misuse cases exit 1 with `Pass one change ID, or --all to report every unclosed change`; and this repository exits 0 listing its own queue.
+
+Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js status --all` in the repository root.
+
+verifies:REQ-142[]
+verifies:REQ-148[]
+tracer:links[]
+--

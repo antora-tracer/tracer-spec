@@ -1,0 +1,13 @@
+[#TST-022, item, role=test, title="A module's current design is a durable, gated item"]
+--
+Test method: Read the `DSP` items under `docs/modules/specs/partials/design-specs/`, match each against a module under `src/` or `bin/`, and run `npm run validate` and `npx antora-tracer diff` on this repository.
+
+Expected evidence: DSP-001, DSP-002, and DSP-003 are `role=design_spec` and `status=accepted`, each carrying `realizes` links to approved requirements and included from `pages/design-specs.adoc`; `traceability.yml` declares the role with `baselined: [accepted]` and the `updates` relation from both `design` and `change`; `src/docs-root.js` has no item because it is a 26-line resolver; `npm run validate` exits 0 with `graph rules=ok`; and `antora-tracer diff --from <baseline> --to docs` lists a `DSP` item whose body changed without a superseding successor under "Baselined items edited in place".
+
+Automated test path: `npm run validate`; `npx antora-tracer diff --from <committed-baseline>/docs --to docs` in the repository root.
+
+verifies:REQ-153[]
+verifies:REQ-154[]
+verifies:REQ-155[]
+tracer:links[]
+--

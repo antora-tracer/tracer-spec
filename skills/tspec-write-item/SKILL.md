@@ -26,6 +26,7 @@ Write one item of any declared role.
   * `decision` — one partial per item, under `== Accepted` or `== Proposed` matching the item's status.
   * `design` — one partial per item, under a `== CHG-NNN — <change>` section titled with the change it records.
   * `architecture` — one partial per item; the architecture page includes it from the relevant arc42 section.
+  * `design_spec` — one partial per item; the design specifications page includes it.
 6. Route a superseded item to `<docsRoot>/modules/specs/partials/<role>/superseded.adoc` instead of leaving it among the live items, and include that file from the listing page with `[opts=optional]`. Never keep a `status=superseded` item in a normal collection partial.
 7. Add only configured relation macros to existing IDs. Use a configured reverse relation when the canonical edge points from another role.
 
@@ -40,6 +41,7 @@ Write one item of any declared role.
 | use_case | partials/use-cases/ | pages/use-cases.adoc | UC | none |
 | architecture | partials/architecture/ | pages/architecture.adoc | ARC | accepted |
 | design | partials/designs/ | pages/designs.adoc | DSN | proposed |
+| design_spec | partials/design-specs/ | pages/design-specs.adoc | DSP | accepted |
 | adr | partials/adrs/ | pages/adrs.adoc | ADR | proposed |
 | test | partials/tests/ | pages/tests.adoc | TST | none |
 
@@ -53,6 +55,8 @@ Write one item of any declared role.
 - architecture → architecture: `composes:ARC-NNN[]`; architecture → requirement: `realizes:REQ-NNN[]`
 - architecture → ADR and change → design reverse links: `decided_by:ADR-NNN[]`, `recorded_by:CHG-NNN[]`
 - design → requirement, architecture, or adr: `realizes:REQ-NNN[]`, `affects:ARC-NNN[]`, `references:ADR-NNN[]`
+- change → design_spec, and design → design_spec: `updates:DSP-NNN[]`
+- design_spec → requirement: `realizes:REQ-NNN[]`; design_spec → design_spec: `supersedes:DSP-OLD[]`
 - adr → requirement or architecture: `addresses:REQ-NNN[]`, `decides:ARC-NNN[]`; adr → change reverse link: `recorded_by:CHG-NNN[]`
 - decision → decision: `supersedes:DEC-NNN[]`
 - requirement → requirement: `refines:REQ-PARENT[]`, `supersedes:REQ-OLD[]`

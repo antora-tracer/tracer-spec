@@ -1,0 +1,12 @@
+[#DSN-014, item, role=design, status=proposed, architecture=none, title="Design for CHG-028: Check the configuration and the prose against each other"]
+--
+Context:: `traceability.yml` and the relation table in the roles reference restate the same relations, and the graph check reads the configuration but not prose, so the two drifted without a report. The reference documents `leads_to` only for a use case while the configuration also declares it for a decision, and `refines` between two changes has no row at all. The guidance pages carry an `== Item template` heading that nothing checked.
+Approach:: Parse the relation table's rows and compare them with the configured relations at relation level. A row names a macro, its reverse, the roles that author it, and the target's ID prefix, so a configured relation is documented when a row carries the same name pair and the same role pair as a set — a primary name declared for two role pairs is therefore checked twice, and the reverse name is compared rather than assumed. Report both directions. Check every page under the project's role guidance directory for the `== Item template` heading. Run the existing core lint from the validation entrypoint, which reports a declared relation that no item authors.
+Architecture impact:: None. `checkGraphRules` gains rules and the validation entrypoint runs one more existing command; no ARC item, component boundary, or published artifact changes, and the graph itself is untouched.
+Alternatives and trade-offs:: Comparing relation names alone is a third of the code and misses the `leads_to` drift, because the use-case row satisfies the name. Iterating `roleGuidance` entries finds a page only when the configuration names it, and loses a role's `idPrefix` when a project overrides one entry; scanning the guidance directory has neither fault but misses a page kept outside `<docsRoot>/modules/specs/pages/guidance/`. The ID-prefix check the first implementation carries is dropped: no requirement backs it, and it is the one rule that can fire on a conforming project.
+
+recorded_by:CHG-028[]
+realizes:REQ-138[]
+realizes:REQ-139[]
+tracer:links[]
+--

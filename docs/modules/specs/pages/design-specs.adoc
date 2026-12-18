@@ -1,0 +1,16 @@
+= Design Specifications
+:traceability-links: true
+
+Each module with internal structure worth stating has one durable specification item, recording its design as it is built. A specification is baselined in `accepted`: a change to it arrives through a change that records it, and `antora-tracer diff` reports an in-place body change that has no superseding successor before a change closes.
+
+The gate covers an edit, not a drift. A specification whose body is untouched while the module moves under it is reported by no command, which is why DSP-001 was reconciled by comparing the specification against `src/change-status.js` rather than by a check.
+
+`src/docs-root.js` has no item: it is a single resolver with no internal structure to state.
+
+include::partial$design-specs/DSP-004-status-and-check-engine.adoc[]
+
+include::partial$design-specs/DSP-002-scaffolder-and-harness-installer.adoc[]
+
+include::partial$design-specs/DSP-003-cli-command-surface.adoc[]
+
+include::partial$design-specs/superseded.adoc[opts=optional]

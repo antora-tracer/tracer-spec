@@ -1,4 +1,4 @@
-[#DSN-010, item, role=design, status=accepted, title="Design for CHG-024: Exclude the temporary task directory from version control"]
+[#DSN-010, item, role=design, status=accepted, architecture=none, title="Design for CHG-024: Exclude the temporary task directory from version control"]
 --
 Context:: REQ-004 keeps execution tasks as temporary Markdown under `tspec/`, and ARC-003 states archive removes `tspec/<change-id>/`. Neither `.gitignore` nor `templates/gitignore` lists `tspec/`, so the task checklists for CHG-012 and CHG-018 were committed and survived their changes, turning a disposable artifact into tracked content whose archive-time deletion shows up as a diff.
 

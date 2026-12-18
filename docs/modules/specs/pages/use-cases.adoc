@@ -19,7 +19,9 @@ Add use cases below, following the guidance in xref:guidance/use-case.adoc[Writi
 | Basic Flow |
 . <observable action or response>
 | Alternate Flows | <condition and alternate outcome, or none identified>
-| Postconditions | <testable state after success>
+| Exception Flows | <condition, failure path, and resulting state, or none identified>
+| Success Postconditions | <testable state after success>
+| Minimal Guarantee | <testable state that holds when no path reaches the goal>
 | Priority | High / Medium / Low
 | Frequency | <how often>
 | Notes | <open questions or references>

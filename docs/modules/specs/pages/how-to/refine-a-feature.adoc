@@ -37,9 +37,28 @@ A more detailed requirement links to the broader one it refines with `refines:RE
 
 When a use case leads to requirements in one functional area, name it in that area's `*Goals served:*` line on the requirements page, so the actor goal is visible beside the requirements it produced.
 
-== 4. Confirm and approve
+== 4. Review the refinement
 
-When the open questions are answered and the user confirms the feature is estimatable, advance the reviewed product/component requirements to `approved`.
+Before you confirm readiness, run one pass over the whole candidate graph.
+Report only failures, one line per check, with the item IDs and the evidence; an empty result means no findings.
+
+* Every new requirement is reached by a use case through `leads_to`.
+* Every new use case leads to at least one requirement, or names the open question that blocks it.
+* No two requirements state the same obligation at the same level.
+* No two use cases share an actor and goal.
+* Every new requirement is `product` or `component` level; a feature refinement creates no `software` requirement.
+* Each `refines` child is narrower than the requirement it refines.
+* No requirement contradicts another requirement or a use case postcondition.
+* Every goal in the feature ticket has a use case.
+* No template placeholder or literal `REQ-NNN` remains in a new item.
+
+Per-item writing rules — specific actor, one SHALL, no implementation detail — are in xref:guidance/use-case.adoc[Writing Use Cases]; this pass covers only cross-item findings.
+Graph validity, meaning real target IDs and configured relation names, is checked by `antora-tracer validate`, not here.
+The `tspec-refine-feature` skill runs the same review before it proposes the graph.
+
+== 5. Confirm and approve
+
+When the open questions are answered and the user confirms the feature is estimatable, advance the product/component requirements the user confirmed to `approved`.
 This is the user's decision, recorded in the graph; the workflow does not make it.
 
 == Next

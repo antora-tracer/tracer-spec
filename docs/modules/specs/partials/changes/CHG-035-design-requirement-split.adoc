@@ -1,0 +1,10 @@
+[#CHG-035, item, role=change, status=closed, title="Split the design requirement into one obligation per item"]
+--
+Rationale:: REQ-092 states three obligations in one SHALL — the design explains how the relevant software requirements are addressed, names the affected architecture items and ADRs, and records the material alternatives and trade-offs — while REQ-069 requires one obligation per requirement. Only the architecture-item clause has an artifact behind it, added by CHG-033: no design carries `references:ADR-NNN[]`, and the Approach and Alternatives sections are read by nothing, so the archive-time conformance review can neither satisfy nor fail the requirement as a whole. REQ-082 forbids editing an approved requirement in place, so the split arrives as successors.
+Outcome:: REQ-092 is superseded by four software-level requirements, one per artifact a reviewer can inspect: REQ-160 for the `realizes` links that name the requirements a design addresses, REQ-161 for the `affects` links that name the architecture items it affects, REQ-162 for the `references` links that name the ADRs it rests on, and REQ-163 for the recorded alternatives and trade-offs. Each states one SHALL, so a conformance review returns one verdict per obligation, and REQ-092's body survives in the superseded listing. Every live edge that pointed at REQ-092 repoints to the successor carrying the clause it exercised; the design guidance, its how-to, and the `tspec-refine-change` skill name the relations a design authors, so the ADR obligation is reachable by an author and not only stated.
+Out-of-scope:: Enforcing the ADR-naming and trade-off clauses with a graph rule, which is a separate change once the obligations are separable; checking that the `Architecture impact` prose agrees with the links; backfilling `references:ADR-NNN[]` onto designs that already rest on an ADR; REQ-093, which already states one obligation; the other multi-obligation requirements.
+
+addresses:REQ-069[]
+records:DSN-022[]
+tracer:links[]
+--

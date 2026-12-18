@@ -4,7 +4,7 @@ include::partial$documentation/DOC-013-design-guidance.adoc[]
 
 A *Design* records the technical approach for one implementation change. It is durable and remains with the change after closure; execution tasks remain temporary under `tspec/<change-id>/`.
 
-Create one design item during `tspec-refine-change`, after the software requirements and before the task list. Link the change, relevant requirements, affected architecture items, and any related ADRs. Record material alternatives and trade-offs; for a change with no architecture impact, say so explicitly.
+Create one design item during `tspec-refine-change`, after the software requirements and before the task list. Link the change, the requirements it realizes with `realizes:REQ-NNN[]`, the architecture items it affects with `affects:ARC-NNN[]` (or the `architecture=none` attribute), and each ADR it rests on with `references:ADR-NNN[]`. Record material alternatives and trade-offs; for a change with no architecture impact, say so explicitly.
 
 == Placement
 
@@ -35,5 +35,15 @@ references:ADR-NNN[]
 tracer:links[]
 --
 ----
+
+A design declares its architecture impact in exactly one of two forms: `affects:ARC-NNN[]` links to the architecture items it changes, or the `architecture=none` attribute on its item header when it changes none.
+
+[source,asciidoc]
+----
+[#DSN-NNN, item, role=design, status=proposed, architecture=none, title="Design for CHG-NNN: <change>"]
+----
+
+`tspec check --all` reports a design that declares neither form and one that declares both.
+State the same fact in the `Architecture impact` section: the attribute is what the check reads, and the section is what the reader reads.
 
 Keep details proportional to the change. Revise the design with the user's review when implementation changes its approach.

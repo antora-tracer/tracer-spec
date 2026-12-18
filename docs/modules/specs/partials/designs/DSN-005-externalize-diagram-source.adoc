@@ -1,4 +1,4 @@
-[#DSN-005, item, role=design, status=accepted, title="Design for CHG-019: Externalize diagram source"]
+[#DSN-005, item, role=design, status=accepted, architecture=none, title="Design for CHG-019: Externalize diagram source"]
 --
 Context:: CHG-018 renders diagrams from blocks embedded in `architecture.adoc` and `ARC-002-staged-change-lifecycle.adoc`. The diagram reviewer shipped in `antora-tracer` finds diagram files by extension, so inline source is invisible to it. Antora resolves `example$` to `docs/modules/<module>/examples/`, which a partial can reference just as a page can. Three include forms were tested against a real build: a diagram block whose body is `include::example$diagrams/<file>.puml[]` renders; the `c4plantuml::<target>[]` block macro renders; `[c4plantuml, <target>, <format>]` followed by a bare `include::` renders as a paragraph of raw source and must not be used.
 

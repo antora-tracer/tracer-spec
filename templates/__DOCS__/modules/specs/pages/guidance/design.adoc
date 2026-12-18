@@ -33,3 +33,13 @@ references:ADR-NNN[]
 tracer:links[]
 --
 ----
+
+A design declares its architecture impact in exactly one of two forms: `affects:ARC-NNN[]` links to the architecture items it changes, or the `architecture=none` attribute on its item header when it changes none.
+
+[source,asciidoc]
+----
+[#DSN-NNN, item, role=design, status=proposed, architecture=none, title="Design for CHG-NNN: <change>"]
+----
+
+`tspec check --all` reports a design that declares neither form and one that declares both.
+State the same fact in the `Architecture impact` section: the attribute is what the check reads, and the section is what the reader reads.

@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 import {
   ConfigLoader,
@@ -10,6 +10,22 @@ import {
 import { resolveDocsRoot } from "./docs-root.js";
 
 const SKIP_DIRS = new Set(["node_modules", "build", "public", ".git", ".pnpm-store"]);
+
+/**
+ * The workflow action that moves a change on from each lifecycle state.
+ *
+ * The mapping is a hint for a reader deciding what to do next; the skills stay
+ * authoritative for how an action is performed. A state the table does not name
+ * reports `?` rather than a guess, so a project that renames its lifecycle gets
+ * an overview without guidance instead of wrong guidance.
+ */
+const NEXT_ACTION = {
+  proposed: "refine-change",
+  refined: "accept",
+  accepted: "apply-change",
+  implemented: "verify",
+  verified: "archive",
+};
 
 function collectAdocFiles(root) {
   const files = [];
@@ -206,6 +222,67 @@ async function loadGraph(projectDirectory, options = {}) {
 }
 
 /**
+ * Relation macros a document spells as `name:PREFIX-ID[]`: backticked in prose,
+ * bare inside a template's source block.
+ *
+ * The colon, the ID shape, and the trailing brackets keep ordinary prose from
+ * reading as a declaration.
+ */
+function macrosIn(text) {
+  return [...text.matchAll(/`?([a-z_]+):([A-Z]+)-[A-Z0-9]+\[\]`?/g)].map(([, name, prefix]) => ({
+    name,
+    prefix,
+  }));
+}
+
+/**
+ * States a reference page documents, per role.
+ *
+ * The state table mixes names with explanation and lists two roles in one row,
+ * so the backticked lowercase identifiers of a row's second cell are read as
+ * the documented states. Names the configuration declares as relations are
+ * excluded: the `design_spec` row names `supersedes` beside its two states.
+ */
+function documentedStates(text, excluded = new Set()) {
+  const states = new Map();
+  const header = "| Role | States or status convention";
+  let inTable = false;
+  for (const line of text.split("\n")) {
+    const trimmed = line.trim();
+    if (!inTable) {
+      if (trimmed === header) inTable = true;
+      continue;
+    }
+    if (trimmed === "|===") break;
+    if (!trimmed.startsWith("|")) continue;
+    const cells = trimmed.slice(1).split("|").map((cell) => cell.trim());
+    if (cells.length < 2) continue;
+    const names = [...cells[1].matchAll(/`([a-z_]+)`/g)]
+      .map((match) => match[1])
+      .filter((name) => !excluded.has(name));
+    for (const role of cells[0].split(",").map((entry) => entry.trim()).filter(Boolean)) {
+      states.set(role, names);
+    }
+  }
+  return states;
+}
+
+/**
+ * The relation names `traceability.yml` declares, keyed by primary name.
+ */
+function declaredRelations(relations = {}) {
+  const declared = new Map();
+  for (const targets of Object.values(relations)) {
+    for (const types of Object.values(targets)) {
+      for (const [primary, definition] of Object.entries(types)) {
+        declared.set(primary, definition?.reverse);
+      }
+    }
+  }
+  return declared;
+}
+
+/**
  * Expand a set of states through a role's declared transitions.
  *
  * `validation.<role>.<status>.requiresRoles` names the state a rule starts at,
@@ -237,6 +314,7 @@ function reachableStates(start, transitions = {}) {
  */
 export async function checkGraphRules(projectDirectory, options = {}) {
   const { graph, config } = await loadGraph(projectDirectory, options);
+  const docsRoot = resolveDocsRoot(projectDirectory, options.docs);
   const violations = [];
 
   for (const item of graph.getAllItems()) {
@@ -268,6 +346,255 @@ export async function checkGraphRules(projectDirectory, options = {}) {
           id: change.id,
           message: `status '${change.status}' requires an addressed ${label}, but it addresses none`,
         });
+      }
+    }
+  }
+
+  // A design declares its architecture impact one way or the other: an
+  // `affects` link to the architecture items it changes, or the
+  // `architecture=none` header attribute when it changes none. REQ-092 and
+  // REQ-093 state both obligations, and the `Architecture impact` paragraph
+  // that carries them is prose, which nothing here reads.
+  const designStates = config.workflow?.design?.states ?? [];
+  for (const design of graph.getItemsByRole("design")) {
+    // An undeclared status is the `status-state` rule's finding, not this one.
+    if (designStates.length > 0 && !designStates.includes(design.status)) continue;
+    const affected = graph.getRelationships(design.id, "affects").length > 0;
+    const declaredNone = design.attributes?.architecture === "none";
+    if (affected === declaredNone) {
+      violations.push({
+        rule: "design-architecture-impact",
+        id: design.id,
+        message: affected
+          ? "declares affected architecture items and the 'architecture=none' attribute, but exactly one is required"
+          : "declares neither affected architecture items nor the 'architecture=none' attribute",
+      });
+    }
+  }
+
+  // `traceability.yml` and the prose pages restate the same facts, and nothing
+  // in the graph reads prose, so a change on either side leaves them silently
+  // disagreeing. Both rules read the page a project would keep the fact in and
+  // do nothing when that page does not exist.
+  const referencePage = join(docsRoot, "modules/specs/pages/reference/roles.adoc");
+  if (existsSync(resolve(projectDirectory, referencePage))) {
+    const declared = declaredRelations(config.relations);
+    const documented = new Set(
+      macrosIn(readFileSync(resolve(projectDirectory, referencePage), "utf8")).map((macro) => macro.name),
+    );
+    for (const [primary, reverse] of declared) {
+      if (!documented.has(primary) && !(reverse && documented.has(reverse))) {
+        violations.push({
+          rule: "relations-documented",
+          id: primary,
+          message: `relation '${primary}' is declared in traceability.yml but the relation table in ${referencePage} does not document it`,
+        });
+      }
+    }
+    const declaredNames = new Set(
+      [...declared].flatMap(([primary, reverse]) => (reverse ? [primary, reverse] : [primary])),
+    );
+    for (const name of documented) {
+      if (!declaredNames.has(name)) {
+        violations.push({
+          rule: "relations-documented",
+          id: name,
+          message: `relation '${name}' is documented in ${referencePage} but traceability.yml declares no such relation`,
+        });
+      }
+    }
+  }
+
+  const declaredPrefixes = new Set(
+    Object.values(config.roleGuidance ?? {})
+      .map((entry) => entry?.idPrefix)
+      .filter(Boolean),
+  );
+  for (const [role, entry] of Object.entries(config.roleGuidance ?? {})) {
+    if (!entry?.page) continue;
+    // A preset resolves its own bundled guidance page to an absolute path
+    // inside the dependency, which is not this project's guidance to keep.
+    const pagePath = resolve(projectDirectory, entry.page);
+    if (pagePath.split(sep).includes("node_modules") || !existsSync(pagePath)) continue;
+    const content = readFileSync(pagePath, "utf8");
+    if (!/^== Item template$/m.test(content)) {
+      violations.push({
+        rule: "guidance-page",
+        id: role,
+        message: `guidance page '${entry.page}' for role '${role}' declares no '== Item template' heading`,
+      });
+    }
+    for (const { prefix } of macrosIn(content)) {
+      if (!declaredPrefixes.has(prefix)) {
+        violations.push({
+          rule: "guidance-page",
+          id: role,
+          message: `guidance page '${entry.page}' for role '${role}' names ID prefix '${prefix}', which no role in traceability.yml declares`,
+        });
+      }
+    }
+  }
+
+  // A functional link declared by a live item to a superseded item is stale
+  // until a successor of the superseded item carries it. The stored direction
+  // of a relation follows the configuration, not the item that authored the
+  // macro, so the declaring item is resolved from the graph: within the
+  // relation's file, the item whose block starts last at or before its line.
+  const supersededIds = new Set();
+  const successorsOf = new Map();
+  for (const relation of graph.getAllRelationships()) {
+    if (relation.type !== "supersedes") continue;
+    supersededIds.add(relation.targetId);
+    const successors = successorsOf.get(relation.targetId) ?? new Set();
+    successors.add(relation.fromId);
+    successorsOf.set(relation.targetId, successors);
+  }
+
+  if (supersededIds.size > 0) {
+    const itemsByFile = new Map();
+    for (const item of graph.getAllItems()) {
+      const items = itemsByFile.get(item.sourceFile) ?? [];
+      items.push(item);
+      itemsByFile.set(item.sourceFile, items);
+    }
+    for (const items of itemsByFile.values()) {
+      items.sort((a, b) => (a.sourceLine ?? 0) - (b.sourceLine ?? 0));
+    }
+
+    // Every functional link, indexed from both endpoints: a successor carries
+    // the link when it holds the same relation type to the same other item.
+    const linksByItem = new Map();
+    for (const relation of graph.getAllRelationships()) {
+      if (relation.type === "supersedes" || relation.type === "superseded_by") continue;
+      for (const [id, other] of [
+        [relation.fromId, relation.targetId],
+        [relation.targetId, relation.fromId],
+      ]) {
+        const links = linksByItem.get(id) ?? [];
+        links.push({ type: relation.type, other });
+        linksByItem.set(id, links);
+      }
+    }
+
+    const supersessionClosure = (id) => {
+      const closure = new Set();
+      const queue = [...(successorsOf.get(id) ?? [])];
+      while (queue.length > 0) {
+        const successor = queue.pop();
+        if (closure.has(successor)) continue;
+        closure.add(successor);
+        queue.push(...(successorsOf.get(successor) ?? []));
+      }
+      return closure;
+    };
+
+    const declaringItem = (relation) => {
+      let declaring;
+      for (const item of itemsByFile.get(relation.sourceFile) ?? []) {
+        if (item.sourceLine > relation.line) break;
+        declaring = item;
+      }
+      return declaring;
+    };
+
+    for (const relation of graph.getAllRelationships()) {
+      if (relation.type === "supersedes" || relation.type === "superseded_by") continue;
+      const superseded = [relation.fromId, relation.targetId].find((id) => supersededIds.has(id));
+      if (!superseded) continue;
+      const other = superseded === relation.fromId ? relation.targetId : relation.fromId;
+      const declaring = declaringItem(relation);
+      // A replaced item's own retained record is history, not a live link. The
+      // declaring item is one of the relation's endpoints, so this also covers
+      // a pair whose two endpoints are both retired.
+      if (!declaring || supersededIds.has(declaring.id)) continue;
+      const carried = [...supersessionClosure(superseded)].some((successor) =>
+        (linksByItem.get(successor) ?? []).some((link) => link.type === relation.type && link.other === other),
+      );
+      if (carried) continue;
+      violations.push({
+        rule: "stale-link",
+        id: declaring.id,
+        message: `link '${relation.type}' to '${superseded}' is stale: '${superseded}' is superseded and no successor carries the link`,
+      });
+    }
+  }
+
+  // A use case's provenance link says where a requirement came from; the
+  // semantic associations declared beside it say how the requirement
+  // participates in the behaviour. A reached requirement without one is
+  // unclassified rather than exempt.
+  const useCaseRelations = config.relations?.use_case?.requirement ?? {};
+  const associationNames = Object.keys(useCaseRelations).filter((name) => name !== "leads_to");
+  const associationTypes = new Set();
+  for (const name of associationNames) {
+    associationTypes.add(name);
+    const reverse = useCaseRelations[name]?.reverse;
+    if (reverse) associationTypes.add(reverse);
+  }
+  const provenanceTypes = new Set(["leads_to"]);
+  if (useCaseRelations.leads_to?.reverse) provenanceTypes.add(useCaseRelations.leads_to.reverse);
+
+  if (associationTypes.size > 0) {
+    const associated = new Set();
+    for (const relation of graph.getAllRelationships()) {
+      if (!associationTypes.has(relation.type)) continue;
+      associated.add(`${relation.fromId}|${relation.targetId}`);
+      associated.add(`${relation.targetId}|${relation.fromId}`);
+    }
+    const itemsById = new Map(graph.getAllItems().map((item) => [item.id, item]));
+    const baselined = config.workflow?.requirement?.baselined ?? [];
+    for (const relation of graph.getAllRelationships()) {
+      if (!provenanceTypes.has(relation.type)) continue;
+      const source = itemsById.get(relation.fromId);
+      const target = itemsById.get(relation.targetId);
+      if (!source || !target) continue;
+      const useCase = source.role === "use_case" ? source : target.role === "use_case" ? target : undefined;
+      const requirement = source.role === "requirement" ? source : target.role === "requirement" ? target : undefined;
+      if (!useCase || !requirement) continue;
+      if (!baselined.includes(requirement.status)) continue;
+      if (associated.has(`${useCase.id}|${requirement.id}`)) continue;
+      violations.push({
+        rule: "use-case-association",
+        id: useCase.id,
+        message: `leads to '${requirement.id}' without a semantic association: add ${associationNames.join(", ")}`,
+      });
+    }
+  }
+
+  // The roles reference restates `workflow.<role>.states` in prose, and no rule
+  // reads prose, so the two drift apart silently.
+  const statesReference = join(docsRoot, "modules/specs/pages/reference/roles.adoc");
+  if (existsSync(resolve(projectDirectory, statesReference))) {
+    const relationNames = new Set(
+      [...declaredRelations(config.relations)].flatMap(([primary, reverse]) =>
+        reverse ? [primary, reverse] : [primary],
+      ),
+    );
+    const documented = documentedStates(
+      readFileSync(resolve(projectDirectory, statesReference), "utf8"),
+      relationNames,
+    );
+    const roles = new Set([...Object.keys(config.workflow ?? {}), ...documented.keys()]);
+    for (const role of roles) {
+      const declared = config.workflow?.[role]?.states ?? [];
+      const names = documented.get(role) ?? [];
+      for (const name of names) {
+        if (!declared.includes(name)) {
+          violations.push({
+            rule: "states-documented",
+            id: name,
+            message: `state '${name}' is documented for role '${role}' in ${statesReference} but workflow.${role}.states does not declare it`,
+          });
+        }
+      }
+      for (const state of declared) {
+        if (!names.includes(state)) {
+          violations.push({
+            rule: "states-documented",
+            id: state,
+            message: `state '${state}' is declared in workflow.${role}.states but ${statesReference} does not document it for role '${role}'`,
+          });
+        }
       }
     }
   }
@@ -304,6 +631,42 @@ export async function readChangeStatus(projectDirectory, changeId, options = {})
     actionable: isActionable(item, graph),
     finished: item.status === "closed",
   };
+}
+
+/**
+ * Report every change that can still move, with its next workflow action.
+ *
+ * Closed and rejected changes are the archive rather than a queue, so they are
+ * left out; the terminal states are read from `workflow.change.transitions`,
+ * where a state with no outgoing transition cannot move. Rows follow the
+ * declared lifecycle order, then ID, so a reader scans the queue in the order
+ * work advances.
+ */
+export async function readChangeOverview(projectDirectory, options = {}) {
+  const { graph, config } = await loadGraph(projectDirectory, options);
+  assertAcyclicChangeRefinements(graph);
+
+  const states = config.workflow?.change?.states ?? [];
+  const transitions = config.workflow?.change?.transitions ?? {};
+  const terminal = new Set(
+    states.filter((state) => Array.isArray(transitions[state]) && transitions[state].length === 0),
+  );
+  const order = new Map(states.map((state, index) => [state, index]));
+
+  return graph
+    .getAllItems()
+    .filter((item) => item.role === "change" && !terminal.has(item.status))
+    .sort((a, b) => {
+      const left = order.get(a.status) ?? states.length;
+      const right = order.get(b.status) ?? states.length;
+      return left === right ? a.id.localeCompare(b.id) : left - right;
+    })
+    .map((item) => ({
+      id: item.id,
+      status: item.status ?? "unknown",
+      actionable: isActionable(item, graph),
+      next: NEXT_ACTION[item.status] ?? "?",
+    }));
 }
 
 /**

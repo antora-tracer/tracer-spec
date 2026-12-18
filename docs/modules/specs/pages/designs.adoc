@@ -57,4 +57,52 @@ include::partial$designs/DSN-012-graph-rule-check.adoc[]
 
 include::partial$designs/DSN-013-playbook-graph-source.adoc[]
 
+== CHG-028 — Check the configuration and the prose against each other
+
+include::partial$designs/DSN-014-configuration-prose-drift-check.adoc[]
+
+== CHG-031 — Overview every unclosed change and its next action
+
+include::partial$designs/DSN-019-unclosed-change-overview.adoc[]
+
+== CHG-039 — Name the configured transitions in the refine-feature skill
+
+include::partial$designs/DSN-025-skill-transition-drift.adoc[]
+
+== CHG-037 — Report a workflow state the roles reference does not match
+
+include::partial$designs/DSN-024-states-documented.adoc[]
+
+== CHG-030 — Reconcile the enforcement claims with the pinned core version
+
+include::partial$designs/DSN-021-core-enforcement-claims.adoc[]
+
+== CHG-034 — Record how a requirement participates in behaviour
+
+include::partial$designs/DSN-018-requirement-behaviour-association.adoc[]
+
+== CHG-029 — Report stale trace links in the graph rule check
+
+include::partial$designs/DSN-015-stale-trace-link-rule.adoc[]
+
+== CHG-033 — Declare and report a design's architecture impact
+
+include::partial$designs/DSN-016-architecture-impact-declaration.adoc[]
+
+== CHG-032 — Give the deployment view item identity
+
+include::partial$designs/DSN-017-deployment-elements.adoc[]
+
+== CHG-036 — Record the current design of each module as a durable item
+
+include::partial$designs/DSN-020-module-design-specifications.adoc[]
+
+== CHG-035 — Split the design requirement into one obligation per item
+
+include::partial$designs/DSN-022-design-requirement-split.adoc[]
+
+== CHG-038 — Reconcile the check engine's design specification with the as-built module
+
+include::partial$designs/DSN-023-check-engine-design-reconciliation.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

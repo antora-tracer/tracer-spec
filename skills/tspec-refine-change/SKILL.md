@@ -14,12 +14,24 @@ Refine exactly one implementation change into a bounded, estimatable slice and t
 
 0. Read tspec-write-item skill and follow the instructions.
 1. Work with the user to define rationale, outcome, bounded scope, and exclusions. Link only applicable approved product/component requirements with `addresses:REQ-NNN[]`.
-2. Plan testable software-level requirements, each refining its applicable approved requirement with `refines`. Read the arc42 baseline and linked architecture and ADR items, then create one durable DSN design item before the temporary task list. Record material alternatives and trade-offs, or state that the change has no architecture impact.
+2. Plan testable software-level requirements, each refining its applicable approved requirement with `refines`. Read the arc42 baseline, the design specifications, and the linked architecture and ADR items, then create one durable DSN design item before the temporary task list. Record material alternatives and trade-offs, and declare exactly one form of architecture impact: an `affects:ARC-NNN[]` link to each architecture item the change touches, or the `architecture=none` attribute on the design header when it touches none. Link the requirements the design realizes with `realizes:REQ-NNN[]`, and each ADR it rests on with `references:ADR-NNN[]`. Name each module design specification the change alters with `updates:DSP-NNN[]`.
 If a costly-to-reverse architecture choice remains unresolved, ask the user to select an option; do not finalize the design or create tasks until the user decides. Record the selected choice as an ADR linked to the change, relevant requirements, and affected architecture items. Keep domain/business choices as `decision` items; do not create ADRs for routine or implementation details choices.
 3. Show the proposed requirements, complete design item, and any ADR items with IDs, relations, and paths. Ask before saving. Save only the approved items to the resolved location.
 4. Ask whether the user considers the slice estimatable. Mark the change `refined` only when the user confirms the scope and testable requirements are complete enough to estimate; otherwise keep its prior status, report gaps, and create no checklist.
 5. Only after marking an estimatable change `refined`, create `tspec/<change-id>/tasks.md` from the accepted requirements and durable design. Tasks remain temporary; the design remains in the graph after archive.
    Verify the ordering rule holds: `tspec check <change-id>` must report `check=ok design=DSN-NNN`. A nonzero result means the checklist exists without a recorded design; create the design before proceeding, since `validate` cannot see task files and will not catch this.
+
+## Review before proposing
+
+Before showing the proposed items at step 3, run one pass over the whole candidate set and report only failures, one line each as `check — item IDs — evidence`; an empty result is stated as "no findings".
+
+- [ ] No two new requirements state the same obligation at the same level
+- [ ] No new requirement contradicts another requirement, the addressed requirement it refines, or the DSN design
+- [ ] Each `refines` child is narrower than the addressed requirement it refines, not a restatement of it
+- [ ] Every addressed requirement carries a trace disposition: a use case that realizes, is constrained by, is governed by, or relies on it, or the architecture, decision, or external structure that handles it
+- [ ] No `<placeholder>` or literal `REQ-NNN` remains in a new item
+
+The decidable checks live in the tooling, not here: `tspec check <change-id>` must report `check=ok design=DSN-NNN` (step 5), and the rules still to be written are tracked in `plans/refinement-lint-rules.md`. Per-requirement satisfaction against the implementation is the archive-time `tspec-conformance-reviewer`'s job, not this pass.
 
 ## Rules
 

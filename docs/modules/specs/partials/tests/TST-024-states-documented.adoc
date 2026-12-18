@@ -1,0 +1,13 @@
+[#TST-024, item, role=test, title="A workflow state the roles reference and the configuration do not share is reported"]
+--
+Test method: Run `node --test test/change-status.test.js`, which covers six cases for this rule: a state the reference documents and the configuration does not declare, a declared state the reference omits, a row listing two roles, a configured role the reference omits entirely, a row naming a relation in backticks beside its states, and a reference that matches the configuration. Then run `tspec check --all` on this repository's graph, whose `requirement` row lists `draft → approved → superseded`.
+
+Expected evidence: Each mismatch exits 1 naming the role and the state with `[states-documented]`; a row listing two roles is compared for both; a configured role absent from the table reports each of its declared states; a backticked relation name in a state row is ignored; the matching reference exits 0 with `graph rules=ok`. This repository exits 0 with `graph rules=ok`.
+
+Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
+
+verifies:REQ-164[]
+verifies:REQ-165[]
+verifies:REQ-166[]
+tracer:links[]
+--

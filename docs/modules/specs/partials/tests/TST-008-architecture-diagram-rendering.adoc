@@ -6,7 +6,7 @@ Expected evidence: The build exits 0 and writes one diagram asset per view under
 
 Automated test path: manual build verification (documentation site).
 
-verifies:REQ-062[]
+verifies:REQ-103[]
 verifies:REQ-063[]
 tracer:links[]
 --

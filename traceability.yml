@@ -8,6 +8,7 @@ roles:
   - use_case
   - architecture
   - design
+  - design_spec
   - adr
   - documentation
 
@@ -27,6 +28,9 @@ roleGuidance:
   design:
     page: docs/modules/specs/pages/guidance/design.adoc
     idPrefix: DSN
+  design_spec:
+    page: docs/modules/specs/pages/guidance/design-spec.adoc
+    idPrefix: DSP
   adr:
     page: docs/modules/specs/pages/guidance/adr.adoc
     idPrefix: ADR
@@ -51,6 +55,9 @@ relations:
     architecture:
       updates:
         reverse: updated_by
+    design_spec:
+      updates:
+        reverse: updated_by
     change:
       refines:
         reverse: refined_by
@@ -58,6 +65,14 @@ relations:
     requirement:
       leads_to:
         reverse: is_derived_from
+      realizes:
+        reverse: realized_by
+      constrained_by:
+        reverse: constrains
+      governed_by:
+        reverse: governs
+      relies_on:
+        reverse: relied_on_by
   requirement:
     requirement:
       refines:
@@ -72,6 +87,16 @@ relations:
     adr:
       references:
         reverse: referenced_by
+    design_spec:
+      updates:
+        reverse: updated_by
+  design_spec:
+    requirement:
+      realizes:
+        reverse: realized_by
+    design_spec:
+      supersedes:
+        reverse: superseded_by
   architecture:
     architecture:
       composes:
@@ -158,6 +183,12 @@ workflow:
     transitions:
       proposed: [accepted, superseded]
       accepted: [superseded]
+  design_spec:
+    states: [accepted, superseded]
+    transitions:
+      accepted: [superseded]
+      superseded: []
+    baselined: [accepted]
   decision:
     states: [proposed, accepted, rejected, superseded]
     transitions:

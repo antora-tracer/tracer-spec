@@ -1,0 +1,10 @@
+[#CHG-033, item, role=change, status=closed, title="Declare and report a design's architecture impact"]
+--
+Rationale:: REQ-092 requires a design to name the affected architecture items and REQ-093 requires a design with no architecture impact to say so, and both obligations live in an `Architecture impact::` paragraph that nothing reads. `tspec check --all` reports a status outside the declared workflow states, an accepted change that addresses no requirement, a link to a superseded item, a relation the configuration and the reference disagree on, and a guidance page without an item template; nothing reports a design whose architecture impact is undeclared. In this graph only one design links an architecture item and no item carries an `affected_by` link, so the impact question is answerable only by reading each design's prose.
+Outcome:: `tspec check --all` reports a design that does not declare its architecture impact as exactly one of an `affects:ARC-NNN[]` link or the `architecture=none` header attribute, naming the design and whether the declaration is missing or contradictory. The design guidance page and its scaffold template document both forms, and every existing design carries exactly one of them: DSN-004 declares `affects:ARC-002[]`, which its own prose already asserts, and every design without an `affects` link declares `architecture=none`.
+Out-of-scope:: Requiring an `affects` link where a change genuinely affects no architecture item; a `designs-to-architecture` coverage matrix; checking that the `Architecture impact` prose agrees with the links; recording a current, non-per-change design specification; the two REQ-092 clauses this change leaves unenforced — naming ADRs and recording trade-offs — which CHG-035 splits into separable obligations.
+
+addresses:REQ-161[]
+addresses:REQ-093[]
+tracer:links[]
+--

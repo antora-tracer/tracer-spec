@@ -1,5 +1,17 @@
 == Superseded items
 
+[#REQ-092, item, role=requirement, level=software, status=superseded, title="State the approach, impact, and trade-offs in the design"]
+--
+The design SHALL explain how the relevant software requirements are addressed, name the affected architecture items and ADRs, and record the material alternatives and trade-offs.
+
+Scenario:: Given a refined change with architecture impact, when its design is recorded, then the durable DSN item links the change, addressed requirements, affected ARC items, and relevant ADRs.
+
+supersedes:REQ-028[]
+supersedes:REQ-053[]
+refines:REQ-091[]
+tracer:links[]
+--
+
 
 [#REQ-065, item, role=requirement, level=software, status=superseded, title="Scaffold projects with working diagram rendering"]
 --
@@ -195,5 +207,37 @@ tracer:links[]
 --
 The decision guidance page SHALL declare its item fields as an `Item template` block with the labeled-list fields Context, Decision, and Consequences.
 
+tracer:links[]
+--
+
+[#REQ-145, item, role=requirement, level=product, status=superseded, title="Keep a requirement reachable from the use case that serves its area"]
+--
+A requirement recorded in an area that a use case serves SHALL remain reachable from that use case, through a `leads_to` link and through the obligation appearing in the use case's flow or postconditions.
+
+tracer:links[]
+--
+
+[#REQ-146, item, role=requirement, level=software, status=superseded, title="Report a requirement in a served area that no use case reaches"]
+--
+WHEN `tspec check --all` runs, the system SHALL report every approved requirement in a requirement partial that holds at least one approved requirement a use case leads to, when no use case leads to it.
+
+refines:REQ-145[]
+tracer:links[]
+--
+
+[#REQ-147, item, role=requirement, level=software, status=superseded, title="Ask for the goal level while a requirement is recorded"]
+--
+The change-recording and change-refinement skills SHALL ask for the use case that serves a recorded requirement's area, and report an addressed requirement that no use case reaches.
+
+refines:REQ-145[]
+tracer:links[]
+--
+
+[#REQ-151, item, role=requirement, level=software, status=superseded, title="Ask for a requirement's trace disposition"]
+--
+The change-recording and change-refinement skills SHALL ask for a requirement's trace disposition, either a use case that realizes, is constrained by, is governed by, or depends on it, or the structure that handles it, and SHALL report an addressed requirement whose disposition is unrecorded.
+
+supersedes:REQ-147[]
+refines:REQ-149[]
 tracer:links[]
 --

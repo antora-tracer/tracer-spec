@@ -6,7 +6,7 @@
     "tspec": "./bin/tspec.js"
   },
   "scripts": {
-    "validate": "antora-tracer validate -i docs --config traceability.yml && tspec check --all",
+    "validate": "antora-tracer validate -i docs --config traceability.yml && antora-tracer lint -i docs --config traceability.yml --max-warnings 0 && tspec check --all",
     "build": "npx antora antora-playbook.yml",
     "lint:prose": "vale --config=node_modules/@antora-tracer/core/lib/src/vale/.vale.ini --minAlertLevel=warning --output=JSON docs | node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d).on(\"end\",()=>{const o=JSON.parse(s||\"{}\");const n=Object.values(o).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0);if(n){console.error(n+\" prose finding(s)\");process.exit(1)}})'"
   },

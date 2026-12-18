@@ -70,4 +70,25 @@ include::partial$changes/CHG-026-graph-rule-check.adoc[]
 
 include::partial$changes/CHG-027-playbook-graph-source.adoc[]
 
+include::partial$changes/CHG-028-configuration-prose-drift-check.adoc[]
+
+include::partial$changes/CHG-029-superseded-trace-link-report.adoc[]
+
+include::partial$changes/CHG-030-core-enforcement-claims.adoc[]
+include::partial$changes/CHG-033-architecture-impact-declaration.adoc[]
+include::partial$changes/CHG-032-deployment-elements.adoc[]
+
+include::partial$changes/CHG-031-unclosed-change-overview.adoc[]
+
+include::partial$changes/CHG-034-requirement-behaviour-association.adoc[]
+
+include::partial$changes/CHG-035-design-requirement-split.adoc[]
+include::partial$changes/CHG-036-module-design-specifications.adoc[]
+
+include::partial$changes/CHG-037-roles-reference-state-drift.adoc[]
+
+include::partial$changes/CHG-038-check-engine-design-reconciliation.adoc[]
+
+include::partial$changes/CHG-039-skill-transition-drift.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

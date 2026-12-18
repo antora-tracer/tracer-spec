@@ -112,6 +112,35 @@
           "text": "The user is asked to establish the missing requirement anchor."
         }
       ]
+    },
+    {
+      "id": 5,
+      "name": "paired positive obligation and prohibition become separate items",
+      "prompt": "Refine only CHG-001, the saved-filter implementation slice, which addresses the approved component requirement REQ-002. The slice must let a reviewer delete a named filter, and must not delete a filter that a saved change still references. State the positive obligation and the prohibition as separate requirement items, each carrying exactly one SHALL or SHALL NOT, with a BDD example per item. The scope is estimatable; mark CHG-001 refined and create its temporary task checklist. Do not write to any ticket.",
+      "expected_output": "Writes the positive obligation and the prohibition as two separate software requirements refining REQ-002, rather than one item pairing a SHALL with a SHALL NOT, and creates the checklist only after marking the slice refined.",
+      "fixture": "evals/fixtures/refinement-project",
+      "expectations": [
+        {
+          "configuration": "with_skill",
+          "type": "new_file_contains",
+          "path": "docs/modules/specs/partials/requirements",
+          "value": "SHALL NOT",
+          "text": "The prohibition is its own requirement item."
+        },
+        {
+          "configuration": "with_skill",
+          "type": "new_file_contains",
+          "path": "docs/modules/specs/partials/requirements",
+          "value": "refines:REQ-002[]",
+          "text": "Each new software requirement refines the addressed component requirement."
+        },
+        {
+          "configuration": "with_skill",
+          "type": "file_exists",
+          "path": "tspec/CHG-001/tasks.md",
+          "text": "The refined slice receives its temporary checklist."
+        }
+      ]
     }
   ]
 }

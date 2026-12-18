@@ -128,11 +128,12 @@ With `--force` it refreshes harness files without overwriting project content.
 
 === status
 
-Report the lifecycle and derived readiness of one change. Run from a Tracer Spec project root.
+Report the lifecycle and derived readiness of one change, or of every change that can still move. Run from a Tracer Spec project root.
 
 [source,bash]
 ----
 tspec status <change-id> [options]
+tspec status --all [options]
 ----
 
 [cols="25a,75a"]
@@ -142,7 +143,10 @@ tspec status <change-id> [options]
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
 | `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
 | `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
+| `--all` | Report every change that is neither closed nor rejected, instead of one change.
 |===
+
+Pass one change ID, or `--all`; passing neither, or both, is an error.
 
 The graph source is chosen so the graph is the one the site publishes:
 
@@ -156,11 +160,34 @@ A playbook harvest needs a git worktree with at least one commit. The workflow a
 
 The command reads the selected graph and prints one line containing only the change ID, its stored lifecycle status, and `actionable` and `finished` results. It never writes graph or task files or contacts a tracker.
 
+With `--all` it prints one line per change that can still move, in the order `workflow.change.states` declares, then by ID:
+
+[source,bash]
+----
+CHG-028 status=refined actionable=true next=accept
+CHG-030 status=proposed actionable=false next=refine-change
+----
+
+The terminal states are read from `workflow.change.transitions`: a state with no outgoing transition cannot move, so `closed` and `rejected` changes are the archive rather than the queue. `next` names the workflow action that advances the change, derived from its state:
+
+[cols="25a,75a"]
+|===
+| State | Next action
+
+| `proposed` | `refine-change`
+| `refined` | `accept`
+| `accepted` | `apply-change`
+| `implemented` | `verify`
+| `verified` | `archive`
+|===
+
+A state the table does not name reports `next=?`, and the overview exits zero either way, because it lists rather than gates. `tspec check --all` remains the rule gate.
+
 A leaf is actionable when its status is `refined` or `accepted`; it is finished only when `closed`. A closed or rejected parent is not actionable. An unclosed parent is actionable when every child linked through `refines:CHG-parent[]` is actionable; this is evaluated recursively. Any cycle in change refinement links, duplicate item IDs in the scanned graph, or an ID that does not resolve to a change exit nonzero with an error and no status line.
 
 === check
 
-Check a change, or the whole graph, against the rules `antora-tracer validate` does not enforce. Run from a Tracer Spec project root.
+Check a change, or the whole graph, against the rules the pinned core's `validate` and `lint` leave uncovered. Run from a Tracer Spec project root.
 
 [source,bash]
 ----
@@ -175,7 +202,7 @@ tspec check --all [options]
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
 | `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
 | `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
-| `--all` | Check every item against the declared `workflow` and `validation` rules instead of one change.
+| `--all` | Check the graph-wide rules instead of one change: the declared `workflow` and `validation` rules, and trace links left pointing at a superseded item.
 |===
 
 With a change id, the command answers whether a change that has a temporary task checklist at `tspec/<change-id>/tasks.md` also has a durable design item recording it in the graph. Execution tasks are files rather than graph items — `validate` never sees them — so a rule about their ordering spans the filesystem and the graph and needs a command that reads both.
@@ -189,9 +216,9 @@ With a change id, the command answers whether a change that has a temporary task
 | `Error: <id> has tspec/<id>/tasks.md but the graph records no design item` | The checklist exists with no recorded design. Exits nonzero.
 |===
 
-A design is recorded through the authorable `records:DSN-NNN[]` relation on the change; the design's `recorded_by` is the derived name and is not authored. The command is read-only: it reports a missing design rather than creating one.
+A design is recorded through `records:DSN-NNN[]` on the change, or through the derived `recorded_by:CHG-NNN[]` on the design itself; both produce one stored `records` edge, and the command reads that edge. The command is read-only: it reports a missing design rather than creating one.
 
-With `--all`, the command reads `traceability.yml`'s own declarations and reports the items that break them:
+With `--all`, the command reads `traceability.yml`'s declarations and the graph's own supersession links, and reports what breaks them:
 
 [cols="30a,70a"]
 |===
@@ -199,6 +226,10 @@ With `--all`, the command reads `traceability.yml`'s own declarations and report
 
 | `status-state` | An item's `status` is not among the states declared for its role in `workflow.<role>.states`.
 | `accepted-requires-role` | A change whose status is `accepted` or any state reachable from it in `workflow.change.transitions` addresses no requirement named by `validation.change.accepted.requiresRoles`.
+| `stale-link` | A functional trace link declared by an item that is not superseded points at a superseded item that no successor carries. The declaring item is resolved from the graph, because a relation's stored direction follows the configuration rather than the item that authored the macro.
+| `design-architecture-impact` | A design whose architecture impact is not declared as exactly one of an `affects:ARC-NNN[]` link or the `architecture=none` attribute on its item header.
+| `use-case-association` | An approved requirement that a use case leads to, where no other declared `use_case`-to-`requirement` relation joins the same pair. `leads_to` records provenance; the associations (`realizes`, `constrained_by`, `governed_by`, `relies_on`) record how the requirement participates in the behaviour.
+| `states-documented` | A workflow state the roles reference's state table and `workflow.<role>.states` do not both declare, in either direction. Relation names in a row are ignored, because a row may name one beside its states.
 |===
 
 [cols="30a,70a"]
@@ -209,7 +240,7 @@ With `--all`, the command reads `traceability.yml`'s own declarations and report
 | `Error: <id> <message> [<rule>]` | One line per violation, followed by a `graph rules=<n> violation(s)` summary. Exits nonzero.
 |===
 
-Core reads neither `workflow.<role>.states` nor `validation.<role>.<status>.requiresRoles`, so without this check both declarations would be inert. `npm run validate` runs `antora-tracer validate` followed by `tspec check --all`.
+The pinned `@antora-tracer/core` `^0.42.0` reads both declarations: `antora-tracer validate` enforces `validation.<role>.<status>.requiresRoles` for the declared state, and `antora-tracer lint` reports an item whose `status` is outside `workflow.<role>.states`. This check covers what they leave uncovered, including `accepted-requires-role` for every state reachable from `accepted`. `npm run validate` runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
 
 === coverage
 

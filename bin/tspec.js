@@ -12,7 +12,13 @@ import {
   parseTools,
 } from "../src/scaffold.js";
 
-import { readChangeStatus, checkChangeReadiness, checkGraphRules, readCoverage } from "../src/change-status.js";
+import {
+  readChangeStatus,
+  readChangeOverview,
+  checkChangeReadiness,
+  checkGraphRules,
+  readCoverage,
+} from "../src/change-status.js";
 
 const pkg = JSON.parse(
   readFileSync(new URL("../package.json", import.meta.url), "utf8"),
@@ -221,12 +227,24 @@ program
   });
 
 program
-  .command("status <changeId>")
-  .description("Report a change's lifecycle status and readiness")
+  .command("status [changeId]")
+  .description("Report a change's lifecycle status and readiness, or every unclosed change")
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
   .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
   .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
+  .option("--all", "Report every change that is neither closed nor rejected")
   .action(async (changeId, options) => {
+    const wantsAll = options.all === true;
+    if (wantsAll === Boolean(changeId)) {
+      throw new Error("Pass one change ID, or --all to report every unclosed change");
+    }
+    if (wantsAll) {
+      const rows = await readChangeOverview(process.cwd(), options);
+      for (const row of rows) {
+        console.log(`${row.id} status=${row.status} actionable=${row.actionable} next=${row.next}`);
+      }
+      return;
+    }
     const result = await readChangeStatus(process.cwd(), changeId, options);
     console.log(
       `${result.id} status=${result.status} actionable=${result.actionable} finished=${result.finished}`,
@@ -239,7 +257,7 @@ program
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
   .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
   .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
-  .option("--all", "Check every item against the declared workflow and validation rules")
+  .option("--all", "Check the graph-wide rules: the declared workflow and validation rules, and trace links to superseded items")
   .action(async (changeId, options) => {
     if (options.all) {
       const { violations } = await checkGraphRules(process.cwd(), options);

@@ -13,9 +13,11 @@
 . Feature owner clarifies the problem, actors, goals, and desired outcomes
 . Feature owner records use cases and testable product/component requirements
 . Feature owner reviews readiness gaps and approves the refined specification
-| Alternate Flows |
-. Material questions remain: feature owner records partial requirements as draft and reviews the remaining gaps
-| Postconditions | The existing ticket is linked to traceable use cases and requirements, or open refinement gaps are recorded
+| Alternate Flows | None identified
+| Exception Flows |
+. Material questions remain: feature owner records partial requirements as draft and lists the open questions
+| Success Postconditions | The existing ticket is linked to traceable use cases and requirements
+| Minimal Guarantee | Partial requirements stay draft and the open questions remain recorded
 | Priority | High
 | Frequency | For each feature ticket
 | Notes | The tracker remains authoritative for estimate, backlog position, and ticket status
@@ -24,5 +26,9 @@
 leads_to:REQ-030[]
 leads_to:REQ-031[]
 leads_to:REQ-114[]
+
+realizes:REQ-030[]
+realizes:REQ-031[]
+realizes:REQ-114[]
 tracer:links[]
 --

@@ -38,3 +38,11 @@ The change status query SHALL NOT modify traceability graph items or external tr
 refines:REQ-035[]
 tracer:links[]
 --
+
+[#REQ-142, item, role=requirement, level=component, status=approved, title="Report every unclosed change with its next action"]
+--
+WHEN a change owner asks for the status of the project's changes rather than of one change, the system SHALL report every change that is neither closed nor rejected with its lifecycle status, whether it is actionable, and the next workflow action for it.
+
+refines:REQ-035[]
+tracer:links[]
+--

@@ -14,7 +14,7 @@ tracer:links[]
 
 [#REQ-032, item, role=requirement, level=product, status=draft, title="Require user confirmation before approving feature requirements"]
 --
-WHEN feature refinement is complete and the user confirms the feature is estimatable, the workflow SHALL let the user advance the reviewed product/component requirements to `approved`.
+WHEN feature refinement is complete and the user confirms the feature is estimatable, the workflow SHALL let the user advance the product/component requirements the user confirmed to `approved`.
 
 tracer:links[]
 --
@@ -44,5 +44,13 @@ tracer:links[]
 --
 The workflow SHALL NOT infer estimatability or approve requirements without the user's confirmation.
 
+tracer:links[]
+--
+
+[#REQ-149, item, role=requirement, level=product, status=approved, title="Record how each approved requirement participates in behaviour"]
+--
+The workflow SHALL record for every approved requirement how it participates in externally observable behaviour: a use case that realizes, is constrained by, is governed by, or depends on it, or the architecture, decision, or external structure that handles it.
+
+supersedes:REQ-145[]
 tracer:links[]
 --

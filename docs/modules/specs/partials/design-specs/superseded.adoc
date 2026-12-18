@@ -1,0 +1,19 @@
+== Superseded items
+
+[#DSP-001, item, role=design_spec, status=superseded, title="The status and check engine"]
+--
+Summary:: `src/change-status.js` answers the CLI's `status`, `check`, and `coverage` questions by loading the traceability graph and applying the rules `antora-tracer` leaves unenforced.
+Description:: `loadGraph` harvests the graph from the project's Antora playbook through the `@antora-tracer/core` extension, falls back to a single-directory walk when there is no playbook, and returns the graph with the loaded configuration. `checkGraphRules` is the rule engine — `status-state`, `accepted-requires-role`, `relations-documented`, `guidance-page`, `stale-link`, and `design-architecture-impact` — and each rule appends `{rule, id, message}` to one list that the caller reports and exits nonzero on. `readChangeStatus` derives a change's lifecycle status, actionability, and parent roll-up from the change's own `refines` links; `checkChangeReadiness` compares a change's temporary task checklist against the `records` edge to its design; `readCoverage` counts requirements whose own relationships carry a `verified_by` link, excluding superseded ones. The rules read the graph's items, its supersession closure, and the pages the configuration names; no rule reads a relation's stored direction, because core normalizes direction from the configuration rather than from the item that authored the macro.
+
+realizes:REQ-135[]
+realizes:REQ-136[]
+realizes:REQ-137[]
+realizes:REQ-138[]
+realizes:REQ-139[]
+realizes:REQ-140[]
+realizes:REQ-141[]
+realizes:REQ-143[]
+realizes:REQ-144[]
+updated_by:CHG-036[]
+tracer:links[]
+--

@@ -20,6 +20,7 @@ roles:
   - use_case
   - architecture
   - design
+  - design_spec
   - adr
 
 roleGuidance:
@@ -38,6 +39,9 @@ roleGuidance:
   design:
     page: docs/modules/specs/pages/guidance/design.adoc
     idPrefix: DSN
+  design_spec:
+    page: docs/modules/specs/pages/guidance/design-spec.adoc
+    idPrefix: DSP
   adr:
     page: docs/modules/specs/pages/guidance/adr.adoc
     idPrefix: ADR
@@ -59,6 +63,9 @@ relations:
     architecture:
       updates:
         reverse: updated_by
+    design_spec:
+      updates:
+        reverse: updated_by
     change:
       refines:
         reverse: refined_by
@@ -66,6 +73,14 @@ relations:
     requirement:
       leads_to:
         reverse: is_derived_from
+      realizes:
+        reverse: realized_by
+      constrained_by:
+        reverse: constrains
+      governed_by:
+        reverse: governs
+      relies_on:
+        reverse: relied_on_by
   requirement:
     requirement:
       refines:
@@ -80,6 +95,16 @@ relations:
     adr:
       references:
         reverse: referenced_by
+    design_spec:
+      updates:
+        reverse: updated_by
+  design_spec:
+    requirement:
+      realizes:
+        reverse: realized_by
+    design_spec:
+      supersedes:
+        reverse: superseded_by
   architecture:
     architecture:
       composes:
@@ -137,6 +162,12 @@ workflow:
     transitions:
       proposed: [accepted, superseded]
       accepted: [superseded]
+  design_spec:
+    states: [accepted, superseded]
+    transitions:
+      accepted: [superseded]
+      superseded: []
+    baselined: [accepted]
   decision:
     states: [proposed, accepted, rejected, superseded]
     transitions:
@@ -160,15 +191,15 @@ validation:
 | Key | Purpose
 
 | `extends` | Base the model on a preset. `minimal` supplies `requirement` and `test`, their guidance, requirement workflow, requirement-test relations, and the `requirements-tests` matrix. These inherited roles, workflows, relations, and matrices remain available alongside project additions.
-| `roles` | Additional roles declared by this project (`change`, `decision`, `use_case`, `architecture`, `design`, `adr`); they do not replace inherited `requirement` and `test` roles.
+| `roles` | Additional roles declared by this project (`change`, `decision`, `use_case`, `architecture`, `design`, `design_spec`, `adr`); they do not replace inherited `requirement` and `test` roles.
 | `roleGuidance.<role>.page` | The page containing an item's role-specific template. `tspec-write-item` and refinement skills resolve it from `traceability.yml`.
-| `roleGuidance.<role>.idPrefix` | The identifier prefix (`CHG`, `DEC`, `UC`, `ARC`, `DSN`, `ADR`; inherited roles use `REQ` and `TST`).
-| `relations` | Typed edges between roles with reverse names. Changes record designs/decisions/ADRs and update architecture; designs realize requirements, affect ARC items, and reference ADRs; ADRs address requirements and decide architecture; architecture items compose and realize requirements.
+| `roleGuidance.<role>.idPrefix` | The identifier prefix (`CHG`, `DEC`, `UC`, `ARC`, `DSN`, `DSP`, `ADR`; inherited roles use `REQ` and `TST`).
+| `relations` | Typed edges between roles with reverse names. Changes record designs/decisions/ADRs and update architecture and module design specifications; designs realize requirements, affect ARC items, update module design specifications, and reference ADRs; design specifications realize requirements and supersede one another; ADRs address requirements and decide architecture; architecture items compose and realize requirements.
 | `matrices` | Cross-role coverage views. In addition to changes and use cases, architecture items and change designs are traceable to the requirements they realize; inherited `requirements-tests` remains.
 | `workflow.<role>.states` | The ordered, declarative states a role may occupy; they do not enforce state transitions.
 | `workflow.<role>.transitions` | Configured state-to-state moves, available to consumers as metadata.
 | `workflow.<role>.baselined` | States whose items are frozen: a body change requires a new superseding item, never an in-place edit. `antora-tracer diff` reports a baselined item whose `content` or `title` changed without a successor; `tspec archive` shows the report before it closes a change.
-| `validation` | Structural validation settings. Core does not enforce `requiresRoles` workflow gates.
+| `validation` | Structural validation settings. The pinned `@antora-tracer/core` `^0.42.0` enforces `requiresRoles` for the declared state; `tspec check --all` extends it to the states reachable from it.
 | `idAllocation` | Optional remote ID allocation. With an `endpoint` set, `antora-tracer next-id` requests the next identifier from an allocator service instead of scanning local files, so concurrent authors cannot claim the same ID. `--local` forces a local scan anyway.
 |===
 

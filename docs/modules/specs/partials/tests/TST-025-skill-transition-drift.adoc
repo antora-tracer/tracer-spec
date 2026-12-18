@@ -1,0 +1,12 @@
+[#TST-025, item, role=test, title="The refine-feature skill names only configured transitions"]
+--
+Test method: Read `skills/tspec-refine-feature/SKILL.md` step 5 and `skills/tspec-refine-feature/evals/evals.json` against `workflow.requirement.transitions` in `traceability.yml`, and read `pages/how-to/refine-a-feature.adoc` for wording that reads as a requirement state. Parse the eval file with a JSON reader. Then run `npm run validate` and `npm run build`.
+
+Expected evidence: The skill and the eval case name the `draft` → `approved` transition the configuration declares, and neither mentions a `reviewed` state, which no role's `states` list contains. The how-to page advances "the product/component requirements the user confirmed", so no reader takes `reviewed` for a state. The eval file parses, `npm run validate` reports no errors with `graph rules=ok`, and the site build passes.
+
+Automated test path: `python3 -c "import json; json.load(open('skills/tspec-refine-feature/evals/evals.json'))"` for the eval file; `npm run validate`; `npm run build`. The skill and page prose is checked by reading it; no test judges prose.
+
+verifies:REQ-167[]
+verifies:REQ-168[]
+tracer:links[]
+--

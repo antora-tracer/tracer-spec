@@ -1,4 +1,4 @@
-[#DSN-011, item, role=design, status=accepted, title="Design for CHG-025: Correct the validation claim in the shipped workflow files"]
+[#DSN-011, item, role=design, status=accepted, architecture=none, title="Design for CHG-025: Correct the validation claim in the shipped workflow files"]
 --
 Context:: `skills/tspec-validate/SKILL.md` stated that validation checks the `accepted`-requires-`requirement` gate. The pinned core does not enforce `validation.change.accepted.requiresRoles`, so an accepted change addressing no requirement validates with exit 0. CHG-023 fixed the same sentence on five pages but searched `docs/modules/specs/pages/`, not `skills/`.
 

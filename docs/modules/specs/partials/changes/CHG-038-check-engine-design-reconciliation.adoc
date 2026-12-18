@@ -1,0 +1,12 @@
+[#CHG-038, item, role=change, status=closed, title="Reconcile the check engine's design specification with the as-built module"]
+--
+Rationale:: DSP-001 records the design of `src/change-status.js` as it stood when CHG-036 wrote it, and the module moved under it: CHG-031 added `readChangeOverview`, and CHG-034 added the rule `use-case-association`. DSP-001 names six rules where the module carries seven, and names neither function. Neither change declared `updates:DSP-001[]`, and no command could have reported the gap — the baseline gate reads a body that changed in place, and DSP-001's body did not change. A design specification that no longer describes its module fails the reason the module has one.
+Outcome:: DSP-001 is superseded by DSP-004, which states the module's seven rules, its readers, its guards, and the helpers the rule engine reads, each at the level DSP-001 used. DSP-001's own record, including its `updated_by:CHG-036[]` link, survives in the superseded listing; the nine requirements DSP-001 realized are realized by DSP-004; DSN-020's `updates` link repoints to DSP-004, so no superseded link is left stale. The design-specs page states what the gate covers and what it leaves to a reader.
+Out-of-scope:: A `covers:<path>` attribute on each design specification and a rule that reports a changed module whose specification is neither superseded nor declared as updated, which is the mechanical form of this drift; reconciling DSP-002 and DSP-003, whose named surface still resolves in their modules; the closed changes that moved the module, whose records are not rewritten.
+
+addresses:REQ-051[]
+addresses:REQ-153[]
+addresses:REQ-155[]
+records:DSN-023[]
+tracer:links[]
+--

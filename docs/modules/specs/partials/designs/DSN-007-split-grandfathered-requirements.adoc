@@ -1,4 +1,4 @@
-[#DSN-007, item, role=design, status=accepted, title="Design for CHG-021: Split the grandfathered multi-obligation requirements"]
+[#DSN-007, item, role=design, status=accepted, architecture=none, title="Design for CHG-021: Split the grandfathered multi-obligation requirements"]
 --
 Context:: Twelve approved requirements each stated two or three obligations. DEC-004 makes approved items immutable, so the fix is supersession, not editing. Their obligations also sit at different levels: REQ-050 and REQ-053 restate child detail at the parent level, while REQ-005, REQ-038, and the diagram trio mix a positive obligation with a prohibition.
 

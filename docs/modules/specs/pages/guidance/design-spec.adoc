@@ -1,0 +1,27 @@
+= Current Design Specification
+
+A design specification records how one implementation module works as built, for a contributor who has to change it. Write one per module that has internal structure worth stating — an algorithm, an invariant, a guard sequence, a data path — not per file, and not per feature: a feature's approach belongs in a change design.
+
+Keep it current. The item is baselined in `accepted`: a change that alters a module's design updates its specification through the change that records it, and `antora-tracer diff` reports an in-place body change with no superseding successor before a change closes. When a module is materially replaced, write a new specification with its own identifier, declare `supersedes:DSP-OLD[]` from it, and move the old item to `partials/design-specs/superseded.adoc`.
+
+== Placement
+
+Write each specification as its own partial under `docs/modules/specs/partials/design-specs/` and include it from `docs/modules/specs/pages/design-specs.adoc`.
+Link it to the requirements it realizes with `realizes:REQ-NNN[]`, and let the change that brought it to its current state record itself with `updated_by:CHG-NNN[]`.
+
+== Item template
+
+[source,asciidoc]
+----
+[#DSP-NNN, item, role=design_spec, status=accepted, title="<the module or the responsibility it owns>"]
+--
+Summary:: What the module is and the responsibility it owns.
+Description:: The structure, algorithms, invariants, and guards true of it as built.
+
+realizes:REQ-NNN[]
+updated_by:CHG-NNN[]
+tracer:links[]
+--
+----
+
+State a contract rather than narrating the code: a reader changes the module safely from its invariants, not from a paraphrase of its statements. Record the ceiling of a deliberate simplification too, so the next reader knows which corner was cut and what upgrading it would cost.

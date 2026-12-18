@@ -26,3 +26,19 @@ supersedes:REQ-050[]
 refines:REQ-051[]
 tracer:links[]
 --
+
+[#REQ-140, item, role=requirement, level=component, status=approved, title="Report a trace link that points at a superseded item"]
+--
+WHEN an item that is not superseded has a functional trace link to a superseded item, the workflow SHALL report that link unless a successor of the superseded item carries the same link.
+
+refines:REQ-051[]
+tracer:links[]
+--
+
+[#REQ-153, item, role=requirement, level=component, status=approved, title="Record the current design of an implementation module"]
+--
+The workflow SHALL record the current design of an implementation module as a durable design-specification item with a stable identifier.
+
+refines:REQ-051[]
+tracer:links[]
+--

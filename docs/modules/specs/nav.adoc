@@ -6,6 +6,7 @@
 .How-to guides
 * xref:how-to/scaffold-project.adoc[Scaffold a Project]
 * xref:how-to/refine-a-feature.adoc[Refine a Feature]
+* xref:how-to/refine-a-change.adoc[Refine a Change]
 * xref:how-to/drive-the-workflow.adoc[Drive the Workflow]
 * xref:how-to/evaluate-workflow-skills.adoc[Evaluate Workflow Skills]
 
@@ -20,6 +21,7 @@
 ** xref:guidance/decision.adoc[Writing Decisions]
 ** xref:guidance/architecture.adoc[Writing Architecture Items]
 ** xref:guidance/design.adoc[Writing Change Designs]
+** xref:guidance/design-spec.adoc[Writing Design Specifications]
 ** xref:guidance/adr.adoc[Writing ADRs]
 ** xref:guidance/documentation.adoc[Writing Documentation Items]
 
@@ -35,6 +37,7 @@
 * xref:decisions.adoc[Decisions]
 * xref:architecture.adoc[Architecture]
 * xref:designs.adoc[Change Designs]
+* xref:design-specs.adoc[Design Specifications]
 * xref:adrs.adoc[Architecture Decisions]
 * xref:tests.adoc[Tests]
 

@@ -1,4 +1,4 @@
-[#DSN-002, item, role=design, status=accepted, title="Expose the workflow CLI as tspec"]
+[#DSN-002, item, role=design, status=accepted, architecture=none, title="Expose the workflow CLI as tspec"]
 --
 Context:: REQ-055 establishes `tspec` as the workflow CLI name. The package is private, lacks an npm executable mapping, and does not declare all CLI imports as runtime dependencies.
 

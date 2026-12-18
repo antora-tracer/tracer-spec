@@ -15,7 +15,7 @@ Reclassifying domain or business decisions as ADRs.
 Automatically extracting architecture items from source code.
 
 addresses:REQ-091[]
-addresses:REQ-092[]
+addresses:REQ-161[]
 addresses:REQ-093[]
 addresses:REQ-094[]
 addresses:REQ-095[]

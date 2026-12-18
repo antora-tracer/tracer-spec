@@ -1,0 +1,12 @@
+[#TST-018, item, role=test, title="Stale trace links are reported and exempted correctly"]
+--
+Test method: Run `node --test test/change-status.test.js`, which covers five cases: a link to a superseded requirement that no successor carries, a link the direct successor carries, a link the end of a two-step supersession chain carries, the intermediate link a two-step chain leaves behind, and a link declared by a superseded item's own record. Then run `tspec check --all` on this repository's graph.
+
+Expected evidence: The unreconciled link exits 1 naming the declaring item, the relation, and the superseded endpoint with `[stale-link]`; the carried links and the retained record exit 0 with `graph rules=ok`; the two-step chain reports the intermediate link and not the first one; this repository exits 0 after `CHG-004`, `CHG-005`, and `TST-008` are repointed, leaving only the retained record in `superseded.adoc` unreported.
+
+Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
+
+verifies:REQ-140[]
+verifies:REQ-141[]
+tracer:links[]
+--
