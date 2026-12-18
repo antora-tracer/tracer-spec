@@ -7,7 +7,7 @@ The gate covers an edit, not a drift. A specification whose body is untouched wh
 
 `src/docs-root.js` has no item: it is a single resolver with no internal structure to state.
 
-include::partial$design-specs/DSP-005-status-and-check-engine.adoc[]
+include::partial$design-specs/DSP-007-status-and-check-engine.adoc[]
 
 include::partial$design-specs/DSP-002-scaffolder-and-harness-installer.adoc[]
 

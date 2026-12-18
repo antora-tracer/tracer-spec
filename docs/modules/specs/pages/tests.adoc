@@ -48,4 +48,12 @@ include::partial$tests/TST-025-skill-transition-drift.adoc[]
 
 include::partial$tests/TST-026-configuration-prose-drift.adoc[]
 
+include::partial$tests/TST-027-solution-prescription-check.adoc[]
+
+include::partial$tests/TST-028-requirement-review-state.adoc[]
+
+include::partial$tests/TST-029-transition-declared.adoc[]
+
+include::partial$tests/TST-030-design-specification-drift.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

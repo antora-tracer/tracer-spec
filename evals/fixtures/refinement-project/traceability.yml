@@ -3,6 +3,8 @@ extends: minimal
 roles:
   - change
   - use_case
+  - decision
+  - design
 
 roleGuidance:
   change:
@@ -11,16 +13,31 @@ roleGuidance:
   use_case:
     page: docs/modules/specs/pages/guidance/use-case.adoc
     idPrefix: UC
+  decision:
+    page: docs/modules/specs/pages/guidance/decision.adoc
+    idPrefix: DEC
+  design:
+    idPrefix: DSN
 
 relations:
   change:
     requirement:
       addresses:
         reverse: addressed_by
+    decision:
+      records:
+        reverse: recorded_by
+    design:
+      records:
+        reverse: recorded_by
   use_case:
     requirement:
       leads_to:
         reverse: is_derived_from
+  design:
+    requirement:
+      realizes:
+        reverse: realized_by
   requirement:
     requirement:
       refines:

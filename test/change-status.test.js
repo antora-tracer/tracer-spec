@@ -1118,7 +1118,7 @@ relations:
         reverse: refined_by
 `
 
-function statesProject (t, referenceRows) {
+function statesProject (t, referenceRows, items = requirement('REQ-1', 'approved')) {
   const directory = mkdtempSync(join(tmpdir(), 'tracer-status-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   mkdirSync(join(directory, 'docs/modules/specs/pages/reference'), { recursive: true })
@@ -1128,7 +1128,7 @@ function statesProject (t, referenceRows) {
     `= Roles\n\n[width=100%, cols="20h,80a"]\n|===\n| Role | States or status convention\n${referenceRows}\n|===\n\n` +
       `|===\n| Macro | Asserts | Authored at | Coverage | On supersession\n\n${presetRelationRows.join("\n")}\n|===\n`,
   )
-  writeFileSync(join(directory, 'docs/items.adoc'), requirement('REQ-1', 'approved'))
+  writeFileSync(join(directory, 'docs/items.adoc'), items)
   return directory
 }
 
@@ -1197,3 +1197,46 @@ test('check --all accepts a reference that matches the configuration', (t) => {
 })
 
 
+test('check --all accepts a transition the configuration declares', (t) => {
+  const directory = statesProject(t, allRows, requirement('REQ-1', 'approved', 'It names the `draft` → `approved` transition.'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+})
+
+test('check --all reports a transition an approved requirement names but the configuration does not declare', (t) => {
+  const directory = statesProject(t, allRows, requirement('REQ-1', 'approved', 'It names the `approved` → `draft` transition.'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /REQ-1 names the transition 'approved' -> 'draft'.*\[transition-declared\]/)
+})
+
+test('check --all reads the ASCII arrow beside the typographic one', (t) => {
+  const directory = statesProject(t, allRows, requirement('REQ-1', 'approved', 'It names the `approved` -> `draft` transition.'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /\[transition-declared\]/)
+})
+
+test('check --all ignores a lone backticked state name', (t) => {
+  const directory = statesProject(t, allRows, requirement('REQ-1', 'approved', 'It applies in the `approved` state.'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+})
+
+test('check --all ignores a draft requirement, which is not yet baselined', (t) => {
+  const directory = statesProject(t, allRows, requirement('REQ-1', 'draft', 'It names the `approved` → `draft` transition.'))
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 0, result.stderr)
+})
+
+test('check --all ignores a superseded requirement, whose claim is history', (t) => {
+  const directory = statesProject(t, allRows, requirement('REQ-1', 'superseded', 'It named the `approved` → `draft` transition.'))
+
+  const result = checkAll(directory)
+  assert.doesNotMatch(result.stderr, /\[transition-declared\]/)
+})

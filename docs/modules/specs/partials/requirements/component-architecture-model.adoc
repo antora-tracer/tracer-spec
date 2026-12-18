@@ -42,3 +42,19 @@ The workflow SHALL record the current design of an implementation module as a du
 refines:REQ-051[]
 tracer:links[]
 --
+
+[#REQ-176, item, role=requirement, level=component, status=approved, title="Report an approved requirement whose named transition the configuration does not declare"]
+--
+WHEN `tspec check --all` runs, the system SHALL report each transition an approved requirement names that `workflow.<role>.transitions` does not declare.
+
+refines:REQ-081[]
+tracer:links[]
+--
+
+[#REQ-178, item, role=requirement, level=component, status=approved, title="Report a design specification its module has moved past"]
+--
+WHEN a design specification's module changes after the change that last updated the specification, the workflow SHALL report the specification and the module.
+
+refines:REQ-153[]
+tracer:links[]
+--

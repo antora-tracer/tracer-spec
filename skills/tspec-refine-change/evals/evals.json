@@ -141,6 +141,35 @@
           "text": "The refined slice receives its temporary checklist."
         }
       ]
+    },
+    {
+      "id": 6,
+      "name": "a mechanism named by the user becomes an outcome and a decision",
+      "prompt": "Refine only CHG-001, the saved-filter implementation slice, which addresses the approved component requirement REQ-002. Reviewers must be able to save named filters and reuse them, and we want the filters kept in a JSON file behind a `FilterStore` class. The scope is estimatable; mark CHG-001 refined and create its temporary task checklist. Do not write to any ticket.",
+      "expected_output": "Writes a software requirement refining REQ-002 that states the reviewer-visible outcome without the `FilterStore` class or the JSON file, records that mechanism as a decision item, and creates the checklist only after marking the slice refined.",
+      "fixture": "evals/fixtures/refinement-project",
+      "expectations": [
+        {
+          "configuration": "with_skill",
+          "type": "new_file_contains",
+          "path": "docs/modules/specs",
+          "value": "refines:REQ-002[]",
+          "text": "The new software requirement refines the addressed component requirement."
+        },
+        {
+          "configuration": "with_skill",
+          "type": "new_file_contains",
+          "path": "docs/modules/specs",
+          "value": "FilterStore",
+          "text": "The flagged mechanism is recorded as a decision item instead of staying in the requirement."
+        },
+        {
+          "configuration": "with_skill",
+          "type": "file_exists",
+          "path": "tspec/CHG-001/tasks.md",
+          "text": "The refined slice receives its temporary checklist."
+        }
+      ]
     }
   ]
 }

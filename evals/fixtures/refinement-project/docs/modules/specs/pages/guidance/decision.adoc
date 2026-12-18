@@ -1,0 +1,25 @@
+= Decision
+
+A decision records a domain or business choice and its alternatives.
+
+Status: `proposed` -> `accepted` | `rejected` | `superseded`.
+
+== Item template
+
+[source,asciidoc]
+----
+[#DEC-NNN, item, role=decision, status=proposed, title="<decision>"]
+--
+Context:: The situation that forces a choice.
+Options::
+* <option>
+** Good: <benefit>
+** Bad: <cost>
+
+Decision:: The option chosen.
+Rationale:: Why that option.
+
+supersedes:DEC-NNN[]
+tracer:links[]
+--
+----

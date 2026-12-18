@@ -80,3 +80,4 @@ tracer:links[]
 
 - One sentence per line.
 - A `requirement` item states one SHALL: one obligation, one observable behaviour. Split obligations that sit at the same level into separate items; when they sit at different levels, state the broader one in a parent requirement and `refines` it. A prohibition is its own item. See the role guidance's Atomicity section.
+- Check the obligation against the role guidance's `Solution prescription` section before writing: restate a flagged mechanism as the observable outcome and record the mechanism as a `decision` item.

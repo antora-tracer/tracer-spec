@@ -1,0 +1,14 @@
+[#TST-030, item, role=test, title="A design specification its module has moved past is reported"]
+--
+Test method: Run `node --test test/design-spec-drift.test.js`, which builds a git repository in a temporary directory and commits with fixed author and committer dates: a specification declaring `describes=src/mod.js` beside its module, then a module commit, then a specification commit, then a module commit followed by a `change` item declaring `updates:` to the specification, and a specification declaring two `;`-separated `describes` paths, one of which drifts, and a specification with no `describes` attribute. Then run `tspec check --all` on this repository's graph.
+
+Expected evidence: The module commit after the specification's own is reported with `[design-spec-drift]`, naming the specification and the path, and exits 1. A specification commit after the module clears it, and an `updates:` declaration after the module clears it, each asserted against the same repository's report before that commit. A specification without `describes` is never reported, and a specification naming several paths is reported for the one that drifted. On this repository, `tspec check --all` reports `graph rules=ok`, because each accepted specification's last commit is at least as new as its module's.
+
+Limit: the check reads git, so uncommitted work is not a review; a specification and its module committed together share one timestamp and are never reported as drifted. The cases build a project without a playbook, so the playbook graph source is not exercised.
+
+Automated test path: `node --test test/design-spec-drift.test.js`; `node bin/tspec.js check --all` in the repository root.
+
+verifies:REQ-179[]
+verifies:REQ-180[]
+tracer:links[]
+--

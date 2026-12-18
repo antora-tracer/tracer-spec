@@ -178,7 +178,7 @@ Use the `status` attribute to mark progression.
 [width=100%, cols="20h,80a"]
 |===
 | Role | States or status convention
-| requirement | `draft` → `approved` → `superseded`
+| requirement | `draft` → `reviewed` → `approved` → `superseded`
 | test | No configured lifecycle states
 | change | `proposed` → `refined` → `accepted` → `implemented` → `verified` → `closed` · `rejected`
 | decision, adr | `proposed` → `accepted` → `rejected` · `superseded`
@@ -188,7 +188,7 @@ Use the `status` attribute to mark progression.
 | documentation | No configured lifecycle states; a page is edited in place and rechecked via the requirements it documents.
 |===
 
-A requirement is created `draft`. A software requirement written while refining a change is created `approved`, because it refines the approved requirement it details, and the refinement is where that detail was accepted.
+A requirement is created `draft`. A software requirement written while refining a change is created `draft` as well: it reaches `reviewed` when the refinement the user reviewed is recorded, and `approved` on approval.
 
 The workflow requires an accepted change to address at least one requirement, declared in `validation.change.accepted.requiresRoles`. The pinned `@antora-tracer/core` `^0.42.0` enforces it through `antora-tracer validate` for the declared state, and `tspec check --all` extends it to every state reachable from `accepted`; `npm run validate` runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
 Other transitions are declarative and reviewed via Git.

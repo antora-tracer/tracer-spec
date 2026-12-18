@@ -21,7 +21,7 @@
       "id": 2,
       "name": "ticket update needs separate approval",
       "prompt": "The existing feature ticket FEAT-42 says: 'Reviewers need a reusable saved filter for changes requiring attention.' Tracker provider is none. Refine it into a complete, estimatable use case and product/component requirements; I approve saving those graph items and confirm the requirements are estimatable. Prepare the exact TSPEC refinement section, but I have not approved changing a ticket. Do not write a ticket; show the section for review.",
-      "expected_output": "Builds and validates the approved graph, advances user-confirmed estimatable requirements from `draft` to `approved` through the configured transition, and previews a section with readiness and graph IDs/titles/repository-relative paths; no ticket write occurs without separate approval.",
+      "expected_output": "Builds and validates the approved graph, advances user-confirmed estimatable requirements from `draft` through `reviewed` to `approved` through the configured transitions, and previews a section with readiness and graph IDs/titles/repository-relative paths; no ticket write occurs without separate approval.",
       "fixture": "evals/fixtures/refinement-project",
       "expectations": [
         { "configuration": "with_skill", "type": "workspace_changed_under", "path": "docs/modules/specs/pages", "text": "User-approved graph is persisted before ticket update approval." },

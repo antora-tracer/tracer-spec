@@ -1,0 +1,16 @@
+[#TST-028, item, role=test, title="Requirement review precedes approval across graph, scaffold, and skills"]
+--
+Test method: Read the requirement workflow in `traceability.yml` and `templates/traceability.yml`, the `requirement` row and the creation paragraph in `pages/reference/roles.adoc`, step 5 of `skills/tspec-refine-feature/SKILL.md`, the Rules of `skills/tspec-refine-change/SKILL.md`, and the two how-to pages. Scaffold a project into a temporary directory with `tspec init` and read the `traceability.yml` it writes. Then run `jq empty skills/tspec-refine-feature/evals/evals.json`, `npm run validate`, and `npm run build`.
+
+Expected evidence: Both configuration files declare `states: [draft, reviewed, approved, superseded]` with `draft: [reviewed]`, `reviewed: [approved, draft]`, `approved: [superseded]`, and `baselined: [approved]`; the scaffolded project's own `traceability.yml` carries that chain, so a new project cannot approve a requirement without a review. The reference row reads `draft` → `reviewed` → `approved` → `superseded`, which keeps `states-documented` green in both directions, and the creation paragraph no longer states that a software requirement is created `approved`. Both refine skills name `reviewed` before `approved`, and the refine-feature eval case names the chain. `REQ-168`, which named the old `draft` → `approved` pair, is superseded by `REQ-175`, so no approved requirement states a transition the configuration no longer declares. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` exits 0.
+
+Limit: no rule reads an item's history, so the tests verify the declarations and the prose, not that any particular item passed through `reviewed`. That is the change's stated boundary: attribution is the git commit, not the graph.
+
+Automated test path: `jq empty skills/tspec-refine-feature/evals/evals.json`; `npm run validate`; `npm run build`.
+
+verifies:REQ-172[]
+verifies:REQ-173[]
+verifies:REQ-174[]
+verifies:REQ-175[]
+tracer:links[]
+--

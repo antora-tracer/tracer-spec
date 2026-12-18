@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, resolve, sep } from "node:path";
+import { join, relative, resolve, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 import {
   ConfigLoader,
@@ -650,6 +650,120 @@ export async function checkGraphRules(projectDirectory, options = {}) {
           });
         }
       }
+    }
+  }
+
+  // A requirement is baselined at `approved`, so a transition it names outlives
+  // the configuration that declared it: a later lifecycle edit leaves the
+  // requirement asserting a transition nothing declares. `states-documented`
+  // compares the role reference with the configuration and `status-state`
+  // compares an item's status with it; neither reads what a requirement says the
+  // configuration declares.
+  //
+  // A transition is read only from two backticked state names joined by an
+  // arrow, the form the requirement guidance uses. Plain prose names states
+  // alone ("the `draft` or `approved` state"), so matching a lone name would
+  // report every requirement that mentions a state.
+  const requirementTransitions = config.workflow?.requirement?.transitions;
+  if (requirementTransitions) {
+    const arrowedTransition = /`([a-z_]+)`\s*(?:→|->)\s*`([a-z_]+)`/g;
+    for (const item of graph.getItemsByRole("requirement")) {
+      if (item.status !== "approved") continue;
+      for (const [, from, to] of String(item.content ?? "").matchAll(arrowedTransition)) {
+        if ((requirementTransitions[from] ?? []).includes(to)) continue;
+        violations.push({
+          rule: "transition-declared",
+          id: item.id,
+          message: `names the transition '${from}' -> '${to}', which workflow.requirement.transitions does not declare`,
+        });
+      }
+    }
+  }
+
+  return { violations };
+}
+
+/**
+ * Report a design specification its module has moved past.
+ *
+ * `antora-tracer diff` sees a baselined item whose body changed in place, so a
+ * specification whose body is untouched while the module moves under it is
+ * invisible to it. A specification names its module in a `describes` header
+ * attribute; drift is the module's newest commit postdating every commit that
+ * touched the specification or an item whose `updates` link names it, so a
+ * change that alters the module clears the report either by updating the
+ * specification or by declaring the link. A specification with no `describes`
+ * attribute is skipped, so a project that has not adopted the mapping is not
+ * flooded.
+ */
+export async function checkDesignSpecDrift(projectDirectory, options = {}) {
+  const { graph } = await loadGraph(projectDirectory, options);
+  const docsRoot = resolveDocsRoot(projectDirectory, options.docs);
+  const docsRelative = relative(projectDirectory, docsRoot);
+  const violations = [];
+
+  // An item's `sourceFile` is relative to its content source root, which a
+  // playbook may set to something other than `docsRoot`, while git resolves a
+  // path from the repository root. Try the item's own root, then the
+  // configured one, then the bare path, which is what a module path already is.
+  const itemPath = (item) => {
+    const file = item?.sourceFile;
+    if (!file) return undefined;
+    const candidates = [
+      item.sourceRoot && join(relative(projectDirectory, item.sourceRoot), file),
+      join(docsRelative, file),
+      file,
+    ].filter(Boolean);
+    return candidates.find((candidate) => existsSync(resolve(projectDirectory, candidate))) ?? file;
+  };
+
+  const commitTime = (path) => {
+    if (!path) return undefined;
+    try {
+      const stamp = execFileSync("git", ["log", "-1", "--format=%ct", "--", path], {
+        cwd: projectDirectory,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim();
+      return stamp ? Number(stamp) : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
+  const itemsById = new Map(graph.getAllItems().map((item) => [item.id, item]));
+  const updatedBy = new Map();
+  for (const relation of graph.getAllRelationships()) {
+    if (relation.type !== "updates") continue;
+    const declaredBy = updatedBy.get(relation.targetId) ?? [];
+    declaredBy.push(relation.fromId);
+    updatedBy.set(relation.targetId, declaredBy);
+  }
+
+  for (const specification of graph.getItemsByRole("design_spec")) {
+    if (specification.status !== "accepted") continue;
+    const modules = String(specification.attributes?.describes ?? "")
+      .split(/[;,]/)
+      .map((path) => path.trim())
+      .filter(Boolean);
+    if (modules.length === 0) continue;
+    const reviewed = [
+      specification,
+      ...(updatedBy.get(specification.id) ?? []).map((id) => itemsById.get(id)),
+    ]
+      .map(itemPath)
+      .map(commitTime)
+      .filter((time) => time !== undefined);
+    if (reviewed.length === 0) continue;
+    const reviewedAt = Math.max(...reviewed);
+    for (const module of modules) {
+      const moduleTime = commitTime(module);
+      if (moduleTime === undefined || moduleTime <= reviewedAt) continue;
+      violations.push({
+        rule: "design-spec-drift",
+        id: specification.id,
+        message: `describes '${module}', which changed after the specification was last updated`,
+      });
     }
   }
 

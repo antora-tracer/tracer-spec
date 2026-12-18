@@ -241,3 +241,11 @@ supersedes:REQ-147[]
 refines:REQ-149[]
 tracer:links[]
 --
+
+[#REQ-168, item, role=requirement, level=software, status=superseded, title="Name the declared transition in the refine-feature skill and its eval case"]
+--
+The `tspec-refine-feature` skill and its eval case SHALL name the `draft` → `approved` transition that `workflow.requirement.transitions` declares.
+
+refines:REQ-167[]
+tracer:links[]
+--

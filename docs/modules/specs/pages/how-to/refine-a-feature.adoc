@@ -28,7 +28,7 @@ The workflow's own vocabulary for this is the *unanswered question* — the item
 
 Do not infer estimatability.
 A requirement is not "probably estimatable"; either the questions blocking an estimate are answered, or they are recorded as open.
-Approval is never automatic: requirements advance to `approved` only when the user confirms the feature is estimatable, and they stay in `draft` until then.
+Approval is never automatic: requirements advance through `reviewed` to `approved` only when the user confirms the feature is estimatable, and they stay in `draft` until then.
 
 == 3. Link what leads where
 
@@ -58,7 +58,7 @@ The `tspec-refine-feature` skill runs the same review before it proposes the gra
 
 == 5. Confirm and approve
 
-When the open questions are answered and the user confirms the feature is estimatable, advance the product/component requirements the user confirmed to `approved`.
+When the open questions are answered and the user confirms the feature is estimatable, advance the product/component requirements the user confirmed through `reviewed` to `approved`.
 This is the user's decision, recorded in the graph; the workflow does not make it.
 
 == Next

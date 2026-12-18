@@ -38,7 +38,6 @@ refines:REQ-051[]
 tracer:links[]
 --
 
-
 [#REQ-093, item, role=requirement, level=software, status=approved, title="Declare when a change has no architecture impact"]
 --
 IF a change has no architecture impact, THEN the design SHALL state that explicitly.
@@ -286,14 +285,6 @@ The shipped workflow skills SHALL name only transitions that `workflow.<role>.tr
 tracer:links[]
 --
 
-[#REQ-168, item, role=requirement, level=software, status=approved, title="Name the declared transition in the refine-feature skill and its eval case"]
---
-The `tspec-refine-feature` skill and its eval case SHALL name the `draft` → `approved` transition that `workflow.requirement.transitions` declares.
-
-refines:REQ-167[]
-tracer:links[]
---
-
 [#REQ-152, item, role=requirement, level=software, status=approved, title="Do not infer an association from the requirement it refines"]
 --
 The workflow SHALL NOT derive a requirement's semantic association with a use case from the requirement it refines.
@@ -335,5 +326,62 @@ A design SHALL record the material alternatives it considered and the trade-off 
 
 supersedes:REQ-092[]
 refines:REQ-091[]
+tracer:links[]
+--
+
+[#REQ-172, item, role=requirement, level=software, status=approved, title="Make approval reachable only from review"]
+--
+The requirement lifecycle SHALL make `approved` reachable only from `reviewed`.
+
+refines:REQ-171[]
+tracer:links[]
+--
+
+[#REQ-173, item, role=requirement, level=software, status=approved, title="Scaffold the reviewed state into every new project"]
+--
+WHEN a project is scaffolded, its configuration SHALL declare `reviewed` between `draft` and `approved` for a requirement.
+
+refines:REQ-171[]
+tracer:links[]
+--
+
+[#REQ-174, item, role=requirement, level=software, status=approved, title="Record the review before the refine skills approve"]
+--
+The refine skills SHALL advance a requirement to `reviewed` before they advance it to `approved`.
+
+refines:REQ-171[]
+tracer:links[]
+--
+
+[#REQ-175, item, role=requirement, level=software, status=approved, title="Name the declared transitions in the refine-feature skill and its eval case"]
+--
+The `tspec-refine-feature` skill and its eval case SHALL name the transitions that `workflow.requirement.transitions` declares.
+
+supersedes:REQ-168[]
+refines:REQ-167[]
+tracer:links[]
+--
+
+[#REQ-177, item, role=requirement, level=software, status=approved, title="Read a named transition from two backticked states joined by an arrow"]
+--
+A transition check SHALL read a transition only from two backticked state names that an approved requirement's body joins with `→` or `->`, and compare it with `workflow.requirement.transitions`.
+
+refines:REQ-176[]
+tracer:links[]
+--
+
+[#REQ-179, item, role=requirement, level=software, status=approved, title="Declare the source path a design specification describes"]
+--
+A design-specification item SHALL name each source path it describes in a `describes` item attribute.
+
+refines:REQ-178[]
+tracer:links[]
+--
+
+[#REQ-180, item, role=requirement, level=software, status=approved, title="Compare module and specification commits to detect drift"]
+--
+The drift check SHALL compare the newest commit touching a specification's `describes` path with the newest commit touching the specification item or an item declaring `updates:` to it, and SHALL report the specification when the module's commit is newer.
+
+refines:REQ-178[]
 tracer:links[]
 --

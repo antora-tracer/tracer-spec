@@ -129,9 +129,10 @@ matrices:
 
 workflow:
   requirement:
-    states: [draft, approved, superseded]
+    states: [draft, reviewed, approved, superseded]
     transitions:
-      draft: [approved]
+      draft: [reviewed]
+      reviewed: [approved, draft]
       approved: [superseded]
       superseded: []
     baselined: [approved]

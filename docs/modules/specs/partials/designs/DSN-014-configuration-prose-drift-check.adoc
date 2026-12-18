@@ -7,7 +7,7 @@ Alternatives and trade-offs:: Comparing relation names alone is a third of the c
 
 realizes:REQ-138[]
 realizes:REQ-139[]
-updates:DSP-005[]
+updates:DSP-007[]
 recorded_by:CHG-028[]
 tracer:links[]
 --

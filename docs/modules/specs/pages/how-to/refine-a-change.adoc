@@ -18,6 +18,7 @@ It reads the change and links only the applicable approved product or component 
 
 Each software-level requirement refines the approved requirement it realises with `refines:REQ-NNN[]`.
 Software-level requirements are created only here; product and component requirements belong to feature refinement.
+Each software-level requirement is created `draft`, reaches `reviewed` once the refinement the user reviewed is recorded, and `approved` on approval.
 
 Read the arc42 baseline and the linked architecture and ADR items, then create one durable design item before the task list.
 State the approach, the architecture impact, and the material alternatives and trade-offs, or say the change has no architecture impact.

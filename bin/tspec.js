@@ -16,6 +16,7 @@ import {
   readChangeStatus,
   readChangeOverview,
   checkChangeReadiness,
+  checkDesignSpecDrift,
   checkGraphRules,
   readCoverage,
 } from "../src/change-status.js";
@@ -257,10 +258,12 @@ program
   .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
   .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
   .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
-  .option("--all", "Check the graph-wide rules: the declared workflow and validation rules, and trace links to superseded items")
+  .option("--all", "Check the graph-wide rules: the declared workflow and validation rules, trace links to superseded items, and design specifications their module has moved past")
   .action(async (changeId, options) => {
     if (options.all) {
-      const { violations } = await checkGraphRules(process.cwd(), options);
+      const graphRules = await checkGraphRules(process.cwd(), options);
+      const driftRules = await checkDesignSpecDrift(process.cwd(), options);
+      const violations = [...graphRules.violations, ...driftRules.violations];
       if (violations.length === 0) {
         console.log("graph rules=ok");
         return;

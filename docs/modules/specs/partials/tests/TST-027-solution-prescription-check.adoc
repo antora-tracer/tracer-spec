@@ -1,0 +1,14 @@
+[#TST-027, item, role=test, title="Requirement-writing skills apply the solution-prescription checklist"]
+--
+Test method: Read the three skills that write requirement items — `skills/tspec-refine-feature/SKILL.md`, `skills/tspec-refine-change/SKILL.md`, and `skills/tspec-write-item/SKILL.md` — against the requirement guidance's `Solution prescription` section. Then parse the evaluation suite and run the repository checks: `jq empty skills/tspec-refine-change/evals/evals.json`, `npm run validate`.
+
+Expected evidence: Each of the three skills names the guidance's `Solution prescription` section and sends a flagged mechanism into a `decision` item, referencing the checklist instead of copying its bullets; `antora-tracer role-guidance requirement --config traceability.yml --content` resolves that section. The refine-change suite parses and carries the case whose prompt names a `FilterStore` class and a JSON file, asserting the requirement still refines its anchor and the mechanism appears under the graph tree. `npm run validate` reports no errors and `graph rules=ok`.
+
+Limit: the case's behaviour is not executed automatically. `scripts/evaluate-skills.js` requires a `claude` executable and no stub is committed, so this item records the suite's shape and the surfaces' wording, not a model run. The runner has no negative file-content expectation, so the requirement's freedom from the mechanism rests on the case's `expected_output` and review.
+
+Automated test path: `jq empty skills/tspec-refine-change/evals/evals.json`; `npm run validate` in the repository root.
+
+verifies:REQ-169[]
+verifies:REQ-170[]
+tracer:links[]
+--

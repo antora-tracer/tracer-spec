@@ -38,5 +38,7 @@ The decidable checks live in the tooling, not here: `tspec check <change-id>` mu
 - Handle one change per invocation. Never refine siblings or use ticket status as the change's readiness signal.
 - Create/refine software-level requirements only here; product/component requirements belong to feature refinement.
 - Each planned requirement states one SHALL: one obligation, one observable behaviour. Split obligations that sit at the same level; when they sit at different levels, refine the broader approved requirement instead of restating it.
+- Before writing a requirement item, check its obligation against the role guidance's `Solution prescription` section (`antora-tracer role-guidance requirement --config traceability.yml --content`). A flagged mechanism is not a reason to drop the requirement: restate it as the observable outcome and record the mechanism as a `decision` item.
+- Create each software requirement `draft`, move it to `reviewed` once the refinement the user reviewed is recorded, and to `approved` on approval; never write it `approved` outright.
 - Do not create external tickets, update ticket descriptions/status/estimates, or require epics/stories.
 - Keep behavior scenarios in requirement prose; use distinct test items only when requested.

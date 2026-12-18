@@ -1,10 +1,10 @@
-[#DEC-012, item, role=decision, status=proposed, title="Enforce what-not-how at propose, not in validation"]
+[#DEC-012, item, role=decision, status=accepted, title="Enforce what-not-how at propose, not in validation"]
 --
 Context:: Requirement statements leak implementation detail.
 Candidates: strengthen the propose skill, add a validation rule, or add a reviewer.
 
 Options::
-* Strengthen the propose skill's Rules with a self-check.
+* Strengthen the requirement-writing skills' Rules with a self-check.
 ** Good: catches the leak where requirements are authored; cheap.
 ** Bad: advisory — the authoring agent must apply it.
 * A validation or lint rule.
@@ -14,7 +14,7 @@ Options::
 ** Good: an independent check.
 ** Bad: another skill and step for a one-bullet problem.
 
-Decision:: Strengthen the propose skill's Rules with a self-check that references the requirement guidance's "Solution prescription" list.
+Decision:: Strengthen the Rules of the skills that write requirements — `tspec-refine-feature`, `tspec-refine-change`, and `tspec-write-item` — with a self-check that references the requirement guidance's "Solution prescription" list.
 
 Rationale:: Semantic leakage cannot be linted; the cheapest effective lever is a self-check at authoring time, reusing the flag list the guidance already defines.
 

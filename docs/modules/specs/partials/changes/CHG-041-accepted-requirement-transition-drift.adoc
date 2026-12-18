@@ -1,0 +1,19 @@
+[#CHG-041, item, role=change, status=closed, title="Report an approved requirement that names a transition the configuration no longer declares"]
+--
+Rationale:: `CHG-040` changed `workflow.requirement.transitions` from `draft: [approved]` to `draft: [reviewed]` and left `REQ-168` — an approved requirement naming "the `draft` → `approved` transition that `workflow.requirement.transitions` declares" — current and false until the conformance reviewer caught it.
+`states-documented` compares the roles reference's state table with the configuration, and `status-state` compares an item's status with the declared states; nothing compares what an approved requirement says the configuration declares with the configuration itself.
+
+Outcome:: `tspec check --all` reports an approved requirement that names a transition `workflow.<role>.transitions` does not declare, naming the requirement and the pair.
+The rule sits with `status-state` and `states-documented` in the same check, and its row appears in the reference's rule tables.
+The records the ninth rule outdates are reconciled: `DSP-006` supersedes `DSP-005` and names nine rules, and §11 of the arc42 baseline no longer claims the check reads no prose outside the reference tables.
+
+Out-of-scope:: A prose-wide semantic check of any item in any role.
+State names that are not transitions.
+Retro-fixing items the rule would have reported before it existed.
+Reading git history or a baseline.
+A new severity or exit-code policy beyond what the rule check already applies.
+
+addresses:REQ-176[]
+records:DSN-028[]
+tracer:links[]
+--

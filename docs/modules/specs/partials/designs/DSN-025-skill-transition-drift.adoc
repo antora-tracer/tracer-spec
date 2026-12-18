@@ -8,5 +8,6 @@ Alternatives and trade-offs:: Declaring a `reviewed` state in the configuration 
 recorded_by:CHG-039[]
 realizes:REQ-167[]
 realizes:REQ-168[]
+realizes:REQ-175[]
 tracer:links[]
 --

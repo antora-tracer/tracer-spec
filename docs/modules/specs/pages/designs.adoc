@@ -105,4 +105,20 @@ include::partial$designs/DSN-022-design-requirement-split.adoc[]
 
 include::partial$designs/DSN-023-check-engine-design-reconciliation.adoc[]
 
+== CHG-009 — Gate proposed requirements against implementation detail
+
+include::partial$designs/DSN-026-solution-prescription-check.adoc[]
+
+== CHG-040 — Add a review state before requirement approval
+
+include::partial$designs/DSN-027-review-state-before-approval.adoc[]
+
+== CHG-041 — Report an approved requirement that names a transition the configuration no longer declares
+
+include::partial$designs/DSN-028-transition-declared-rule.adoc[]
+
+== CHG-042 — Report a design specification whose module has moved since it was updated
+
+include::partial$designs/DSN-029-design-specification-drift.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
