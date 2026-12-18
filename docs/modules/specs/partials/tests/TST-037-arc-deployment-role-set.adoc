@@ -1,0 +1,12 @@
+[#TST-037, item, role=test, title="The deployment element names the scaffolded role set's source"]
+--
+`npm run build` renders §7 with `ARC-004`'s added sentence in place, under the item's other claims.
+
+The sentence names `templates/traceability.yml` as where the scaffolded role set is defined and `DEC-028` as the choice that keeps it smaller than this repository's; it does not enumerate the roles, so the item stays true when the configuration changes.
+
+`templates/traceability.yml` declares `change`, `decision`, `use_case`, `architecture`, `design`, and `adr`, which is the set the item points at rather than copies.
+
+verifies:REQ-199[]
+verifies:REQ-200[]
+tracer:links[]
+--

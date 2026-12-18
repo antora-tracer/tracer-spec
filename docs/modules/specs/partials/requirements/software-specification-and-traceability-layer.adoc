@@ -407,3 +407,11 @@ WHEN a design specification is superseded, the `updates:` edges naming it SHALL 
 refines:REQ-155[]
 tracer:links[]
 --
+
+[#REQ-200, item, role=requirement, level=software, status=approved, title="Name the scaffolded role set's source in the deployment element"]
+--
+The deployment element for the CLI SHALL name the configuration that defines the scaffolded role set and the decision that keeps that set smaller than this repository's.
+
+refines:REQ-199[]
+tracer:links[]
+--

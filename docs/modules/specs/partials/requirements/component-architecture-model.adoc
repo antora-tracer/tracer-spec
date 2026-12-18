@@ -98,3 +98,11 @@ WHEN a project is scaffolded, the workflow SHALL declare the same set of roles a
 refines:REQ-051[]
 tracer:links[]
 --
+
+[#REQ-199, item, role=requirement, level=component, status=approved, title="State the role set a scaffolded project receives"]
+--
+The deployment element for the CLI SHALL state the role set a scaffolded project receives and that a project declares every further role it uses.
+
+refines:REQ-087[]
+tracer:links[]
+--

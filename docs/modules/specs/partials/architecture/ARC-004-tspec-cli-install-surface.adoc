@@ -1,12 +1,12 @@
 [#ARC-004, item, role=architecture, status=accepted, kind=deployment_element, title="The tspec CLI scaffolds a project and installs harness files"]
 --
 Summary:: The workflow CLI is the deploy surface that writes workflow files into a project and into each agent harness's own directory and format.
-Description:: `tspec init` scaffolds a project from the packaged templates and installs the selected harness files; `tspec install` installs harness files alone, so an existing project refreshes them without a scaffold pass. A harness with a declared agent convention receives skills, slash commands, and agent definitions in its own directory and format; the rest receive skills only. The installers write only inside the selected harness directories, and they skip a destination whose ancestor directory is a symlink.
+Description:: `tspec init` scaffolds a project from the packaged templates and installs the selected harness files; `tspec install` installs harness files alone, so an existing project refreshes them without a scaffold pass. A harness with a declared agent convention receives skills, slash commands, and agent definitions in its own directory and format; the rest receive skills only. The installers write only inside the selected harness directories, and they skip a destination whose ancestor directory is a symlink. The scaffold declares the workflow's default role set, which `templates/traceability.yml` defines, and a project declares any further role it uses, a set `DEC-028` keeps smaller than this repository's.
 
 realizes:REQ-055[]
 realizes:REQ-070[]
 realizes:REQ-123[]
 decided_by:DEC-026[]
-updated_by:CHG-032[]
+updated_by:CHG-050[]
 tracer:links[]
 --

@@ -145,4 +145,8 @@ include::partial$designs/DSN-034-design-specification-diagrams.adoc[]
 
 include::partial$designs/DSN-035-scaffolded-role-set-guard.adoc[]
 
+== CHG-050 — State the scaffolded role set in the deployment element
+
+include::partial$designs/DSN-036-arc-deployment-role-set.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

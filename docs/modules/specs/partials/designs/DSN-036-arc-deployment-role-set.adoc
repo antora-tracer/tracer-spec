@@ -1,0 +1,18 @@
+[#DSN-036, item, role=design, status=accepted, title="Design for CHG-050: state the scaffolded role set in the deployment element"]
+--
+Context:: `ARC-004` names the deploy surface and not its configuration output. `DEC-028` records that the scaffolded role set stays opt-in and smaller than this repository's; `templates/traceability.yml` defines it. Neither is reachable from §7 of the architecture baseline.
+`REQ-199` asks the deployment element to state the set and the opt-in rule.
+Approach:: One sentence in `ARC-004`'s `Description`, after the installers' symlink guard: a scaffolded project receives the workflow's default role set, which `templates/traceability.yml` defines, and a project declares any further role it uses, which `DEC-028` keeps smaller than this repository's.
+The item names the configuration rather than copying the roles, so adding or retiring a role changes the configuration and leaves the baseline true.
+The change declares `updates:ARC-004[]` and the design declares `affects:ARC-004[]`, so the edit to a baselined item is recorded as this change's doing.
+
+Architecture impact:: `ARC-004` gains the sentence; no element is added, replaced, or superseded, and §7's framing prose and `ARC-005` are untouched.
+Alternatives and trade-offs:: Naming the configuration was chosen over enumerating the six roles. An enumeration answers the question in one line and goes stale the first time the scaffold's role list changes, with nothing to report it: no rule compares architecture prose with the packaged configuration.
+Extending `DEC-028` instead of the item was rejected: a decision records why the set is what it is, and §7 is where a reader asks what the deployed system contains.
+Superseding `ARC-004` was rejected: the element is unchanged and its description stays accurate, so this is the reconcile-in-place path the archive gate describes for an item whose description still holds; the `updates` edge records the review.
+
+recorded_by:CHG-050[]
+realizes:REQ-200[]
+affects:ARC-004[]
+tracer:links[]
+--

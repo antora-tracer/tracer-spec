@@ -110,4 +110,6 @@ include::partial$changes/CHG-048-design-specification-diagrams.adoc[]
 
 include::partial$changes/CHG-049-scaffolded-role-set-guard.adoc[]
 
+include::partial$changes/CHG-050-arc-deployment-role-set.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

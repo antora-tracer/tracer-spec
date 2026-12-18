@@ -1,0 +1,17 @@
+[#CHG-050, item, role=change, status=closed, title="State the scaffolded role set in the deployment element"]
+--
+Rationale:: `ARC-004` describes the CLI as the deploy surface — `init` scaffolds from the templates, `install` refreshes harness files, the installers write only inside harness directories — and says nothing about what the scaffold writes into a project's configuration.
+A reader asking what a scaffolded project starts with finds the surface and not the role set, and `DEC-028` records the choice in a decision rather than in the view an architect reads.
+The conformance review of `CHG-049` raised the question and left it open, because the guard it added compares the configuration with the guidance pages and not the architecture with either.
+
+Outcome:: `ARC-004` states that a scaffolded project receives the workflow's default role set, that a project declares any further role it uses, and names the configuration that defines the set and `DEC-028` for why it is smaller than this repository's.
+The roles are not enumerated in the item, so the baseline cannot go stale when a role is added or removed.
+
+Out-of-scope:: Listing the roles in the architecture baseline.
+A check comparing the item's prose with the configuration, which has nothing to compare once the item names the source instead of copying it.
+The arc42 §7 framing prose and `ARC-005`.
+
+addresses:REQ-199[]
+updates:ARC-004[]
+tracer:links[]
+--
