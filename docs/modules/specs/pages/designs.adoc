@@ -129,6 +129,10 @@ include::partial$designs/DSN-030-playbook-graph-source-tests.adoc[]
 
 include::partial$designs/DSN-031-updates-repoint-cost.adoc[]
 
+== CHG-045 — Present a design's structure as a diagram
+
+include::partial$designs/DSN-033-diagram-channels.adoc[]
+
 == CHG-046 — Collapse the decision and ADR roles into one
 
 include::partial$designs/DSN-032-one-decision-role.adoc[]

@@ -15,6 +15,9 @@ Refine exactly one implementation change into a bounded, estimatable slice and t
 0. Read tspec-write-item skill and follow the instructions.
 1. Work with the user to define rationale, outcome, bounded scope, and exclusions. Link only applicable approved product/component requirements with `addresses:REQ-NNN[]`.
 2. Plan testable software-level requirements, each refining its applicable approved requirement with `refines`. Read the arc42 baseline, the design specifications, and the linked architecture and decision items, then create one durable DSN design item before the temporary task list. Record material alternatives and trade-offs, and declare exactly one form of architecture impact: an `affects:ARC-NNN[]` link to each architecture item the change touches, or the `architecture=none` attribute on the design header when it touches none. Link the requirements the design realizes with `realizes:REQ-NNN[]`, and each decision it rests on with `references:DEC-NNN[]`. Name each module design specification the change alters with `updates:DSP-NNN[]`.
+When the design's approach turns on relations between parts — an ordered pipeline, a branch or guard sequence, a state transition, or a hand-off between components — state them as a diagram instead of prose.
+Keep the source in `docs/modules/specs/examples/diagrams/<DSN-id>-<slug>.puml` and include it from the design body inside a `[plantuml]` block, as `DSN-003-install-write-path.puml` and `ARC-002-stage-flow.puml` show.
+Leave a design whose approach is three mechanical steps or a comparison of options as prose; a picture that restates the text earns nothing.
 If a costly-to-reverse architecture choice remains unresolved, ask the user to select an option; do not finalize the design or create tasks until the user decides. Record the selected choice as a `decision` item with `kind=architecture`, linked to the change, relevant requirements, and affected architecture items. Keep domain and workflow choices as `decision` items with `kind=business`; record no decision for routine or implementation-detail choices.
 3. Show the proposed requirements, complete design item, and any decision items with IDs, relations, and paths. Ask before saving. Save only the approved items to the resolved location.
 4. Ask whether the user considers the slice estimatable. Mark the change `refined` only when the user confirms the scope and testable requirements are complete enough to estimate; otherwise keep its prior status, report gaps, and create no checklist.
@@ -27,6 +30,7 @@ Before showing the proposed items at step 3, run one pass over the whole candida
 
 - [ ] No two new requirements state the same obligation at the same level
 - [ ] No new requirement contradicts another requirement, the addressed requirement it refines, or the DSN design
+- [ ] Every design whose approach turns on relations between parts carries a diagram of them
 - [ ] Each `refines` child is narrower than the addressed requirement it refines, not a restatement of it
 - [ ] Every addressed requirement carries a trace disposition: a use case that realizes, is constrained by, is governed by, or relies on it, or the architecture, decision, or external structure that handles it
 - [ ] No `<placeholder>` or literal `REQ-NNN` remains in a new item

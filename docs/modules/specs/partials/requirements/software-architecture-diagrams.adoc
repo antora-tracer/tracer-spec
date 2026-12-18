@@ -53,3 +53,11 @@ supersedes:REQ-066[]
 refines:REQ-101[]
 tracer:links[]
 --
+
+[#REQ-193, item, role=requirement, level=software, status=approved, title="Render a structural design's relations as a diagram"]
+--
+WHEN a design's approach turns on relations between parts, the design item SHALL carry a diagram that renders in the design's section of the published designs page.
+
+refines:REQ-185[]
+tracer:links[]
+--

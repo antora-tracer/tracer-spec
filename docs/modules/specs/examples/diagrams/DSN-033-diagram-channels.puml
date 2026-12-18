@@ -1,0 +1,21 @@
+@startuml
+title Diagram channels — the proposal sketch and the recorded design
+skinparam defaultTextAlignment center
+
+start
+:propose the change;
+note right
+  the proposal is chat text, so it carries
+  an ASCII diagram of relations, a workflow,
+  or a lifecycle — no .puml file exists yet
+end note
+:user approves;
+:record the design item;
+note right
+  source: examples/diagrams/DSN-id-slug.puml
+  included from the body inside a [plantuml] block
+end note
+:site build renders the diagram
+in the design's section;
+stop
+@enduml
