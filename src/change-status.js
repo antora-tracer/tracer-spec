@@ -268,18 +268,79 @@ function documentedStates(text, excluded = new Set()) {
 }
 
 /**
- * The relation names `traceability.yml` declares, keyed by primary name.
+ * The relations `traceability.yml` declares, keyed by name pair and role pair.
+ *
+ * A declaration and a table row are compared at relation level rather than by
+ * name, because one primary name can be declared for several role pairs and a
+ * row may spell the configured reverse direction.
  */
 function declaredRelations(relations = {}) {
   const declared = new Map();
-  for (const targets of Object.values(relations)) {
-    for (const types of Object.values(targets)) {
+  for (const [source, targets] of Object.entries(relations)) {
+    for (const [target, types] of Object.entries(targets)) {
       for (const [primary, definition] of Object.entries(types)) {
-        declared.set(primary, definition?.reverse);
+        const relation = { name: primary, reverse: definition?.reverse, source, target };
+        declared.set(relationKey(relation), relation);
       }
     }
   }
   return declared;
+}
+
+/**
+ * Identify a relation by what a declaration and a table row must both carry:
+ * its two names and its two roles, each compared as a set, so a row that writes
+ * the configured reverse spelling documents the same relation.
+ */
+function relationKey({ name, reverse, source, target }) {
+  const names = [name, reverse].filter(Boolean).sort();
+  return `${names.join("/")}:${[source, target].sort().join(",")}`;
+}
+
+/**
+ * The role each declared ID prefix belongs to, so a table row's target prefix
+ * is read as the role the relation points at.
+ */
+function rolePrefixes(roleGuidance = {}) {
+  const prefixes = new Map();
+  for (const [role, entry] of Object.entries(roleGuidance)) {
+    if (entry?.idPrefix) prefixes.set(entry.idPrefix, role);
+  }
+  return prefixes;
+}
+
+/**
+ * The relations a reference page's relation table documents.
+ *
+ * A row names a macro, its reverse, the roles that author it, and the target's
+ * ID prefix, so one row can document several relations: every authoring role
+ * pairs with the role the prefix belongs to. A prefix no role declares stays as
+ * written, so the row cannot match a declaration by accident.
+ */
+function documentedRelations(text, prefixes) {
+  const documented = new Map();
+  const header = "| Macro | Asserts | Authored at | Coverage | On supersession";
+  let inTable = false;
+  for (const line of text.split("\n")) {
+    const trimmed = line.trim();
+    if (!inTable) {
+      if (trimmed === header) inTable = true;
+      continue;
+    }
+    if (trimmed === "|===") break;
+    if (!trimmed.startsWith("|")) continue;
+    const cells = trimmed.slice(1).split("|").map((cell) => cell.trim());
+    if (cells.length < 3) continue;
+    const [macro] = macrosIn(cells[0]);
+    if (!macro) continue;
+    const reverse = /\s\/\s*`?([a-z_]+)`?/.exec(cells[0])?.[1];
+    const target = prefixes.get(macro.prefix) ?? macro.prefix;
+    for (const source of cells[2].split(",").map((role) => role.trim()).filter(Boolean)) {
+      const relation = { name: macro.name, reverse, source, target };
+      documented.set(relationKey(relation), relation);
+    }
+  }
+  return documented;
 }
 
 /**
@@ -373,65 +434,58 @@ export async function checkGraphRules(projectDirectory, options = {}) {
   }
 
   // `traceability.yml` and the prose pages restate the same facts, and nothing
-  // in the graph reads prose, so a change on either side leaves them silently
-  // disagreeing. Both rules read the page a project would keep the fact in and
-  // do nothing when that page does not exist.
+  // in the graph reads prose, so a change on either side leaves the two
+  // silently disagreeing. Both rules read the page a project would keep the fact
+  // in and do nothing when that page does not exist.
   const referencePage = join(docsRoot, "modules/specs/pages/reference/roles.adoc");
   if (existsSync(resolve(projectDirectory, referencePage))) {
     const declared = declaredRelations(config.relations);
-    const documented = new Set(
-      macrosIn(readFileSync(resolve(projectDirectory, referencePage), "utf8")).map((macro) => macro.name),
+    const documented = documentedRelations(
+      readFileSync(resolve(projectDirectory, referencePage), "utf8"),
+      rolePrefixes(config.roleGuidance),
     );
-    for (const [primary, reverse] of declared) {
-      if (!documented.has(primary) && !(reverse && documented.has(reverse))) {
-        violations.push({
-          rule: "relations-documented",
-          id: primary,
-          message: `relation '${primary}' is declared in traceability.yml but the relation table in ${referencePage} does not document it`,
-        });
-      }
+    for (const relation of declared.values()) {
+      if (documented.has(relationKey(relation))) continue;
+      violations.push({
+        rule: "relations-documented",
+        id: relation.name,
+        message: `relation '${relation.name}' from '${relation.source}' to '${relation.target}' is declared in traceability.yml but the relation table in ${referencePage} does not document it`,
+      });
     }
-    const declaredNames = new Set(
-      [...declared].flatMap(([primary, reverse]) => (reverse ? [primary, reverse] : [primary])),
-    );
-    for (const name of documented) {
-      if (!declaredNames.has(name)) {
-        violations.push({
-          rule: "relations-documented",
-          id: name,
-          message: `relation '${name}' is documented in ${referencePage} but traceability.yml declares no such relation`,
-        });
-      }
+    for (const [key, relation] of documented) {
+      if (declared.has(key)) continue;
+      violations.push({
+        rule: "relations-documented",
+        id: relation.name,
+        message: `relation '${relation.name}' from '${relation.source}' to '${relation.target}' is documented in ${referencePage} but traceability.yml declares no such relation`,
+      });
     }
   }
 
-  const declaredPrefixes = new Set(
-    Object.values(config.roleGuidance ?? {})
-      .map((entry) => entry?.idPrefix)
-      .filter(Boolean),
-  );
-  for (const [role, entry] of Object.entries(config.roleGuidance ?? {})) {
-    if (!entry?.page) continue;
-    // A preset resolves its own bundled guidance page to an absolute path
-    // inside the dependency, which is not this project's guidance to keep.
-    const pagePath = resolve(projectDirectory, entry.page);
-    if (pagePath.split(sep).includes("node_modules") || !existsSync(pagePath)) continue;
-    const content = readFileSync(pagePath, "utf8");
-    if (!/^== Item template$/m.test(content)) {
+  // Every page under the guidance directory is the project's authoring prose for
+  // a role, so every one of them declares the role's item template. The
+  // directory rather than the configuration names them: a page the
+  // configuration does not name is still prose the project keeps.
+  const guidanceDirectory = join(docsRoot, "modules/specs/pages/guidance");
+  if (existsSync(resolve(projectDirectory, guidanceDirectory))) {
+    const namedPages = new Map();
+    for (const [role, entry] of Object.entries(config.roleGuidance ?? {})) {
+      if (!entry?.page) continue;
+      // A preset resolves its own bundled guidance page to a path inside the
+      // dependency, which is not this project's guidance to keep.
+      const pagePath = resolve(projectDirectory, entry.page);
+      if (pagePath.split(sep).includes("node_modules")) continue;
+      namedPages.set(pagePath, role);
+    }
+    for (const name of readdirSync(resolve(projectDirectory, guidanceDirectory)).sort()) {
+      if (!name.endsWith(".adoc")) continue;
+      const page = join(guidanceDirectory, name);
+      if (/^== Item template$/m.test(readFileSync(resolve(projectDirectory, page), "utf8"))) continue;
       violations.push({
         rule: "guidance-page",
-        id: role,
-        message: `guidance page '${entry.page}' for role '${role}' declares no '== Item template' heading`,
+        id: namedPages.get(resolve(projectDirectory, page)) ?? page,
+        message: `guidance page '${page}' declares no '== Item template' heading`,
       });
-    }
-    for (const { prefix } of macrosIn(content)) {
-      if (!declaredPrefixes.has(prefix)) {
-        violations.push({
-          rule: "guidance-page",
-          id: role,
-          message: `guidance page '${entry.page}' for role '${role}' names ID prefix '${prefix}', which no role in traceability.yml declares`,
-        });
-      }
     }
   }
 
@@ -566,8 +620,8 @@ export async function checkGraphRules(projectDirectory, options = {}) {
   const statesReference = join(docsRoot, "modules/specs/pages/reference/roles.adoc");
   if (existsSync(resolve(projectDirectory, statesReference))) {
     const relationNames = new Set(
-      [...declaredRelations(config.relations)].flatMap(([primary, reverse]) =>
-        reverse ? [primary, reverse] : [primary],
+      [...declaredRelations(config.relations).values()].flatMap(({ name, reverse }) =>
+        reverse ? [name, reverse] : [name],
       ),
     );
     const documented = documentedStates(

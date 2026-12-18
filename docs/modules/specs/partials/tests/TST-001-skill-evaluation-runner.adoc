@@ -4,7 +4,7 @@ Test file: `scripts/evaluate-skills.js`; scenario suites: `skills/*/evals/evals.
 
 The runner validates scenario suite shape, expectation types, and relative fixture paths before running cases.
 The valid graph fixture passes `antora-tracer validate`, and the invalid graph fixture reports dangling `REQ-999` from `CHG-001` without modifying either fixture.
-Deterministic Claude CLI stub runs pass all 6 explore checks, all 5 proposal checks, and all 9 validation checks with skills enabled; paired proposal and validation baseline checks also pass.
+Deterministic Claude CLI stub runs pass all 8 `tspec-explore` checks, all 7 `tspec-new-change` checks, and all 5 `tspec-validate` checks with skills enabled, plus the 2 `tspec-validate` expectations the runner checks in the skill-enabled run and the baseline run alike. `tspec-new-change` ships no baseline expectation.
 The proposal fixture is copied separately for each run, and only the skill-enabled run changes traceability and `tspec/` files.
 The runner stores per-configuration transcripts, workspace-change summaries, expectation evidence, per-run JSON, and aggregate JSON and Markdown reports.
 These stub runs verify runner mechanics only; they do not measure real-model skill quality.

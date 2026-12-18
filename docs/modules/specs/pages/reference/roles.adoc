@@ -143,10 +143,12 @@ One authored side is enough: writing both spellings stores one relationship.
 | Macro | Asserts | Authored at | Coverage | On supersession
 
 | `leads_to:REQ-NNN[]` / `is_derived_from` | The requirement exists because of this use case's goal: provenance, not a claim that the requirement satisfies the goal | use_case | `use-cases-to-requirements` | —
+| `leads_to:REQ-NNN[]` / `influenced_by` | The requirement exists because of this decision: what the decision commits the project to is stated as an obligation | decision | — | —
 | `constrained_by:REQ-NNN[]` / `constrains` | The requirement bounds the use case's execution: a quality, security, reliability, or interface limit | use_case | `use-case-association` | Add the association, or the structure that handles the requirement
 | `governed_by:REQ-NNN[]` / `governs` | A business, legal, regulatory, or policy requirement controls the use case's permitted behaviour | use_case | `use-case-association` | Add the association, or the structure that handles the requirement
 | `relies_on:REQ-NNN[]` / `relied_on_by` | The use case's execution depends on an interface, data contract, external resource, or prerequisite | use_case | `use-case-association` | Add the association, or the structure that handles the requirement
-| `refines:REQ-NNN[]` / `refined_by` | The source is a narrower obligation of the target | requirement, change | `requirements-refinement`; the child must be narrower than its parent | The child supersedes the parent, never the reverse
+| `refines:REQ-NNN[]` / `refined_by` | The source requirement is a narrower obligation of the target | requirement | `requirements-refinement`; the child must be narrower than its parent | The child supersedes the parent, never the reverse
+| `refines:CHG-NNN[]` / `refined_by` | The source change is a narrower slice of the target change | change | No coverage matrix; `tspec status --all` reads it to report an unclosed parent actionable | —
 | `addresses:REQ-NNN[]` / `addressed_by` | This change, or this ADR, is where the requirement's implementation is specified or decided | change, adr | `changes-to-requirements`; an accepted change must address at least one | Re-point the edge to the successor requirement
 | `records:DEC-NNN[]` / `recorded_by` | This change is where the decision was made | change | — | —
 | `records:DSN-NNN[]` / `recorded_by` | This change is the one the design records | change | `tspec check` reports a change whose task checklist has no recorded design | —
@@ -186,6 +188,8 @@ Use the `status` attribute to mark progression.
 | documentation | No configured lifecycle states; a page is edited in place and rechecked via the requirements it documents.
 |===
 
+A requirement is created `draft`. A software requirement written while refining a change is created `approved`, because it refines the approved requirement it details, and the refinement is where that detail was accepted.
+
 The workflow requires an accepted change to address at least one requirement, declared in `validation.change.accepted.requiresRoles`. The pinned `@antora-tracer/core` `^0.42.0` enforces it through `antora-tracer validate` for the declared state, and `tspec check --all` extends it to every state reachable from `accepted`; `npm run validate` runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
 Other transitions are declarative and reviewed via Git.
 
@@ -193,7 +197,7 @@ Other transitions are declarative and reviewed via Git.
 
 Role guidance is reference material for authoring an item of a role, so the guidance pages are reference mode; their `guidance/` directory is a placement choice, not a sixth documentation mode.
 
-Each role's authoring guidance exists twice: under `docs/modules/specs/pages/guidance/` and, for the scaffold, under `templates/docs/modules/specs/pages/guidance/`.
+Each role's authoring guidance exists twice: under `docs/modules/specs/pages/guidance/` and, for the scaffold, under `templates/__DOCS__/modules/specs/pages/guidance/`, which the scaffold resolves to the new project's `docsRoot`.
 
 The two copies are not mirrors, and neither is derived from the other.
 The repository copy carries this project's specific wording; the template copy carries generic wording a new project adapts.

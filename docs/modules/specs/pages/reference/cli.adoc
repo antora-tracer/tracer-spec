@@ -202,7 +202,7 @@ tspec check --all [options]
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
 | `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
 | `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
-| `--all` | Check the graph-wide rules instead of one change: the declared `workflow` and `validation` rules, and trace links left pointing at a superseded item.
+| `--all` | Check the graph-wide rules instead of one change: the declared `workflow` and `validation` rules, trace links left pointing at a superseded item, and the prose pages that restate `traceability.yml`.
 |===
 
 With a change id, the command answers whether a change that has a temporary task checklist at `tspec/<change-id>/tasks.md` also has a durable design item recording it in the graph. Execution tasks are files rather than graph items — `validate` never sees them — so a rule about their ordering spans the filesystem and the graph and needs a command that reads both.
@@ -218,7 +218,7 @@ With a change id, the command answers whether a change that has a temporary task
 
 A design is recorded through `records:DSN-NNN[]` on the change, or through the derived `recorded_by:CHG-NNN[]` on the design itself; both produce one stored `records` edge, and the command reads that edge. The command is read-only: it reports a missing design rather than creating one.
 
-With `--all`, the command reads `traceability.yml`'s declarations and the graph's own supersession links, and reports what breaks them:
+With `--all`, the command reads `traceability.yml`'s declarations, the graph's own supersession links, and the reference and guidance pages that restate the configuration, and reports what breaks them:
 
 [cols="30a,70a"]
 |===
@@ -230,6 +230,8 @@ With `--all`, the command reads `traceability.yml`'s declarations and the graph'
 | `design-architecture-impact` | A design whose architecture impact is not declared as exactly one of an `affects:ARC-NNN[]` link or the `architecture=none` attribute on its item header.
 | `use-case-association` | An approved requirement that a use case leads to, where no other declared `use_case`-to-`requirement` relation joins the same pair. `leads_to` records provenance; the associations (`realizes`, `constrained_by`, `governed_by`, `relies_on`) record how the requirement participates in the behaviour.
 | `states-documented` | A workflow state the roles reference's state table and `workflow.<role>.states` do not both declare, in either direction. Relation names in a row are ignored, because a row may name one beside its states.
+| `relations-documented` | A relation `traceability.yml` declares and the roles reference's relation table does not document, or the reverse. The two are compared at relation level: a row must carry the same name pair and the same role pair as the declaration, each as a set, so a primary name declared for two role pairs is checked twice and a row that spells the configured reverse direction documents the same relation. The reported record is the relation name.
+| `guidance-page` | A page under `<docsRoot>/modules/specs/pages/guidance/` that declares no `== Item template` heading. The directory names the pages, not the configuration, so a page `roleGuidance` does not name is reported too. The reported record is the role the page is configured for, or the page itself when no role is.
 |===
 
 [cols="30a,70a"]
@@ -237,7 +239,7 @@ With `--all`, the command reads `traceability.yml`'s declarations and the graph'
 | Output | Meaning
 
 | `graph rules=ok` | No item breaks a declared rule. Exits zero.
-| `Error: <id> <message> [<rule>]` | One line per violation, followed by a `graph rules=<n> violation(s)` summary. Exits nonzero.
+| `Error: <record> <message> [<rule>]` | One line per violation, followed by a `graph rules=<n> violation(s)` summary. Exits nonzero. `<record>` is the item ID the rule reports on, or the relation or role a rule over prose names instead; no rule reports an item ID where the violation is a relation or a role.
 |===
 
 The pinned `@antora-tracer/core` `^0.42.0` reads both declarations: `antora-tracer validate` enforces `validation.<role>.<status>.requiresRoles` for the declared state, and `antora-tracer lint` reports an item whose `status` is outside `workflow.<role>.states`. This check covers what they leave uncovered, including `accepted-requires-role` for every state reachable from `accepted`. `npm run validate` runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
@@ -279,7 +281,7 @@ The workflow uses these commands directly.
 |===
 | Command | Purpose
 
-| `validate -i docs --config traceability.yml` | Check roles, relations, and dangling links. Pair with `tspec check --all` for the declared `workflow` and `validation` rules.
+| `validate -i docs --config traceability.yml` | Check roles, relations, and dangling links. Pair with `tspec check --all` for the declared `workflow` and `validation` rules and for the prose that restates them.
 | `next-id --prefix CHG antora-playbook.yml` | Return the next unused ID for a role prefix, loading the project configuration so a configured allocator is used.
 | `role-guidance <role> --config traceability.yml --content` | Print a role's item template and prefix, resolved from `traceability.yml`.
 |===

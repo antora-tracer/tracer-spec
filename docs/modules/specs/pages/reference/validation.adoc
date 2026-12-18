@@ -86,8 +86,10 @@ that breaks a declared `workflow` or `validation` rule, every trace link
 declared by an item that is not superseded to an item that is superseded and
 that no successor carries, every design whose architecture impact is not
 declared as exactly one of `affects:ARC-NNN[]` or the `architecture=none`
-attribute, and every approved requirement a use case leads to without a
-semantic association. `npm run validate` runs `antora-tracer validate`,
+attribute, every approved requirement a use case leads to without a
+semantic association, and every relation, workflow state, or guidance page
+the configuration and the prose pages that restate it do not both declare.
+`npm run validate` runs `antora-tracer validate`,
 `antora-tracer lint --max-warnings 0`, and then it, so the repository's
 validation entrypoint covers all three. See
 xref:reference/cli.adoc#check[the `check` command].

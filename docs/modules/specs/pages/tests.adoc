@@ -46,4 +46,6 @@ include::partial$tests/TST-024-states-documented.adoc[]
 
 include::partial$tests/TST-025-skill-transition-drift.adoc[]
 
+include::partial$tests/TST-026-configuration-prose-drift.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

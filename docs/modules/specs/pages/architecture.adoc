@@ -115,7 +115,7 @@ These groups are absent rather than satisfied; record them when a concrete need 
 
 == 11. Risks and Technical Debt
 
-The traceability configuration, role guidance, skill instructions, and starter templates can drift apart. The graph validator checks configured item links and dangling references, but it does not read prose, so a page can describe behaviour the repository no longer has. Site builds catch broken includes and xrefs, not false statements; only review catches those.
+The traceability configuration, role guidance, skill instructions, and starter templates can drift apart. The graph validator checks configured item links and dangling references, and `tspec check --all` compares `traceability.yml` with the relation and state tables the roles reference restates it as and with the item template each guidance page declares. Neither reads prose outside those tables, so a page can still describe behaviour the repository no longer has. Site builds catch broken includes and xrefs, not false statements; only review catches those.
 
 REQ-084 asks that validation enforce the accepted-state transition. The pinned `@antora-tracer/core` `^0.42.0` enforces it: `antora-tracer validate` reports an accepted change that addresses no role named by `validation.change.accepted.requiresRoles`, so the declaration in this project's `traceability.yml` is a gate rather than a note, and the gap this paragraph recorded for `0.35.0` is closed. What stays this repository's own is the reach: `tspec check --all`'s `accepted-requires-role` rule applies to every state reachable from `accepted`, not only to the declared one. `npm run validate` runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
 

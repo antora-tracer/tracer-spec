@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, relative } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
@@ -610,53 +610,132 @@ output:
 // Configuration and prose drift
 // ---------------------------------------------------------------------------
 
-test('check --all reports relations the reference page and the config disagree on', (t) => {
-  const directory = project(t, change('CHG-004', 'proposed'))
-  mkdirSync(join(directory, 'docs/modules/specs/pages/reference'), { recursive: true })
-  writeFileSync(
-    join(directory, 'docs/modules/specs/pages/reference/roles.adoc'),
-    `= Roles
+// The relations a relation table documents: every row a project keeps for the
+// `minimal` preset's declarations plus its own `refines`, and the header the
+// rule reads them under.
+const presetRelationRows = [
+  '| `depends_on:REQ-NNN[]` / `is_prerequisite_of` | Prerequisite. | requirement | — | —',
+  '| `supersedes:REQ-OLD[]` / `superseded_by` | Replacement. | requirement | — | —',
+  '| `verifies:REQ-NNN[]` / `verified_by` | Evidence. | test | — | —',
+  '| `covers:REQ-NNN[]` / `covered_by` | Exercise. | test | — | —',
+  '| `refines:REQ-NNN[]` / `refined_by` | Narrower obligation. | requirement | — | —'
+]
 
-|===
-| Macro | Asserts
-| \`refines:REQ-NNN[]\` | a narrower obligation
-| \`bogus_relation:REQ-NNN[]\` | documented, declared nowhere
-|===
+const relationsConfig = `extends: minimal
+roles: [change]
+relations:
+  change:
+    change:
+      refines:
+        reverse: refined_by
+  requirement:
+    requirement:
+      refines:
+        reverse: refined_by
 `
-  )
 
-  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+function proseProject (t, { config = relationsConfig, rows = presetRelationRows, pages = {} } = {}) {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-prose-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), config)
+  writeFileSync(join(directory, 'docs/items.adoc'), change('CHG-004', 'proposed'))
+  if (rows) {
+    const reference = join(directory, 'docs/modules/specs/pages/reference/roles.adoc')
+    mkdirSync(dirname(reference), { recursive: true })
+    writeFileSync(reference, `= Roles\n\n|===\n| Macro | Asserts | Authored at | Coverage | On supersession\n\n${rows.join('\n')}\n|===\n`)
+  }
+  for (const [page, content] of Object.entries(pages)) {
+    const target = join(directory, page)
+    mkdirSync(dirname(target), { recursive: true })
+    writeFileSync(target, content)
+  }
+  return directory
+}
+
+test('check --all reports a row no declared relation matches and a declaration no row documents', (t) => {
+  const directory = proseProject(t, {
+    rows: [...presetRelationRows, '| `bogus_relation:REQ-NNN[]` / `bogus_reverse` | Documented nowhere. | change | — | —']
+  })
+
+  const result = checkAll(directory)
   assert.equal(result.status, 1)
   // Declared by the config, absent from the page.
-  assert.match(result.stderr, /depends_on .*does not document it.*\[relations-documented\]/)
+  assert.match(result.stderr, /relation 'refines' from 'change' to 'change' .*does not document it.*\[relations-documented\]/)
   // Present on the page, declared by nothing.
-  assert.match(result.stderr, /bogus_relation .*traceability.yml declares no such relation.*\[relations-documented\]/)
+  assert.match(result.stderr, /relation 'bogus_relation' from 'change' to 'requirement' .*declares no such relation.*\[relations-documented\]/)
+  assert.match(result.stderr, /graph rules=2 violation\(s\)/)
 })
 
-test('check --all reports a guidance page without an item template or with an undeclared role', (t) => {
-  const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
-  t.after(() => rmSync(directory, { recursive: true, force: true }))
-  mkdirSync(join(directory, 'docs/modules/specs/pages/guidance'), { recursive: true })
-  writeFileSync(join(directory, 'traceability.yml'), `extends: minimal
-roles: [change]
+test('check --all reports a relation the page documents for only one of its two role pairs', (t) => {
+  // `refines` is declared for `requirement` → `requirement` and for
+  // `change` → `change`, and the single row carries only the first pair.
+  const directory = proseProject(t)
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /relation 'refines' from 'change' to 'change' .*does not document it.*\[relations-documented\]/)
+  assert.doesNotMatch(result.stderr, /relation 'refines' from 'requirement' to 'requirement'/)
+  assert.match(result.stderr, /graph rules=1 violation\(s\)/)
+})
+
+test('check --all compares a relation table at relation level, not by name', (t) => {
+  // `leads_to` is documented for `use_case` only, so a name-level comparison
+  // reads the configured `decision` → `requirement` pair as documented.
+  const directory = proseProject(t, {
+    config: `extends: minimal
+roles: [change, use_case, decision]
+relations:
+  use_case:
+    requirement:
+      leads_to:
+        reverse: is_derived_from
+  decision:
+    requirement:
+      leads_to:
+        reverse: influenced_by
+`,
+    rows: [
+      ...presetRelationRows.slice(0, 4),
+      '| `leads_to:REQ-NNN[]` / `is_derived_from` | Provenance. | use_case | — | —'
+    ]
+  })
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /relation 'leads_to' from 'decision' to 'requirement' .*does not document it.*\[relations-documented\]/)
+  assert.match(result.stderr, /graph rules=1 violation\(s\)/)
+})
+
+test('check --all reports a guidance page without an item template, by role or by page', (t) => {
+  const directory = proseProject(t, {
+    rows: null,
+    config: `extends: minimal
+roles: [change, decision]
 roleGuidance:
   change:
     page: docs/modules/specs/pages/guidance/change.adoc
     idPrefix: CHG
-`)
-  writeFileSync(join(directory, 'docs/items.adoc'), change('CHG-005', 'proposed'))
-  writeFileSync(
-    join(directory, 'docs/modules/specs/pages/guidance/change.adoc'),
-    `= Change
+  decision:
+    page: docs/modules/specs/pages/guidance/decision.adoc
+    idPrefix: DEC
+`,
+    pages: {
+      'docs/modules/specs/pages/guidance/change.adoc': '= Change\n\n== Item template\n',
+      'docs/modules/specs/pages/guidance/decision.adoc': '= Decision\n',
+      'docs/modules/specs/pages/guidance/extra.adoc': '= Extra\n'
+    }
+  })
 
-records:XYZ-NNN[]
-`
-  )
-
-  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+  const result = checkAll(directory)
   assert.equal(result.status, 1)
-  assert.match(result.stderr, /role 'change' declares no '== Item template' heading.*\[guidance-page\]/)
-  assert.match(result.stderr, /names ID prefix 'XYZ', which no role in traceability.yml declares.*\[guidance-page\]/)
+  // A configured page is named by its role; the record is the role, not an item ID.
+  assert.match(result.stderr, /Error: decision guidance page 'docs\/modules\/specs\/pages\/guidance\/decision\.adoc' declares no '== Item template' heading/)
+  // The directory, not the configuration, names the pages it holds.
+  assert.match(result.stderr, /Error: docs\/modules\/specs\/pages\/guidance\/extra\.adoc guidance page/)
+  // The page that declares its template is not reported.
+  assert.doesNotMatch(result.stderr, /guidance\/change\.adoc/)
+  assert.match(result.stderr, /graph rules=2 violation\(s\)/)
 })
 
 function requirement (id, status, body = '') {
@@ -1047,13 +1126,7 @@ function statesProject (t, referenceRows) {
   writeFileSync(
     join(directory, 'docs/modules/specs/pages/reference/roles.adoc'),
     `= Roles\n\n[width=100%, cols="20h,80a"]\n|===\n| Role | States or status convention\n${referenceRows}\n|===\n\n` +
-      `[cols="30a,70a"]\n|===\n| Relation | Meaning\n\n` +
-      `| \`depends_on:REQ-NNN[]\` | Prerequisite.\n` +
-      `| \`supersedes:REQ-NNN[]\` | Replacement.\n` +
-      `| \`verified_by:REQ-NNN[]\` | Evidence.\n` +
-      `| \`covers:REQ-NNN[]\` | Exercise.\n` +
-      `| \`refines:REQ-NNN[]\` | Narrower obligation.\n` +
-      `|===\n`,
+      `|===\n| Macro | Asserts | Authored at | Coverage | On supersession\n\n${presetRelationRows.join("\n")}\n|===\n`,
   )
   writeFileSync(join(directory, 'docs/items.adoc'), requirement('REQ-1', 'approved'))
   return directory
