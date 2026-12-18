@@ -1,7 +1,7 @@
 [#DSN-033, item, role=design, status=accepted, architecture=none, title="Design for CHG-045: present a design's structure as a diagram"]
 --
 Context:: `REQ-185` requires a design whose approach turns on relations between parts to state them as a rendered diagram, and `REQ-186` requires the proposal to show the proposed structure before the change is written.
-The site already renders diagrams and `docs/modules/specs/examples/diagrams/` holds seven sources; no skill asked for one, and `pages/guidance/design.adoc` said a design MAY carry a diagram, weaker than the requirement it documents.
+The site already renders diagrams and `docs/modules/specs/examples/diagrams/` held seven sources before this change; no skill asked for one, and `pages/guidance/design.adoc` said a design MAY carry a diagram, weaker than the requirement it documents.
 Approach:: Two channels, kept distinct. A proposal is chat text, so it carries an ASCII diagram: the `.puml` file cannot be shown before the item exists. A recorded design is AsciiDoc, so its diagram's source lives in `docs/modules/specs/examples/diagrams/<DSN-id>-<slug>.puml` and is included from the body inside a `[plantuml]` block, the shape `pages/guidance/architecture.adoc` already documents.
 The refine-change skill asks for the diagram in its design step and checks for it in the review pass; the new-change skill asks for it in the proposal; the guidance states the obligation and the block form.
 
@@ -12,7 +12,7 @@ include::example$diagrams/DSN-033-diagram-channels.puml[]
 
 Architecture impact:: None. The change edits two skill files and one guidance page, and adds a diagram source; no module, command, rule, or graph relation changes.
 Alternatives and trade-offs:: ASCII in the proposal and PlantUML in the design, chosen over one notation everywhere: one notation would mean either shipping a `.puml` file for a proposal that is not a file, or drawing the recorded design in ASCII, abandoning the notation the architecture views use.
-Mermaid was rejected for consistency with the seven existing PlantUML sources, which `REQ-064` leaves as the default with a project alternative stated in the architecture guidance.
+Mermaid was rejected for consistency with the existing PlantUML sources, which `REQ-064` leaves as the default with a project alternative stated in the architecture guidance.
 A mandatory diagram for every design was rejected: a design that is three mechanical steps gains a picture that restates its prose.
 
 recorded_by:CHG-045[]
