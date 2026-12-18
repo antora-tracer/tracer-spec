@@ -75,3 +75,13 @@ Obligations at different levels are recorded as a parent requirement and a refin
 
 tracer:links[]
 --
+
+[#REQ-171, item, role=requirement, level=product, status=approved, title="Let a requirement reach approval only after a review"]
+--
+The system SHALL let a requirement reach the `approved` state only after a recorded review of the requirement.
+
+A review covers the requirement's role, its relations, and the formal and consistency checks.
+Example: Given a requirement in `reviewed`, when a human approves it, then it reaches `approved`; a requirement whose review is not recorded does not reach it.
+
+tracer:links[]
+--

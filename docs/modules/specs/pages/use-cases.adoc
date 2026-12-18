@@ -38,4 +38,6 @@ include::partial$use-cases/UC-001-refine-feature-ticket.adoc[]
 
 include::partial$use-cases/UC-002-check-change-status.adoc[]
 
+include::partial$use-cases/UC-003-requirement-review-before-approval.adoc[]
+
 include::partial$use-cases/superseded.adoc[opts=optional]

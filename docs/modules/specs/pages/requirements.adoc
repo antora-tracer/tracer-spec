@@ -12,6 +12,8 @@ The durable graph: the items it holds, their roles, and the artefact they trace 
 
 === Traceability foundations and governance
 
+*Goals served:* xref:use-cases.adoc#UC-003[UC-003 — Requirement reviewer reviews a requirement before its approval]
+
 include::partial$requirements/product-traceability-foundations-and-governance.adoc[]
 
 === Architecture model

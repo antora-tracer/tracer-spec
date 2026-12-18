@@ -1,0 +1,31 @@
+[#UC-003, item, role=use_case, title="Requirement reviewer reviews a requirement before its approval"]
+--
+.Use Case: Requirement reviewer reviews a requirement before its approval
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-003
+| Title | Requirement reviewer reviews a requirement before its approval
+| Goal | The reviewer checks a requirement's role, its relations, and the formal and consistency checks, so its approval rests on a completed review.
+| Primary Actor | Requirement reviewer (assumption)
+| Preconditions | The graph holds a requirement in `draft` that its owner is ready to put forward.
+| Trigger | The requirement owner puts a draft requirement forward for approval.
+| Basic Flow |
+. The owner puts the draft requirement forward.
+. The reviewer checks its role, its relations, and the formal and consistency checks.
+. The reviewer records the review, and the requirement shows as reviewed.
+. A human approves the reviewed requirement.
+| Alternate Flows |
+. The review finds a defect: the reviewer returns the requirement to `draft` with the finding.
+. No reviewer is available: the requirement remains in `draft`.
+| Exception Flows | The checks cannot run: the requirement stays in `draft` and no review is recorded.
+| Success Postconditions | The requirement is reviewed, and a human may approve it as a separate act.
+| Minimal Guarantee | No requirement whose review is not recorded reaches `approved`.
+| Priority | Unspecified by the source request
+| Frequency | Once per requirement before its approval
+| Notes | Source is this repository's session request; no external ticket was supplied, so no `externalId` is recorded. Assumptions: a recorded review is the lifecycle state `reviewed`; reviewer and author differ wherever the git identities allow.
+|===
+
+leads_to:REQ-171[]
+realizes:REQ-171[]
+tracer:links[]
+--
