@@ -14,7 +14,6 @@ Out-of-scope:: What the change excludes.
 addresses:REQ-NNN[]
 records:DEC-NNN[]
 records:DSN-NNN[]
-records:ADR-NNN[]
 updates:ARC-NNN[]
 tracer:links[]
 --
@@ -100,5 +99,11 @@ include::partial$changes/CHG-042-design-specification-drift.adoc[]
 include::partial$changes/CHG-043-playbook-graph-source-tests.adoc[]
 
 include::partial$changes/CHG-044-updates-repoint-cost.adoc[]
+
+include::partial$changes/CHG-045-diagrams-in-designs-and-proposals.adoc[]
+
+include::partial$changes/CHG-046-collapse-decision-roles.adoc[]
+
+include::partial$changes/CHG-047-reverse-relation-rule.adoc[]
 
 include::partial$changes/superseded.adoc[opts=optional]

@@ -2,8 +2,9 @@
 
 include::partial$documentation/DOC-010-decision-guidance.adoc[]
 
-A *Decision* records a domain or specification choice: its context, the option chosen, and the consequences.
-Use an ADR for a costly-to-reverse software architecture choice.
+A *Decision* records a choice: its context, the options, the option chosen, and the consequences.
+The `kind` attribute carries the subject: `architecture` for a costly-to-reverse software architecture choice, `business` for a domain or workflow choice.
+The `adr` role is retired; `ADR-001` survives as a superseded item only.
 
 Status: `proposed` → `accepted` → `rejected` · `superseded`.
 
@@ -18,7 +19,7 @@ A superseded decision moves to `partials/decisions/superseded.adoc` instead of s
 
 [source,asciidoc]
 ----
-[#DEC-NNN, item, role=decision, status=proposed, title="<domain or specification choice>"]
+[#DEC-NNN, item, role=decision, kind=<architecture|business>, status=proposed, title="<the choice>"]
 --
 Context:: Why this decision is needed.
 Options:: Material alternatives and their advantages and disadvantages.

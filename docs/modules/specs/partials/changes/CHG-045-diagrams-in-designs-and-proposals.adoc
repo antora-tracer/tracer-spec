@@ -1,0 +1,18 @@
+[#CHG-045, item, role=change, status=proposed, title="Present a design's structure as a diagram"]
+--
+Rationale:: The site already renders diagrams: `antora-playbook.yml` loads `asciidoctor-kroki`, and `docs/modules/specs/examples/diagrams/` holds seven PlantUML sources, including `DSN-003-install-write-path.puml` and `ARC-002-stage-flow.puml`.
+The capability is unused by the workflow's own writing: no skill asks for a diagram, and a design that turns on the relation between parts, a sequence, or a lifecycle states it in prose alone.
+The same holds one step earlier, in the proposal a human approves: relations, workflows, and state changes arrive as paragraphs, where a small sketch settles the question faster than the text.
+
+Outcome:: `skills/tspec-refine-change/SKILL.md` asks the design item to carry a rendered diagram when its approach turns on relations between parts, and points at the existing examples for the notation.
+`skills/tspec-new-change/SKILL.md` asks the proposal shown for approval to carry a diagram of the proposed structure when the change concerns relations, a workflow, or a lifecycle.
+`pages/guidance/design.adoc` states the convention and where the diagram sources live.
+
+Out-of-scope:: Changing the rendering toolchain or the Kroki configuration.
+Retrofitting diagrams into designs already recorded.
+The artifact taxonomy explored separately, which may restate how designs are read.
+
+addresses:REQ-185[]
+addresses:REQ-186[]
+tracer:links[]
+--

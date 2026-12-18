@@ -1,0 +1,26 @@
+[#DSN-032, item, role=design, status=proposed, architecture=none, title="Design for CHG-046: Collapse the decision and ADR roles into one"]
+--
+Context:: `REQ-189` asks for one decision item kind, and `DEC-025` records the choice. The graph holds 24 decisions and one ADR, both baselined in `accepted`, both four-state, both holding context, options, decision, rationale, and consequences; `DEC-026` carries the ADR's content.
+Two constraints shape the migration. Core rejects an item whose role is not declared (`DocumentParser` reports an unknown role), and `npm run validate` runs `antora-tracer lint --max-warnings 0`, whose prefix rule warns when an item's ID prefix does not match its role's configured prefix. So the retired ADR cannot change role in place, and the `adr` role cannot vanish while `ADR-001` exists.
+The alternative to a legacy role is deleting the ADR, which discards a baselined decision record.
+
+Approach:: Keep `decision` as the only role for new work and give it `kind`, `design → decision: references`, and `decision → architecture: decides`.
+Remove the `adr` role's outbound relations and leave the role declared with a comment: it is a legacy target of `decision → adr: supersedes`, which keeps `ADR-001` valid and gives it exactly one successor, `DEC-026`.
+Keep the `roleGuidance.adr` entry, because `relations-documented` resolves the `supersedes:ADR-NNN[]` row through the prefix that entry declares and reports an undocumented relation without it; the entry's page becomes the retirement notice.
+Correct the vocabulary on every surface the reference exposes: the roles, decisions, designs, change, architecture, and how-to pages, the CLI and skills reference, the arc42 baseline, and the scaffold twins.
+Backfill `kind=business` on the 24 existing decisions, since every one is a domain or workflow choice; `DEC-026` carries `kind=architecture`.
+Retire `guidance/adr.adoc` to a notice, retitle its navigation entry, and point `pages/adrs.adoc` at the superseded record.
+
+Architecture impact:: No ARC item is added, replaced, or superseded, so the design declares `architecture=none`. `ARC-004`'s `decided_by` edge is retargeted from `ADR-001` to `DEC-026`, the element's description unchanged, so the edit follows the supersession rather than altering its meaning.
+The arc42 baseline changes as prose only: §9 states one decision role with `kind`, and the identifier table merges the `ADR` row into `DEC`.
+
+Alternatives and trade-offs:: Keeping both roles and adding the missing edge was rejected in `DEC-025`: the corpus is 24 to 1, so the classification is not in use, and it is what blocks a design from reaching a decision.
+Renaming the existing decisions to `ADR` preserves the acronym and renumbers 24 baselined items.
+Deleting `ADR-001` closes the role cleanly and destroys a decision record; the legacy declaration is the smaller cost, and it is visible in the configuration rather than implied.
+`kind` is a judgment at authoring time. The two documented values are `architecture` and `business`, and a wrong choice costs a reclassification, not a broken edge.
+
+recorded_by:CHG-046[]
+realizes:REQ-189[]
+references:DEC-025[]
+tracer:links[]
+--

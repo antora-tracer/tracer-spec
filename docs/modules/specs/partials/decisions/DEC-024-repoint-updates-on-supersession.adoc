@@ -1,4 +1,4 @@
-[#DEC-024, item, role=decision, status=accepted, title="Repoint an updates edge on a specification supersession rather than exempting it"]
+[#DEC-024, item, role=decision, status=accepted, kind=business, title="Repoint an updates edge on a specification supersession rather than exempting it"]
 --
 Context:: `updates` records that a change or a design altered the subject a module specification describes. `stale-link` reports an edge to a superseded item that no successor carries, so every specification supersession forces the designs that updated that lineage to be repointed. At `ec2d709` three designs named `DSP-005`: `DSN-014`, `DSN-020`, and `DSN-023`. `CHG-041` superseded it with `DSP-006` and repointed those three; `CHG-042` superseded `DSP-006` with `DSP-007` and repointed them again, joined by `DSN-028`, which `CHG-041` created. Both changes landed in one commit, so the intermediate state is not in history.
 

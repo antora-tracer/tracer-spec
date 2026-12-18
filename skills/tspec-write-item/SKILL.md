@@ -12,7 +12,7 @@ Write one item of any declared role.
 
 ## Behavior
 
-1. Confirm the role is declared in `traceability.yml` and resolve its guidance page and ID prefix with `antora-tracer role-guidance <role> --config traceability.yml --content`. Declared roles include `change`, `requirement`, `decision`, `test`, `use_case`, `architecture`, `design`, and `adr`.
+1. Confirm the role is declared in `traceability.yml` and resolve its guidance page and ID prefix with `antora-tracer role-guidance <role> --config traceability.yml --content`. Declared roles include `change`, `requirement`, `decision`, `test`, `use_case`, `architecture`, `design`, and `design_spec`; `adr` is retired and holds one superseded item.
 2. Resolve the AsciiDoc content root: read `tspec.yml` and use its `docsRoot` (default `docs`), called `<docsRoot>` below.
 3. Generate the next ID with `antora-tracer next-id --prefix <PREFIX> <playbook>`, or `--config traceability.yml -i <docsRoot>` when the project has no playbook; prefixes come from role guidance and are not reserved. Never assign an ID by hand or by incrementing a known one. Pass the playbook or `--config` so the project configuration loads — a bare `-i <docsRoot>` scan reads configuration only from the working directory, can miss an `idAllocation.endpoint`, and silently returns a local ID. When the configuration sets `idAllocation.endpoint`, the command requests the identifier from a shared allocator so concurrent authors cannot claim the same ID, and fails closed if the allocator is unreachable. If a duplicate ID is reported by a later `validate`, the allocator is the remedy, not a retry.
 4. Locate destination of the item:
@@ -22,7 +22,7 @@ Write one item of any declared role.
 5. Write the item under the resolved location with the status and fields from that role's guidance, and place its include in the listing section the role uses:
   * `requirement` — one partial per level and functional area named `<level>-<area>.adoc`; the listing nests areas under container headings (`==` container, `===` area), so place a new area include under the container from the xref:architecture.adoc[Building Block View] that the item belongs to. Do not split one area across files.
   * `use_case`, `change` — one partial per item, appended under `== Items`.
-  * `test`, `adr` — one partial per item, appended directly under the page title with no section heading.
+  * `test` — one partial per item, appended directly under the page title with no section heading.
   * `decision` — one partial per item, under `== Accepted` or `== Proposed` matching the item's status.
   * `design` — one partial per item, under a `== CHG-NNN — <change>` section titled with the change it records.
   * `architecture` — one partial per item; the architecture page includes it from the relevant arc42 section.
@@ -42,7 +42,7 @@ Write one item of any declared role.
 | architecture | partials/architecture/ | pages/architecture.adoc | ARC | accepted |
 | design | partials/designs/ | pages/designs.adoc | DSN | proposed |
 | design_spec | partials/design-specs/ | pages/design-specs.adoc | DSP | accepted |
-| adr | partials/adrs/ | pages/adrs.adoc | ADR | proposed |
+| decision (`kind=architecture`) | partials/decisions/ | pages/decisions.adoc | DEC | proposed |
 | test | partials/tests/ | pages/tests.adoc | TST | none |
 
 
@@ -50,14 +50,15 @@ Write one item of any declared role.
 
 - use_case → requirement: `leads_to:REQ-NNN[]`
 - change → requirement: `addresses:REQ-NNN[]`
-- change → decision, design, or adr: `records:<ID>[]`
+- change → decision or design: `records:<ID>[]`
 - change → architecture: `updates:ARC-NNN[]`
 - architecture → architecture: `composes:ARC-NNN[]`; architecture → requirement: `realizes:REQ-NNN[]`
-- architecture → ADR and change → design reverse links: `decided_by:ADR-NNN[]`, `recorded_by:CHG-NNN[]`
-- design → requirement, architecture, or adr: `realizes:REQ-NNN[]`, `affects:ARC-NNN[]`, `references:ADR-NNN[]`
+- architecture → decision and change → design reverse links: `decided_by:DEC-NNN[]`, `recorded_by:CHG-NNN[]`
+- design → requirement, architecture, or decision: `realizes:REQ-NNN[]`, `affects:ARC-NNN[]`, `references:DEC-NNN[]`
+- decision → requirement, architecture, or the retired adr: `leads_to:REQ-NNN[]`, `decides:ARC-NNN[]`, `supersedes:ADR-NNN[]`
 - change → design_spec, and design → design_spec: `updates:DSP-NNN[]`
 - design_spec → requirement: `realizes:REQ-NNN[]`; design_spec → design_spec: `supersedes:DSP-OLD[]`
-- adr → requirement or architecture: `addresses:REQ-NNN[]`, `decides:ARC-NNN[]`; adr → change reverse link: `recorded_by:CHG-NNN[]`
+- decision → requirement or architecture: `leads_to:REQ-NNN[]`, `decides:ARC-NNN[]`; decision → change reverse link: `recorded_by:CHG-NNN[]`
 - decision → decision: `supersedes:DEC-NNN[]`
 - requirement → requirement: `refines:REQ-PARENT[]`, `supersedes:REQ-OLD[]`
 - test → requirement: `verifies:REQ-NNN[]`

@@ -1,14 +1,6 @@
 = Architecture Decisions
 :traceability-links: true
 
-Use ADRs only for costly-to-reverse software architecture choices. Use `DEC` items for domain and business decisions.
+The `adr` role is retired: a costly-to-reverse software architecture choice is recorded as a `decision` item with `kind=architecture`, in xref:decisions.adoc[Decisions].
 
-See xref:guidance/adr.adoc[Architecture Decision Record] for the item template. Link each ADR to its change, relevant requirements, and the architecture items it decides.
-
-
-
-== Items
-
-Add each item's `include::partial$adrs/<file>.adoc[]` line below.
-
-include::partial$adrs/superseded.adoc[opts=optional]
+See xref:guidance/decision.adoc[Decision] for the item template. Link each decision to its change, the requirements it influences, and the architecture items it decides.

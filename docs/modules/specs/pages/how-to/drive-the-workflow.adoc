@@ -30,7 +30,7 @@ See xref:how-to/refine-a-feature.adoc[How to Refine a Feature] for partial refin
 tspec-new-change "Save review filters"
 ----
 
-`tspec-new-change` records one change against applicable approved product/component requirements. Domain or business choices are recorded as `DEC` items; costly-to-reverse architecture choices are handled as ADRs during design refinement.
+`tspec-new-change` records one change against applicable approved product/component requirements. Every choice is recorded as a `DEC` item, with `kind=business` for a domain or workflow choice and `kind=architecture` for a costly-to-reverse architecture choice.
 
 == 4. Refine the change
 
@@ -39,7 +39,7 @@ tspec-new-change "Save review filters"
 tspec-refine-change CHG-001
 ----
 
-Refine the change into detailed software requirements and create one durable DSN design item that links the requirements, affected ARC items, and related ADRs. Record material trade-offs or state that the change has no architecture impact. Create the design before its execution checklist at `tspec/CHG-001/tasks.md`.
+Refine the change into detailed software requirements and create one durable DSN design item that links the requirements, affected ARC items, and related decisions. Record material trade-offs or state that the change has no architecture impact. Create the design before its execution checklist at `tspec/CHG-001/tasks.md`.
 `tspec status CHG-001` reports the stored lifecycle state and actionable/finished results without changing the graph.
 
 == 5. Accept and apply the change
@@ -60,7 +60,7 @@ tspec-apply-change CHG-001
 tspec-archive CHG-001
 ----
 
-`tspec-archive` validates and verifies requirements, the design, ADRs, and affected ARC items. For architecture-affecting changes, the arc42 baseline must describe the implemented system before close. Archive retains durable graph items and removes only `tspec/CHG-001/`.
+`tspec-archive` validates and verifies requirements, the design, decisions, and affected ARC items. For architecture-affecting changes, the arc42 baseline must describe the implemented system before close. Archive retains durable graph items and removes only `tspec/CHG-001/`.
 
 == 7. Validate at any point
 

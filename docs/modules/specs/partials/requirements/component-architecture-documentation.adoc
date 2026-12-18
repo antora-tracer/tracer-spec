@@ -15,3 +15,11 @@ supersedes:REQ-067[]
 refines:REQ-086[]
 tracer:links[]
 --
+
+[#REQ-185, item, role=requirement, level=component, status=approved, title="Present a design's structure as a diagram"]
+--
+WHEN a design's approach turns on relations between parts, the workflow SHALL state those relations as a rendered diagram in the design item.
+
+refines:REQ-051[]
+tracer:links[]
+--

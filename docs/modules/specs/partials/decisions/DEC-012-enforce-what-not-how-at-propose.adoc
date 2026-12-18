@@ -1,4 +1,4 @@
-[#DEC-012, item, role=decision, status=accepted, title="Enforce what-not-how at propose, not in validation"]
+[#DEC-012, item, role=decision, status=accepted, kind=business, title="Enforce what-not-how at propose, not in validation"]
 --
 Context:: Requirement statements leak implementation detail.
 Candidates: strengthen the propose skill, add a validation rule, or add a reviewer.

@@ -8,6 +8,7 @@ roles:
   - use_case
   - architecture
   - design
+  # legacy: retained so a superseded ADR stays readable; new choices use decision
   - adr
 
 roleGuidance:
@@ -41,9 +42,6 @@ relations:
     design:
       records:
         reverse: recorded_by
-    adr:
-      records:
-        reverse: recorded_by
     architecture:
       updates:
         reverse: updated_by
@@ -73,7 +71,7 @@ relations:
     architecture:
       affects:
         reverse: affected_by
-    adr:
+    decision:
       references:
         reverse: referenced_by
   architecture:
@@ -83,17 +81,16 @@ relations:
     requirement:
       realizes:
         reverse: realized_by
-  adr:
-    requirement:
-      addresses:
-        reverse: addressed_by
-    architecture:
-      decides:
-        reverse: decided_by
   decision:
     decision:
       supersedes:
         reverse: superseded_by
+    adr:
+      supersedes:
+        reverse: superseded_by
+    architecture:
+      decides:
+        reverse: decided_by
 
 matrices:
   - name: changes-to-requirements

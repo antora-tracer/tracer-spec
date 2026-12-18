@@ -1,7 +1,7 @@
 = Change Designs
 :traceability-links: true
 
-Each refined implementation change has one durable design item created before its temporary task list. Add new designs with `tspec-refine-change` and link them to the change, the requirements they realize, affected architecture items, and related ADRs.
+Each refined implementation change has one durable design item created before its temporary task list. Add new designs with `tspec-refine-change` and link them to the change, the requirements they realize, affected architecture items, and related decisions.
 
 Designs exist from CHG-012 onward; earlier changes predate the design role, so this page lists a subset of the changes.
 
@@ -128,5 +128,9 @@ include::partial$designs/DSN-030-playbook-graph-source-tests.adoc[]
 == CHG-044 — Accept the repointing of updates edges on every specification supersession
 
 include::partial$designs/DSN-031-updates-repoint-cost.adoc[]
+
+== CHG-046 — Collapse the decision and ADR roles into one
+
+include::partial$designs/DSN-032-one-decision-role.adoc[]
 
 include::partial$designs/superseded.adoc[opts=optional]

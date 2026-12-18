@@ -41,7 +41,7 @@ Description:: Relevant structure, responsibilities, or constraints.
 
 composes:ARC-NNN[]
 realizes:REQ-NNN[]
-decided_by:ADR-NNN[]
+decided_by:DEC-NNN[]
 updated_by:CHG-NNN[]
 tracer:links[]
 --

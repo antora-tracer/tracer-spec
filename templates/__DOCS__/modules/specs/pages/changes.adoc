@@ -14,7 +14,6 @@ Out-of-scope:: What it excludes.
 addresses:REQ-NNN[]
 records:DEC-NNN[]
 records:DSN-NNN[]
-records:ADR-NNN[]
 updates:ARC-NNN[]
 tracer:links[]
 --

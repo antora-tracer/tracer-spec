@@ -14,11 +14,11 @@ This page is the authoritative reference for authoring items.
 | `change` | `CHG` | `proposed` | The entry point: rationale, outcome, and scope of one change.
 | `requirement` | `REQ` | `draft` | One observable obligation at product, component, or software level.
 | `use_case` | `UC` | — | An actor goal and observable interaction leading to requirements.
-| `decision` | `DEC` | `proposed` | A durable domain or specification choice.
+| `decision` | `DEC` | `proposed` | A durable choice; `kind` carries its subject, `architecture` or `business`.
 | `architecture` | `ARC` | `accepted` | An independently meaningful system architecture element classified by `kind`.
 | `design` | `DSN` | `proposed` | The durable technical design for one implementation change.
 | `design_spec` | `DSP` | `accepted` | The current design of one implementation module, baselined while it is accurate.
-| `adr` | `ADR` | `proposed` | A decision record for a costly-to-reverse software architecture choice.
+| `adr` | `ADR` | `proposed` | Retired. `ADR-001` survives as a superseded item; record a costly-to-reverse architecture choice as a `decision` with `kind=architecture`.
 | `documentation` | `DOC` | — | A prose page and the requirements whose behaviour it documents.
 | `test` | `TST` | — | Verification evidence carrying `verifies:REQ-NNN[]`.
 
@@ -39,7 +39,7 @@ The listing page's section structure depends on the role:
 
 | requirement | One `==` section per architectural container, each holding one `===` section per functional area. An area present at two levels keeps one heading, with the broader level's partial included first.
 | use_case, change | One `== Items` section holding every item.
-| test, adr | No section heading; items sit directly under the page title.
+| test | No section heading; items sit directly under the page title.
 | decision | `== Accepted` and `== Proposed`, so an item reads as governing or not yet in force.
 | design | One `== CHG-NNN — <change>` section per item, titled with the change the design records, so each design reaches the page's contents list.
 | design_spec | No section heading; each specification sits directly under the page title, one per module.
@@ -84,13 +84,13 @@ Add the configured use-case-to-requirement relation when a relevant requirement 
 == Changes
 
 A change is the entry point.
-It carries `Rationale::`, `Outcome::`, and `Out-of-scope::` fields and links addressed requirements, its durable design, recorded decisions/ADRs, and updated architecture items.
+It carries `Rationale::`, `Outcome::`, and `Out-of-scope::` fields and links addressed requirements, its durable design, recorded decisions, and updated architecture items.
 
 == Decisions
 
 A decision preserves a domain or specification choice.
 Decisions may additionally carry `Options::` (per-option pros and cons) and `Rationale::` fields, following the MADR shape documented in xref:guidance/decision.adoc[the decision guidance].
-Costly-to-reverse software architecture choices are recorded as ADRs; domain and business choices remain `decision` items.
+Every choice is a `decision` item; `kind=architecture` marks a costly-to-reverse software architecture choice, `kind=business` a domain or business choice.
 
 == Architecture items
 
@@ -102,7 +102,7 @@ Arc42 headings and explanatory prose remain documentation, not graph items by de
 
 Use one durable `design` item for each refined change.
 Create it after software requirements and before temporary tasks.
-Link it to the change, requirements it realizes, affected architecture items, and related ADRs.
+Link it to the change, requirements it realizes, affected architecture items, and related decisions.
 Keep it after the change closes; archive removes only the temporary checklist.
 
 == Design specifications
@@ -114,9 +114,9 @@ The item is baselined in `accepted`, so `antora-tracer diff` reports an in-place
 
 == Architecture Decision Records
 
-Use `adr` only for costly-to-reverse software architecture choices.
-An ADR captures context, options, decision, rationale, and consequences, and links to its change, relevant requirements, and affected architecture items.
-Domain and business choices remain `decision` items.
+Record every choice as a `decision` item, and carry the subject in `kind`: `architecture` for a costly-to-reverse software architecture choice, `business` for a domain or workflow choice.
+A decision captures context, options, decision, rationale, and consequences, and links to its change, the requirements it influences with `leads_to:REQ-NNN[]`, and the architecture item it settles with `decides:ARC-NNN[]`.
+The `adr` role is retired; `ADR-001` remains as a superseded item, and `DEC-026` carries its content.
 
 == Documentation items
 
@@ -149,18 +149,18 @@ One authored side is enough: writing both spellings stores one relationship.
 | `relies_on:REQ-NNN[]` / `relied_on_by` | The use case's execution depends on an interface, data contract, external resource, or prerequisite | use_case | `use-case-association` | Add the association, or the structure that handles the requirement
 | `refines:REQ-NNN[]` / `refined_by` | The source requirement is a narrower obligation of the target | requirement | `requirements-refinement`; the child must be narrower than its parent | The child supersedes the parent, never the reverse
 | `refines:CHG-NNN[]` / `refined_by` | The source change is a narrower slice of the target change | change | No coverage matrix; `tspec status --all` reads it to report an unclosed parent actionable | —
-| `addresses:REQ-NNN[]` / `addressed_by` | This change, or this ADR, is where the requirement's implementation is specified or decided | change, adr | `changes-to-requirements`; an accepted change must address at least one | Re-point the edge to the successor requirement
+| `addresses:REQ-NNN[]` / `addressed_by` | This change is where the requirement's implementation is specified | change | `changes-to-requirements`; an accepted change must address at least one | Re-point the edge to the successor requirement
 | `records:DEC-NNN[]` / `recorded_by` | This change is where the decision was made | change | — | —
 | `records:DSN-NNN[]` / `recorded_by` | This change is the one the design records | change | `tspec check` reports a change whose task checklist has no recorded design | —
-| `records:ADR-NNN[]` / `recorded_by` | This change is where the ADR was decided | change | — | —
 | `updates:ARC-NNN[]` / `updated_by` | This change brings the architecture item to its current state | change | — | —
 | `updates:DSP-NNN[]` / `updated_by` | This design or change alters the subject the module specification records | design, change | — | Re-point the edge to the successor specification, so a supersession moves the edge on every design that updated the lineage. The cost is accepted in `DEC-024`
 | `realizes:REQ-NNN[]` / `realized_by` | The source is part of how the requirement is met: a design or architecture element realizes it structurally, and a use case's flow fulfills it as externally observable behaviour | design, architecture, design_spec, use_case | `designs-to-requirements`, `architecture-to-requirements`, `use-case-association` | Add the association, or the structure that handles the requirement
 | `affects:ARC-NNN[]` / `affected_by` | This design changes the architecture item's shape | design | — | —
-| `references:ADR-NNN[]` / `referenced_by` | This design follows the ADR | design | declared, no instance in this graph | —
+| `references:DEC-NNN[]` / `referenced_by` | This design follows the decision | design | declared, no instance in this graph | —
 | `composes:ARC-NNN[]` / `part_of` | The source architecture element is part of the target element | architecture | declared, no instance in this graph | —
-| `decides:ARC-NNN[]` / `decided_by` | This ADR settles the architecture item's shape | adr | declared, no instance in this graph | —
+| `decides:ARC-NNN[]` / `decided_by` | This decision settles the architecture item's shape | decision | declared, no instance in this graph | —
 | `supersedes:DEC-NNN[]` / `superseded_by` | The source decision replaces the target, which stays in the graph for audit | decision | — | Move the target's partial to `superseded.adoc`
+| `supersedes:ADR-NNN[]` / `superseded_by` | The source decision replaces a retired ADR, keeping `ADR-001` readable | decision | — | —
 | `supersedes:REQ-OLD[]` / `superseded_by` | The source requirement replaces the target, which stays in the graph for audit | requirement | — | Move the target's partial to `superseded.adoc`
 | `supersedes:DSP-OLD[]` / `superseded_by` | The source specification replaces the target, which stays in the graph for audit | design_spec | — | Move the target's partial to `superseded.adoc`
 | `depends_on:REQ-NNN[]` / `is_prerequisite_of` | The source requirement cannot hold before the target does | requirement | inherited from the `minimal` preset; declared, no instance in this graph | —

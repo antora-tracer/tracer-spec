@@ -1,0 +1,29 @@
+[#DEC-025, item, role=decision, status=accepted, kind=business, title="Record every decision as one item kind, with the subject as an attribute"]
+--
+Context:: Two roles record a choice: `decision` (24 items) and `adr` (one item).
+Both carry the same four states and transitions, both are baselined in `accepted`, and both bodies are Context, Options, Decision, Rationale, Consequences: `ADR-001` and `DEC-024` differ in subject, not in shape.
+The split costs reachability. `design → adr: references` is the only influence edge a design has to a choice, and `decision` has no edge to a design, an architecture item, or a design specification, so 23 of the 24 decisions cannot be reached from the work they shaped.
+The one relation the two roles share with a change, `records`, names three targets at once, which reads as authorship and hides which artifact the change introduced.
+
+Options::
+* Keep both roles, add `design → decision`, and state the subject axis in the reference.
+** Good: no migration of 24 items, and the existing ADR vocabulary survives.
+** Bad: the corpus is 24 to 1, so the classification is not in use; a reader must know the category before searching, and two guidance pages keep describing one artefact.
+* One decision role, the subject carried as a `kind` attribute.
+** Good: one search, one guidance page, one relation from a design, and the subject becomes data rather than a role.
+** Bad: 24 items gain an attribute, `ADR-001` is retired under a supersession, and the acronym disappears from the reference.
+* One role keyed on the cost of reversal rather than the subject.
+** Bad: the two bodies are identical either way, so the threshold changes only which bucket a reader must guess.
+
+Decision:: Keep one `decision` role and carry the subject as a `kind` attribute, with `architecture` and `business` as the documented values.
+
+Rationale:: The two roles are the same artifact with a label the corpus does not use, and the label is what breaks reachability: a design can cite an ADR but not a decision. Collapsing fixes the edge and the vocabulary at once, and `kind` preserves the distinction where a reader needs it. The migration is mechanical and touches 25 items, most of them a header line.
+
+Consequences:: `traceability.yml` and the scaffold template lose the `adr` role's outbound relations; the role, its guidance entry, and its workflow block remain as a legacy target of `decision → adr: supersedes`, because core rejects an undeclared role and a prefix mismatch, and `ADR-001` is baselined.
+`design → decision: references` replaces `design → adr: references`, and `decision → architecture: decides` is open to every decision.
+`ADR-001` is superseded by a decision item carrying its body, and every decision gains a `kind`.
+Five shipped skills stop naming ADRs, and `guidance/adr.adoc` retires in favour of the decision guidance.
+The reciprocity rule reported separately is what catches the join edges this collapse rewires.
+
+tracer:links[]
+--

@@ -1,11 +1,11 @@
 = Decisions
 :traceability-links: true
 
-Use `decision` items for domain and specification choices. Use `adr` items for costly-to-reverse software architecture choices; see xref:adrs.adoc[Architecture Decisions].
+Every choice is a `decision` item. `kind=business` marks a domain or workflow choice; `kind=architecture` marks a costly-to-reverse software architecture choice. The retired `adr` role holds only `ADR-001`, listed at xref:adrs.adoc[Architecture Decisions].
 
 [source,asciidoc]
 ----
-[#DEC-NNN, item, role=decision, status=proposed, title="<domain or specification choice>"]
+[#DEC-NNN, item, role=decision, kind=<architecture|business>, status=proposed, title="<the choice>"]
 --
 Context:: Why this decision is needed.
 Options:: Material alternatives and their advantages and disadvantages.
@@ -49,8 +49,6 @@ include::partial$decisions/DEC-014-keep-guidance-pages-in-place.adoc[]
 
 include::partial$decisions/DEC-015-use-local-claude-evaluation-runner.adoc[]
 
-include::partial$decisions/DEC-016-record-architecture-choices-as-adrs.adoc[]
-
 include::partial$decisions/DEC-017-separate-feature-and-change-refinement.adoc[]
 
 include::partial$decisions/DEC-018-architecture-notation.adoc[]
@@ -66,6 +64,12 @@ include::partial$decisions/DEC-022-guidance-pages-are-reference-mode.adoc[]
 include::partial$decisions/DEC-012-enforce-what-not-how-at-propose.adoc[]
 
 include::partial$decisions/DEC-024-repoint-updates-on-supersession.adoc[]
+
+include::partial$decisions/DEC-025-one-decision-role.adoc[]
+
+include::partial$decisions/DEC-026-harness-install-command.adoc[]
+
+include::partial$decisions/DEC-027-architecture-and-design-roles.adoc[]
 
 == Proposed
 

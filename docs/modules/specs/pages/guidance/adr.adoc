@@ -1,28 +1,30 @@
-= Architecture Decision Record
+= Architecture Decisions
+:traceability-links: true
 
-include::partial$documentation/DOC-012-adr-guidance.adoc[]
+The `adr` role is retired by xref:decisions.adoc#DEC-025[`DEC-025`] and xref:decisions.adoc#DEC-026[`DEC-026`].
+Record a costly-to-reverse software architecture choice as a `decision` item with `kind=architecture`, following xref:guidance/decision.adoc[Writing Decisions].
+Domain and workflow choices are the same item kind with `kind=business`.
 
-An *ADR* records a costly-to-reverse software architecture choice, its context, alternatives, selected option, rationale, and consequences. Use `DEC` for domain or business decisions; do not create an ADR for every design choice.
-
-Link an ADR to the change that records it, the relevant requirements, and the architecture items it decides. An unresolved material choice must be put to the user before the ADR is finalized.
+The graph still holds `ADR-001`, superseded by `DEC-026`, so xref:adrs.adoc[Architecture Decisions] keeps its text readable.
+New items use role `decision`; the `adr` role stays declared only so that historical item remains valid.
 
 == Item template
 
+Write a `decision` item, not an ADR:
+
 [source,asciidoc]
 ----
-[#ADR-NNN, item, role=adr, status=proposed, title="<architecture decision>"]
+[#DEC-NNN, item, role=decision, kind=architecture, status=proposed, title="<architecture decision>"]
 --
-Context:: Why this architecture choice is needed.
-Options:: Each material option and its advantages and disadvantages.
+Context:: Why this choice is needed.
+Options:: Material alternatives and their advantages and disadvantages.
 Decision:: The selected option.
-Rationale:: Why the selected option is preferred.
-Consequences:: The resulting benefits, costs, and constraints.
+Rationale:: Why this option was selected.
+Consequences:: Resulting benefits and costs.
 
 recorded_by:CHG-NNN[]
-addresses:REQ-NNN[]
+leads_to:REQ-NNN[]
 decides:ARC-NNN[]
 tracer:links[]
 --
 ----
-
-Status: `proposed` → `accepted` → `rejected` · `superseded`.

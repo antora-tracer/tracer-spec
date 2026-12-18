@@ -1,4 +1,4 @@
-[#DEC-021, item, role=decision, status=accepted, title="Declare the development toolchain with a devbox Nix shell"]
+[#DEC-021, item, role=decision, status=accepted, kind=business, title="Declare the development toolchain with a devbox Nix shell"]
 --
 Context:: The repository needs Node.js to install dependencies, validate the graph, run the tests, and build the site, and it needs git for the Antora content source and the bootstrap script.
 Nothing in the repository declared which Node.js major or which auxiliary tools a contributor must have, so the environment was implicit machine state: the installed Node.js major was 26, while the transitive Antora dependencies declare `node >=20`.

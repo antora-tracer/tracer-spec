@@ -1,0 +1,11 @@
+[#TST-033, item, role=test, title="Decision role collapse holds on the graph, the checks, and the build"]
+--
+The graph declares one decision role, reports no validation error, and passes `tspec check --all` in a repository whose decisions all carry `kind`.
+
+`antora-tracer validate` reports no error for the retired ADR, `npm run validate` reports `graph rules=ok`, and `npm run build` succeeds with the retired guidance page and the superseded ADR page.
+`DEC-026` carries the content of `ADR-001` and supersedes it, and `ADR-001` is reported as an item the graph still holds rather than an unknown role.
+
+verifies:REQ-187[]
+verifies:REQ-189[]
+tracer:links[]
+--

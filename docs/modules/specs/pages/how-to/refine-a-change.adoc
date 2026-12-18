@@ -2,7 +2,7 @@
 
 include::partial$documentation/DOC-019-refine-a-change.adoc[]
 
-This guide turns one implementation change into a bounded, estimatable slice: testable software-level requirements, one durable design item, and any ADR the design needs.
+This guide turns one implementation change into a bounded, estimatable slice: testable software-level requirements, one durable design item, and any decision the design needs.
 
 == 1. Start from the change
 
@@ -20,12 +20,12 @@ Each software-level requirement refines the approved requirement it realises wit
 Software-level requirements are created only here; product and component requirements belong to feature refinement.
 Each software-level requirement is created `draft`, reaches `reviewed` once the refinement the user reviewed is recorded, and `approved` on approval.
 
-Read the arc42 baseline and the linked architecture and ADR items, then create one durable design item before the task list.
+Read the arc42 baseline and the linked architecture and decision items, then create one durable design item before the task list.
 State the approach, the architecture impact, and the material alternatives and trade-offs, or say the change has no architecture impact.
-Link the requirements the design realizes with `realizes:REQ-NNN[]` and each ADR it rests on with `references:ADR-NNN[]`.
+Link the requirements the design realizes with `realizes:REQ-NNN[]` and each decision it rests on with `references:DEC-NNN[]`.
 
 If a costly-to-reverse architecture choice is still open, ask the user to select an option, and do not finalize the design or create tasks until they decide.
-Record the selected choice as an ADR linked to the change, the relevant requirements, and the affected architecture items; keep domain or business choices as decisions.
+Record the selected choice as a decision with `kind=architecture` linked to the change, the relevant requirements, and the affected architecture items; record domain or business choices as decisions with `kind=business`.
 
 == 3. Review the refinement
 
@@ -48,7 +48,7 @@ The workflow does not infer estimatability; if gaps remain, keep the prior statu
 Only after the change is `refined`, create `tspec/<change-id>/tasks.md` from the accepted requirements and the durable design.
 `tspec check <change-id>` must report `check=ok design=DSN-NNN`; a nonzero result means the task checklist exists without a recorded design.
 
-The tasks stay temporary — `tspec/` is removed at archive — while the design and ADR items remain in the graph.
+The tasks stay temporary — `tspec/` is removed at archive — while the design and decision items remain in the graph.
 
 == Next
 

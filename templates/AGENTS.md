@@ -7,7 +7,7 @@ under `{{docsRoot}}/modules/specs/pages/`, and validated with `antora-tracer`.
 
 ## Durable Artifacts Directory
 
-Durable artifacts (requirements, changes, architecture items, change designs, decisions, and ADRs) are written to
+Durable artifacts (requirements, changes, architecture items, change designs, and decisions) are written to
 `{{docsRoot}}/modules/specs/partials/<role>/` and included by `{{docsRoot}}/modules/specs/pages/<role>.adoc`; temporary execution tasks go in `tspec/<change-id>/`.
 
 The AsciiDoc content root is `{{docsRoot}}`, recorded as `docsRoot` in `tspec.yml`.
@@ -41,7 +41,7 @@ tspec-explore → tspec-refine-feature → tspec-new-change → tspec-refine-cha
 
 One existing feature ticket may be associated with many independent changes through shared optional `externalId=<id>` metadata. `tspec-new-change` requires applicable approved requirements but does not author detailed software requirements or design items.
 Run `tspec-refine-change` to create software requirements and a durable design item before its temporary checklist.
-- The graph is the source of truth for specifications. It includes architecture items, change designs, ADRs, requirements, and decisions; the external feature ticket remains authoritative for ticket status, backlog position, and estimate.
+- The graph is the source of truth for specifications. It includes architecture items, change designs, requirements, and decisions; the external feature ticket remains authoritative for ticket status, backlog position, and estimate.
   Durable items are partials under `{{docsRoot}}/modules/specs/partials/<role>/`; temporary tasks go in `tspec/<change-id>/`.
 - `tspec-track --read <feature-ticket-id>` reads an existing ticket.
   `--update-refinement` requires approval of the exact section preview and

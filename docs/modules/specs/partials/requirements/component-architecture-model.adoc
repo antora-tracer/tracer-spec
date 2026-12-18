@@ -66,3 +66,19 @@ WHEN the graph-reading commands are tested, the tests SHALL build the graph from
 refines:REQ-001[]
 tracer:links[]
 --
+
+[#REQ-187, item, role=requirement, level=component, status=approved, title="Record a decision as one item kind"]
+--
+The workflow SHALL record every decision as one item kind whose subject is carried as an attribute, so a decision is reached the same way whatever its subject.
+
+refines:REQ-003[]
+tracer:links[]
+--
+
+[#REQ-188, item, role=requirement, level=component, status=approved, title="Report a relation whose target does not author its reverse"]
+--
+WHEN an item authors a relation, the workflow SHALL report a target that does not author the configured reverse relation back to it.
+
+refines:REQ-051[]
+tracer:links[]
+--

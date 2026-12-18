@@ -18,7 +18,7 @@ Because the elements are items rather than only prose, the baseline is navigable
 == What a change touches
 
 A proposed change does not exist in isolation.
-It links the requirements it addresses, the architectural elements it updates, the decisions and ADRs it records, and the design that carries its approach.
+It links the requirements it addresses, the architectural elements it updates, the decisions it records, and the design that carries its approach.
 Those links make impact a question the graph can answer, rather than an exercise in reading every file.
 
 `query reverse <id>` answers the narrow question — every item that points directly at this one:

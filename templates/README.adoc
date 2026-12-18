@@ -27,7 +27,7 @@ tspec-validate                                 # check the graph
 ----
 
 Related graph items may share optional `externalId=<id>` metadata when associated with the same external item. `tspec-new-change` requires applicable approved requirement anchors, but not an external ID; `tspec-refine-change` creates detailed software requirements, a durable design item, and temporary tasks.
-The arc42-aligned architecture baseline holds independently meaningful `architecture` items; costly-to-reverse software architecture choices use `adr` items, while domain and business choices remain `decision` items.
+The arc42-aligned architecture baseline holds independently meaningful `architecture` items; and every choice is a `decision` item, with `kind=architecture` for a costly-to-reverse software architecture choice and `kind=business` for a domain or business choice.
 `tspec-track --read <feature-ticket-id>` reads the ticket. `tspec-track --update-refinement` writes only the user-approved `TSPEC refinement` section; the ticket remains authoritative for backlog position, status, and estimate.
 
 == Build the docs site

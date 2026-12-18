@@ -3,7 +3,7 @@
 include::partial$documentation/DOC-009-change-guidance.adoc[]
 
 A change is the entry point of the workflow.
-It records rationale, outcome, and out-of-scope fields. It links the requirements it addresses, its durable design item, any ADRs it records, and architecture items it updates.
+It records rationale, outcome, and out-of-scope fields. It links the requirements it addresses, its durable design item, the decisions it records, and architecture items it updates.
 
 Status: `proposed` → `refined` → `accepted` → `implemented` → `verified` → `closed` · `rejected`.
 
@@ -35,7 +35,6 @@ Superseded Requirements::
 addresses:REQ-NNN[]
 records:DEC-NNN[]
 records:DSN-NNN[]
-records:ADR-NNN[]
 updates:ARC-NNN[]
 tracer:links[]
 --

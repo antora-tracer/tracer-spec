@@ -1,0 +1,21 @@
+[#CHG-046, item, role=change, status=closed, title="Collapse the decision and ADR roles into one"]
+--
+Rationale:: Two roles record one kind of artifact. Both are baselined in `accepted`, both run `proposed → accepted → rejected/superseded`, and both bodies hold Context, Options, Decision, Rationale, Consequences.
+The corpus is 24 decisions to one ADR, so the classification is not in use; what it costs is reachability, because `design → adr: references` is the only edge from a design to a choice and `decision` has no such edge.
+`DEC-025` records the choice and the alternatives it rejected.
+
+Outcome:: `decision` gains `kind`, `design → decision: references`, and `decision → architecture: decides`, and every existing decision carries `kind=business`.
+`adr` keeps its role declaration, its prefix, and its workflow as a legacy target of `decision → adr: supersedes`, because core rejects an undeclared role and `antora-tracer lint --max-warnings 0` rejects a prefix mismatch on the one baselined ADR; its outbound relations are removed.
+`ADR-001` is superseded by `DEC-026`, which carries its body, and moves to `partials/adrs/superseded.adoc`.
+`pages/guidance/adr.adoc` retires to a notice carrying a decision template, `pages/guidance/decision.adoc` states the two `kind` values, and `pages/reference/roles.adoc` and the arc42 baseline name one decision role.
+The five shipped skills that name an ADR stop doing so.
+Residual: the roles, decisions, and design guidance pages, `pages/reference/config.adoc`, and the scaffold templates still mention ADRs, which the conformance review reported and which remain open.
+
+Out-of-scope:: The reciprocity rule reported separately, though it is what proves the rewired edges agree.
+Renaming `records` to authorship vocabulary.
+Changing the decision lifecycle states or its baselined state.
+
+addresses:REQ-187[]
+records:DEC-025[]
+tracer:links[]
+--

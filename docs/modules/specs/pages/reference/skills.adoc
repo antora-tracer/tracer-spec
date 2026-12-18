@@ -59,7 +59,7 @@ Refine an existing feature ticket into product-level behavior, use cases, and re
 
 == tspec-new-change
 
-Record one proposed implementation change from conversation context and approved requirements. Domain/business choices use `decision`; costly-to-reverse architecture choices are resolved during design refinement and recorded as ADRs. `externalId` is optional.
+Record one proposed implementation change from conversation context and approved requirements. Domain/business choices use `decision`; costly-to-reverse architecture choices are resolved during design refinement and recorded as decisions with `kind=architecture`. `externalId` is optional.
 
 Proposing is deliberately narrow.
 It records the change alone: it creates no detailed software requirements and no task checklist, both of which belong to `tspec-refine-change`.
@@ -68,15 +68,15 @@ The temporary task checklist is created only after the user confirms the change'
 
 == tspec-refine-change
 
-Refine one proposed change into software requirements and a durable DSN design item linked to those requirements, affected ARC items, and ADRs. Create temporary tasks only after the design is approved and the change is marked `refined`.
+Refine one proposed change into software requirements and a durable DSN design item linked to those requirements, affected ARC items, and decisions. Create temporary tasks only after the design is approved and the change is marked `refined`.
 
 == tspec-apply-change
 
-Implement an accepted change from its temporary task list and durable DSN design, using related ARC and ADR items as context. Record verification evidence for requirements; revise a materially changed design with user review and reconcile architecture at archive.
+Implement an accepted change from its temporary task list and durable DSN design, using related ARC and decision items as context. Record verification evidence for requirements; revise a materially changed design with user review and reconcile architecture at archive.
 
 == tspec-archive
 
-Close a verified change after validation and an independent review of requirements, DSN design, ADRs, and affected architecture. Reconcile the arc42 baseline to the implemented system, retain durable items, remove `tspec/<change-id>/`, and advance the change to `closed`.
+Close a verified change after validation and an independent review of requirements, DSN design, decisions, and affected architecture. Reconcile the arc42 baseline to the implemented system, retain durable items, remove `tspec/<change-id>/`, and advance the change to `closed`.
 
 Reconcile edits are approved from a computed delta, not from a narrated list: the skill captures a `git worktree` baseline at `HEAD` and shows `antora-tracer diff` between it and the working tree. Because the baseline is the committed state, the delta covers every uncommitted change in the repository, so unrelated work appears in it too and should be excluded by the reviewer rather than approved silently.
 
@@ -87,7 +87,7 @@ Never changes state.
 
 == tspec-write-item
 
-Write one item of any declared role (`change`, `requirement`, `decision`, `test`, `use_case`, `architecture`, `design`, or `adr`) and wire its configured relations.
+Write one item of any declared role (`change`, `requirement`, `decision`, `test`, `use_case`, `architecture`, `design`, or `design_spec`) and wire its configured relations.
 Resolve the collection directory, listing page, identifier prefix, status, and item template from role guidance; items are written as partials and included by their listing page.
 
 == tspec-track

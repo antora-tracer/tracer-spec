@@ -22,7 +22,7 @@
 ** xref:guidance/architecture.adoc[Writing Architecture Items]
 ** xref:guidance/design.adoc[Writing Change Designs]
 ** xref:guidance/design-spec.adoc[Writing Design Specifications]
-** xref:guidance/adr.adoc[Writing ADRs]
+** xref:guidance/adr.adoc[Writing ADRs (retired)]
 ** xref:guidance/documentation.adoc[Writing Documentation Items]
 
 .Explanation

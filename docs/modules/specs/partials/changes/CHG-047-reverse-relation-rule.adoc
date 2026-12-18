@@ -1,0 +1,15 @@
+[#CHG-047, item, role=change, status=rejected, title="Report a relation whose target does not author its reverse"]
+--
+Rationale:: The change was proposed on a measured suspicion: `DSP-003` authors `updated_by:CHG-036[]` while `DSN-020` and `DSN-029` both author `updates:DSP-003[]`, and nothing compared a forward edge with its authored reverse.
+The measurement refuted it. Of 858 authored relation lines across the partials, every one resolves to a relation the configuration declares for the pair of roles involved, once the inherited `minimal` preset is counted; the 210 edges with no authored counterpart are reverse links that core derives, and 7 `updated_by:CHG-*` spellings on design specifications resolve against `change → design_spec: updates`, which the configuration already declares.
+Core canonicalizes a reverse-authored relation and derives reverse links for display, so a one-sided edge is the normal form rather than a defect.
+
+Outcome:: No rule is added. `REQ-188` stays in force and unsatisfied: its obligation, that a target author the reverse, is already met by derivation rather than by authoring, so a rule enforcing the literal text would report 210 healthy edges.
+The evidence is recorded so the next author does not re-run the same suspicion.
+
+Out-of-scope:: A guard that reports a relation name the configuration does not declare for the roles that author it.
+Core already rejects an undeclared relation during validation, so the guard would duplicate it and could not fire on this graph.
+
+addresses:REQ-188[]
+tracer:links[]
+--

@@ -1,13 +1,11 @@
-[#REQ-027, item, role=requirement, level=software, status=approved, title="Distinguish architecture decision records from business decisions"]
+[#REQ-189, item, role=requirement, level=software, status=approved, title="Carry a decision's subject in a kind attribute"]
 --
-The system SHALL preserve software architecture decisions that are costly to reverse as distinct `adr` items, separate from domain or business `decision` items.
-Scenario:: Given a finalized change design contains a costly-to-reverse architecture choice, when the choice is resolved, then the graph records a distinct ADR linked to the change, relevant requirements, and affected architecture items.
+WHEN a writer records a decision, they SHALL record it as a `decision` item whose `kind` attribute is `architecture` for a costly-to-reverse architecture choice and `business` for a domain or workflow choice.
 
-refines:REQ-095[]
-
+supersedes:REQ-027[]
+refines:REQ-187[]
 tracer:links[]
 --
-
 [#REQ-089, item, role=requirement, level=software, status=approved, title="Record architecture elements as traceable items"]
 --
 The system SHALL let authors record each independently meaningful architecture element as a durable `architecture` item with a unique `ARC` identifier and a `kind` value.
@@ -66,13 +64,13 @@ refines:REQ-088[]
 tracer:links[]
 --
 
-[#REQ-098, item, role=requirement, level=software, status=approved, title="Keep design and ADR records after archive"]
+[#REQ-191, item, role=requirement, level=software, status=approved, title="Keep design and decision records after archive"]
 --
-Archiving SHALL retain the design and ADR items while consuming the temporary task list.
+Archiving SHALL retain the design and decision items while consuming the temporary task list.
 
-Scenario:: Given an implemented change materially replaces an architecture element, when the change is archived, then the baseline reflects the element, the prior record stays traceable, and the design and ADR records remain available.
+Scenario:: Given an implemented change materially replaces an architecture element, when the change is archived, then the baseline reflects the element, the prior record stays traceable, and the design and decision records remain available.
 
-supersedes:REQ-054[]
+supersedes:REQ-098[]
 refines:REQ-091[]
 tracer:links[]
 --
@@ -311,11 +309,11 @@ refines:REQ-091[]
 tracer:links[]
 --
 
-[#REQ-162, item, role=requirement, level=software, status=approved, title="Name the ADRs a design rests on"]
+[#REQ-192, item, role=requirement, level=software, status=approved, title="Name the decisions a design rests on"]
 --
-A design SHALL link each ADR its approach rests on.
+A design SHALL link each decision its approach rests on.
 
-supersedes:REQ-092[]
+supersedes:REQ-162[]
 refines:REQ-091[]
 tracer:links[]
 --

@@ -1,4 +1,4 @@
-[#DEC-020, item, role=decision, status=accepted, title="Enforce requirement atomicity at authoring and review, not in validation"]
+[#DEC-020, item, role=decision, status=accepted, kind=business, title="Enforce requirement atomicity at authoring and review, not in validation"]
 --
 Context:: Approved requirements stated several obligations each, and the conformance reviewer had to return one verdict per item. The inherited guidance already stated the rule, but only per block, and no authoring or review surface applied it.
 

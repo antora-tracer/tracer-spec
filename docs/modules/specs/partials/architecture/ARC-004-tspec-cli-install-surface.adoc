@@ -6,7 +6,7 @@ Description:: `tspec init` scaffolds a project from the packaged templates and i
 realizes:REQ-055[]
 realizes:REQ-070[]
 realizes:REQ-123[]
-decided_by:ADR-001[]
+decided_by:DEC-026[]
 updated_by:CHG-032[]
 tracer:links[]
 --
