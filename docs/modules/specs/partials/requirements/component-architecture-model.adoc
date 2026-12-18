@@ -82,3 +82,11 @@ WHEN an item authors a relation, the workflow SHALL report a target that does no
 refines:REQ-051[]
 tracer:links[]
 --
+
+[#REQ-195, item, role=requirement, level=component, status=approved, title="Present a module's structure as a diagram"]
+--
+WHEN a design specification's description turns on relations between parts, the workflow SHALL state those relations as a rendered diagram in the specification item.
+
+refines:REQ-153[]
+tracer:links[]
+--

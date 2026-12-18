@@ -106,4 +106,6 @@ include::partial$changes/CHG-046-collapse-decision-roles.adoc[]
 
 include::partial$changes/CHG-047-reverse-relation-rule.adoc[]
 
+include::partial$changes/CHG-048-design-specification-diagrams.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

@@ -1,0 +1,17 @@
+[#CHG-048, item, role=change, status=closed, title="Present a module's structure as a diagram"]
+--
+Rationale:: `REQ-185` and `REQ-193` give a change design a diagram when its subject turns on relations between parts, and the three design specifications remain prose alone: `DSP-007` carries the graph-source choice, the duplicate guard, and nine rules in sentences a reader must reconstruct, and `DSP-002` carries the install write path's skips and refusals the same way.
+The architecture guidance already allows a per-element diagram inside an ARC item, but a specification is finer-grained: it `describes=` one source path, where an ARC item names an architecture element.
+No guidance page, skill, or check tells an author where a module's internal structure is drawn.
+
+Outcome:: A design specification whose description turns on relations between parts carries a rendered diagram, and the guidance says so.
+`pages/guidance/design-spec.adoc` states the trigger and the `DSP-<id>-<slug>` source convention, and `pages/guidance/architecture.adoc` names that axis beside the existing three.
+`DSP-002` and `DSP-007` each carry a diagram of their structure.
+
+Out-of-scope:: `DSP-003`, whose description is a list of five delegations a diagram would restate.
+Changing the renderer or the Kroki configuration.
+Giving an ARC element a diagram of its own, which `pages/guidance/architecture.adoc` already allows.
+
+addresses:REQ-195[]
+tracer:links[]
+--

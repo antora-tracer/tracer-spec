@@ -64,4 +64,6 @@ include::partial$tests/TST-033-decision-role-collapse.adoc[]
 
 include::partial$tests/TST-034-diagram-conventions.adoc[]
 
+include::partial$tests/TST-035-design-specification-diagrams.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

@@ -1,0 +1,35 @@
+@startuml
+title Scaffolding and harness installation — the guards before one file is written
+skinparam defaultTextAlignment center
+
+start
+:scaffold: resolve the packaged templates tree,
+substitute the project name and docsRoot;
+if (destination exists and no --force?) then (yes)
+  :skip: the existing file is kept;
+  stop
+else (no)
+endif
+:resolve the destination from that
+harness's own convention;
+if (an ancestor directory is a symlink?) then (yes)
+  :skip: never write through a
+  symlinked harness directory;
+  stop
+else (no)
+endif
+if (--link given?) then (yes)
+  :writeInstalled: unlink an existing entry,
+  then symlink the package source;
+else (no)
+  :writeInstalled: unlink an existing entry,
+  then write the file contents;
+endif
+note right
+  installSkills and installAgents call writeInstalled.
+  installCommands repeats the unlink and write inline,
+  so two of the three installers share the helper.
+end note
+:harness file installed;
+stop
+@enduml

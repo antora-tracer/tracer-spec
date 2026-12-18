@@ -1,12 +1,17 @@
 [#DSP-002, item, role=design_spec, status=accepted, describes=src/scaffold.js, title="The project scaffolder and harness installer"]
 --
 Summary:: `src/scaffold.js` writes a new project's scaffold files and installs the workflow skills, slash commands, and agent definitions into each agent harness's own directory and format.
-Description:: `scaffold` resolves the packaged `templates/` tree, substitutes the project name and the configured docs root into each file, and skips a destination that already exists unless `--force` is given. `installSkills`, `installCommands`, and `installAgents` share one write path: each unlinks an existing destination before writing, skips any destination whose ancestor directory is a symlink, and resolves where a harness keeps its files from that harness's own convention, so a `--force` write cannot reach a project file through a symlinked harness directory. `parseTools` resolves the `--tools` list — a comma-separated set, `all`, or `none` — against the harness table. The agent payload is one source per harness, written in that harness's format rather than rendered from one canonical source.
+Description:: `scaffold` resolves the packaged `templates/` tree, substitutes the project name and the configured docs root into each file, and skips a destination that already exists unless `--force` is given. `installSkills` and `installAgents` share one helper, `writeInstalled`; `installCommands` repeats its unlink and write inline. Each skips any destination whose ancestor directory is a symlink and resolves where a harness keeps its files from that harness's own convention, so a `--force` write cannot reach a project file through a symlinked harness directory. `parseTools` resolves the `--tools` list — a comma-separated set, `all`, or `none` — against the harness table. The agent payload is one source per harness, written in that harness's format rather than rendered from one canonical source.
+
+[plantuml]
+----
+include::example$diagrams/DSP-002-install-write-path.puml[]
+----
 
 realizes:REQ-070[]
 realizes:REQ-099[]
 realizes:REQ-100[]
 realizes:REQ-123[]
-updated_by:CHG-036[]
+updated_by:CHG-048[]
 tracer:links[]
 --

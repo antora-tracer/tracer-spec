@@ -25,3 +25,19 @@ tracer:links[]
 ----
 
 State a contract rather than narrating the code: a reader changes the module safely from its invariants, not from a paraphrase of its statements. Record the ceiling of a deliberate simplification too, so the next reader knows which corner was cut and what upgrading it would cost.
+
+== Diagrams
+
+A specification SHALL carry a diagram when its description turns on relations between parts — an ordered pipeline, a branch or guard sequence, a state transition, or a hand-off between components — since prose forces a reader to reconstruct them.
+Keep a description that is a list of delegations or a single resolver as prose: a picture that restates the text earns nothing.
+Keep the source as `<DSP-id>-<slug>.puml` under `<docsRoot>/modules/specs/examples/diagrams/` and reference it from the item body with a diagram block whose body is the include, matching the xref:architecture.adoc[architecture guidance]:
+
+[source,asciidoc]
+-----
+[plantuml]
+----
+\include::example$diagrams/DSP-NNN-<slug>.puml[]
+----
+-----
+
+The specification draws how the module works as built; the change design that brought it to that state draws the approach it took, and keeps both records distinct.

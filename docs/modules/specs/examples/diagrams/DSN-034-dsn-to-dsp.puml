@@ -1,0 +1,22 @@
+@startuml
+title One structure, two records — the change design and the module's specification
+skinparam defaultTextAlignment center
+
+start
+:decide an approach;
+:record the change design;
+note right
+  DSN — historical: why this change
+  took this route, superseded only
+  by another design
+end note
+:apply the change;
+:update the module's specification;
+note right
+  DSP — current: how the module works
+  as built, carrying the diagram
+  a contributor arrives at
+end note
+:close the change, keeping the design;
+stop
+@enduml

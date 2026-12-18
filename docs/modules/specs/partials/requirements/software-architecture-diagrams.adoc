@@ -61,3 +61,11 @@ WHEN a design's approach turns on relations between parts, the design item SHALL
 refines:REQ-185[]
 tracer:links[]
 --
+
+[#REQ-196, item, role=requirement, level=software, status=approved, title="Render a structural specification's relations as a diagram"]
+--
+WHEN a design specification's description turns on relations between parts, the item SHALL carry a diagram that renders in the specification's section of the design-specifications page.
+
+refines:REQ-195[]
+tracer:links[]
+--

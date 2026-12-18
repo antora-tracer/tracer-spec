@@ -1,0 +1,24 @@
+@startuml
+title loadGraph — which content the graph is built from
+skinparam defaultTextAlignment center
+
+start
+if (--docs given, or no playbook in the project?) then (yes)
+  :single-directory walk over docsRoot;
+  :duplicateItemIds reads the parsed items
+  and the parser's duplicate_id error;
+  :throw on a duplicate ID;
+else (no)
+  :harvest every content source
+  through the core extension;
+  :assertSourcesAreCommitted: every source root
+  must resolve to a commit;
+  :throw when the harvest yields no items;
+endif
+:checkGraphRules applies the nine rules,
+each appending {rule, id, message};
+:checkDesignSpecDrift compares each describes path
+with the specification and its updating items;
+:report the list and exit nonzero on a finding;
+stop
+@enduml

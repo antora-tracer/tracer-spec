@@ -137,4 +137,8 @@ include::partial$designs/DSN-033-diagram-channels.adoc[]
 
 include::partial$designs/DSN-032-one-decision-role.adoc[]
 
+== CHG-048 — Present a module's structure as a diagram
+
+include::partial$designs/DSN-034-design-specification-diagrams.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
