@@ -1,0 +1,13 @@
+[#TST-032, item, role=test, title="The repointing duty on a specification supersession is documented"]
+--
+Test method: Read the `updates:DSP-NNN[]` row of the relation table in `pages/reference/roles.adoc` and the decision `DEC-024`. Then run `npm run validate` and `npm run build`.
+
+Expected evidence: The row's On-supersession cell states that a supersession re-points the edge to the successor specification and names `DEC-024` as the accepted cost, so the duty `REQ-184` states is read where the relation is documented. `DEC-024` is `accepted`, records exempting `updates` beside `supersedes` as the rejected alternative, and states the report that alternative would have given up. `npm run validate` reports no errors with `graph rules=ok`, `relations-documented` reads the same table, and the site build passes.
+
+Limit: the rule that enforces the duty is `stale-link`, whose behaviour is covered by the `check --all` cases in `test/change-status.test.js`. This item verifies that the duty and its accepted cost are recorded, not that the rule fires.
+
+Automated test path: `npm run validate`; `npm run build`.
+
+verifies:REQ-184[]
+tracer:links[]
+--

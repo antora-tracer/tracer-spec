@@ -401,3 +401,11 @@ The command tests SHALL declare two components that share an item ID.
 refines:REQ-181[]
 tracer:links[]
 --
+
+[#REQ-184, item, role=requirement, level=software, status=approved, title="Re-point an updates edge when its specification is superseded"]
+--
+WHEN a design specification is superseded, the `updates:` edges naming it SHALL be re-pointed to its successor.
+
+refines:REQ-155[]
+tracer:links[]
+--

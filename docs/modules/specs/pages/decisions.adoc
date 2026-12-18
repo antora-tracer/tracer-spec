@@ -63,9 +63,11 @@ include::partial$decisions/DEC-021-devbox-development-shell.adoc[]
 
 include::partial$decisions/DEC-022-guidance-pages-are-reference-mode.adoc[]
 
-== Proposed
-
 include::partial$decisions/DEC-012-enforce-what-not-how-at-propose.adoc[]
+
+include::partial$decisions/DEC-024-repoint-updates-on-supersession.adoc[]
+
+== Proposed
 
 include::partial$decisions/DEC-023-report-unclosed-change-queue-before-recording.adoc[]
 

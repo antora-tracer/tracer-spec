@@ -125,4 +125,8 @@ include::partial$designs/DSN-029-design-specification-drift.adoc[]
 
 include::partial$designs/DSN-030-playbook-graph-source-tests.adoc[]
 
+== CHG-044 — Accept the repointing of updates edges on every specification supersession
+
+include::partial$designs/DSN-031-updates-repoint-cost.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

@@ -58,4 +58,6 @@ include::partial$tests/TST-030-design-specification-drift.adoc[]
 
 include::partial$tests/TST-031-playbook-graph-source.adoc[]
 
+include::partial$tests/TST-032-updates-repoint-cost.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

@@ -1,0 +1,18 @@
+[#DEC-024, item, role=decision, status=accepted, title="Repoint an updates edge on a specification supersession rather than exempting it"]
+--
+Context:: `updates` records that a change or a design altered the subject a module specification describes. `stale-link` reports an edge to a superseded item that no successor carries, so every specification supersession forces the designs that updated that lineage to be repointed. At `ec2d709` three designs named `DSP-005`: `DSN-014`, `DSN-020`, and `DSN-023`. `CHG-041` superseded it with `DSP-006` and repointed those three; `CHG-042` superseded `DSP-006` with `DSP-007` and repointed them again, joined by `DSN-028`, which `CHG-041` created. Both changes landed in one commit, so the intermediate state is not in history.
+
+Options::
+* Keep the edge naming the current specification, repointing it on each supersession.
+** Good: a design always names the specification as it stands, and `stale-link` keeps reporting a design that points at a retired one.
+** Bad: two to four one-line edits per supersession, and the edge then names a specification written after the design.
+* Treat `updates` as history, exempt beside `supersedes`.
+** Good: no churn; the edge records what existed when the design was written.
+** Bad: nothing reports a design that points at a retired specification, and the word "current" in `REQ-155` would have to go.
+
+Decision:: Keep the edge naming the current specification and repoint it on each supersession. The churn is accepted.
+Rationale:: The repoint is mechanical and bounded, and it preserves the one signal that a design is talking about a specification that no longer exists, which is what `REQ-155` asks for. `design-spec-drift` covers a module that moved past its specification, not a design that names the wrong one.
+Consequences:: Every specification supersession carries a small editing cost. It is recorded here so the cost is a known one rather than an oversight.
+
+tracer:links[]
+--

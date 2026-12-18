@@ -1,0 +1,20 @@
+[#CHG-044, item, role=change, status=closed, title="Accept the repointing of updates edges on every specification supersession"]
+--
+Rationale:: `updates` records that a change or a design altered the subject a module specification describes, and `stale-link` reports an edge to a superseded item that no successor carries.
+Each specification supersession therefore forces every design that updated that lineage to be repointed. At `ec2d709`, three designs named `DSP-005`: `DSN-014`, `DSN-020`, and `DSN-023`. `CHG-041` superseded it with `DSP-006` and repointed those three; `CHG-042` superseded `DSP-006` with `DSP-007` and repointed them again, joined by `DSN-028`, which `CHG-041` created. Both changes landed in one commit, so the intermediate state is not in history.
+Exempting the relation would end the churn but also end the report that a design names a retired specification, and the word "current" in `REQ-155` would have to go.
+The churn is small and mechanical, so it is accepted and recorded rather than engineered away.
+
+Outcome:: The relation table in `pages/reference/roles.adoc` states, in the `updates:DSP-NNN[]` row, that a supersession re-points the edge to the successor specification, so an author meets the cost where they read the relation.
+`DEC-024` records the choice, the alternative it rejected, and the signal the alternative would have given up.
+
+Out-of-scope:: Changing `stale-link`.
+Removing the `updates` relation or its `updated_by` reverse.
+A lineage identifier on items.
+Rewriting the repoints `CHG-041` and `CHG-042` already made.
+
+addresses:REQ-155[]
+records:DEC-024[]
+records:DSN-031[]
+tracer:links[]
+--

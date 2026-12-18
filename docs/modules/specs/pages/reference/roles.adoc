@@ -154,7 +154,7 @@ One authored side is enough: writing both spellings stores one relationship.
 | `records:DSN-NNN[]` / `recorded_by` | This change is the one the design records | change | `tspec check` reports a change whose task checklist has no recorded design | —
 | `records:ADR-NNN[]` / `recorded_by` | This change is where the ADR was decided | change | — | —
 | `updates:ARC-NNN[]` / `updated_by` | This change brings the architecture item to its current state | change | — | —
-| `updates:DSP-NNN[]` / `updated_by` | This design or change alters the subject the module specification records | design, change | — | —
+| `updates:DSP-NNN[]` / `updated_by` | This design or change alters the subject the module specification records | design, change | — | Re-point the edge to the successor specification, so a supersession moves the edge on every design that updated the lineage. The cost is accepted in `DEC-024`
 | `realizes:REQ-NNN[]` / `realized_by` | The source is part of how the requirement is met: a design or architecture element realizes it structurally, and a use case's flow fulfills it as externally observable behaviour | design, architecture, design_spec, use_case | `designs-to-requirements`, `architecture-to-requirements`, `use-case-association` | Add the association, or the structure that handles the requirement
 | `affects:ARC-NNN[]` / `affected_by` | This design changes the architecture item's shape | design | — | —
 | `references:ADR-NNN[]` / `referenced_by` | This design follows the ADR | design | declared, no instance in this graph | —
