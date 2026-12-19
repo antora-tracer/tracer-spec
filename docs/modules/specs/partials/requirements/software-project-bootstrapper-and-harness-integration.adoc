@@ -19,14 +19,14 @@ WHEN the test suite runs, the system SHALL fail, naming the role or the page, if
 tracer:links[]
 --
 
-[#REQ-237, item, role=requirement, level=software, status=draft, refines=REQ-223, title="Record the scaffolded revision in the project configuration"]
+[#REQ-237, item, role=requirement, level=software, status=reviewed, refines=REQ-223, title="Record the scaffolded revision in the project configuration"]
 --
 WHEN a project is scaffolded, the system SHALL record the workflow revision the scaffold came from in the project configuration.
 
 tracer:links[]
 --
 
-[#REQ-238, item, role=requirement, level=software, status=draft, refines=REQ-224, title="Refresh every workflow skill file the project holds"]
+[#REQ-238, item, role=requirement, level=software, status=reviewed, refines=REQ-224, title="Refresh every workflow skill file the project holds"]
 --
 WHEN `tspec install --force` runs in a project the workflow scaffolded, the system SHALL replace every workflow skill file the project holds with the shipped source.
 
