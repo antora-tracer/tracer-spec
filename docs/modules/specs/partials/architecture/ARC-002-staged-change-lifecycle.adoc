@@ -1,4 +1,4 @@
-[#ARC-002, item, role=architecture, status=accepted, kind=building_block, realizes=REQ-083, updated_by=CHG-012 CHG-018, title="Stage skills manage the change lifecycle"]
+[#ARC-002, item, role=architecture, status=accepted, kind=building_block, realizes=REQ-083 REQ-211 REQ-212, updated_by=CHG-012 CHG-018 CHG-056, title="Stage skills manage the change lifecycle"]
 --
 Summary:: The workflow separates exploration, feature refinement, change refinement, implementation, and archive into reviewable skill stages.
 Description:: Each stage consumes the durable graph and adds its own approved records. A human accepts a refined change before implementation begins.

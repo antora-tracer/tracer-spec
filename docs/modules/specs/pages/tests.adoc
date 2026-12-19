@@ -43,6 +43,7 @@ include::partial$tests/TST-025-skill-transition-drift.adoc[]
 include::partial$tests/TST-027-solution-prescription-check.adoc[]
 include::partial$tests/TST-028-requirement-review-state.adoc[]
 include::partial$tests/TST-034-diagram-conventions.adoc[]
+include::partial$tests/TST-043-archive-review-design-specifications.adoc[]
 
 == tspec CLI
 

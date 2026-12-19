@@ -27,8 +27,8 @@ Archive (close) a verified change.
   The baseline is `HEAD`, not the working tree, so the delta covers every uncommitted change in the repository — anything else a contributor or agent left uncommitted appears in it too. Present the rows for this change, and say so if the delta contains a modification the change did not make, rather than approving it silently.
   If the working tree is clean before step 4 runs, every row is this change's.
   Commit or stash unrelated work before archiving when that matters.
-6. Spawn the shipped `tspec-conformance-reviewer` agent (a fresh subagent with no prior context) to verify the change against its addressed requirements, DSN design, recorded decisions, and affected ARC items. The review emits a per-requirement SATISFIED/NOT verdict and checks the baseline against the implemented system. Install it with `tspec install`; if the harness has no agent convention, spawn a fresh subagent with the same read-only instructions.
-7. If any requirement is NOT satisfied, or the architecture baseline is stale, stop and report — do not delete `tspec/` or advance state.
+6. Spawn the shipped `tspec-conformance-reviewer` agent (a fresh subagent with no prior context) to verify the change against its addressed requirements, DSN design, recorded decisions, affected ARC items, and the design specifications the change updates. The review emits a per-requirement SATISFIED/NOT verdict, a per-specification CURRENT/STALE verdict, and checks the baseline against the implemented system. Install it with `tspec install`; if the harness has no agent convention, spawn a fresh subagent with the same read-only instructions.
+7. If any requirement is NOT satisfied, a design specification the change updates is STALE, or the architecture baseline is stale, stop and report — do not delete `tspec/` or advance state.
 8. Delete `tspec/<change-id>/` — the temporary tasks are consumed. Durable DSN, DSP, ARC, and decision items remain in the graph.
 9. Advance the change status `verified` → `closed`.
 
@@ -36,5 +36,5 @@ Archive (close) a verified change.
 
 - Never archive an unverified change.
 - Architecture baseline updates require user approval and must preserve historical ARC identity and links.
-- The conformance verification is read-only and independent of the proposing and implementing agent; never close on a NOT-satisfied verdict or stale architecture baseline.
+- The conformance verification is read-only and independent of the proposing and implementing agent; never close on a NOT-satisfied verdict, a STALE design specification, or a stale architecture baseline.
 - The durable residue of the change (its items and relations) stays in the graph; only `tspec/` is removed.

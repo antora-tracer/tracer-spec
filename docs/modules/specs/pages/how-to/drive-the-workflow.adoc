@@ -60,7 +60,7 @@ tspec-apply-change CHG-001
 tspec-archive CHG-001
 ----
 
-`tspec-archive` validates and verifies requirements, the design, decisions, and affected ARC items. For architecture-affecting changes, the arc42 baseline must describe the implemented system before close. Archive retains durable graph items and removes only `tspec/CHG-001/`.
+`tspec-archive` validates and verifies requirements, the design, decisions, affected ARC items, and the design specifications the change updates. For architecture-affecting changes, the arc42 baseline must describe the implemented system before close; a specification the change updates must still record its module. Archive retains durable graph items and removes only `tspec/CHG-001/`.
 
 == 7. Validate at any point
 

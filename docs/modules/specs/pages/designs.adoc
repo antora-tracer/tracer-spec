@@ -169,4 +169,8 @@ include::partial$designs/DSN-040-tests-page-sections.adoc[]
 
 include::partial$designs/DSN-041-dropped-item-header-rule.adoc[]
 
+== CHG-056 — Cover the change's design specifications in the conformance review
+
+include::partial$designs/DSN-042-design-specifications-in-archive-review.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

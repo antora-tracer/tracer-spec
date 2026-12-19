@@ -1,0 +1,16 @@
+[#CHG-056, item, role=change, status=closed, addresses=REQ-211 REQ-212, records=DSN-042, updates=ARC-002, title="Cover the change's design specifications in the conformance review"]
+--
+Rationale:: The shipped `tspec-conformance-reviewer` reads the change item, its addressed requirements, its DSN design, recorded ADRs, and affected ARC items, and `tspec-archive` step 6 spawns it with that same brief, while step 3 reads the design specifications the change links and step 4 reconciles them.
+`reference/skills.adoc` repeats the narrower scope, so the workflow's own documentation states the review covers no design specification.
+A change that alters a module's design therefore closes with its specification reconciled by the archiving agent alone: `antora-tracer diff` reports the in-place body edit and that same agent approves it, and the `design-spec-drift` rule compares commits rather than reading the body, so nothing cold checks that the specification still describes the module.
+
+Outcome:: The `tspec-conformance-reviewer` reports, for each design specification the change's design links with `updates:`, whether the specification still records its module's current design, as its own verdict line beside the per-requirement verdicts.
+`tspec-archive` names the design specifications in the brief it hands the reviewer and stops on a stale one rather than advancing the change to `closed`.
+The three shipped agent definitions and `reference/skills.adoc` state the same coverage.
+
+Out-of-scope:: A new `tspec check` rule for specification accuracy.
+Editing or superseding a specification the review finds stale.
+Judging a specification without reading the module's source.
+
+tracer:links[]
+--

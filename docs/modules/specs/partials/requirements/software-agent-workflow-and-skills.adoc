@@ -32,3 +32,28 @@ WHEN the agent proposes a change to a design, a workflow, or a lifecycle, the pr
 
 tracer:links[]
 --
+
+[#REQ-213, item, role=requirement, level=software, status=approved, refines=REQ-211, title="Direct the archive review to report each updated design specification's currency"]
+--
+The shipped agent definitions and archive skill SHALL direct the archive conformance review to report, for each design specification the change updates, whether the specification still records its module's current design.
+
+Scenario:: Given a change whose design links a design specification, when the archive conformance review runs, then it reports whether that specification still records its module's current design.
+
+tracer:links[]
+--
+
+[#REQ-214, item, role=requirement, level=software, status=approved, refines=REQ-212, title="Stop the archive on a design specification the review reports stale"]
+--
+WHEN the archive conformance review reports that a design specification the change updates no longer records its module's current design, the shipped archive skill SHALL stop the archive rather than advance the change to `closed`.
+
+Scenario:: Given a change whose updated design specification no longer matches its module, when the review reports it, then the archive stops without deleting the change's temporary task checklist or advancing it to `closed`.
+
+tracer:links[]
+--
+
+[#REQ-215, item, role=requirement, level=software, status=approved, refines=REQ-213, title="State the archive review's design-specification coverage in the skills reference"]
+--
+The skills reference SHALL state that the archive conformance review reports, for each design specification the change updates, whether the specification still records its module's current design.
+
+tracer:links[]
+--

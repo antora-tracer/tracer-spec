@@ -1,0 +1,29 @@
+[#DSN-042, item, role=design, status=proposed, recorded_by=CHG-056, realizes=REQ-213 REQ-214 REQ-215, affects=ARC-002, references=DEC-006 DEC-020, title="Design for CHG-056: report each updated design specification in the archive review"]
+--
+Context:: `REQ-211` asks the archive conformance review to report each design specification the change updates, and `REQ-212` makes a stale report a stop condition.
+The reviewer's read set is the change, its addressed requirements, its DSN design, recorded decisions, and affected ARC items; `tspec-archive` step 6 spawns it with that brief while step 3 reads the specifications the change links and step 4 reconciles them.
+The gates that exist are not cold: `antora-tracer diff` reports the in-place body edit of a baselined specification and the archiving agent that made the edit approves the delta, and `design-spec-drift` compares the module's newest commit with the specification's, which reports a module that moved but not a body that no longer describes it.
+The archive stage is one of `ARC-002`'s stage skills, and the agent definitions are one source per harness, so the coverage is stated three times with no renderer keeping the copies in step.
+
+Approach:: Extend the reviewer's read set with the design specifications the change's design links with `updates:`, and give it a verdict line per specification — `<DSP-ID>: CURRENT|STALE` — beside the per-requirement verdicts, in `agents/oh-my-pi/tspec-conformance-reviewer.md`, `agents/claude/tspec-conformance-reviewer.md`, and `agents/codex/tspec-conformance-reviewer.toml`.
+Name those specifications in the brief `skills/tspec-archive/SKILL.md` step 6 hands the reviewer, and add a stale specification to step 7's stop conditions, so the report gates the close instead of annotating it.
+State the same coverage in the archive entry of `docs/modules/specs/pages/reference/skills.adoc` and the archive summary of `docs/modules/specs/pages/how-to/drive-the-workflow.adoc`, the two places that name which records the review reads.
+Scoping the read set to the change's `updates:` links keeps the review on the specifications this change moved: reading every accepted specification would re-verify four modules on every archive.
+`ARC-002` gains `realizes:REQ-211[]` and `realizes:REQ-212[]` — the disposition for both component requirements, since the archive stage skill is the structure that handles them — and `updated_by:CHG-056[]`, while `CHG-056` declares `updates:ARC-002[]`.
+
+Architecture impact:: `ARC-002` gains two `realizes` edges and one `updated_by` edge; no element is added, replaced, or superseded, and its Description still describes the stage skills accurately, so this is the reconcile-in-place path. The change declares `updates:ARC-002[]` and the design `affects:ARC-002[]`, so the edit to a baselined item is recorded as this change's doing.
+
+Alternatives and trade-offs:: A `tspec check` rule comparing a specification's body with its module was rejected: whether prose still describes a module is a judgement, which `DEC-012` and `DEC-020` keep out of the structural checks, and the decidable half — a module that moved — is already `design-spec-drift`.
+Relying on the archiving agent's own reconciliation was rejected: the agent that edits the specification is the one that approves the delta, so nothing cold reads it, which is the hole `REQ-211` names.
+Reading every accepted design specification instead of the change's `updates:` links was rejected: the review would re-verify modules the change never touched, and a project with many specifications would spend its review there.
+A new check command or skill was rejected on `DEC-006`: verification stays in the archive stage, read-only, where the change is about to close.
+Superseding a specification the review reports stale is not this change's job: the report is a signal, and the archiving agent reconciles or supersedes it with the user.
+
+Out-of-scope:: A check rule for specification accuracy.
+Editing or superseding a stale specification automatically.
+Judging a specification without reading the module's source.
+
+Evidence: Reading the three agent definitions and `skills/tspec-archive/SKILL.md` shows the design specifications in the read set and the stale-specification stop; `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes `reference/skills.adoc` with the widened coverage.
+
+tracer:links[]
+--

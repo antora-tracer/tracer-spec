@@ -19,6 +19,20 @@ The archive conformance verification SHALL be read-only.
 tracer:links[]
 --
 
+[#REQ-211, item, role=requirement, level=component, status=approved, title="Archive review covers the design specifications the change updates"]
+--
+The archive conformance review SHALL report, for each design specification the change updates, whether the specification still records its module's current design.
+
+tracer:links[]
+--
+
+[#REQ-212, item, role=requirement, level=component, status=approved, title="Archive refuses to close a change whose updated design specification is stale"]
+--
+IF the archive conformance review reports that a design specification the change updates no longer records its module's current design, THEN the system SHALL NOT advance the change to `closed`.
+
+tracer:links[]
+--
+
 [#REQ-094, item, role=requirement, level=component, status=approved, supersedes=REQ-029, refines=REQ-051, title="Request the user's decision before finalizing the design"]
 --
 WHEN a change design leaves a material architecture choice unresolved, the workflow SHALL request the user's decision before finalizing the design.
