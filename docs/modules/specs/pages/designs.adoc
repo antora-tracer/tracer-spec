@@ -201,4 +201,20 @@ include::partial$designs/DSN-048-canonical-playbook.adoc[]
 
 include::partial$designs/DSN-049-install-drift-report.adoc[]
 
+== CHG-064 — Report an empty content root and the declarations the workflow did not recognize
+
+include::partial$designs/DSN-050-empty-content-root-report.adoc[]
+
+== CHG-065 — Take the content root from the playbook and report what the initializer left in place
+
+include::partial$designs/DSN-051-initializer-content-root.adoc[]
+
+== CHG-066 — Name every source a harvest read when it yields no items
+
+include::partial$designs/DSN-052-harvest-names-the-empty-source.adoc[]
+
+== CHG-067 — Record the scaffolded revision and ship one copy of the skills
+
+include::partial$designs/DSN-053-scaffold-revision.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

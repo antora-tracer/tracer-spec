@@ -91,3 +91,24 @@ Example: Given a harness destination is a symlink to a project file, when `tspec
 
 tracer:links[]
 --
+
+[#REQ-233, item, role=requirement, level=software, status=draft, refines=REQ-221, title="Take the initializer content root from the project playbook"]
+--
+WHEN `tspec init` runs in a project that already holds an Antora playbook and the command names no content root, the system SHALL place the workflow content under the content root that playbook declares.
+
+tracer:links[]
+--
+
+[#REQ-234, item, role=requirement, level=software, status=draft, refines=REQ-221, title="Record the content root the playbook declares"]
+--
+WHEN `tspec init` takes the content root from the playbook, the system SHALL record that root as the content root of the project.
+
+tracer:links[]
+--
+
+[#REQ-235, item, role=requirement, level=software, status=draft, refines=REQ-220, title="Name each file the initializer left in place"]
+--
+WHEN `tspec init` leaves a file unwritten because the project already holds it, the system SHALL name each such file as one the project owner must merge.
+
+tracer:links[]
+--

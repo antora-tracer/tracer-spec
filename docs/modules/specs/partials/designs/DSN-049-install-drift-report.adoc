@@ -1,4 +1,4 @@
-[#DSN-049, item, role=design, status=proposed, recorded_by=CHG-063, realizes=REQ-230, affects=ARC-004, title="Design for CHG-063: report the standing of each destination against the shipped source"]
+[#DSN-049, item, role=design, status=proposed, recorded_by=CHG-063, realizes=REQ-230, affects=ARC-004, updates=DSP-002, title="Design for CHG-063: report the standing of each destination against the shipped source"]
 --
 Context:: `REQ-078` obliges `tspec install --dry-run` to list only the files it would create, and installed skills, commands, and agent definitions are copies of the package sources.
 A file that has drifted from its source therefore prints nothing: a project cannot tell that it runs a stale workflow without running `--force` and reading `git diff`, which is the operation the report exists to make unnecessary.

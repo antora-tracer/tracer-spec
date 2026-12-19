@@ -1,0 +1,20 @@
+[#DSN-053, item, role=design, status=proposed, recorded_by=CHG-067, realizes=REQ-237 REQ-238, affects=ARC-004, updates=DSP-002, title="Design for CHG-067: record the scaffolded revision and ship one copy of the skills"]
+--
+Context:: A scaffolded project records nothing about the workflow revision it came from, and its `package.json` does not depend on the workflow, so neither the project nor its package manager can tell whether the workflow files it holds are current.
+`tspec install --dry-run` reports only the files it would create, so a stale copy prints nothing.
+The scaffold also writes the skills into `skills/` beside the harness directories it installs them into, and `tspec install` refreshes only the harness directories, so the project holds one copy that can be refreshed and one that silently rots.
+
+Approach:: `scaffold` writes the workflow revision into `tspec.yml` under `scaffoldedWith`, taken from the version of the CLI that ran, and stops writing the `skills/` tree.
+The harness installers are already the only place a skill lands, so the project holds one copy per selected harness and `tspec install --force` refreshes every one of them.
+A project scaffolded before this change keeps the `skills/` tree it already holds, which the change leaves in place.
+
+Architecture impact:: `ARC-004` loses the extra skill copy and gains the recorded revision; its Description states that the scaffold records the workflow revision it came from and places skills only in the selected harness directories. No other element changes. `DSP-002` describes this module and is updated.
+
+Alternatives and trade-offs:: A lock file of its own separates the revision from the project configuration, but it adds a second file to keep in step with `tspec.yml` for one value.
+Depending on the workflow from `package.json` lets the package manager track the revision, but a scaffolded project is not required to install the workflow as a dependency, and the CLI is reached as a command rather than a library.
+Keeping the `skills/` tree and teaching `install` to refresh it preserves the reference copy but leaves two destinations that can disagree, which is the state the change removes.
+
+Out-of-scope:: Reporting drift between an installed file and the shipped source, which `CHG-063` covers. Removing a `skills/` tree an existing project already holds. A version check that refuses to run.
+
+tracer:links[]
+--

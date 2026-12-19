@@ -1,4 +1,4 @@
-[#CHG-065, item, role=change, status=proposed, addresses=REQ-220 REQ-221, title="Place the workflow content under the content root the playbook declares and report what the initializer left to merge"]
+[#CHG-065, item, role=change, status=refined, records=DSN-051, updates=ARC-004, addresses=REQ-220 REQ-221, title="Place the workflow content under the content root the playbook declares and report what the initializer left to merge"]
 --
 Rationale:: `tspec init` writes a file only when the project does not already hold it, so in a project with existing content it becomes a partial adoption.
 It reports the count of files it skipped and nothing about which of them the project owner must merge, and it defaults its content root to `docs`.

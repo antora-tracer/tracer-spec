@@ -438,3 +438,24 @@ WHEN the graph-reading commands are tested, the tests SHALL cover a project whos
 
 tracer:links[]
 --
+
+[#REQ-231, item, role=requirement, level=software, status=reviewed, refines=REQ-218, title="Report a graph of no items from the check command"]
+--
+WHEN `tspec check --all` reads a graph and that graph holds no items, the system SHALL name the content root it read and exit nonzero.
+
+tracer:links[]
+--
+
+[#REQ-232, item, role=requirement, level=software, status=reviewed, refines=REQ-219, title="Name the item declarations the workflow does not recognize"]
+--
+WHEN the check reports a content root that declares no items, the system SHALL name each block in that root that declares an item through `id` and `role` attributes, and the file that holds it.
+
+tracer:links[]
+--
+
+[#REQ-236, item, role=requirement, level=software, status=reviewed, refines=REQ-222, title="Name every source a harvest read when it yields no items"]
+--
+WHEN a playbook harvest yields no items, the system SHALL name each content source it read and the condition that produced the empty result, and exit nonzero.
+
+tracer:links[]
+--

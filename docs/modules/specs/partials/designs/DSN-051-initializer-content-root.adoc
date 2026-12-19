@@ -1,0 +1,21 @@
+[#DSN-051, item, role=design, status=proposed, recorded_by=CHG-065, realizes=REQ-233 REQ-234 REQ-235, affects=ARC-004, updates=DSP-002 DSP-003, title="Design for CHG-065: take the content root from the playbook and report what the initializer left in place"]
+--
+Context:: `scaffold` writes a file only when the project does not already hold it, so in a project with existing content `tspec init` becomes a partial adoption.
+It reports a count of skipped files and nothing about which of them the project owner must merge, and its content root defaults to `docs`.
+A project whose playbook declares another content root therefore receives the workflow content outside the content source, where the harvest never sees it; the failure surfaces later as a playbook that harvested no items.
+The playbook read this needs is the resolution `CHG-062` introduces.
+
+Approach:: The `init` action resolves the playbook of the project before scaffolding — the playbook the command names, then the one the configuration names, then the default at the project root — and uses the `start_path` it declares as the content root, recording the same value as `docsRoot`.
+`scaffold` returns the paths it skipped rather than only their count, and the action names each as a file the project owner must merge.
+Both live in the `init` action because it holds the CLI options, while `scaffold` stays a function of its arguments.
+
+Architecture impact:: `ARC-004` gains the derived content root and the merge report; its Description states that `tspec init` takes the content root from the playbook of the project and reports the files it left in place. No other element changes. `DSP-002` and `DSP-003` describe the two modules and are updated.
+
+Alternatives and trade-offs:: Requiring `--docs-root` leaves the divergence to the operator and keeps the failure mode the change removes.
+Deriving the content root inside `scaffold` would put the playbook read in a function that holds no project state today, and would make the scaffold depend on the resolution order the commands own.
+Merging the skipped files for the project owner is a guided merge, which the change excludes.
+
+Out-of-scope:: Merging those files for the project owner. Changing what the initializer writes when the project holds none of the files.
+
+tracer:links[]
+--

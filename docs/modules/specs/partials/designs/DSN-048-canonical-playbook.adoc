@@ -1,4 +1,4 @@
-[#DSN-048, item, role=design, status=proposed, architecture=none, recorded_by=CHG-062, realizes=REQ-225 REQ-226 REQ-227 REQ-228 REQ-229, references=DEC-032, title="Design for CHG-062: resolve the graph source, its configuration, and the content root from one canonical playbook"]
+[#DSN-048, item, role=design, status=proposed, architecture=none, recorded_by=CHG-062, realizes=REQ-225 REQ-226 REQ-227 REQ-228 REQ-229, references=DEC-032, updates=DSP-008, title="Design for CHG-062: resolve the graph source, its configuration, and the content root from one canonical playbook"]
 --
 Context:: `REQ-137` obliges `tspec status`, `tspec check`, and `tspec coverage` to build their graph from the playbook of the project, and today they name one literally and read the traceability model from the project root, while the core CLI resolves a `configPath` the playbook declares first.
 A project holding a second playbook, or a configuration outside the root, therefore selects the wrong graph or stops with a missing-file error naming neither.
