@@ -1,0 +1,10 @@
+[#TST-055, item, role=test, verifies=REQ-246 REQ-247 REQ-248 REQ-249, title="Task checklist traced to the requirements it serves"]
+--
+Test method: Run `node --test test/change-status.test.js`. Build a change whose design realizes one requirement, with a checklist naming it, a checklist omitting it, and a checklist naming an identifier the graph does not hold; run `tspec check <change-id>` over each.
+
+Expected evidence: The checklist naming the requirement reports `check=ok design=<the design>` and exits zero. The checklist omitting it reports the change and the requirement and exits nonzero. The checklist naming an absent identifier reports the change and the identifier and exits nonzero.
+
+Automated test path: `test/change-status.test.js`.
+
+tracer:links[]
+--

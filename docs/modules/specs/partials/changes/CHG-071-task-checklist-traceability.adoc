@@ -1,4 +1,4 @@
-[#CHG-071, item, role=change, status=implemented, addresses=REQ-246 REQ-247, records=DSN-057, title="Check a change's task checklist against the requirements it serves"]
+[#CHG-071, item, role=change, status=verified, addresses=REQ-246 REQ-247, records=DSN-057, title="Check a change's task checklist against the requirements it serves"]
 --
 Rationale:: `tspec check <change-id>` answers one question about a checklist: whether the graph records a design for the change that owns it. Nothing checks that the checklist covers the requirements the design realizes, or that the identifiers it names resolve.
 `plans/refinement-lint-rules.md` recorded both gaps as rule candidates and left them unimplemented; the archive-time conformance review is the only reader that notices a requirement no task implements, and it runs after the implementation exists.
