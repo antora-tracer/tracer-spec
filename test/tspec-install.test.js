@@ -310,7 +310,7 @@ test('install reports skipped files without claiming an install', (t) => {
   assert.match(second.stdout, /already match the shipped source/)
 })
 
-test('the scaffolded entrypoint runs the workflow's own checks over the workflow's own engine line', (t) => {
+test('the scaffolded entrypoint runs the same checks over the same engine line as the workflow', (t) => {
   const directory = projectDir(t)
   assert.equal(run(directory, ['init', '--tools', 'none']).status, 0)
 
