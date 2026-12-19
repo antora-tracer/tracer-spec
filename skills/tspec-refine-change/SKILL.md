@@ -36,7 +36,8 @@ Before showing the proposed items at step 3, run one pass over the whole candida
 - [ ] Every addressed requirement carries a trace disposition: a use case that realizes, is constrained by, is governed by, or relies on it, or the architecture, decision, or external structure that handles it
 - [ ] No `<placeholder>` or literal `REQ-NNN` remains in a new item
 
-The decidable checks live in the tooling, not here: `tspec check <change-id>` must report `check=ok design=DSN-NNN` (step 5), and the rules still to be written are tracked in `plans/refinement-lint-rules.md`. Per-requirement satisfaction against the implementation is the archive-time `tspec-conformance-reviewer`'s job, not this pass.
+The decidable checks live in the tooling, not here: `tspec check <change-id>` reports a missing design, a requirement the design realizes that no task names, and a task naming an identifier the graph does not hold (step 5).
+The one rule still to be written lives in the pinned engine, tracked in `plans/refinement-lint-rules.md`. Per-requirement satisfaction against the implementation is the archive-time `tspec-conformance-reviewer`'s job, not this pass.
 
 ## Rules
 

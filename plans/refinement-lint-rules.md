@@ -1,78 +1,37 @@
-# Refinement-time rules for software requirements
+# Refinement-time rules
 
-Design discussion captured for follow-up in `antora-tracer/core` and
-`tracer-spec/bin` + `tracer-spec/src`.
+Handoff note for work that lands outside `src/change-status.js`.
 Not a durable traceability item — a handoff note.
 
-## Problem
+## Landed
 
-`tspec-refine-change` creates software requirements, a DSN design, and a
-temporary task list. Three cross-item invariants over that set are enforced
-only by prose in the skill, or not at all:
+- **R2** — every requirement the design of a change realizes is named by at least
+  one task line of `tspec/<change-id>/tasks.md`.
+- **R3** — every `REQ` or `DSN` identifier a task line names resolves in the graph.
 
-- a `refines` edge that targets a requirement that is not `approved`;
-- a software requirement with no task covering it;
-- a task that traces to no requirement or design.
+Both live in `checkChangeReadiness` (`src/change-status.js`) and are reported by
+`tspec check <change-id>` with a nonzero exit, beside the design-before-tasks
+result. Recorded by `CHG-071` (`REQ-246`, `REQ-247`, `REQ-248`, `REQ-249`,
+`DSN-057`) and pinned by `TST-055`; `skills/tspec-refine-change` states the
+citation rule they enforce.
 
-The archive-time `tspec-conformance-reviewer` cannot cover them. It runs after
-implementation exists, its read set is the change's **`addresses`d**
-requirements (new software requirements arrive via `refines`, so they may not
-be in it), and its only semantic check is intra-item atomicity.
+## Open — lands in `antora-tracer/core`
 
-## Grounded facts (verified in `@antora-tracer/core` and this repo)
+- **R1** — every `refines` edge whose source is a `level=software` requirement
+  targets a requirement whose status is `approved`.
 
-- The lint catalogue is 12 rules in `@antora-tracer/core/lib/src/LintRules.js`,
-  all structural or hygiene: `id-padding-drift`, `relation-type-casing`,
-  `status-outside-workflow`, `coverage-relation-undeclared`,
-  `label-undeclared-relation`, `role-guidance-page-missing`,
-  `validation-status-unreachable`, `matrix-row-role-empty`,
-  `id-prefix-mismatch`, `role-no-relations`, `relation-type-unused`,
-  `multiple-partial-includers`. None inspects a relation's *target*.
-- `validate` reports dangling references, invalid relations, duplicate IDs,
-  cycles, and config-declared `validation.<role>.<status>.requiresRoles` gates
-  (`TraceabilityGraph.js:628`). It never reads `tspec/<change>/tasks.md`.
-- `tspec check <change-id>` (`bin/tspec.js:237`) → `checkChangeReadiness`
-  (`src/change-status.js:410`) is the only code that reads the task file, and it
-  asserts one thing: `designs.length > 0`.
-- `tspec check --all` → `checkGraphRules` (`src/change-status.js:267`) runs the
-  cross-file rules.
-- The skill already states that `validate` cannot see task files. That
-  asymmetry — graph sees items but not tasks, the task checker sees tasks but
-  only checks for a design — is where the coverage gap lives.
+Home: `lib/src/LintRules.js`, a graph-scope rule at `warning` severity, beside the
+twelve rules the engine ships. Verified unimplemented against core 0.42:
+`LintRules.js` names twelve rules and never mentions `refines`.
 
-## Rule candidates
+Decidable: role, level, and status are graph attributes.
 
-| # | Rule | Home | Decidable |
-|---|------|------|-----------|
-| R1 | Every `refines` edge whose source is a `software` requirement targets an `approved` product/component requirement | `LintRules.js`, `scope: "graph"`, severity warning | yes — role and status are graph attributes |
-| R2 | Every accepted software requirement of a change has at least one task line in `tspec/<change-id>/tasks.md` | `checkChangeReadiness` (`src/change-status.js:410`), extends `tspec check <change-id>` | yes |
-| R3 | Every task in `tspec/<change-id>/tasks.md` names a REQ or DSN ID that exists in the graph | same home as R2 | yes |
+Legal-but-unintended, so a warning rather than an error: a software requirement
+may refine a draft requirement while the parent is still being written, and the
+divergence is worth surfacing rather than blocking.
 
-R1 is legal-but-unintended, so warning severity fits. R2 and R3 gate the
-`refined` transition, so they should fail `tspec check <change-id>` with a
-nonzero exit, matching the existing design-before-tasks behavior.
+Copy `matrix-row-role-empty` for the shape:
+`{ name, severity, scope, check({ graph, configLoader }) }`.
 
-## Options considered
-
-| # | Option | Verdict |
-|---|--------|---------|
-| 1 | Prose only, in the skill | status quo; this is the gap being closed |
-| 2 | R1 as a lint rule; R2/R3 folded into `tspec check <change-id>` | cheap, decidable, no drift; needs a core release plus a `bin/tspec.js` change |
-| 3 | Make R1 a config `requiresRoles` gate | wrong tool — gates are per `<role>.<status>`, not per relation target |
-| 4 | A feature/change-scoped conformance reviewer that runs early | heavier: new agent mode, and still after-the-fact versus a cheap graph rule |
-
-## Where the work lands
-
-- **`antora-tracer/core`**: add R1 to `LintRules.js`; nothing else changes.
-- **`tracer-spec` (this repo)**: extend `checkChangeReadiness` with R2/R3 and
-  report their findings from `tspec check <change-id>`; document the checks in
-  `docs/modules/specs/pages/guidance/` alongside the refine-change guidance.
-
-## Open questions
-
-1. Does R2 count tasks as covered by ID mention, or require a structured
-   task-to-requirement field? The current `tasks.md` is free Markdown; a
-   structured field is a bigger, separate change.
-2. Should an uncovered software requirement block `refined`, or warn? Blocking
-   matches the design-before-tasks gate; warning risks the same silent drift
-   this note exists to remove.
+The rule reaches this repository only through an engine release; this repository
+consumes the engine as a pinned dependency.
