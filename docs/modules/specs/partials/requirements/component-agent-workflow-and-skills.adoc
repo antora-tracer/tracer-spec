@@ -102,3 +102,17 @@ WHEN the agent proposes a change to a design, a workflow, or a lifecycle, it SHA
 
 tracer:links[]
 --
+
+[#REQ-250, item, role=requirement, level=component, status=reviewed, title="Obtain each identifier from the configured allocator"]
+--
+WHEN a project configures an identifier allocator, the workflow SHALL obtain each new identifier from that allocator rather than scanning the working tree.
+
+tracer:links[]
+--
+
+[#REQ-251, item, role=requirement, level=component, status=reviewed, title="Allocate no identifier when the allocator cannot be reached"]
+--
+WHEN the configured identifier allocator cannot be reached, the workflow SHALL fail rather than allocate an identifier locally.
+
+tracer:links[]
+--

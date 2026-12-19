@@ -42,6 +42,8 @@ include::partial$requirements/product-feature-refinement.adoc[]
 
 === Agent workflow and skills
 
+*Goals served:* xref:use-cases.adoc#UC-008[UC-008 — Project owner allocates identifiers without collision while several authors write at once]
+
 include::partial$requirements/component-agent-workflow-and-skills.adoc[]
 
 include::partial$requirements/software-agent-workflow-and-skills.adoc[]

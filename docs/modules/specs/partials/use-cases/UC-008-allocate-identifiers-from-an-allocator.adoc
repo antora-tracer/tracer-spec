@@ -1,0 +1,27 @@
+[#UC-008, item, role=use_case, leads_to=REQ-250 REQ-251, realizes=REQ-250 REQ-251, title="Project owner allocates identifiers without collision while several authors write at once"]
+--
+.Use Case: Project owner allocates identifiers without collision while several authors write at once
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-008
+| Title | Project owner allocates identifiers without collision while several authors write at once
+| Goal | The owner lets several authors allocate identifiers without two of them computing the same one
+| Primary Actor | Project owner
+| Preconditions | The project holds a traceability configuration and can reach a service that mints identifiers
+| Trigger | The owner configures an identifier allocator for the project
+| Basic Flow |
+. The owner names the allocator endpoint in the configuration
+. An author asks the workflow for the next identifier of a prefix
+. The workflow requests that identifier from the allocator
+. The allocator returns one no other author holds
+| Alternate Flows | An author asks for a local scan instead — the workflow reads the working tree and mints the identifier itself, which is what a project with one author wants
+| Exception Flows | The allocator cannot be reached — the workflow reports it and mints nothing
+| Success Postconditions | Every identifier came from the allocator, and no author holds an identifier another also holds
+| Minimal Guarantee | No identifier is minted when the allocator cannot be reached
+| Priority | Medium
+| Frequency | Once per identifier while the project configures an allocator
+| Notes | Identifiers stay monotonic with holes: a proposal that never lands leaves its identifier unused, because git rather than the allocator owns the items
+|===
+
+tracer:links[]
+--

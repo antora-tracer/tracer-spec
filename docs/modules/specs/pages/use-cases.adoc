@@ -47,4 +47,6 @@ include::partial$use-cases/UC-006-scaffold-and-validate.adoc[]
 
 include::partial$use-cases/UC-007-refine-change-traces-tasks.adoc[]
 
+include::partial$use-cases/UC-008-allocate-identifiers-from-an-allocator.adoc[]
+
 include::partial$use-cases/superseded.adoc[opts=optional]
