@@ -118,4 +118,8 @@ include::partial$changes/CHG-054-tests-page-sections.adoc[]
 
 include::partial$changes/CHG-055-dropped-item-header-report.adoc[]
 
+include::partial$changes/CHG-056-design-specifications-in-conformance-review.adoc[]
+
+include::partial$changes/CHG-057-change-linked-design-specifications.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]
