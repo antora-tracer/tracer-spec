@@ -460,21 +460,21 @@ WHEN a playbook harvest yields no items, the system SHALL name each content sour
 tracer:links[]
 --
 
-[#REQ-243, item, role=requirement, level=software, status=reviewed, refines=REQ-231, title="Report an empty graph as a rule violation for every graph source"]
+[#REQ-243, item, role=requirement, level=software, status=approved, refines=REQ-231, title="Report an empty graph as a rule violation for every graph source"]
 --
 WHEN `tspec check --all` reads a graph that holds no items, the system SHALL report it as a rule violation, whatever the graph source.
 
 tracer:links[]
 --
 
-[#REQ-244, item, role=requirement, level=software, status=reviewed, refines=REQ-236, title="Name each content source in the empty-graph report"]
+[#REQ-244, item, role=requirement, level=software, status=approved, refines=REQ-236, title="Name each content source in the empty-graph report"]
 --
 WHEN the empty-graph rule reports a graph the harvest read from a playbook, the report SHALL name each content source that harvest read.
 
 tracer:links[]
 --
 
-[#REQ-245, item, role=requirement, level=software, status=reviewed, refines=REQ-228, title="Pass the resolved playbook to the identifier command"]
+[#REQ-245, item, role=requirement, level=software, status=approved, refines=REQ-228, title="Pass the resolved playbook to the identifier command"]
 --
 The agent instructions a scaffolded project receives SHALL allocate identifiers by passing the playbook the project configuration resolves to `antora-tracer next-id`.
 
