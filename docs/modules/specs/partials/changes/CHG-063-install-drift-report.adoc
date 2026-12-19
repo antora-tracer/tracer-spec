@@ -1,4 +1,4 @@
-[#CHG-063, item, role=change, status=refined, addresses=REQ-230 REQ-070, records=DSN-049, updates=ARC-004, title="Report harness files that differ from the shipped source"]
+[#CHG-063, item, role=change, status=accepted, addresses=REQ-230 REQ-070, records=DSN-049, updates=ARC-004, title="Report harness files that differ from the shipped source"]
 --
 Rationale:: `tspec install --dry-run` lists only the files it would create, so an installed skill, slash command, or agent definition that has drifted from the package source prints nothing.
 Installed workflow files are copies by default, so a project cannot tell that it runs a stale workflow without running `--force` and reading `git diff`, and `--force` is the operation the same report is meant to make unnecessary.

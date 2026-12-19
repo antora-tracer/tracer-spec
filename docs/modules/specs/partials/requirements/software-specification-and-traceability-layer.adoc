@@ -402,7 +402,7 @@ Scenario:: Given an item header inside a `----` or `....` verbatim block, when t
 tracer:links[]
 --
 
-[#REQ-225, item, role=requirement, level=software, status=reviewed, refines=REQ-137, title="Resolve the graph source in a fixed precedence"]
+[#REQ-225, item, role=requirement, level=software, status=approved, refines=REQ-137, title="Resolve the graph source in a fixed precedence"]
 --
 WHEN a graph-reading command resolves its graph source, the workflow SHALL prefer the AsciiDoc directory the command names, then the playbook the command names, then the playbook the project configuration names, then the default playbook at the project root.
 
@@ -411,49 +411,49 @@ Example: Given a project whose configuration names a playbook the root does not 
 tracer:links[]
 --
 
-[#REQ-226, item, role=requirement, level=software, status=reviewed, refines=REQ-137, title="Read the traceability model from the resolved playbook"]
+[#REQ-226, item, role=requirement, level=software, status=approved, refines=REQ-137, title="Read the traceability model from the resolved playbook"]
 --
 WHEN a playbook resolves and the command names no configuration path, the workflow SHALL read the traceability model from the path that playbook declares, resolved against the directory that holds the playbook.
 
 tracer:links[]
 --
 
-[#REQ-227, item, role=requirement, level=software, status=reviewed, refines=REQ-137, title="Take the content root from the resolved playbook"]
+[#REQ-227, item, role=requirement, level=software, status=approved, refines=REQ-137, title="Take the content root from the resolved playbook"]
 --
 WHEN a playbook resolves, the workflow SHALL take the content root from that playbook rather than from the configured content root.
 
 tracer:links[]
 --
 
-[#REQ-228, item, role=requirement, level=software, status=reviewed, refines=REQ-137, title="Name the resolved playbook in the shipped workflow files"]
+[#REQ-228, item, role=requirement, level=software, status=approved, refines=REQ-137, title="Name the resolved playbook in the shipped workflow files"]
 --
 WHEN a shipped workflow file names the playbook a project graph comes from, it SHALL name the playbook the project configuration resolves.
 
 tracer:links[]
 --
 
-[#REQ-229, item, role=requirement, level=software, status=reviewed, refines=REQ-181, title="Test the graph-reading commands against a configured playbook"]
+[#REQ-229, item, role=requirement, level=software, status=approved, refines=REQ-181, title="Test the graph-reading commands against a configured playbook"]
 --
 WHEN the graph-reading commands are tested, the tests SHALL cover a project whose configured playbook is not the default playbook at the project root.
 
 tracer:links[]
 --
 
-[#REQ-231, item, role=requirement, level=software, status=reviewed, refines=REQ-218, title="Report a graph of no items from the check command"]
+[#REQ-231, item, role=requirement, level=software, status=approved, refines=REQ-218, title="Report a graph of no items from the check command"]
 --
 WHEN `tspec check --all` reads a graph and that graph holds no items, the system SHALL name the content root it read and exit nonzero.
 
 tracer:links[]
 --
 
-[#REQ-232, item, role=requirement, level=software, status=reviewed, refines=REQ-219, title="Name the item declarations the workflow does not recognize"]
+[#REQ-232, item, role=requirement, level=software, status=approved, refines=REQ-219, title="Name the item declarations the workflow does not recognize"]
 --
 WHEN the check reports a content root that declares no items, the system SHALL name each block in that root that declares an item through `id` and `role` attributes, and the file that holds it.
 
 tracer:links[]
 --
 
-[#REQ-236, item, role=requirement, level=software, status=reviewed, refines=REQ-222, title="Name every source a harvest read when it yields no items"]
+[#REQ-236, item, role=requirement, level=software, status=approved, refines=REQ-222, title="Name every source a harvest read when it yields no items"]
 --
 WHEN a playbook harvest yields no items, the system SHALL name each content source it read and the condition that produced the empty result, and exit nonzero.
 

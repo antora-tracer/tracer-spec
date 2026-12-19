@@ -1,4 +1,4 @@
-[#CHG-064, item, role=change, status=refined, records=DSN-050, addresses=REQ-218 REQ-219, title="Report an empty content root and the declarations the workflow did not recognize"]
+[#CHG-064, item, role=change, status=accepted, records=DSN-050, addresses=REQ-218 REQ-219, title="Report an empty content root and the declarations the workflow did not recognize"]
 --
 Rationale:: A content root that declares no items passes every check the workflow runs.
 `antora-tracer validate` reports no validation errors and `tspec check --all` reports `graph rules=ok`, so a project whose corpus parses to nothing passes its own pipeline and publishes an empty graph.
