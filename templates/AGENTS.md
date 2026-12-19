@@ -50,9 +50,14 @@ Run `tspec-refine-change` to create software requirements and a durable design i
   backlog position, or estimates.
 - Take role names, relation types, and ID prefixes from `traceability.yml`
   (or its `extends:` preset) — never invent them.
-- Allocate every identifier with `antora-tracer next-id --prefix <PREFIX> -i {{docsRoot}}`;
-  never assign one by hand or by incrementing a known ID. That command scans
-  local files unless `traceability.yml` sets `idAllocation.endpoint`, in which
-  case it requests the ID from a shared allocator. Configure the allocator when
-  more than one author or agent may write items at the same time, or two authors
-  can compute the same next ID and one will overwrite the other.
+- Allocate every identifier with `antora-tracer next-id --prefix <PREFIX> <playbook>`
+  (or `--config traceability.yml -i {{docsRoot}}` when there is no playbook); never
+  assign one by hand or by incrementing a known ID. Pass the playbook or
+  `--config` so the project configuration loads: a bare `-i {{docsRoot}}` scan
+  reads configuration only from the working directory, can miss an
+  `idAllocation.endpoint`, and silently returns a local ID. When
+  `traceability.yml` sets `idAllocation.endpoint`, `next-id` requests the ID
+  from the shared allocator and fails closed if it is unreachable. Configure
+  the allocator when more than one author or agent may write items at the same
+  time, or two authors can compute the same next ID and one will overwrite the
+  other.

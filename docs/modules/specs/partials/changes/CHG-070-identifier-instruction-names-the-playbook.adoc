@@ -1,4 +1,4 @@
-[#CHG-070, item, role=change, status=accepted, addresses=REQ-228, records=DSN-056, title="Pass the resolved playbook to the identifier command in the shipped agent instructions"]
+[#CHG-070, item, role=change, status=implemented, addresses=REQ-228, records=DSN-056, title="Pass the resolved playbook to the identifier command in the shipped agent instructions"]
 --
 Rationale:: `REQ-228` obliges a shipped workflow file that names the playbook a project's graph comes from to name the playbook the project configuration resolves.
 `skills/tspec-archive/SKILL.md` and `skills/tspec-validate/SKILL.md` were updated to do so; `templates/AGENTS.md` was not, and it instructs a scaffolded project to allocate identifiers with `-i {{docsRoot}}` instead.

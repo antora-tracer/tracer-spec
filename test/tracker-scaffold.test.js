@@ -23,6 +23,17 @@ function init (directory, options) {
   })
 }
 
+test('the shipped agent instructions allocate identifiers with the playbook form', (t) => {
+  const directory = projectDir(t)
+  assert.equal(init(directory, []).status, 0)
+
+  // A bare directory scan reads configuration only from the working directory,
+  // so it can miss a configured allocator and silently allocate a local ID.
+  const agents = readFileSync(join(directory, 'AGENTS.md'), 'utf8')
+  assert.match(agents, /next-id --prefix <PREFIX> <playbook>/)
+  assert.doesNotMatch(agents, /next-id --prefix <PREFIX> -i/)
+})
+
 test('init installs tracker helper CLIs runnable from the project root', (t) => {
   const directory = projectDir(t)
   const result = init(directory, ['--link'])

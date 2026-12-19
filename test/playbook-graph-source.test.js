@@ -218,7 +218,7 @@ test('the content root comes from the resolved playbook, not the stored root', (
   assert.match(result.stderr, /guidance page 'specs\/modules\/specs\/pages\/guidance\/change\.adoc' declares no '== Item template' heading \[guidance-page\]/)
 })
 
-test('an empty harvest names every content source it read', (t) => {
+test('an empty harvest reports the empty-graph rule and names every source it read', (t) => {
   const directory = project(t, {
     sources: ['specs'],
     files: {
@@ -232,6 +232,6 @@ test('an empty harvest names every content source it read', (t) => {
   const result = checkAll(directory)
 
   assert.equal(result.status, 1, result.stderr)
-  assert.match(result.stderr, /harvested no items from .*\/specs/)
-  assert.match(result.stderr, /content sources resolved to a commit/)
+  assert.match(result.stderr, /the graph source 'antora-playbook\.yml' declares no items; its content sources resolved to a commit: .*\/specs \[empty-graph\]/)
+  assert.match(result.stderr, /graph rules=1 violation\(s\)/)
 })

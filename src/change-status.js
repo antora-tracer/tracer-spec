@@ -165,19 +165,22 @@ function assertSourcesAreCommitted(files, projectDirectory) {
  * not an empty pass: reporting a graph of nothing would read as "no problems
  * found".
  */
-async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath) {
+async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath, allowEmpty = false) {
   const configLoader = new ConfigLoader();
   configLoader.load(configPath);
   const extension = new RequirementsTraceabilityExtension(configLoader);
   const files = await harvestSiteFiles(resolve(projectDirectory, playbookPath));
   assertSourcesAreCommitted(files, projectDirectory);
   const diagnostics = harvestFilesIntoGraph(extension, files);
-  if (extension.getAllItems().length === 0) {
-    // Every source the harvest read is named, not only the playbook: the
-    // sources resolved to a commit, since `assertSourcesAreCommitted` ran, so
-    // the empty result is a property of the content under them, and an operator
-    // has to know which source to open.
-    const roots = [...new Set(files.map((file) => file.sourceRoot).filter(Boolean))];
+  // Every source the harvest read is carried, not only the playbook: the
+  // sources resolved to a commit, since `assertSourcesAreCommitted` ran, so the
+  // empty result is a property of the content under them, and an operator has
+  // to know which source to open.
+  // A caller that reports rule violations reads the empty graph instead, so the
+  // rule names the same sources; every other reader gets the error, because it
+  // has no rule to report through and an empty graph would read as a clean one.
+  const roots = [...new Set(files.map((file) => file.sourceRoot).filter(Boolean))];
+  if (extension.getAllItems().length === 0 && !allowEmpty) {
     const where = roots.length > 0 ? roots.join(", ") : resolve(projectDirectory);
     throw new Error(
       `Playbook '${playbookPath}' harvested no items from ${where}. ` +
@@ -197,7 +200,7 @@ async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath)
     config: configLoader.getConfig(),
     files,
     warnings: diagnostics.warnings,
-    source: { kind: "playbook", path: playbookPath },
+    source: { kind: "playbook", path: playbookPath, roots },
   };
 }
 
@@ -230,7 +233,7 @@ async function loadGraph(projectDirectory, options = {}) {
   const configPath = resolve(projectDirectory, options.config ?? declared ?? "traceability.yml");
 
   if (playbookPath) {
-    return loadGraphFromPlaybook(projectDirectory, playbookPath, configPath);
+    return loadGraphFromPlaybook(projectDirectory, playbookPath, configPath, options.allowEmpty === true);
   }
 
   const configLoader = new ConfigLoader();
@@ -412,7 +415,10 @@ function reachableStates(start, transitions = {}) {
  * the same graph core produces. Read-only; the caller decides what to do.
  */
 export async function checkGraphRules(projectDirectory, options = {}) {
-  const { graph, config, files, warnings, source } = await loadGraph(projectDirectory, options);
+  const { graph, config, files, warnings, source } = await loadGraph(projectDirectory, {
+    ...options,
+    allowEmpty: true,
+  });
   const docsRoot = resolveContentRoot(projectDirectory, options);
   const violations = [];
 
@@ -421,10 +427,15 @@ export async function checkGraphRules(projectDirectory, options = {}) {
   // is named because a reader has to open it to find out why it is empty.
   const graphSource = source?.path ?? docsRoot;
   if (graph.getAllItems().length === 0) {
+    const roots = source?.roots ?? [];
+    const from =
+      roots.length > 0
+        ? `; its content sources resolved to a commit: ${roots.join(", ")}`
+        : "";
     violations.push({
       rule: "empty-graph",
       id: graphSource,
-      message: `the graph source '${graphSource}' declares no items`,
+      message: `the graph source '${graphSource}' declares no items${from}`,
     });
 
     // The block form an earlier release shipped declares an item through `id`
@@ -889,7 +900,7 @@ export async function checkGraphRules(projectDirectory, options = {}) {
  * flooded.
  */
 export async function checkDesignSpecDrift(projectDirectory, options = {}) {
-  const { graph } = await loadGraph(projectDirectory, options);
+  const { graph } = await loadGraph(projectDirectory, { ...options, allowEmpty: true });
   const docsRoot = resolveContentRoot(projectDirectory, options);
   const docsRelative = relative(projectDirectory, docsRoot);
   const violations = [];
