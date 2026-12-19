@@ -60,6 +60,7 @@ include::partial$tests/TST-021-unclosed-change-overview.adoc[]
 include::partial$tests/TST-050-harness-destination-classification.adoc[]
 include::partial$tests/TST-051-initializer-content-root-and-revision.adoc[]
 include::partial$tests/TST-055-task-checklist-traceability.adoc[]
+include::partial$tests/TST-056-identifier-allocation.adoc[]
 
 == Published Site
 

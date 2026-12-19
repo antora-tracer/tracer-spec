@@ -1,0 +1,10 @@
+[#TST-056, item, role=test, verifies=REQ-250 REQ-251, title="Identifier allocation from a configured allocator"]
+--
+Test method: Run `node --test test/id-allocation.test.js`. Configure an `idAllocation.endpoint` that refuses a connection, ask for the next identifier of a prefix, then ask again with `--local`; and ask in a project with no allocator configured.
+
+Expected evidence: With the endpoint unreachable the command exits nonzero, reports `allocator unreachable`, and prints no identifier; with `--local` it prints the next unused number from the working tree; with no allocator configured it prints that number too.
+
+Automated test path: `test/id-allocation.test.js`.
+
+tracer:links[]
+--
