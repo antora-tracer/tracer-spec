@@ -310,6 +310,19 @@ test('install reports skipped files without claiming an install', (t) => {
   assert.match(second.stdout, /already match the shipped source/)
 })
 
+test('the scaffolded entrypoint runs the workflow's own checks over the workflow's own engine line', (t) => {
+  const directory = projectDir(t)
+  assert.equal(run(directory, ['init', '--tools', 'none']).status, 0)
+
+  const scaffolded = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'))
+  const workflow = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'))
+
+  // One check sequence and one engine line: a scaffolded project reports what
+  // the workflow reports, not what an older engine reports.
+  assert.equal(scaffolded.scripts.validate, workflow.scripts.validate)
+  assert.equal(scaffolded.devDependencies['@antora-tracer/core'], workflow.dependencies['@antora-tracer/core'])
+})
+
 test('install --dry-run classifies each destination against the shipped source', (t) => {
   const directory = projectDir(t)
   assert.equal(run(directory, ['init', '--tools', 'oh-my-pi']).status, 0)

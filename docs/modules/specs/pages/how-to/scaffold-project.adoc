@@ -95,10 +95,14 @@ See xref:reference/cli.adoc[CLI reference] for the full flag list.
 
 [source,bash]
 ----
-antora-tracer validate -i docs --config traceability.yml
+npm run validate
 ----
 
-Expected: `No validation errors found`.
+The scaffolded `validate` script runs the same three checks the workflow's own script runs: `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
+It runs them over the same `@antora-tracer/core` line the workflow declares, so a scaffolded project reports what the workflow reports rather than whatever an older engine reports.
+
+The three checks together are what fails on a project whose graph is still empty: the hygiene check names each matrix with no item of its role, and the graph-rule check names the graph source that declares none.
+Record an item, or record a change with `tspec-new-change`, before wiring the project into CI.
 
 == 5. Build the site
 

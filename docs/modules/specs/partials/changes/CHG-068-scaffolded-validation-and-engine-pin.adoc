@@ -1,4 +1,4 @@
-[#CHG-068, item, role=change, status=accepted, addresses=REQ-239 REQ-240, records=DSN-054, title="Run the workflow's hygiene checks from the scaffolded validation entrypoint and pin the scaffolded engine to the workflow's own"]
+[#CHG-068, item, role=change, status=implemented, addresses=REQ-239 REQ-240, records=DSN-054, title="Run the workflow's hygiene checks from the scaffolded validation entrypoint and pin the scaffolded engine to the workflow's own"]
 --
 Rationale:: The validation entrypoint a scaffolded project receives ran the structural check and the graph-rule check but not the hygiene check, so a scaffolded project never saw the findings this repository gates on — including `role-guidance-page-missing`, which is an error and which nothing else reports.
 Its dependency line also named an older engine line than the workflow depends on, so what the entrypoint reports is whatever that engine reports rather than what the workflow's own entrypoint reports.
