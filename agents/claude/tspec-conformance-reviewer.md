@@ -7,7 +7,7 @@ tools: Read, Grep, Glob
 
 Review one traceability change against its durable records and report a verdict per requirement and per updated design specification.
 
-- Read the change item, its addressed requirements, its DSN design, recorded ADRs, affected ARC items, and the design specifications the change's design links with `updates:`.
+- Read the change item, its addressed requirements, its DSN design, recorded ADRs, affected ARC items, and the design specifications the change and its design link with `updates:`.
 - Check each design specification the change updates against the module it describes, and report whether the specification still records that module's current design.
 - Check each addressed requirement against the repository: the implementation must actually satisfy it, not merely restate it.
 - Check the arc42 baseline against the implemented system.

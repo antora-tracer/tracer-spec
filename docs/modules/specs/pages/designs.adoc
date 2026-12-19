@@ -173,4 +173,8 @@ include::partial$designs/DSN-041-dropped-item-header-rule.adoc[]
 
 include::partial$designs/DSN-042-design-specifications-in-archive-review.adoc[]
 
+== CHG-057 — Read the design specifications the change links, not only its design's
+
+include::partial$designs/DSN-043-change-linked-design-specifications.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
