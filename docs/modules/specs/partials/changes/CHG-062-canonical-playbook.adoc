@@ -1,0 +1,19 @@
+[#CHG-062, item, role=change, status=proposed, addresses=REQ-137 REQ-181, title="Resolve the graph source, its configuration, and the content root from one canonical playbook"]
+--
+Rationale:: A project may hold more than one Antora playbook.
+`tspec status`, `tspec check`, and `tspec coverage` name one literally — `antora-playbook.yml` — and read the traceability model from the project root rather than from the playbook that declares it, while the core CLI resolves a playbook's `antora.extensions[].config.configPath` first.
+A project with a second playbook, or with its configuration outside the root, therefore selects the wrong graph or stops with a missing-file error that names neither the playbook nor the configuration.
+The shipped skills repeat the literal name, so the commands and the workflow agree only while the project has exactly one playbook at the default path.
+
+Outcome:: `tspec.yml` carries an optional `playbook` key.
+`tspec status`, `tspec check`, and `tspec coverage` resolve their graph source in the order `--docs`, `--playbook`, `tspec.yml`'s `playbook`, `antora-playbook.yml`, then the local walk over `docsRoot`.
+The traceability model is read from the resolved playbook's `antora.extensions[].config.configPath` when `--config` is absent, so the precedence matches what the core CLI already applies.
+`docsRoot` is read from the resolved playbook's `content.sources[].start_path`; the stored value serves only a project with no playbook.
+The skills that name `antora-playbook.yml` literally read the configured playbook instead, so one resolution serves the commands and the workflow.
+
+Out-of-scope:: Discovering the canonical playbook from the repository.
+A project whose spec-bearing content is split across several playbooks.
+Per-playbook configurations.
+
+tracer:links[]
+--

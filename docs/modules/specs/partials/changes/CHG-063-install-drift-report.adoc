@@ -1,0 +1,15 @@
+[#CHG-063, item, role=change, status=proposed, addresses=REQ-078 REQ-070, title="Report harness files that differ from the shipped source"]
+--
+Rationale:: `tspec install --dry-run` lists only the files it would create, so an installed skill, slash command, or agent definition that has drifted from the package source prints nothing.
+Installed workflow files are copies by default, so a project cannot tell that it runs a stale workflow without running `--force` and reading `git diff`, and `--force` is the operation the same report is meant to make unnecessary.
+
+Outcome:: `tspec install` reports three buckets — created, unchanged, and differ — and names every installed file whose content differs from the shipped source.
+`--force` continues to overwrite.
+The extended report supersedes `REQ-078`'s "list only the harness files that would be created", which forbids naming a file it would not create; refinement records that requirement's successor.
+
+Out-of-scope:: Choosing which side is authoritative.
+Rewriting installed files without `--force`.
+Stamping a scaffold revision.
+
+tracer:links[]
+--
