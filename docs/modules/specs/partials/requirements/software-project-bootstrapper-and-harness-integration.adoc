@@ -33,14 +33,14 @@ WHEN `tspec install --force` runs in a project the workflow scaffolded, the syst
 tracer:links[]
 --
 
-[#REQ-241, item, role=requirement, level=software, status=reviewed, refines=REQ-239, title="Chain the hygiene check into the scaffolded validate script"]
+[#REQ-241, item, role=requirement, level=software, status=approved, refines=REQ-239, title="Chain the hygiene check into the scaffolded validate script"]
 --
 The `validate` script of a scaffolded project SHALL run `antora-tracer lint --max-warnings 0` between `antora-tracer validate` and `tspec check --all`.
 
 tracer:links[]
 --
 
-[#REQ-242, item, role=requirement, level=software, status=reviewed, refines=REQ-240, title="Name the workflow's engine range in the scaffolded package.json"]
+[#REQ-242, item, role=requirement, level=software, status=approved, refines=REQ-240, title="Name the workflow's engine range in the scaffolded package.json"]
 --
 The `package.json` a scaffolded project receives SHALL name, for `@antora-tracer/core`, the range the workflow package's own `package.json` declares.
 
