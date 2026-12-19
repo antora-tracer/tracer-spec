@@ -1,0 +1,15 @@
+[#CHG-059, item, role=change, status=closed, addresses=REQ-087, records=DSN-045, updates=ARC-004, title="Describe what each harness receives, and link the deployment element to the role-set requirements"]
+--
+Rationale:: The conformance review of `CHG-058` reported two gaps in `ARC-004` that no change has carried.
+Its Description says "A harness with a declared agent convention receives skills, slash commands, and agent definitions in its own directory and format; the rest receive skills only", while `TOOLS.codex` declares `agentDir` and no `commands` entry, so `installCommands` writes no slash command for it and the sentence claims one artifact class more than that harness receives.
+The element also states `REQ-199`'s and `REQ-200`'s obligation — the scaffolded role set, the configuration that defines it, and the decision that keeps it smaller — while `realizes=REQ-055 REQ-070 REQ-123` names neither, so the requirement its own Description satisfies is unreachable from the item.
+
+Outcome:: `ARC-004`'s Description states what each harness receives per artifact class: skills in every selected harness, slash commands where the harness declares a command convention, and agent definitions where it declares an agent convention, each in that harness's own directory and format.
+The element links the requirements it realizes with `realizes=REQ-055 REQ-070 REQ-123 REQ-199 REQ-200`.
+No other architecture item changes and no installer changes.
+
+Out-of-scope:: Giving `TOOLS.codex` a command convention so codex receives slash commands; that is an installer change needing its own evidence, while this change corrects the description to the as-built system.
+The §7 framing prose and the deployment diagram, which already match the installers.
+
+tracer:links[]
+--

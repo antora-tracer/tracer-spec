@@ -181,4 +181,8 @@ include::partial$designs/DSN-043-change-linked-design-specifications.adoc[]
 
 include::partial$designs/DSN-044-restore-replaced-updater-edge.adoc[]
 
+== CHG-059 — Describe what each harness receives, and link the deployment element to the role-set requirements
+
+include::partial$designs/DSN-045-describe-harness-receipts.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

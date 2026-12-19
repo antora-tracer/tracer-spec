@@ -57,3 +57,12 @@ The skills reference SHALL state that the archive conformance review reports, fo
 
 tracer:links[]
 --
+
+[#REQ-216, item, role=requirement, level=software, status=approved, refines=REQ-089, title="Link each requirement the deployment element's description states"]
+--
+The deployment element for the CLI SHALL link each requirement whose obligation its Description states.
+
+Scenario:: Given the deployment element states the obligation of a requirement, when the graph is harvested, then the element links that requirement.
+
+tracer:links[]
+--

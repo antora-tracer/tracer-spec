@@ -66,6 +66,7 @@ include::partial$tests/TST-035-design-specification-diagrams.adoc[]
 
 include::partial$tests/TST-013-arc42-baseline-current.adoc[]
 include::partial$tests/TST-037-arc-deployment-role-set.adoc[]
+include::partial$tests/TST-046-harness-receipts.adoc[]
 
 === Listing pages
 
