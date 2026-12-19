@@ -165,4 +165,8 @@ include::partial$designs/DSN-039-relations-as-header-attributes.adoc[]
 
 include::partial$designs/DSN-040-tests-page-sections.adoc[]
 
+== CHG-055 — Report an item header the parser dropped
+
+include::partial$designs/DSN-041-dropped-item-header-rule.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

@@ -1,6 +1,6 @@
 [#TST-038, item, role=test, verifies=REQ-203, title="Each current specification renders in a section of its own"]
 --
-`npm run build` renders the design-specifications page with one section per current specification: `DSP-007`, `DSP-002`, and `DSP-003` each appear under their own heading, titled with the specification's identifier and title, and the page's table of contents lists those three sections.
+`npm run build` renders the design-specifications page with one section per current specification: `DSP-008`, `DSP-002`, and `DSP-003` each appear under their own heading, titled with the specification's identifier and title, and the page's table of contents lists those three sections.
 
 The superseded specification renders under `== Superseded` and the `src/docs-root.js` note under `== Modules with no specification`, so neither reads as a current specification.
 

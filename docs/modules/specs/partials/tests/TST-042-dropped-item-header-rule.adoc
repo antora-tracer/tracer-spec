@@ -1,0 +1,10 @@
+[#TST-042, item, role=test, verifies=REQ-210, title="A dropped item header is reported and a kept item is not"]
+--
+Test method: run `tspec check --all` against a scratch project whose item header has no content block; repeat with a header whose delimiters are adjacent, with a header that has no closing `]`, with a header stating no `role`, with a header stating no id, with a body holding only `tracer:links[]`, with an item block holding only a blank line, with a header inside a `----` fence, and with a header inside a `////` comment fence.
+
+Expected evidence: every dropped header is reported as `item-header-dropped`, with the identifier and role read from the header line — `(no identifier)` and `(role '(none)')` where the header states none — the source file and line, and the parser's own message quoted as the cause, and the command exits nonzero.
+The `----` fence reports nothing, since it is example text, while the `////` comment fence exempts nothing, since that fence is not verbatim; a blank-line body and a `tracer:links[]` body are reported by nothing, because the parser keeps those items.
+
+Automated test path: `node --test test/change-status.test.js`.
+tracer:links[]
+--

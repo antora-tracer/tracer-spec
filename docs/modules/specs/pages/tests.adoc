@@ -16,6 +16,7 @@ include::partial$tests/TST-026-configuration-prose-drift.adoc[]
 include::partial$tests/TST-029-transition-declared.adoc[]
 include::partial$tests/TST-033-decision-role-collapse.adoc[]
 include::partial$tests/TST-039-relation-table-spelling.adoc[]
+include::partial$tests/TST-042-dropped-item-header-rule.adoc[]
 
 === Items, relations, and templates
 

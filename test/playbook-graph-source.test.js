@@ -129,3 +129,22 @@ test('the playbook harvest scopes an item ID shared by two components', (t) => {
   // would report a single requirement and still pass the assertions above.
   assert.match(coverage(directory).stdout, /requirements=2 /)
 })
+
+test('a dropped item header is reported through the playbook harvest as well as the walk', (t) => {
+  const directory = project(t, {
+    sources: ['specs'],
+    files: {
+      'specs/antora.yml': 'name: fixture\nversion: ~\n',
+      'specs/modules/specs/pages/items.adoc': `${requirement}\n[#REQ-2, item, role=requirement, title="Dropped"]\n\nProse with no delimiters.\n`
+    }
+  })
+  git(directory, 'add', '.')
+  commit(directory, 'fixture', 0)
+
+  const harvested = checkAll(directory)
+  const walked = checkAll(directory, '--docs', 'specs')
+
+  assert.equal(harvested.status, 1, harvested.stderr)
+  assert.match(harvested.stderr, /REQ-2 item header at .*items\.adoc:\d+ \(role 'requirement'\).*\[item-header-dropped\]/)
+  assert.equal(walked.stderr, harvested.stderr)
+})

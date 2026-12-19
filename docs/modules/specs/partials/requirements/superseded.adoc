@@ -1,5 +1,16 @@
 == Superseded items
 
+[#REQ-209, item, role=requirement, level=software, status=superseded, refines=REQ-133, title="Report an item whose block body holds no line"]
+--
+WHEN `tspec check --all` runs, the system SHALL report every item header under a loaded content root whose block body holds no line, naming the item identifier, its role, and its source file, and SHALL exit nonzero.
+
+Scenario:: Given an item block whose body holds no line, when `tspec check --all` runs, then the rule reports the item with its identifier, role, and file, and the command exits nonzero.
+Scenario:: Given an item whose body holds only `tracer:links[]`, when the check runs, then the item is not reported.
+Scenario:: Given an item header inside a `----` or `....` verbatim block, when the check runs, then nothing is reported.
+
+tracer:links[]
+--
+
 [#REQ-092, item, role=requirement, level=software, status=superseded, supersedes=REQ-028 REQ-053, refines=REQ-091, title="State the approach, impact, and trade-offs in the design"]
 --
 The design SHALL explain how the relevant software requirements are addressed, name the affected architecture items and ADRs, and record the material alternatives and trade-offs.

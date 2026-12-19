@@ -108,10 +108,14 @@ include::partial$changes/CHG-049-scaffolded-role-set-guard.adoc[]
 
 include::partial$changes/CHG-050-arc-deployment-role-set.adoc[]
 
+include::partial$changes/CHG-051-updated-by-accumulation.adoc[]
+
 include::partial$changes/CHG-052-specification-sections-on-the-page.adoc[]
 
 include::partial$changes/CHG-053-relations-as-header-attributes.adoc[]
 
 include::partial$changes/CHG-054-tests-page-sections.adoc[]
+
+include::partial$changes/CHG-055-dropped-item-header-report.adoc[]
 
 include::partial$changes/superseded.adoc[opts=optional]

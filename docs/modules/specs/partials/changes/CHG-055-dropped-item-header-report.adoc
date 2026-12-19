@@ -1,0 +1,19 @@
+[#CHG-055, item, role=change, status=closed, addresses=REQ-133 REQ-159 REQ-210, records=DSN-041, title="Report an item header the parser dropped instead of losing the item"]
+--
+Rationale:: `@antora-tracer/core` locates the block that follows an item header and skips the item when no block follows, reporting only a non-fatal warning — "Item block macro at line N has no content block (missing delimiter)" — so the item leaves the graph while `antora-tracer validate` exits 0, `tspec check --all` reports `graph rules=ok`, and the warning is not among `antora-tracer lint`'s findings.
+A lost item is the one defect the graph cannot report on itself: every rule in `checkGraphRules` reads parsed items, and this item is not one, so the gap needs a reader of the files rather than of the graph.
+The change was first refined against a different premise — that a block body holding no line loses the item — and the parser's rule is not about the body: a body holding a blank line, a whitespace-only line, a `tracer:links[]` line, or a full line reaches the graph through the playbook harvest and the directory walk, and the header is dropped when its forward scan finds no closing delimiter for it, which is what happens to a header with nothing after it and to one whose delimiters sit adjacent with no later delimiter to close the block.
+Reading blocks rather than the parser, the first implementation reported every empty body — all of them items the graph holds — and could not see the block-less headers, for which `findItemBlocks` returns no bounds: the reader was the inverse of the defect.
+A cold conformance review of that first implementation then found the report naming neither the role of a header that states none nor the cause of a header with no closing `]`, and a role reader that took `role=` from inside another attribute's quoted value.
+`REQ-209` records the first premise and `REQ-210` supersedes it.
+
+Outcome:: `tspec check --all` reports every item header the parser dropped, naming the item identifier, its role, and its source file and line, and exits nonzero.
+The report names what the file shows and what to write, so it reads as authoring guidance rather than as a parse failure.
+`reference/validation.adoc` attributes the rule to the command that enforces it, and `DSP-008` records the reader in `src/change-status.js`.
+An item block whose body holds no line is not reported, since the parser keeps the item, and an item header inside a verbatim block is not reported, since it is example text rather than an item.
+A test in `test/change-status.test.js` covers a header with no content block, an empty body, a `tracer:links[]` body, and a header inside a verbatim block.
+
+Out-of-scope:: Changing `@antora-tracer/core`'s warning severity or its exit status; the pre-existing `superseded.adoc` relation-review notices, which are notices rather than defects and would block `validate --max-warnings 0`; a scan for the parser's other warning classes — a duplicate ID, an unresolved include — which would need one rule per class.
+
+tracer:links[]
+--

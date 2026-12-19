@@ -6,9 +6,9 @@ Each module with internal structure worth stating has one durable specification 
 
 The gate covers an edit, not a drift. A specification whose body is untouched while the module moves under it is reported by no command, which is why DSP-001 was reconciled by comparing the specification against `src/change-status.js` rather than by a check.
 
-== DSP-007 — The status and check engine (src/change-status.js)
+== DSP-008 — The status and check engine (src/change-status.js)
 
-include::partial$design-specs/DSP-007-status-and-check-engine.adoc[]
+include::partial$design-specs/DSP-008-status-and-check-engine.adoc[]
 
 == DSP-002 — The project scaffolder and harness installer (src/scaffold.js)
 

@@ -390,3 +390,14 @@ Scenario:: Given a test item in the graph, when the page is built, then its cont
 
 tracer:links[]
 --
+
+[#REQ-210, item, role=requirement, level=software, status=approved, refines=REQ-133, supersedes=REQ-209, title="Report an item header the parser dropped"]
+--
+WHEN `tspec check --all` runs, the system SHALL report every item header the parser dropped for having no content block, naming the item identifier, its role, and its source file, and SHALL exit nonzero.
+
+Scenario:: Given an item header with no content block, when `tspec check --all` runs, then the rule reports the header with its identifier, role, and file, and the command exits nonzero.
+Scenario:: Given an item block whose body holds only a blank or whitespace-only line, when the check runs, then the item is not reported, because the parser reads a block there and keeps it.
+Scenario:: Given an item header inside a `----` or `....` verbatim block, when the check runs, then nothing is reported.
+
+tracer:links[]
+--

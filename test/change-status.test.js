@@ -1256,3 +1256,142 @@ test('check --all ignores a superseded requirement, whose claim is history', (t)
   const result = checkAll(directory)
   assert.doesNotMatch(result.stderr, /\[transition-declared\]/)
 })
+
+test('check --all reports an item header the parser dropped for having no content block', (t) => {
+  const directory = statesProject(
+    t,
+    allRows,
+    '[#DOC-1, item, role=documentation, title="No block"]\n\nProse with no delimiters.\n',
+  )
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /DOC-1 item header at .*items\.adoc:1 \(role 'documentation'\).*\[item-header-dropped\]/)
+})
+
+test('check --all accepts an item block whose body holds no line', (t) => {
+  const directory = statesProject(
+    t,
+    allRows,
+    '[#DOC-2, item, role=documentation, title="Empty body"]\n--\n\n--\n',
+  )
+
+  const result = checkAll(directory)
+  assert.doesNotMatch(result.stderr, /item-header-dropped/)
+})
+
+test('check --all accepts an item whose body holds only tracer:links[]', (t) => {
+  const directory = statesProject(
+    t,
+    allRows,
+    '[#DOC-3, item, role=documentation, title="Links only"]\n--\ntracer:links[]\n--\n',
+  )
+
+  const result = checkAll(directory)
+  assert.doesNotMatch(result.stderr, /item-header-dropped/)
+})
+
+test('check --all does not report an item header inside a verbatim fence', (t) => {
+  const directory = statesProject(
+    t,
+    allRows,
+    '----\n[#DOC-4, item, role=documentation, title="Fenced"]\n--\n\n--\n----\n',
+  )
+
+  const result = checkAll(directory)
+  assert.doesNotMatch(result.stderr, /item-header-dropped/)
+})
+
+test('check --all reports an item whose delimiters are adjacent, which the parser drops', (t) => {
+  const directory = statesProject(
+    t,
+    allRows,
+    '[#DOC-5, item, role=documentation, title="Adjacent"]\n--\n--\n',
+  )
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /DOC-5 .*\(role 'documentation'\).*\[item-header-dropped\]/)
+})
+
+test('check --all quotes the parser when the header has no closing bracket', (t) => {
+  const directory = statesProject(
+    t,
+    allRows,
+    '[#DOC-6, item, role=documentation, title="Unclosed"\n--\nBody.\n--\n',
+  )
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /DOC-6 .*\(role 'documentation'\).*has no closing '\]'.*\[item-header-dropped\]/)
+})
+
+test('check --all does not report a malformed item header inside a verbatim fence', (t) => {
+  const listing = checkAll(
+    statesProject(
+      t,
+      allRows,
+      '----\n[#DOC-12, item, role=documentation, title="No bracket"\n----\n',
+    ),
+  )
+  assert.doesNotMatch(listing.stderr, /item-header-dropped/)
+
+  const literal = checkAll(
+    statesProject(
+      t,
+      allRows,
+      '....\n[#DOC-13, item, role=documentation, title="No bracket"\n....\n',
+    ),
+  )
+  assert.doesNotMatch(literal.stderr, /item-header-dropped/)
+})
+
+test('check --all names the header it reads, including one that states no role or no id', (t) => {
+  const noRole = checkAll(
+    statesProject(t, allRows, '[#DOC-7, item, title="No role"]\n\nProse.\n'),
+  )
+  assert.match(noRole.stderr, /DOC-7 .*\(role '\(none\)'\).*\[item-header-dropped\]/)
+
+  const noId = checkAll(
+    statesProject(t, allRows, '[# , item, role=documentation, title="No id"]\n\nProse.\n'),
+  )
+  assert.match(noId.stderr, /\(no identifier\) item header .*\(role 'documentation'\).*\[item-header-dropped\]/)
+})
+
+test('check --all reports an item header inside a comment fence, which is not verbatim', (t) => {
+  const directory = statesProject(
+    t,
+    allRows,
+    '////\n[#DOC-8, item, role=documentation, title="Commented"]\n\nProse.\n////\n',
+  )
+
+  const result = checkAll(directory)
+  assert.match(result.stderr, /DOC-8 .*\[item-header-dropped\]/)
+})
+
+test('check --all reads the header attributes, not a role spelled inside another value', (t) => {
+  const directory = statesProject(
+    t,
+    allRows,
+    '[#DOC-9, item, title="the role = documentation"]\n\nProse.\n',
+  )
+
+  const result = checkAll(directory)
+  assert.match(result.stderr, /DOC-9 .*\(role '\(none\)'\).*\[item-header-dropped\]/)
+})
+
+test('check --all accepts a whitespace-only body and an item header inside a indented fence', (t) => {
+  const whitespace = checkAll(
+    statesProject(t, allRows, '[#DOC-10, item, role=documentation, title="Whitespace"]\n--\n   \n--\n'),
+  )
+  assert.doesNotMatch(whitespace.stderr, /item-header-dropped/)
+
+  const literal = checkAll(
+    statesProject(
+      t,
+      allRows,
+      '....\n[#DOC-11, item, role=documentation, title="Literal"]\n\nProse.\n....\n',
+    ),
+  )
+  assert.doesNotMatch(literal.stderr, /item-header-dropped/)
+})

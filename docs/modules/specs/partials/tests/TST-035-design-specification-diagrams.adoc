@@ -1,6 +1,6 @@
 [#TST-035, item, role=test, verifies=REQ-195 REQ-196, title="A module specification carries a rendered structure diagram"]
 --
-`npm run build` renders the specification diagrams in the design-specifications page: `DSP-002` and `DSP-007` each carry a `[plantuml]` block whose body includes a source under `docs/modules/specs/examples/diagrams/`, named `DSP-002-install-write-path.puml` and `DSP-007-graph-load-and-rules.puml`, so the diagram reaches a reader rather than staying in the source tree.
+`npm run build` renders the specification diagrams in the design-specifications page: `DSP-002` and `DSP-008` each carry a `[plantuml]` block whose body includes a source under `docs/modules/specs/examples/diagrams/`, named `DSP-002-install-write-path.puml` and `DSP-008-graph-load-and-rules.puml`, so the diagram reaches a reader rather than staying in the source tree.
 
 `pages/guidance/design-spec.adoc` states the trigger and the `DSP-<id>-<slug>` convention, and `pages/guidance/architecture.adoc` names that axis beside the existing three.
 

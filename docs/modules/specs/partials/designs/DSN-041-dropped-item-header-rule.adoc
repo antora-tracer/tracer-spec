@@ -1,0 +1,30 @@
+[#DSN-041, item, role=design, status=accepted, architecture=none, recorded_by=CHG-055, realizes=REQ-210, updates=DSP-008, title="Design for CHG-055: Report an item header the parser dropped"]
+--
+Context:: `@antora-tracer/core` locates the block that follows an item header and skips the item with only a non-fatal warning when no block follows (`DocumentParser`, "Item block macro at line N has no content block (missing delimiter)"), so the item is absent from the graph while `antora-tracer validate` exits 0 and no rule reports it.
+Every rule in `checkGraphRules` reads parsed items, so a lost item is the one defect no rule can see: this rule reads the files the command loaded and the parser's own account of what it dropped.
+What the parser drops and what it keeps is decided by the block its scan builds, not by the body: a body holding a blank line or a whitespace-only line is an item it keeps, while a header whose forward scan finds no closing delimiter — nothing follows it, or its delimiters are adjacent with a later delimiter missing to close the block — is an item it drops. The reader the first version used, `findItemBlocks`, sees the inverse, returning the blocks the parser kept and no bounds for the header it dropped, which is why this rule reads the parser's warnings rather than the blocks.
+`src/change-status.js` already walks the loaded files for other purposes (`collectAdocFiles`), and core exports `itemBlockBoundsAtLine`, the parser's own answer to whether a line opens a block.
+
+Approach:: A tenth rule, `item-header-dropped`, reads the warnings and parsed files that `loadGraph` now returns with the graph.
+It takes every `invalid_attribute` warning that names a line, looks up every file the parser named, and asks `itemBlockBoundsAtLine` whether that line has a content block; a null answer means the parser dropped the header, and the rule reports it.
+Two content sources can share a source-relative path, so the lookup maps a path to the files that hold it and asks each of them: the file the warning came from is the one without bounds, which keeps the report on the right component instead of on whichever file was listed first.
+Asking the parser's bounds accessor keeps the header grammar in core: the rule never re-derives what an item header is, and the bounds question — not the parser's wording — is what decides whether the warning cost the item, so a reworded or re-typed warning cannot turn a kept item into a report.
+The whole `invalid_attribute` class is read, so a header the parser drops for a missing closing `]` is reported too, and the message quotes the parser rather than asserting a cause of its own — where core's message names a missing content block for a header that has one, the quoted words and the identifier read from the header line both reach the reader.
+A header inside a `----` or `....` fence is example code: core warns about a header it cannot close before it skips that fence, so the rule skips those lines itself, with a local scan that mirrors core's unexported `findVerbatimRanges`.
+The identifier and role come from the header line itself, since the item is absent from the graph to be looked up, and the reader accepts the attribute forms core's parser does — spaces around `=`, a quoted value, a bare one — falling back to `(no identifier)` and `(role '(none)')` where the header states none.
+`reference/validation.adoc` gains the row, and `DSP-008` records the reader and the widened `loadGraph` return through `updates=DSP-008`.
+`test/change-status.test.js` covers a header with no content block, adjacent delimiters, a header with no closing `]`, a header stating no `role`, a header stating no id, a blank-line body, a `tracer:links[]` body, a header inside a `----` fence, and a header inside a `////` comment fence.
+
+Alternatives and trade-offs:: Reporting every block whose body is empty was refined first and refuted by experiment: the parser keeps those items, so the rule reported items the graph holds and asserted a loss that does not happen, and it could not see the form of body emptiness the parser does drop, since a block with adjacent delimiters has no bounds for that reader to find.
+Matching the parser's warning text was rejected: the class covers every header defect the parser reports, the wording is core's to change, and a rule keyed on the words would go quiet on a reword. The bounds question is the parser's own answer to the question the rule asks.
+Scanning headers in this repository was rejected: the quote-aware header end, the role classes, and the verbatim-fence skip live in core's `ItemBlockBounds`, and a second copy would drift from the parser's definition.
+Raising the warning to an error through `validate --max-warnings 0` was rejected: nine `superseded.adoc` notices are deliberate and would block every build, eight of them pre-existing and one added when this change superseded `DSP-007`, the specification `CHG-048` and `CHG-053` record an update to.
+
+Out-of-scope:: Changing core's warning severity or its exit status.
+The pre-existing relation-review notices in `superseded.adoc` that keep `validate --max-warnings 0` out of reach.
+A scan for the parser's other warning classes, which would need one rule per class.
+
+Evidence: `npx tspec check --all` reports `item-header-dropped` for a scratch project whose item header has no content block, naming `CHG-9`, its role, and `docs/items.adoc:6`, and exits 1, while `antora-tracer validate` reports the same tree with a warning and exits 0.
+A scratch project holding a blank-line body, a whitespace-only body, and a `tracer:links[]` body reports `graph rules=ok`, since the parser keeps those items; one holding adjacent `--`/`--` delimiters reports the header, and the parser drops that item (`items: []`, warning "Item block macro at line 1 has no content block (missing delimiter)").
+A header with no closing `]` is reported with the parser's own cause quoted, a header stating no `role` is reported as `(role '(none)')`, a header stating no id as `(no identifier)`, and a header inside a `////` comment fence is reported, since that fence is not verbatim.
+--

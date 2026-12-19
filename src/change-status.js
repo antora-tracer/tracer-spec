@@ -6,6 +6,7 @@ import {
   RequirementsTraceabilityExtension,
   harvestFilesIntoGraph,
   harvestSiteFiles,
+  itemBlockBoundsAtLine,
 } from "@antora-tracer/core";
 import { resolveDocsRoot } from "./docs-root.js";
 
@@ -169,7 +170,7 @@ async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath)
   const extension = new RequirementsTraceabilityExtension(configLoader);
   const files = await harvestSiteFiles(resolve(projectDirectory, playbookPath));
   assertSourcesAreCommitted(files, projectDirectory);
-  harvestFilesIntoGraph(extension, files);
+  const diagnostics = harvestFilesIntoGraph(extension, files);
   if (extension.getAllItems().length === 0) {
     throw new Error(
       `Playbook '${playbookPath}' harvested no items. ` +
@@ -184,7 +185,12 @@ async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath)
   if (duplicates.length > 0) {
     throw new Error(`Duplicate item ID in project graph: ${duplicates[0].message}`);
   }
-  return { graph: extension.graph, config: configLoader.getConfig() };
+  return {
+    graph: extension.graph,
+    config: configLoader.getConfig(),
+    files,
+    warnings: diagnostics.warnings,
+  };
 }
 
 /**
@@ -198,6 +204,10 @@ async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath)
  *    `antora-playbook.yml`) is harvested, which spans every content source.
  * 3. Otherwise, the local walk over the configured `docsRoot` runs, so a
  *    project with no playbook still works.
+ *
+ * The parsed files and the parser's warnings come back with the graph: a rule
+ * whose subject the parser dropped cannot read the graph for it — the item is
+ * exactly what is missing — so it reads the file and the parser's own report.
  */
 async function loadGraph(projectDirectory, options = {}) {
   const configPath = resolve(projectDirectory, options.config ?? "traceability.yml");
@@ -213,12 +223,18 @@ async function loadGraph(projectDirectory, options = {}) {
   configLoader.load(configPath);
   const extension = new RequirementsTraceabilityExtension(configLoader);
   const docsRoot = resolveDocsRoot(projectDirectory, options.docs);
-  const parsed = extension.processFiles(collectAdocFiles(resolve(projectDirectory, docsRoot)));
+  const files = collectAdocFiles(resolve(projectDirectory, docsRoot));
+  const parsed = extension.processFiles(files);
   const duplicateIds = duplicateItemIds(parsed);
   if (duplicateIds.size > 0) {
     throw new Error(`Duplicate item ID in project graph: ${duplicateIds.values().next().value}`);
   }
-  return { graph: extension.graph, config: configLoader.getConfig() };
+  return {
+    graph: extension.graph,
+    config: configLoader.getConfig(),
+    files,
+    warnings: parsed.result.warnings,
+  };
 }
 
 /**
@@ -381,7 +397,7 @@ function reachableStates(start, transitions = {}) {
  * the same graph core produces. Read-only; the caller decides what to do.
  */
 export async function checkGraphRules(projectDirectory, options = {}) {
-  const { graph, config } = await loadGraph(projectDirectory, options);
+  const { graph, config, files, warnings } = await loadGraph(projectDirectory, options);
   const docsRoot = resolveDocsRoot(projectDirectory, options.docs);
   const violations = [];
 
@@ -684,6 +700,131 @@ export async function checkGraphRules(projectDirectory, options = {}) {
           message: `names the transition '${from}' -> '${to}', which workflow.requirement.transitions does not declare`,
         });
       }
+    }
+  }
+
+  // An item header the parser dropped loses the item: core locates the block
+  // after a header and skips the item with only a non-fatal warning when no
+  // content block follows, so the graph never holds it and every other rule
+  // here — each of which reads parsed items — cannot see it. The graph is the
+  // wrong reader for this defect, so the rule reads the files the command
+  // loaded and asks the parser's own bounds accessor which headers kept none.
+  // Two components can share a source-relative path, so a path maps to every
+  // file that holds it: the warning came from the file without bounds, and
+  // asking each of them keeps the report on the right component.
+  const parsedFiles = new Map();
+  for (const file of files ?? []) {
+    const candidates = parsedFiles.get(file.path) ?? [];
+    candidates.push(file);
+    parsedFiles.set(file.path, candidates);
+  }
+  // The header line is read for the identifier and role the dropped item cannot
+  // supply, so the reader splits the header's attributes the way core's own
+  // parser does — on commas outside quotes, then at the `=` that ends the key —
+  // and accepts the forms it accepts: spaces around `=`, a quoted value, or a
+  // bare one. A `role=` inside another attribute's quoted value is prose, not a
+  // header attribute, which a scan of the whole line would mistake for one.
+  const headerAttribute = (header, name) => {
+    const open = header.indexOf("[");
+    const close = header.lastIndexOf("]");
+    if (open === -1) return undefined;
+    // A header the parser could not close has no `]` to end at, and its
+    // attributes are still readable up to the line's end.
+    const end = close > open ? close : header.length;
+    const parts = [];
+    let current = "";
+    let quote = "";
+    let escaped = false;
+    for (const char of header.slice(open + 1, end)) {
+      if (escaped) {
+        escaped = false;
+      } else if (char === "\\") {
+        escaped = true;
+      } else if (quote) {
+        if (char === quote) quote = "";
+      } else if (char === '"' || char === "'") {
+        quote = char;
+      } else if (char === ",") {
+        parts.push(current);
+        current = "";
+        continue;
+      }
+      current += char;
+    }
+    parts.push(current);
+    for (const part of parts) {
+      const match = /^\s*([a-zA-Z][a-zA-Z0-9_-]*)\s*=\s*(.+?)\s*$/.exec(part);
+      if (!match || match[1].toLowerCase() !== name) continue;
+      const value = match[2];
+      const quoted =
+        (value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"));
+      return (quoted ? value.slice(1, -1) : value).trim() || undefined;
+    }
+    return undefined;
+  };
+  // A header inside a verbatim fence is example code, and core warns about a
+  // header it cannot close before it skips that fence, so the rule skips those
+  // lines itself. `findVerbatimRanges` is core's definition of the fence and the
+  // package does not export it; this mirror follows core's scan and goes when
+  // core exports it.
+  const verbatimRanges = (content) => {
+    const ranges = [];
+    const fence = /(?:^|\n)(----|\.\.\.\.)[ \t]*\r?\n/g;
+    let match;
+    while ((match = fence.exec(content)) !== null) {
+      const marker = match[1] === "----" ? "----" : "\\.\\.\\.\\.";
+      const close = new RegExp(`\\r?\\n${marker}[ \\t]*(?:\\r?\\n|$)`, "g");
+      close.lastIndex = match.index + match[0].length;
+      const end = close.exec(content);
+      if (!end) {
+        ranges.push({ start: match.index, end: content.length });
+        break;
+      }
+      ranges.push({ start: match.index, end: end.index + end[0].length });
+      fence.lastIndex = end.index + end[0].length;
+    }
+    return ranges;
+  };
+  const fenceRanges = new Map();
+  const inVerbatim = (file, line) => {
+    if (!fenceRanges.has(file.path)) fenceRanges.set(file.path, verbatimRanges(String(file.content)));
+    let offset = 0;
+    for (let index = 1; index < line; index++) {
+      const next = String(file.content).indexOf("\n", offset);
+      if (next === -1) return false;
+      offset = next + 1;
+    }
+    return fenceRanges.get(file.path).some((range) => offset >= range.start && offset < range.end);
+  };
+  const reported = new Set();
+  for (const warning of warnings ?? []) {
+    if (warning.type !== "invalid_attribute" || !Number.isFinite(warning.line)) continue;
+    for (const file of parsedFiles.get(warning.file) ?? []) {
+      if (inVerbatim(file, warning.line)) continue;
+      // Every `invalid_attribute` warning the core this repository pins can raise
+      // already means the item is gone, so the bounds question is a guard rather
+      // than a filter: it withholds a report for any warning class whose header
+      // kept a block.
+      if (itemBlockBoundsAtLine(file.content, warning.line)) continue;
+      const path = relative(projectDirectory, join(file.sourceRoot ?? docsRoot, file.path));
+      const key = `${path}\0${warning.line}`;
+      if (reported.has(key)) continue;
+      // A sibling component may share this path and have no header on that line,
+      // or no line at all, so the candidate must show the header the warning
+      // named before it can be blamed for it.
+      const header = String(file.content).split("\n")[warning.line - 1] ?? "";
+      if (!/^[ \t]*\[/.test(header)) continue;
+      reported.add(key);
+      const id = /^[ \t]*\[(?:\.[A-Za-z0-9_-]+)*#([^,\]]*)/.exec(header)?.[1]?.trim();
+      const role = headerAttribute(header, "role");
+      violations.push({
+        rule: "item-header-dropped",
+        id: id || "(no identifier)",
+        message:
+          `item header at ${path}:${warning.line} (role '${role ?? "(none)"}') never reaches the graph: ` +
+          `the parser dropped it, reporting "${String(warning.message).trim()}", so write the item's lines ` +
+          "between its '--' delimiters, or tracer:links[] when it links nothing",
+      });
     }
   }
 

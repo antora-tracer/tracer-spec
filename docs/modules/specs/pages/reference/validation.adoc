@@ -78,7 +78,7 @@ repository adds the rules that reach further:
 | An item whose `status` is outside `workflow.<role>.states` | `antora-tracer lint`
 | `accepted-requires-role`, for every state reachable from `accepted` | `tspec check --all`
 | `status-state`, which duplicates `antora-tracer lint` | `tspec check --all`
-| `relations-documented`, `states-documented`, `guidance-page`, `stale-link`, `design-architecture-impact`, `use-case-association`, `transition-declared`, `design-spec-drift` | `tspec check --all`
+| `relations-documented`, `states-documented`, `guidance-page`, `stale-link`, `design-architecture-impact`, `use-case-association`, `transition-declared`, `design-spec-drift`, `item-header-dropped` | `tspec check --all`
 |===
 
 `tspec check --all` reads the same `traceability.yml` and reports every item
