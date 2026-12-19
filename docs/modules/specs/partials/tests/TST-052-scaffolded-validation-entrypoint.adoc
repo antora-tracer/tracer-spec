@@ -1,0 +1,10 @@
+[#TST-052, item, role=test, verifies=REQ-239 REQ-240 REQ-241 REQ-242, title="Scaffolded validation entrypoint and engine line"]
+--
+Test method: Run `node --test test/tspec-install.test.js`. Initialize a project with `--tools none`, then read its `package.json` beside this repository's.
+
+Expected evidence: The scaffolded `validate` script equals the workflow's own script, so it chains `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`. The scaffolded `@antora-tracer/core` range equals the range the workflow's own `dependencies` declares.
+
+Automated test path: `test/tspec-install.test.js`.
+
+tracer:links[]
+--
