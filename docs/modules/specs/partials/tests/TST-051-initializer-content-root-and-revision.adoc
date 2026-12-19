@@ -1,0 +1,10 @@
+[#TST-051, item, role=test, verifies=REQ-233 REQ-234 REQ-235 REQ-237, title="Initializer content root, merge report, and scaffold revision"]
+--
+Test method: Run `node --test test/tspec-install.test.js`. Initialize a project that already holds an Antora playbook declaring a content root other than the default, and a `package.json`. Initialize a project with no playbook.
+
+Expected evidence: The workflow content lands under the root the playbook declares, no default root is created, and `tspec.yml` records that root. The files the project already held are named, one per line, as files to merge. `tspec.yml` records the workflow revision the scaffold came from, and no skills tree is written into the project.
+
+Automated test path: `test/tspec-install.test.js`.
+
+tracer:links[]
+--

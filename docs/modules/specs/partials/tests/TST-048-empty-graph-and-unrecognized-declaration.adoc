@@ -1,0 +1,10 @@
+[#TST-048, item, role=test, verifies=REQ-231 REQ-232, title="Empty graph and unrecognized declaration rules"]
+--
+Test method: Run `node --test test/change-status.test.js`. Build a project whose content root holds prose only, and one whose content root holds a block declaring an item through `id` and `role` attributes, then run `tspec check --all` over each. Also run it over a root that declares one item.
+
+Expected evidence: The prose-only root reports `empty-graph`, naming the graph source it read, and exits nonzero. The legacy root reports `empty-graph` and one `unrecognized-declaration` per such block, naming the source file and the declaration line, and exits nonzero. A root that declares an item reports neither rule and exits zero.
+
+Automated test path: `test/change-status.test.js`.
+
+tracer:links[]
+--

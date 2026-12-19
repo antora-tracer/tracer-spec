@@ -17,6 +17,7 @@ include::partial$tests/TST-029-transition-declared.adoc[]
 include::partial$tests/TST-033-decision-role-collapse.adoc[]
 include::partial$tests/TST-039-relation-table-spelling.adoc[]
 include::partial$tests/TST-042-dropped-item-header-rule.adoc[]
+include::partial$tests/TST-048-empty-graph-and-unrecognized-declaration.adoc[]
 
 === Items, relations, and templates
 
@@ -35,6 +36,7 @@ include::partial$tests/TST-047-superseded-decision.adoc[]
 include::partial$tests/TST-017-playbook-graph-source.adoc[]
 include::partial$tests/TST-031-playbook-graph-source.adoc[]
 include::partial$tests/TST-040-item-template-attributes.adoc[]
+include::partial$tests/TST-049-playbook-resolution-and-content-root.adoc[]
 
 == Stage Skills
 
@@ -54,6 +56,8 @@ include::partial$tests/TST-002-change-status-command.adoc[]
 include::partial$tests/TST-003-status-path-overrides.adoc[]
 include::partial$tests/TST-005-cli-executable-tspec.adoc[]
 include::partial$tests/TST-021-unclosed-change-overview.adoc[]
+include::partial$tests/TST-050-harness-destination-classification.adoc[]
+include::partial$tests/TST-051-initializer-content-root-and-revision.adoc[]
 
 == Published Site
 

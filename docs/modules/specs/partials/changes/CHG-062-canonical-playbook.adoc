@@ -1,4 +1,4 @@
-[#CHG-062, item, role=change, status=implemented, addresses=REQ-137 REQ-181, records=DSN-048, title="Resolve the graph source, its configuration, and the content root from one canonical playbook"]
+[#CHG-062, item, role=change, status=verified, addresses=REQ-137 REQ-181, records=DSN-048, title="Resolve the graph source, its configuration, and the content root from one canonical playbook"]
 --
 Rationale:: A project may hold more than one Antora playbook.
 `tspec status`, `tspec check`, and `tspec coverage` name one literally — `antora-playbook.yml` — and read the traceability model from the project root rather than from the playbook that declares it, while the core CLI resolves a playbook's `antora.extensions[].config.configPath` first.

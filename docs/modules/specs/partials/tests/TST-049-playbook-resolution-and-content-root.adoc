@@ -1,0 +1,10 @@
+[#TST-049, item, role=test, verifies=REQ-225 REQ-226 REQ-227 REQ-228 REQ-229 REQ-236, title="Playbook resolution and the content root it supplies"]
+--
+Test method: Run `node --test test/playbook-graph-source.test.js`. Build a project that holds a default playbook naming a source with no items and a second playbook naming the real source, with `tspec.yml` naming the second. Build one whose traceability model sits outside the project root, where only the playbook's `configPath` names it. Build one whose stored `docsRoot` disagrees with the playbook's `start_path`, with a guidance page under the root the playbook declares. Build one whose committed source declares no items.
+
+Expected evidence: The configured playbook is harvested, so the graph holds the item the default playbook's source does not. The model outside the root is read. The guidance page under the playbook's root is reported, which the stored root would not reach. The empty harvest names the content source it read and states that the sources resolved to a commit, and exits nonzero.
+
+Automated test path: `test/playbook-graph-source.test.js`.
+
+tracer:links[]
+--
