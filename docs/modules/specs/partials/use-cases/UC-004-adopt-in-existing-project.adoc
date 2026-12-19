@@ -1,0 +1,28 @@
+[#UC-004, item, role=use_case, leads_to=REQ-218 REQ-219 REQ-220 REQ-221 REQ-222, realizes=REQ-218 REQ-219 REQ-220 REQ-221 REQ-222, title="Project owner adopts the workflow in a project whose content already exists"]
+--
+.Use Case: Project owner adopts the workflow in a project whose content already exists
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-004
+| Title | Project owner adopts the workflow in a project whose content already exists
+| Goal | The project owner brings existing content under traceability and can tell whether the adoption works
+| Primary Actor | Project owner (the person who runs the workflow commands in a repository)
+| Preconditions | The project has an Antora playbook and a component descriptor, and its content is committed
+| Trigger | The owner initializes the workflow in a project that already has content
+| Basic Flow |
+. The owner initializes the workflow in the project
+. The system places the workflow content under the content root the playbook declares
+. The system reports each file the project already holds as one the owner must merge
+. The owner merges those files and runs the project's validation
+. The validation reports the graph the project's content produced
+| Alternate Flows | none identified
+| Exception Flows | The content root declares no items — the validation reports the empty content root and exits nonzero; the content sources cannot be read — the system names the source and the blocking condition and exits nonzero
+| Success Postconditions | The project's validation passes over a graph of at least one item, and the workflow content sits under the content root the playbook declares
+| Minimal Guarantee | Every file the project already held is byte-identical
+| Priority | High
+| Frequency | Once per project
+| Notes | The adoption path is currently undocumented; `tspec install` covers only harness files
+|===
+
+tracer:links[]
+--

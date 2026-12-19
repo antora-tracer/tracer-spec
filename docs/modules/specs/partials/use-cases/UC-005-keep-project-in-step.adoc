@@ -1,0 +1,26 @@
+[#UC-005, item, role=use_case, leads_to=REQ-223 REQ-224, realizes=REQ-223 REQ-224, title="Project owner keeps an adopted project in step with the workflow"]
+--
+.Use Case: Project owner keeps an adopted project in step with the workflow
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-005
+| Title | Project owner keeps an adopted project in step with the workflow
+| Goal | The owner can tell which workflow revision a project came from and refresh its workflow files without leaving a stale copy
+| Primary Actor | Project owner (the person who runs the workflow commands in a repository)
+| Preconditions | The project was scaffolded by the workflow
+| Trigger | The owner installs a newer workflow revision
+| Basic Flow |
+. The owner reads the workflow revision the project records
+. The owner refreshes the workflow files in the selected harness directories
+. The project holds the workflow skills only in those directories
+| Alternate Flows | none identified
+| Exception Flows | The project records no revision — the owner cannot tell whether a refresh is needed
+| Success Postconditions | The project records the workflow revision it was scaffolded from, and holds no workflow skill copy outside its harness directories
+| Minimal Guarantee | The project's content is unchanged
+| Priority | Medium
+| Frequency | Once per workflow revision
+| Notes | An installed skill is a copy by default, so drift is invisible today
+|===
+
+tracer:links[]
+--

@@ -39,4 +39,8 @@ include::partial$use-cases/UC-002-check-change-status.adoc[]
 
 include::partial$use-cases/UC-003-requirement-review-before-approval.adoc[]
 
+include::partial$use-cases/UC-004-adopt-in-existing-project.adoc[]
+
+include::partial$use-cases/UC-005-keep-project-in-step.adoc[]
+
 include::partial$use-cases/superseded.adoc[opts=optional]

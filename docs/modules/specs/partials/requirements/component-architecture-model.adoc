@@ -97,3 +97,19 @@ An architecture item SHALL carry one `updated_by` edge for each change that has 
 
 tracer:links[]
 --
+
+[#REQ-218, item, role=requirement, level=component, status=reviewed, refines=REQ-001, title="Report a content root that declares no items"]
+--
+WHEN the workflow checks a project's graph and its content root declares no items, the system SHALL report the empty content root and exit nonzero.
+
+Example: Given a project whose content root holds prose but no items, when `tspec check --all` runs, then it reports the empty content root and exits nonzero.
+
+tracer:links[]
+--
+
+[#REQ-219, item, role=requirement, level=component, status=reviewed, refines=REQ-218, title="Name the item declarations the workflow did not recognize"]
+--
+WHEN the workflow reports a content root that declares no items, the system SHALL name each declaration in it that the workflow did not recognize and the file that declaration appears in.
+
+tracer:links[]
+--

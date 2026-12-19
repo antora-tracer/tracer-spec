@@ -18,6 +18,8 @@ include::partial$requirements/product-traceability-foundations-and-governance.ad
 
 === Architecture model
 
+*Goals served:* xref:use-cases.adoc#UC-004[UC-004 — Project owner adopts the workflow in a project whose content already exists]
+
 include::partial$requirements/component-architecture-model.adoc[]
 
 === Specification and traceability layer
@@ -63,6 +65,8 @@ include::partial$requirements/component-change-status-cli.adoc[]
 include::partial$requirements/software-change-status-cli.adoc[]
 
 === Workflow CLI
+
+*Goals served:* xref:use-cases.adoc#UC-004[UC-004 — Project owner adopts the workflow in a project whose content already exists], xref:use-cases.adoc#UC-005[UC-005 — Project owner keeps an adopted project in step with the workflow]
 
 include::partial$requirements/component-workflow-cli.adoc[]
 
