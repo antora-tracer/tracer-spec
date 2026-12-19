@@ -76,12 +76,12 @@ include::partial$decisions/DEC-030-relations-as-header-attributes.adoc[]
 
 include::partial$decisions/DEC-031-updated-by-accumulation.adoc[]
 
+include::partial$decisions/DEC-032-canonical-playbook-configured.adoc[]
+
 == Proposed
 
 include::partial$decisions/DEC-023-report-unclosed-change-queue-before-recording.adoc[]
 
 include::partial$decisions/DEC-033-identifier-allocation-strategy.adoc[]
-
-include::partial$decisions/DEC-032-canonical-playbook-configured.adoc[]
 
 include::partial$decisions/superseded.adoc[opts=optional]

@@ -1,4 +1,4 @@
-[#DEC-032, item, role=decision, status=proposed, kind=business, recorded_by=CHG-062, leads_to=REQ-225, title="Name the canonical playbook in the project configuration rather than discovering it"]
+[#DEC-032, item, role=decision, status=accepted, kind=business, recorded_by=CHG-062, leads_to=REQ-225, title="Name the canonical playbook in the project configuration rather than discovering it"]
 --
 Context:: A project may hold more than one Antora playbook, and the graph-reading commands must agree with the workflow on which one the graph comes from. Nothing today states where that choice lives.
 
