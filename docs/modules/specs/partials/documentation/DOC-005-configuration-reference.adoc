@@ -1,5 +1,5 @@
 ////
-[#DOC-005, item, role=documentation, documents=REQ-007 REQ-014 REQ-015 REQ-106 REQ-107 REQ-018 REQ-019 REQ-063 REQ-105 REQ-108 REQ-111 REQ-121 REQ-122, title="Configuration Reference"]
+[#DOC-005, item, role=documentation, documents=REQ-007 REQ-014 REQ-015 REQ-106 REQ-107 REQ-018 REQ-019 REQ-063 REQ-105 REQ-108 REQ-111 REQ-121 REQ-122 REQ-250 REQ-251, title="Configuration Reference"]
 --
 tracer:links[]
 --

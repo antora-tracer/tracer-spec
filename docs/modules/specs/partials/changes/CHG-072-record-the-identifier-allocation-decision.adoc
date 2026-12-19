@@ -1,4 +1,4 @@
-[#CHG-072, item, role=change, status=accepted, addresses=REQ-250 REQ-251, records=DSN-058, title="Record the identifier-allocation strategy as a decision"]
+[#CHG-072, item, role=change, status=implemented, addresses=REQ-250 REQ-251, records=DSN-058, title="Record the identifier-allocation strategy as a decision"]
 --
 Rationale:: The strategy that governs identifier allocation — local by default, a shared allocator a project opts into, and identifiers monotonic with holes — was recorded only in `plans/id-allocation.md`, a handoff note the repository declares is not a durable item.
 The engine implements it and the configuration reference documents the endpoint, but nothing in the graph states why the project chose it or what it gave up.
