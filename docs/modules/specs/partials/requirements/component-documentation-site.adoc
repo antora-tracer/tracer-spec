@@ -46,3 +46,10 @@ The system SHALL list all nine workflow skills, including `tspec-refine-feature`
 
 tracer:links[]
 --
+
+[#REQ-206, item, role=requirement, level=component, status=approved, refines=REQ-001, title="Group a listing page's items under the subject they address"]
+--
+WHEN a listing page presents the items of one role, the site SHALL place each item under a heading that names the subject the item addresses, so a reader locates an item by what it is about rather than by identifier.
+
+tracer:links[]
+--

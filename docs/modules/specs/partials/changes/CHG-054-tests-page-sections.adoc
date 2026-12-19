@@ -1,0 +1,12 @@
+[#CHG-054, item, role=change, status=closed, addresses=REQ-206 REQ-208, records=DSN-040, title="Group the verification tests under the subject each one evidences"]
+--
+Rationale:: `pages/tests.adoc` is 40 includes under one title, and its blank lines group them as 5, then 2, then 2, then singles, so the page states no structure it can be held to.
+Every test verifies a requirement that already sits under a named container in `pages/requirements.adoc`, and the tests page does not reuse those names.
+The page also includes `partial$tests/superseded.adoc`, which does not exist, so the last line of the page does nothing.
+
+Outcome:: The page presents five sections named after the requirement containers that hold tests, with subsections under Traceability Graph and Published Site.
+Each of the 41 tests appears once under one of those sections, and none sits above the first heading or after the last.
+The dead include is gone.
+
+Out-of-scope:: No placement rule; no test item changes; no superseded partial until a test is retired.
+--

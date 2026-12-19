@@ -149,6 +149,10 @@ include::partial$designs/DSN-035-scaffolded-role-set-guard.adoc[]
 
 include::partial$designs/DSN-036-arc-deployment-role-set.adoc[]
 
+== CHG-051 — Record every change that updated an item, not only the latest
+
+include::partial$designs/DSN-037-updated-by-accumulation.adoc[]
+
 == CHG-052 — Give each specification its own section on the design-specifications page
 
 include::partial$designs/DSN-038-specification-sections.adoc[]
@@ -156,5 +160,9 @@ include::partial$designs/DSN-038-specification-sections.adoc[]
 == CHG-053 — State every item's relations as header attributes
 
 include::partial$designs/DSN-039-relations-as-header-attributes.adoc[]
+
+== CHG-054 — Group the verification tests under the subject each one evidences
+
+include::partial$designs/DSN-040-tests-page-sections.adoc[]
 
 include::partial$designs/superseded.adoc[opts=optional]

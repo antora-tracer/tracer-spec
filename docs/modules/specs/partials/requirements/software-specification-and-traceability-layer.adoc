@@ -357,6 +357,13 @@ The deployment element for the CLI SHALL name the configuration that defines the
 tracer:links[]
 --
 
+[#REQ-202, item, role=requirement, level=software, status=draft, refines=REQ-201, title="Define updated_by as one edge per updating change"]
+--
+The roles reference and the design-specification guidance SHALL define `updated_by` as one edge for each change that has updated the item.
+
+tracer:links[]
+--
+
 [#REQ-203, item, role=requirement, level=software, status=approved, title="Present each current design specification in its own page section"]
 --
 The design-specifications page SHALL present each current design-specification item within its own section, headed with the item's identifier and title.
@@ -371,6 +378,15 @@ tracer:links[]
 WHEN the graph-wide rule check reads the relation table in the roles reference, the system SHALL accept a relation stated as an item header attribute as well as one stated as a link macro, so a table restating the configuration in the attribute form is not reported as undocumented.
 
 Scenario:: Given the roles reference states a declared relation as an item header attribute, when `tspec check --all` runs, then the rule reports no undocumented relation.
+
+tracer:links[]
+--
+
+[#REQ-208, item, role=requirement, level=software, status=approved, refines=REQ-206, supersedes=REQ-207, title="Present every verification test once under a requirement container heading"]
+--
+WHEN the verification tests page presents a test, the site SHALL present it exactly once under a heading named for a requirement container.
+
+Scenario:: Given a test item in the graph, when the page is built, then its content appears once, under one of the page's `==` headings.
 
 tracer:links[]
 --

@@ -1,0 +1,15 @@
+[#CHG-051, item, role=change, status=proposed, addresses=REQ-201, records=DEC-029, title="Record every change that updated an item, not only the latest"]
+--
+Rationale:: `ARC-002` carries two `updated_by` edges, `CHG-012` and `CHG-018`, while the roles reference and the design-specification guidance say the change that brought the item to its current state records itself, which reads as one edge.
+No code reads the relation: `src/` holds no reader of `updated_by`, and only two test fixtures declare it, so the graph has accumulated where an author found it useful and the prose has said otherwise.
+The conformance review of `CHG-050` raised it and called the double edge a deviation, so the repository states one rule and holds an item that follows another.
+
+Outcome:: `updated_by` is defined as one edge for each change that has updated the item. `pages/reference/roles.adoc` and `pages/guidance/design-spec.adoc` say so, and `ARC-002` stands as the worked example rather than the outlier.
+No item loses an edge and no baselined item is edited.
+
+Out-of-scope:: Rewriting `ARC-002` down to its latest edge.
+A check counting `updated_by` edges, which has nothing to decide: an edge exists or it does not.
+Making `CHG-012` and `CHG-018` author the forward `updates` edge; core flips a reverse-authored relation, so both spellings produce the same edge.
+
+tracer:links[]
+--

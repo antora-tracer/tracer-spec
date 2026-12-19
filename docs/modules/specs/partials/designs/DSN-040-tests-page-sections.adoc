@@ -1,0 +1,26 @@
+[#DSN-040, item, role=design, status=accepted, architecture=none, recorded_by=CHG-054, realizes=REQ-206 REQ-208, title="Design for CHG-054: Group the verification tests under the subject each one evidences"]
+--
+Context:: `pages/tests.adoc` lists 40 includes under one title, and its only grouping is blank lines of 5, then 2, then 2, then singles, so a reader cannot tell what the intended shape was.
+Every test verifies a requirement, and `pages/requirements.adoc` already places every requirement under one of six containers: Traceability Graph, Stage Skills, tspec CLI, Published Site, Issue Tracker, and Harness Installation.
+The page closes with `include::partial$tests/superseded.adoc[opts=optional]`, and that partial does not exist, so the include resolves to nothing and `opts=optional` hides it.
+No test item carries `status=superseded`, so a superseded listing has nothing to present.
+
+Approach:: Reorder the includes under five `==` headings that reuse the requirement container names, omitting Issue Tracker because it holds no test.
+`===` appears under Traceability Graph as Rule checks, Items, relations, and templates, and Graph sources and configuration, and under Published Site as Architecture diagrams, Architecture documentation, and Listing pages; the other three containers stay flat because their tests do not divide by subject.
+Placement is authored judgement about the test's subject, not a derivation from the requirements it verifies: a test that spans containers has no single containing requirement, and `TST-004` alone verifies 18.
+Each heading holds at least two tests, so no section is a single item.
+Two placements are judgement calls the page states rather than hides: `TST-009` sits under Harness Installation because its test method builds a scaffold, although its verified requirements `REQ-064`, `REQ-099`, and `REQ-100` live in Published Site; `TST-041` sits under Listing pages beside `TST-038` because both verify how a listing page presents its items.
+The dead include is removed.
+No item's content, status, or relation changes, so the change is a page edit and the graph is unchanged but for the items this change records.
+
+Alternatives and trade-offs:: Grouping by the container of the verified requirements was tried first and rejected: `REQ-207` required it, and it has no satisfier for the six tests whose requirements span two containers, while it misplaces thirteen others whose subject differs from their requirements' container.
+`REQ-208` replaces it with the decidable invariant — every test once, under a container heading — so the page can be checked and the placement stays a reviewed judgement.
+Grouping by the kind of check was rejected: it splits tests whose requirements share an area, and it asks a reader to learn a second vocabulary beside the one `requirements.adoc` already uses.
+Generating the page from the graph was rejected: no mechanism produces a listing page today, and every listing page in this repository is a hand-ordered include list.
+
+Out-of-scope:: No placement rule, since the subject is not derivable from the graph.
+No change to any test item's body, status, or relations.
+No creation of `partials/tests/superseded.adoc`; it appears when the first retired test does.
+
+Evidence: `npm run build` renders `tests.html` with five `==` sections and six `===` sections, and `npm run validate` exits 0 with `graph rules=ok`.
+--

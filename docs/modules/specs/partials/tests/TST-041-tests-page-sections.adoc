@@ -1,0 +1,10 @@
+[#TST-041, item, role=test, verifies=REQ-208, title="Every verification test appears once under a requirement container heading"]
+--
+Test method: read `pages/tests.adoc`; count its includes and the item files under `docs/modules/specs/partials/tests/`; read the `==` and `===` headings; check each include target exists.
+
+Expected evidence: the page presents 41 includes, one per test item file, with none repeated and none missing; every include sits under one of the five `==` headings, so no test appears above the first heading or after the last one; every `===` heading holds at least two tests; the page includes no partial that does not exist.
+`npm run build` renders `tests.html` and exits 0.
+
+Automated test path: `npm run build`; `npm run validate`.
+tracer:links[]
+--

@@ -1,79 +1,76 @@
 = Verification Tests
 
 Test items record observable verification evidence for requirements.
+Each section names a requirement container, and a test sits under the container whose subject it addresses; a test whose verified requirements span containers sits where its subject leads.
+
+== Traceability Graph
+
+=== Rule checks
+
+include::partial$tests/TST-016-graph-rule-check.adoc[]
+include::partial$tests/TST-018-stale-trace-link-rule.adoc[]
+include::partial$tests/TST-020-requirement-behaviour-association.adoc[]
+include::partial$tests/TST-023-core-enforcement-claims.adoc[]
+include::partial$tests/TST-024-states-documented.adoc[]
+include::partial$tests/TST-026-configuration-prose-drift.adoc[]
+include::partial$tests/TST-029-transition-declared.adoc[]
+include::partial$tests/TST-033-decision-role-collapse.adoc[]
+include::partial$tests/TST-039-relation-table-spelling.adoc[]
+
+=== Items, relations, and templates
+
+include::partial$tests/TST-011-one-obligation-per-requirement.adoc[]
+include::partial$tests/TST-012-item-template-heading.adoc[]
+include::partial$tests/TST-019-architecture-impact-declaration.adoc[]
+include::partial$tests/TST-022-module-design-specification.adoc[]
+include::partial$tests/TST-030-design-specification-drift.adoc[]
+include::partial$tests/TST-032-updates-repoint-cost.adoc[]
+
+=== Graph sources and configuration
+
+include::partial$tests/TST-017-playbook-graph-source.adoc[]
+include::partial$tests/TST-031-playbook-graph-source.adoc[]
+include::partial$tests/TST-040-item-template-attributes.adoc[]
+
+== Stage Skills
 
 include::partial$tests/TST-001-skill-evaluation-runner.adoc[]
+include::partial$tests/TST-004-architecture-design-workflow.adoc[]
+include::partial$tests/TST-014-untracked-tasks.adoc[]
+include::partial$tests/TST-015-validation-claims-accurate.adoc[]
+include::partial$tests/TST-025-skill-transition-drift.adoc[]
+include::partial$tests/TST-027-solution-prescription-check.adoc[]
+include::partial$tests/TST-028-requirement-review-state.adoc[]
+include::partial$tests/TST-034-diagram-conventions.adoc[]
+
+== tspec CLI
+
 include::partial$tests/TST-002-change-status-command.adoc[]
 include::partial$tests/TST-003-status-path-overrides.adoc[]
-include::partial$tests/TST-004-architecture-design-workflow.adoc[]
 include::partial$tests/TST-005-cli-executable-tspec.adoc[]
+include::partial$tests/TST-021-unclosed-change-overview.adoc[]
+
+== Published Site
+
+=== Architecture diagrams
+
+include::partial$tests/TST-008-architecture-diagram-rendering.adoc[]
+include::partial$tests/TST-010-externalized-diagram-source.adoc[]
+include::partial$tests/TST-035-design-specification-diagrams.adoc[]
+
+=== Architecture documentation
+
+include::partial$tests/TST-013-arc42-baseline-current.adoc[]
+include::partial$tests/TST-037-arc-deployment-role-set.adoc[]
+
+=== Listing pages
+
+include::partial$tests/TST-038-specification-page-sections.adoc[]
+include::partial$tests/TST-041-tests-page-sections.adoc[]
+
+== Harness Installation
 
 include::partial$tests/TST-006-install-harness-files.adoc[]
 include::partial$tests/TST-007-install-agents.adoc[]
-
-include::partial$tests/TST-008-architecture-diagram-rendering.adoc[]
 include::partial$tests/TST-009-scaffold-diagram-slots.adoc[]
-
-include::partial$tests/TST-010-externalized-diagram-source.adoc[]
-
-include::partial$tests/TST-011-one-obligation-per-requirement.adoc[]
-
-include::partial$tests/TST-012-item-template-heading.adoc[]
-
-include::partial$tests/TST-013-arc42-baseline-current.adoc[]
-
-include::partial$tests/TST-014-untracked-tasks.adoc[]
-
-include::partial$tests/TST-015-validation-claims-accurate.adoc[]
-
-include::partial$tests/TST-016-graph-rule-check.adoc[]
-
-include::partial$tests/TST-017-playbook-graph-source.adoc[]
-
-include::partial$tests/TST-018-stale-trace-link-rule.adoc[]
-
-include::partial$tests/TST-019-architecture-impact-declaration.adoc[]
-
-include::partial$tests/TST-020-requirement-behaviour-association.adoc[]
-
-include::partial$tests/TST-021-unclosed-change-overview.adoc[]
-
-include::partial$tests/TST-022-module-design-specification.adoc[]
-
-include::partial$tests/TST-023-core-enforcement-claims.adoc[]
-
-include::partial$tests/TST-024-states-documented.adoc[]
-
-include::partial$tests/TST-025-skill-transition-drift.adoc[]
-
-include::partial$tests/TST-026-configuration-prose-drift.adoc[]
-
-include::partial$tests/TST-027-solution-prescription-check.adoc[]
-
-include::partial$tests/TST-028-requirement-review-state.adoc[]
-
-include::partial$tests/TST-029-transition-declared.adoc[]
-
-include::partial$tests/TST-030-design-specification-drift.adoc[]
-
-include::partial$tests/TST-031-playbook-graph-source.adoc[]
-
-include::partial$tests/TST-032-updates-repoint-cost.adoc[]
-
-include::partial$tests/TST-033-decision-role-collapse.adoc[]
-
-include::partial$tests/TST-034-diagram-conventions.adoc[]
-
-include::partial$tests/TST-035-design-specification-diagrams.adoc[]
-
 include::partial$tests/TST-036-scaffolded-role-set-guard.adoc[]
-
-include::partial$tests/TST-037-arc-deployment-role-set.adoc[]
-
-include::partial$tests/TST-038-specification-page-sections.adoc[]
-
-include::partial$tests/TST-039-relation-table-spelling.adoc[]
-
-include::partial$tests/TST-040-item-template-attributes.adoc[]
-
-include::partial$tests/superseded.adoc[opts=optional]

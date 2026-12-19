@@ -254,3 +254,15 @@ The `tspec-refine-feature` skill and its eval case SHALL name the `draft` → `a
 
 tracer:links[]
 --
+
+[#REQ-207, item, role=requirement, level=software, status=superseded, refines=REQ-206, title="Group each verification test under the container of the requirements it verifies"]
+--
+WHEN the verification tests page presents a test, the site SHALL place it under the heading named for the requirement container that holds the requirements the test verifies.
+
+Scenario:: Given a test whose verified requirement sits in the Traceability Graph container, when the page is built, then the test appears under the Traceability Graph heading.
+
+Superseded because six of the forty-one tests verify requirements held by two containers, so the rule has no satisfier for them, and thirteen others would be placed away from their subject.
+`REQ-208` replaces it with the invariant that every test appears once under a container heading.
+
+tracer:links[]
+--

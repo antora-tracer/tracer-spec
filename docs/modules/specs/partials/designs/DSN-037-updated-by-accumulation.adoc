@@ -1,0 +1,15 @@
+[#DSN-037, item, role=design, status=proposed, architecture=none, recorded_by=CHG-051, realizes=REQ-202, title="Design for CHG-051: record every change that updated an item"]
+--
+Context:: The relation table and two guidance sentences describe `updated_by` as a single edge, and `ARC-002` carries two. `DEC-029` chooses accumulation, so the prose is what moves; no item changes.
+`REQ-202` asks the roles reference and the design-specification guidance to define the edge that way.
+Approach:: Three prose edits, each replacing the singular phrasing with the accumulating one.
+The relation table row for architecture says each change that has updated the item records itself there; the row for design specifications says the same beside the existing repoint note.
+The paragraph on writing a design specification and the matching paragraph in the roles reference drop "the change that brought it to its current state" for "each change that has updated it".
+`ARC-002` is left alone: it already carries both edges, and `CHG-012`'s and `CHG-018`'s own records say what each changed.
+Architecture impact:: None. Three prose edits in reference and guidance pages; no item, relation, command, or rule changes.
+Alternatives and trade-offs:: Replacing the edges was rejected: it would edit `ARC-002` down to `CHG-018`, discarding a pointer that no longer exists anywhere else in the graph, in exchange for keeping a singular sentence. Accumulation costs the same one line per update.
+A check was rejected: whether an edge is present is already visible in the graph, and whether the *right* changes are listed is a review judgement, not a decidable rule.
+Leaving the prose as it is was rejected: it states a rule that `ARC-002` already breaks, which is what a conformance review reads as drift.
+
+tracer:links[]
+--
