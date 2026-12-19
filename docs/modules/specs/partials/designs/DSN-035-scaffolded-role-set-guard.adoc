@@ -1,4 +1,4 @@
-[#DSN-035, item, role=design, status=accepted, architecture=none, title="Design for CHG-049: report a scaffolded role set that disagrees with the guidance pages"]
+[#DSN-035, item, role=design, status=accepted, architecture=none, recorded_by=CHG-049, realizes=REQ-198, title="Design for CHG-049: report a scaffolded role set that disagrees with the guidance pages"]
 --
 Context:: `templates/traceability.yml` declares `change`, `decision`, `use_case`, `architecture`, `design`, and `adr`, and its `roleGuidance` maps each to a page under `{{docsRoot}}/modules/specs/pages/guidance/`. The directory holds six files whose names hyphenate the one role that carries an underscore.
 No test reads both sides. `guidance-page` guards the repository's own pages by their `== Item template` heading, and it reads the graph's content root, which the scaffold is not.
@@ -9,7 +9,5 @@ Alternatives and trade-offs:: A graph rule in `tspec check --all` was rejected: 
 A test that scaffolds into a temporary directory and inspects the result was rejected as the primary check, because it proves the same sets through the filesystem after `init` and hides which side disagreed. It stays covered by the existing scaffold tests.
 Comparing the scaffolded role set against this repository's configuration was rejected: the smaller set is the choice `DEC-028` records.
 
-recorded_by:CHG-049[]
-realizes:REQ-198[]
 tracer:links[]
 --

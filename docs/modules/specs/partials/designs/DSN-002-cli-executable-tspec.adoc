@@ -1,4 +1,4 @@
-[#DSN-002, item, role=design, status=accepted, architecture=none, title="Expose the workflow CLI as tspec"]
+[#DSN-002, item, role=design, status=accepted, architecture=none, recorded_by=CHG-016, realizes=REQ-056, title="Expose the workflow CLI as tspec"]
 --
 Context:: REQ-055 establishes `tspec` as the workflow CLI name. The package is private, lacks an npm executable mapping, and does not declare all CLI imports as runtime dependencies.
 
@@ -8,7 +8,5 @@ Alternatives and trade-offs:: A display-label-only change does not install a com
 
 Architecture impact:: No component boundary or architecture-item change. Update deployment-view prose and current CLI guidance to match the executable name; no ARC or ADR item is affected.
 
-recorded_by:CHG-016[]
-realizes:REQ-056[]
 tracer:links[]
 --

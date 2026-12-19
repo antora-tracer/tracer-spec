@@ -1,4 +1,4 @@
-[#DEC-018, item, role=decision, status=accepted, kind=business, title="Default architecture notation is C4, with traditional UML as a project option"]
+[#DEC-018, item, role=decision, status=accepted, kind=business, recorded_by=CHG-018, title="Default architecture notation is C4, with traditional UML as a project option"]
 --
 Context:: Architecture diagrams need a notation. C4 (context, container, component) maps directly onto arc42 views; traditional UML (class, sequence, component) fits component hierarchies, which suits some products and not others.
 
@@ -19,6 +19,5 @@ Rationale:: The fit between notation and product is project-specific, so the def
 
 Consequences:: Each project states its notation in its guidance; reviewers check diagrams against the stated choice. The graph carries no notation field.
 
-recorded_by:CHG-018[]
 tracer:links[]
 --

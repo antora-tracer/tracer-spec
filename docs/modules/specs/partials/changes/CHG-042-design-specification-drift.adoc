@@ -1,4 +1,4 @@
-[#CHG-042, item, role=change, status=closed, title="Report a design specification whose module has moved since it was updated"]
+[#CHG-042, item, role=change, status=closed, addresses=REQ-178, records=DSN-029, title="Report a design specification whose module has moved since it was updated"]
 --
 Rationale:: The design-specifications page records the gap itself: "The gate covers an edit, not a drift. A specification whose body is untouched while the module moves under it is reported by no command."
 `antora-tracer diff` reports a baselined item whose body changed in place, and `REQ-155` obliges a change design to declare `updates:` for each specification it alters, but nothing reports the missing declaration.
@@ -13,7 +13,5 @@ Inferring the described module from prose.
 Reconciling the specifications the first run reports; they are named, not rewritten.
 Judging whether the specification is still accurate; the signal is that the module changed.
 
-addresses:REQ-178[]
-records:DSN-029[]
 tracer:links[]
 --

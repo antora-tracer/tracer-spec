@@ -1,4 +1,4 @@
-[#DEC-023, item, role=decision, status=proposed, kind=business, title="Report the unclosed change queue before recording a new change"]
+[#DEC-023, item, role=decision, status=proposed, kind=business, leads_to=REQ-033, title="Report the unclosed change queue before recording a new change"]
 --
 Context:: `tspec status --all` reports every unclosed change with its next workflow action, and in this repository it listed seven rows at once, three of them at `verified` with nothing left but `archive`.
 No workflow skill reads that queue, so `tspec-new-change` records a further change while earlier ones sit one step from closed, and `tspec-refine-feature` shapes a new change sketch with the same blind spot.
@@ -27,6 +27,5 @@ A `proposed` change already is the parking lot — no design, no task checklist 
 Consequences:: `tspec-new-change` and `tspec-explore` carry the queue report; the create gate is prose plus one eval case, and the repository states that ceiling rather than implying enforcement.
 Implementing the guidance requires an approved requirement anchor and REQ-033 is `draft`, so its approval precedes the skill edit, and this decision stays `proposed` until that change lands.
 
-leads_to:REQ-033[]
 tracer:links[]
 --

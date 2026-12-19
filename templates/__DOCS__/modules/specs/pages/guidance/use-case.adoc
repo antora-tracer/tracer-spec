@@ -5,11 +5,11 @@ Keep the flow at a business level; requirements state detailed system obligation
 
 == Traceability
 
-A use case may link to one or more requirements with `leads_to:REQ-NNN[]`.
+A use case may link to one or more requirements with `leads_to=REQ-NNN`.
 The inverse relation is `is_derived_from` when linking from a requirement to a use case.
 `leads_to` records provenance; pair it with a semantic association, which says how the requirement participates in the behaviour: `realizes` when the flow fulfills it, `constrained_by` when it bounds execution, `governed_by` when a business, legal, or policy requirement controls the behaviour, and `relies_on` when execution depends on an interface, data contract, resource, or prerequisite.
 A requirement that no use case flow can reach is traced through the architecture element, decision, or external structure that handles it instead, and a more detailed requirement does not inherit its parent's association.
-A requirement may refine a more general requirement with `refines:REQ-NNN[]`; the reverse relation is `refined_by`.
+A requirement may refine a more general requirement with `refines=REQ-NNN`; the reverse relation is `refined_by`.
 Use cases do not refine other use cases: a use case's obligations are decomposed into the requirements it leads to, and those requirements carry the refinement relation.
 Use only configured relations and real target IDs; omit a link when no relevant target exists yet.
 Put `tracer:links[]` in the item body when its links should be displayed.
@@ -64,7 +64,7 @@ Record realistic priority, frequency, and any open assumptions or references.
 | Notes | <open questions, assumptions, or references>
 |===
 
-leads_to:REQ-NNN[]
+leads_to=REQ-NNN
 tracer:links[]
 --
 ----

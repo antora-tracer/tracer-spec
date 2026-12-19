@@ -19,7 +19,7 @@ Implement an accepted change.
 
 1. Read the task checklist, the change's durable DSN design item, linked architecture items and decisions, and the addressed requirements.
 2. Implement each pending task, ticking `- [ ]` to `- [x]` as work completes.
-3. For each requirement the change addresses, add verification: write a `test` item carrying `verifies:REQ-NNN[]` when a test exists, or note the verification.
+3. For each requirement the change addresses, add verification: write a `test` item carrying `verifies=REQ-NNN` when a test exists, or note the verification.
 4. If implementation materially changes the accepted approach, revise the DSN item with user review and record the ARC items that must be reconciled at archive.
 5. Advance the change status: `accepted` → `implemented` once tasks are done, then → `verified` once verification evidence is in place.
 

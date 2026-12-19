@@ -22,9 +22,9 @@ Decision:: The selected option.
 Rationale:: Why this option was selected.
 Consequences:: Resulting benefits and costs.
 
-recorded_by:CHG-NNN[]
-leads_to:REQ-NNN[]
-decides:ARC-NNN[]
+recorded_by=CHG-NNN
+leads_to=REQ-NNN
+decides=ARC-NNN
 tracer:links[]
 --
 ----

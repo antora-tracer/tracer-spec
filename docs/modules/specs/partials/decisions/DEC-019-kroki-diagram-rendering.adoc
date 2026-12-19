@@ -1,4 +1,4 @@
-[#DEC-019, item, role=decision, status=accepted, kind=business, title="Render architecture diagrams from text at build time with Kroki"]
+[#DEC-019, item, role=decision, status=accepted, kind=business, recorded_by=CHG-018, title="Render architecture diagrams from text at build time with Kroki"]
 --
 Context:: The architecture views need diagrams. Four mechanisms were considered; only one keeps diagram source diffable while leaving the published site self-contained.
 
@@ -22,6 +22,5 @@ Rationale:: Text source stays reviewable in pull requests, and fetching at build
 
 Consequences:: The documentation build depends on a rendering service at build time, configurable through `kroki-server-url`, which also lets an air-gapped build use a local service. The build already fetches the UI bundle from a URL, so this adds no new class of network dependency. An unreachable service degrades to showing the diagram source with a warning rather than failing the build.
 
-recorded_by:CHG-018[]
 tracer:links[]
 --

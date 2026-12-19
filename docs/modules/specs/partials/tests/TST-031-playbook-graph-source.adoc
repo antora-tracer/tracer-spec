@@ -1,4 +1,4 @@
-[#TST-031, item, role=test, title="The playbook graph source is exercised beside a directory walk"]
+[#TST-031, item, role=test, verifies=REQ-182 REQ-183, title="The playbook graph source is exercised beside a directory walk"]
 --
 Test method: Run `node --test test/playbook-graph-source.test.js`, whose cases build a temporary git repository with one commit and an `antora-playbook.yml` whose content source is `specs`, outside `docsRoot`. Case one carries a design specification declaring `describes=src/mod.js`, commits a module change after it, then runs `tspec check --all` once from the playbook and once with `--docs specs`, comparing the two reports verbatim. Case two declares `REQ-1` in two components and runs the same pair.
 
@@ -8,7 +8,5 @@ Limit: the fixture playbook is minimal — a UI bundle URL, the tracer extension
 
 Automated test path: `node --test test/playbook-graph-source.test.js`.
 
-verifies:REQ-182[]
-verifies:REQ-183[]
 tracer:links[]
 --

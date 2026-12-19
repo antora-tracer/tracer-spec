@@ -1,26 +1,8 @@
-[#TST-004, item, role=test, title="Architecture, design, and ADR workflow smoke"]
+[#TST-004, item, role=test, verifies=REQ-189 REQ-091 REQ-160 REQ-161 REQ-192 REQ-163 REQ-093 REQ-094 REQ-190 REQ-086 REQ-087 REQ-088 REQ-051 REQ-089 REQ-090 REQ-096 REQ-097 REQ-191, title="Architecture, design, and ADR workflow smoke"]
 --
 Test method:: Run repository validation, Antora build, and Node tests. In a temporary scaffold, resolve ARC/DSN/ADR guidance and IDs, author linked REQ/CHG/ARC/DSN/ADR items, validate/build, then simulate archive by closing the temporary change and deleting only its task directory. Manually inspect the refinement and archive instructions for the user-choice/ADR and approved-baseline-update gates.
 Expected evidence:: Role guidance returns matching prefixes and templates; graph relations validate; the arc42 page and item collections render; simulated archive removes only temporary tasks and retains ARC/DSN/ADR items.
 Observed evidence:: Final root validation: 93 items, 130 relationships, no errors, one historical CHG-004 → superseded DEC-003 warning; after CHG-029 repointed that link to DEC-016, root validation reports no errors and one remaining supersession warning, on the retained record of REQ-054. Root Antora build passed; `node --test` passed 38/38. The starter smoke validated five linked items and ten relationships; the archive-state simulation closed its change, removed its task directory, retained durable items, and validated. Starter Antora build passed with the repository-configured UI bundle because the default remote bundle could not be downloaded in this environment. Manual review confirmed material architecture choices block design finalization until user selection and ADR recording, and archive previews as-built ARC updates for approval before cold review.
 
-verifies:REQ-189[]
-verifies:REQ-091[]
-verifies:REQ-160[]
-verifies:REQ-161[]
-verifies:REQ-192[]
-verifies:REQ-163[]
-verifies:REQ-093[]
-verifies:REQ-094[]
-verifies:REQ-190[]
-verifies:REQ-086[]
-verifies:REQ-087[]
-verifies:REQ-088[]
-verifies:REQ-051[]
-verifies:REQ-089[]
-verifies:REQ-090[]
-verifies:REQ-096[]
-verifies:REQ-097[]
-verifies:REQ-191[]
 tracer:links[]
 --

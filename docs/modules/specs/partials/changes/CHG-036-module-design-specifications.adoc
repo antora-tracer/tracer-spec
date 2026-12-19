@@ -1,10 +1,8 @@
-[#CHG-036, item, role=change, status=closed, title="Record the current design of each module as a durable item"]
+[#CHG-036, item, role=change, status=closed, addresses=REQ-051 REQ-153, title="Record the current design of each module as a durable item"]
 --
 Rationale:: The implementation under `src/` and `bin/` is three modules — the rule engine, the scaffolder, and the CLI — and their internal design exists only as per-change deltas across seven design items and CHG-033's rule change. The reference pages describe the user-facing surface, so a contributor asking what a module does today must read the deltas in order and reconstruct the current state. No artifact is gated against drift, so nothing reports a delta that a later change left stale.
 Outcome:: A `design_spec` role records the current design of a module as a durable, gated item: one item per module with internal structure worth stating (DSP-001 `src/change-status.js`, DSP-002 `src/scaffold.js`, DSP-003 `bin/tspec.js`), published from a new design specifications page. The role is baselined in `accepted`, so `antora-tracer diff` reports an in-place body change and archive shows that report before it closes a change. A change design names the specifications it updates, and `refine-change` and `archive` carry the new step.
 Out-of-scope:: Enforcing module coverage with a graph rule, since which files have structure worth stating is a review judgement; declaring the role in the scaffold's `templates/traceability.yml`, which ships no page for a specification to stamp; converting the existing design deltas into specifications; revising the arc42 baseline beyond one cross-reference sentence.
 
-addresses:REQ-051[]
-addresses:REQ-153[]
 tracer:links[]
 --

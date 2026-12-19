@@ -1,22 +1,6 @@
 ////
-[#DOC-007, item, role=documentation, title="Skills Reference"]
+[#DOC-007, item, role=documentation, documents=REQ-022 REQ-030 REQ-190 REQ-110 REQ-116 REQ-117 REQ-118 REQ-119 REQ-016 REQ-018 REQ-019 REQ-017 REQ-106 REQ-107 REQ-108 REQ-109 REQ-111, title="Skills Reference"]
 --
-documents:REQ-022[]
-documents:REQ-030[]
-documents:REQ-190[]
-documents:REQ-110[]
-documents:REQ-116[]
-documents:REQ-117[]
-documents:REQ-118[]
-documents:REQ-119[]
-documents:REQ-016[]
-documents:REQ-018[]
-documents:REQ-019[]
-documents:REQ-017[]
-documents:REQ-106[]
-documents:REQ-107[]
-documents:REQ-108[]
-documents:REQ-109[]
-documents:REQ-111[]
+tracer:links[]
 --
 ////

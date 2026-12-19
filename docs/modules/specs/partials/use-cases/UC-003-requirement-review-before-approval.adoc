@@ -1,4 +1,4 @@
-[#UC-003, item, role=use_case, title="Requirement reviewer reviews a requirement before its approval"]
+[#UC-003, item, role=use_case, leads_to=REQ-171, realizes=REQ-171, title="Requirement reviewer reviews a requirement before its approval"]
 --
 .Use Case: Requirement reviewer reviews a requirement before its approval
 [width=100%, cols="25h,75a"]
@@ -25,7 +25,5 @@
 | Notes | Source is this repository's session request; no external ticket was supplied, so no `externalId` is recorded. Assumptions: a recorded review is the lifecycle state `reviewed`; reviewer and author differ wherever the git identities allow.
 |===
 
-leads_to:REQ-171[]
-realizes:REQ-171[]
 tracer:links[]
 --

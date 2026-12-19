@@ -26,37 +26,33 @@ The system SHALL keep execution tasks as temporary Markdown under tspec/, never 
 tracer:links[]
 --
 
-[#REQ-081, item, role=requirement, level=product, status=approved, title="Supersede an approved requirement when its meaning changes"]
+[#REQ-081, item, role=requirement, level=product, status=approved, supersedes=REQ-005, title="Supersede an approved requirement when its meaning changes"]
 --
 WHEN an approved requirement's meaning must change, the system SHALL supersede it with a new requirement.
 
-supersedes:REQ-005[]
 tracer:links[]
 --
 
-[#REQ-082, item, role=requirement, level=product, status=approved, title="Never edit an approved requirement in place"]
+[#REQ-082, item, role=requirement, level=product, status=approved, supersedes=REQ-005, title="Never edit an approved requirement in place"]
 --
 IF an approved requirement's meaning must change, THEN the system SHALL NOT edit it in place.
 
 A non-semantic fix such as a typo MAY be edited in place.
 
-supersedes:REQ-005[]
 tracer:links[]
 --
 
-[#REQ-083, item, role=requirement, level=product, status=approved, title="Accept a change only on a human's instruction"]
+[#REQ-083, item, role=requirement, level=product, status=approved, supersedes=REQ-006, title="Accept a change only on a human's instruction"]
 --
 The system SHALL let a change reach the accepted state only on a human's instruction.
 
-supersedes:REQ-006[]
 tracer:links[]
 --
 
-[#REQ-084, item, role=requirement, level=product, status=approved, title="Enforce the acceptance gate in validation"]
+[#REQ-084, item, role=requirement, level=product, status=approved, supersedes=REQ-006, title="Enforce the acceptance gate in validation"]
 --
 The system SHALL enforce the accepted-state transition during validation.
 
-supersedes:REQ-006[]
 tracer:links[]
 --
 

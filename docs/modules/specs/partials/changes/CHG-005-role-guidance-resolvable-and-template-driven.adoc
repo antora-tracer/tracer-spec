@@ -1,4 +1,4 @@
-[#CHG-005, item, role=change, status=closed, title="Make role guidance resolvable and template-driven"]
+[#CHG-005, item, role=change, status=closed, addresses=REQ-007 REQ-008 REQ-013, records=DEC-005, title="Make role guidance resolvable and template-driven"]
 --
 Rationale:: The tspec skills need to read item fields from role guidance, but `antora-tracer role-guidance <role> --config traceability.yml --content` currently fails.
 The `roleGuidance.*.page` entries use Antora-relative paths, while the tracer resolves them as filesystem paths relative to the config file.
@@ -11,9 +11,5 @@ Out-of-scope:: The skill update that uses these templates belongs in a later cha
 Core-repo preset consistency needs a separate change in the core repository.
 The roles, relations, workflow, and validation stay unchanged.
 
-addresses:REQ-007[]
-addresses:REQ-008[]
-addresses:REQ-013[]
-records:DEC-005[]
 tracer:links[]
 --

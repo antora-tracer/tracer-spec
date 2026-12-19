@@ -1,4 +1,4 @@
-[#TST-008, item, role=test, title="Architecture views render embedded diagrams"]
+[#TST-008, item, role=test, verifies=REQ-103 REQ-063, title="Architecture views render embedded diagrams"]
 --
 Test method: Run `npx antora antora-playbook.yml` in the repository and in a freshly scaffolded project after `npm install`. Open a built architecture view and inspect the page source. To check degradation, set `kroki-server-url` to an unreachable address and rebuild.
 
@@ -6,7 +6,5 @@ Expected evidence: The build exits 0 and writes one diagram asset per view under
 
 Automated test path: manual build verification (documentation site).
 
-verifies:REQ-103[]
-verifies:REQ-063[]
 tracer:links[]
 --

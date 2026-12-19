@@ -1,6 +1,6 @@
 ////
-[#DOC-010, item, role=documentation, title="Decision"]
+[#DOC-010, item, role=documentation, documents=REQ-013, title="Decision"]
 --
-documents:REQ-013[]
+tracer:links[]
 --
 ////

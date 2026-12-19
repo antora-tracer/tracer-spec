@@ -34,15 +34,15 @@ Approach:: How the change realizes the requirements.
 Architecture impact:: Affected ARC items and proposed updates, or none.
 Alternatives and trade-offs:: Material choices and consequences.
 
-recorded_by:CHG-NNN[]
-realizes:REQ-NNN[]
-affects:ARC-NNN[]
-references:DEC-NNN[]
+recorded_by=CHG-NNN
+realizes=REQ-NNN
+affects=ARC-NNN
+references=DEC-NNN
 tracer:links[]
 --
 ----
 
-A design declares its architecture impact in exactly one of two forms: `affects:ARC-NNN[]` links to the architecture items it changes, or the `architecture=none` attribute on its item header when it changes none.
+A design declares its architecture impact in exactly one of two forms: `affects=ARC-NNN` links to the architecture items it changes, or the `architecture=none` attribute on its item header when it changes none.
 
 [source,asciidoc]
 ----

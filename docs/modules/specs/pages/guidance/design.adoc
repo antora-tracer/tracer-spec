@@ -4,7 +4,7 @@ include::partial$documentation/DOC-013-design-guidance.adoc[]
 
 A *Design* records the technical approach for one implementation change. It is durable and remains with the change after closure; execution tasks remain temporary under `tspec/<change-id>/`.
 
-Create one design item during `tspec-refine-change`, after the software requirements and before the task list. Link the change, the requirements it realizes with `realizes:REQ-NNN[]`, the architecture items it affects with `affects:ARC-NNN[]` (or the `architecture=none` attribute), and each decision it rests on with `references:DEC-NNN[]`. Record material alternatives and trade-offs; for a change with no architecture impact, say so explicitly.
+Create one design item during `tspec-refine-change`, after the software requirements and before the task list. Link the change, the requirements it realizes with `realizes=REQ-NNN`, the architecture items it affects with `affects=ARC-NNN` (or the `architecture=none` attribute), and each decision it rests on with `references=DEC-NNN`. Record material alternatives and trade-offs; for a change with no architecture impact, say so explicitly.
 
 == Placement
 
@@ -36,15 +36,15 @@ Approach:: How the change realizes its requirements.
 Architecture impact:: The affected ARC items and proposed updates, or none.
 Alternatives and trade-offs:: Material options and their consequences.
 
-recorded_by:CHG-NNN[]
-realizes:REQ-NNN[]
-affects:ARC-NNN[]
-references:DEC-NNN[]
+recorded_by=CHG-NNN
+realizes=REQ-NNN
+affects=ARC-NNN
+references=DEC-NNN
 tracer:links[]
 --
 ----
 
-A design declares its architecture impact in exactly one of two forms: `affects:ARC-NNN[]` links to the architecture items it changes, or the `architecture=none` attribute on its item header when it changes none.
+A design declares its architecture impact in exactly one of two forms: `affects=ARC-NNN` links to the architecture items it changes, or the `architecture=none` attribute on its item header when it changes none.
 
 [source,asciidoc]
 ----

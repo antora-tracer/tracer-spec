@@ -9,7 +9,7 @@ Consequences:: One decision role; no forced decision-to-concept link.
 
 tracer:links[]
 --
-[#DEC-016, item, role=decision, status=superseded, kind=business, title="Model architecture elements, change designs, and ADRs"]
+[#DEC-016, item, role=decision, status=superseded, kind=business, supersedes=DEC-003, title="Model architecture elements, change designs, and ADRs"]
 --
 Context:: The current decision role and a separate ADR role preserve choices, but do not make architecture elements or change-specific design traceable.
 
@@ -31,7 +31,6 @@ Consequences:: The traceability model and templates need architecture, design, a
 Each change's design remains after closure, and archive updates the architecture baseline to reflect the implemented system.
 The accepted DEC-003 policy that design is recorded only as `decision` must be superseded when this change is implemented.
 
-supersedes:DEC-003[]
 
 tracer:links[]
 --

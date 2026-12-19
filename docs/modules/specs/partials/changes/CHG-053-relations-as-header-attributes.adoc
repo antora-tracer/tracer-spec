@@ -1,0 +1,18 @@
+[#CHG-053, item, role=change, status=verified, addresses=REQ-082 REQ-129 REQ-138, updates=DSP-007, records=DSN-039 DEC-030, title="State every item's relations as header attributes instead of body link macros"]
+--
+Rationale:: The graph states its relations as body link macros — 914 lines across 179 partials, naming 15 configured relations — while every other structured fact about an item is a header attribute, and `@antora-tracer/core`'s parser builds the same relationship from either form, so where a relation sits decides how an edit to it is reported rather than what the graph holds.
+`REQ-082` permits a non-semantic edit in place, and this sweep is one: no relation, target, status, title, or body sentence changes, and `DEC-030` records the choice of form.
+The relation table in `reference/roles.adoc` is read by the `relations-documented` rule through `macrosIn`, which matches the macro spelling alone, so a table stating the attribute form needs the rule to read that form; otherwise the rule reports all fifteen configured relations as undocumented and `npm run validate` fails.
+
+Outcome:: Every item states its relations in its header, one `key=value` per line, and its body holds only its labeled-list prose and `tracer:links[]`.
+Each item's relation set is unchanged, so `npx antora-tracer diff --from <the commit before the sweep>/docs --to docs` lists the swept items with `content` changed and reports no relationship added and none removed, which is the evidence that the sweep moved syntax and not structure.
+`relations-documented` reads a relation from the reference table in the attribute form as well as the macro form, so the table documents the form items state and the rule keeps reporting a relation the configuration and the table do not both declare.
+`DSP-007`, the accepted specification of `src/change-status.js`, describes `macrosIn` reading both forms, and the change declares the edit through its `updates` link rather than touching a baselined specification silently.
+The role guidance `== Item template` blocks, the relation table in `reference/roles.adoc`, `reference/config.adoc`, `explanation/workflow.adoc`, the `tspec-write-item`, `tspec-new-change`, and `tspec-refine-change` skills, and the scaffolded pages under `templates/__DOCS__` state the attribute form.
+`npm run validate` exits 0 — `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all` reporting `graph rules=ok` — and `npm run build` renders the site with every item anchor intact.
+The sweep lands as one commit, so `tspec-archive`'s baseline at `HEAD` presents no swept item as edited in place.
+
+Out-of-scope:: Widening `@antora-tracer/core`'s immutability check to relation attributes, and the archive skill's sentence for a permitted non-semantic edit; retargeting, adding, merging, or dropping any relation; any change to an item's status, title, or prose; `tracer:links[]` and the `Item template` field vocabulary; renumbering identifiers.
+
+tracer:links[]
+--

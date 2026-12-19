@@ -1,4 +1,4 @@
-[#TST-001, item, role=test, title="Paired skill evaluation runner checks"]
+[#TST-001, item, role=test, verifies=REQ-025 REQ-026, title="Paired skill evaluation runner checks"]
 --
 Test file: `scripts/evaluate-skills.js`; scenario suites: `skills/*/evals/evals.json`.
 
@@ -9,7 +9,5 @@ The proposal fixture is copied separately for each run, and only the skill-enabl
 The runner stores per-configuration transcripts, workspace-change summaries, expectation evidence, per-run JSON, and aggregate JSON and Markdown reports.
 These stub runs verify runner mechanics only; they do not measure real-model skill quality.
 
-verifies:REQ-025[]
-verifies:REQ-026[]
 tracer:links[]
 --

@@ -1,4 +1,4 @@
-[#TST-036, item, role=test, title="A desynchronized scaffolded role set fails the suite"]
+[#TST-036, item, role=test, verifies=REQ-197 REQ-198, title="A desynchronized scaffolded role set fails the suite"]
 --
 `node --test test/tracker-scaffold.test.js` passes on the current tree with seven cases, and the role-set case fails when either side moves.
 
@@ -6,7 +6,5 @@ A guidance page added for no declared role fails naming `orphanPage`, and a decl
 
 The comparison substitutes `{{docsRoot}}` before parsing the configuration, because the template is not valid YAML until the scaffolder does.
 
-verifies:REQ-197[]
-verifies:REQ-198[]
 tracer:links[]
 --

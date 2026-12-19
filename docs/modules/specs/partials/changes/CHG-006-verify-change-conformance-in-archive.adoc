@@ -1,4 +1,4 @@
-[#CHG-006, item, role=change, status=closed, title="Verify change conformance in archive, not a separate skill"]
+[#CHG-006, item, role=change, status=closed, addresses=REQ-010 REQ-011 REQ-012 REQ-120, records=DEC-006, title="Verify change conformance in archive, not a separate skill"]
 --
 Rationale:: `tspec-archive` closes a change after running only structural validation with `antora-tracer validate`.
 That command checks roles, relations, statuses, and dangling references, but misses conformance gaps.
@@ -17,10 +17,5 @@ The `verified` to `closed` transition stays as it is; archive adds the gate with
 `tspec-validate` remains structural-only.
 `tspec-apply-change` (formerly `tspec-apply`) still advances the change to `verified` itself.
 
-addresses:REQ-010[]
-addresses:REQ-011[]
-addresses:REQ-012[]
-addresses:REQ-120[]
-records:DEC-006[]
 tracer:links[]
 --

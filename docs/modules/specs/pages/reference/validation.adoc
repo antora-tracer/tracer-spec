@@ -85,7 +85,7 @@ repository adds the rules that reach further:
 that breaks a declared `workflow` or `validation` rule, every trace link
 declared by an item that is not superseded to an item that is superseded and
 that no successor carries, every design whose architecture impact is not
-declared as exactly one of `affects:ARC-NNN[]` or the `architecture=none`
+declared as exactly one of `affects=ARC-NNN` or the `architecture=none`
 attribute, every approved requirement a use case leads to without a
 semantic association, and every relation, workflow state, or guidance page
 the configuration and the prose pages that restate it do not both declare.

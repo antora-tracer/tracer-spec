@@ -19,10 +19,10 @@ Rationale:: Why this change is needed.
 Outcome:: What it produces.
 Out-of-scope:: What it excludes.
 
-addresses:REQ-NNN[]
-records:DEC-NNN[]
-records:DSN-NNN[]
-updates:ARC-NNN[]
+addresses=REQ-NNN
+records=DEC-NNN
+records=DSN-NNN
+updates=ARC-NNN
 tracer:links[]
 --
 ----

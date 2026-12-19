@@ -1,4 +1,4 @@
-[#CHG-043, item, role=change, status=closed, title="Exercise the playbook graph source in the command tests"]
+[#CHG-043, item, role=change, status=closed, addresses=REQ-181, records=DSN-030, title="Exercise the playbook graph source in the command tests"]
 --
 Rationale:: `src/change-status.js` builds the graph from the project's playbook whenever the root has one, and this repository always does.
 `test/change-status.test.js` exercises that branch for graph selection, the refusal of a source that resolves to no commit, and the harvest that yields no items, but it covers neither the harvest's component scoping nor the `sourceRoot` field `checkDesignSpecDrift` resolves its paths from.
@@ -12,7 +12,5 @@ Out-of-scope:: Testing `antora-tracer`'s own harvest or Antora's render output.
 A fixture committed to the repository.
 Changing which graph source a command prefers.
 
-addresses:REQ-181[]
-records:DSN-030[]
 tracer:links[]
 --

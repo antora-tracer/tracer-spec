@@ -1,7 +1,15 @@
-[#REQ-130, item, role=requirement, level=software, status=draft, title="Declare the use-case and documentation templates under the Item template heading"]
+[#REQ-130, item, role=requirement, level=software, status=draft, refines=REQ-129, title="Declare the use-case and documentation templates under the Item template heading"]
 --
 The `use-case` and `documentation` guidance pages SHALL declare their existing item template blocks under an `== Item template` heading, matching the five role guidance pages that already do.
 
-refines:REQ-129[]
+tracer:links[]
+--
+
+[#REQ-205, item, role=requirement, level=software, status=approved, refines=REQ-129, title="State every relation in the item template as a header attribute"]
+--
+Each role guidance page the project provides SHALL state every relation its `Item template` declares as an item header attribute.
+
+Scenario:: Given a contributor copies a guidance page's item template, when the item is parsed, then each relation the template declared is built from the header attribute rather than from a body link macro.
+
 tracer:links[]
 --

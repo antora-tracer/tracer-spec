@@ -1,4 +1,4 @@
-[#CHG-013, item, role=change, status=rejected, title="Trace feature-ticket refinement into independent implementation changes"]
+[#CHG-013, item, role=change, status=rejected, addresses=REQ-030 REQ-112 REQ-113 REQ-114 REQ-115 REQ-116 REQ-117 REQ-118 REQ-119, records=DEC-017, title="Trace feature-ticket refinement into independent implementation changes"]
 --
 Rationale:: The workflow refines an existing feature ticket into use cases and product/component requirements before proposing independent implementation changes.
 Record these behaviors in durable requirements so later changes to the skills and docs remain traceable.
@@ -13,15 +13,5 @@ Rewriting verified historical change records.
 
 Rejected:: Its outcome is already delivered: the feature-refinement requirements it was recorded to add are present as `REQ-030` to `REQ-034`, `REQ-112` to `REQ-119`, and `DEC-017`, and the shipped skills implement them.
 
-addresses:REQ-030[]
-addresses:REQ-112[]
-addresses:REQ-113[]
-addresses:REQ-114[]
-addresses:REQ-115[]
-addresses:REQ-116[]
-addresses:REQ-117[]
-addresses:REQ-118[]
-addresses:REQ-119[]
-records:DEC-017[]
 tracer:links[]
 --

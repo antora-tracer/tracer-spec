@@ -1,12 +1,6 @@
 ////
-[#DOC-006, item, role=documentation, title="Roles Reference"]
+[#DOC-006, item, role=documentation, documents=REQ-020 REQ-023 REQ-189 REQ-069 REQ-112 REQ-113 REQ-138, title="Roles Reference"]
 --
-documents:REQ-020[]
-documents:REQ-023[]
-documents:REQ-189[]
-documents:REQ-069[]
-documents:REQ-112[]
-documents:REQ-113[]
-documents:REQ-138[]
+tracer:links[]
 --
 ////

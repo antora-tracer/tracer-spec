@@ -1,0 +1,11 @@
+[#TST-040, item, role=test, verifies=REQ-205, title="Item templates state relations as header attributes"]
+--
+Test method: read the `== Item template` block on every page under `docs/modules/specs/pages/guidance/` and under `templates/__DOCS__/modules/specs/pages/guidance/`.
+
+Expected evidence: every template block states each relation as a `<relation>=<ID>` header attribute, and no block spells one as a link macro.
+The scaffold payload serves the same pages, so a project scaffolded from this repository starts in the attribute form.
+`npm run validate` exits 0 with `graph rules=ok`, and the scaffold suite that reads the payload passes.
+
+Automated test path: `node --test test/`; `npm run validate`.
+tracer:links[]
+--

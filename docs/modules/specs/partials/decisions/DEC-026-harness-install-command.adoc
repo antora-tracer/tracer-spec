@@ -1,4 +1,4 @@
-[#DEC-026, item, role=decision, kind=architecture, status=accepted, title="Harness files install through a dedicated command, not an init flag"]
+[#DEC-026, item, role=decision, kind=architecture, status=accepted, supersedes=ADR-001, leads_to=REQ-070 REQ-071 REQ-072, recorded_by=CHG-017, title="Harness files install through a dedicated command, not an init flag"]
 --
 Context:: `tspec init` scaffolds a project and installs harness files in one command. Refreshing harness files on an existing project must not write scaffold files, so the workflow needs a surface that installs harness files alone.
 
@@ -10,10 +10,5 @@ Rationale:: The command name carries the intent, keeps the scaffold path free of
 
 Consequences:: The CLI reference and deployment view document a second command. `init` remains the only command that writes scaffold files. Harness-only operations such as `uninstall` or `list` extend `install`'s sibling set rather than `init`.
 
-supersedes:ADR-001[]
-leads_to:REQ-070[]
-leads_to:REQ-071[]
-leads_to:REQ-072[]
-recorded_by:CHG-017[]
 tracer:links[]
 --

@@ -1,4 +1,4 @@
-[#TST-029, item, role=test, title="An approved requirement naming an undeclared transition is reported"]
+[#TST-029, item, role=test, verifies=REQ-177, title="An approved requirement naming an undeclared transition is reported"]
 --
 Test method: Run `node --test test/change-status.test.js`, whose `transition-declared` cases use a scratch project declaring `workflow.requirement.transitions` as `draft: [approved]` and `approved: []`: a body naming the declared `draft` → `approved` pair, one naming the undeclared `approved` → `draft` pair, one spelling the arrow as `->`, one naming a single backticked state alone, one in `draft`, and one `superseded`. Then run `tspec check --all` on this repository's graph.
 
@@ -6,6 +6,5 @@ Expected evidence: A declared pair exits 0. An undeclared pair exits 1 naming th
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
 
-verifies:REQ-177[]
 tracer:links[]
 --

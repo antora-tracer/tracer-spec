@@ -1,23 +1,6 @@
 ////
-[#DOC-002, item, role=documentation, title="How to Drive the Workflow"]
+[#DOC-002, item, role=documentation, documents=REQ-022 REQ-010 REQ-030 REQ-033 REQ-034 REQ-083 REQ-084 REQ-091 REQ-160 REQ-161 REQ-192 REQ-163 REQ-093 REQ-096 REQ-191 REQ-017 REQ-109 REQ-110, title="How to Drive the Workflow"]
 --
-documents:REQ-022[]
-documents:REQ-010[]
-documents:REQ-030[]
-documents:REQ-033[]
-documents:REQ-034[]
-documents:REQ-083[]
-documents:REQ-084[]
-documents:REQ-091[]
-documents:REQ-160[]
-documents:REQ-161[]
-documents:REQ-192[]
-documents:REQ-163[]
-documents:REQ-093[]
-documents:REQ-096[]
-documents:REQ-191[]
-documents:REQ-017[]
-documents:REQ-109[]
-documents:REQ-110[]
+tracer:links[]
 --
 ////

@@ -216,7 +216,7 @@ With a change id, the command answers whether a change that has a temporary task
 | `Error: <id> has tspec/<id>/tasks.md but the graph records no design item` | The checklist exists with no recorded design. Exits nonzero.
 |===
 
-A design is recorded through `records:DSN-NNN[]` on the change, or through the derived `recorded_by:CHG-NNN[]` on the design itself; both produce one stored `records` edge, and the command reads that edge. The command is read-only: it reports a missing design rather than creating one.
+A design is recorded through `records=DSN-NNN` on the change, or through the derived `recorded_by=CHG-NNN` on the design itself; both produce one stored `records` edge, and the command reads that edge. The command is read-only: it reports a missing design rather than creating one.
 
 With `--all`, the command reads `traceability.yml`'s declarations, the graph's own supersession links, and the reference and guidance pages that restate the configuration, and reports what breaks them:
 
@@ -226,8 +226,8 @@ With `--all`, the command reads `traceability.yml`'s declarations, the graph's o
 
 | `status-state` | An item's `status` is not among the states declared for its role in `workflow.<role>.states`.
 | `accepted-requires-role` | A change whose status is `accepted` or any state reachable from it in `workflow.change.transitions` addresses no requirement named by `validation.change.accepted.requiresRoles`.
-| `stale-link` | A functional trace link declared by an item that is not superseded points at a superseded item that no successor carries. The declaring item is resolved from the graph, because a relation's stored direction follows the configuration rather than the item that authored the macro.
-| `design-architecture-impact` | A design whose architecture impact is not declared as exactly one of an `affects:ARC-NNN[]` link or the `architecture=none` attribute on its item header.
+| `stale-link` | A functional trace link declared by an item that is not superseded points at a superseded item that no successor carries. The declaring item is resolved from the graph, because a relation's stored direction follows the configuration rather than the item that authored the relation.
+| `design-architecture-impact` | A design whose architecture impact is not declared as exactly one of an `affects=ARC-NNN` link or the `architecture=none` attribute on its item header.
 | `use-case-association` | An approved requirement that a use case leads to, where no other declared `use_case`-to-`requirement` relation joins the same pair. `leads_to` records provenance; the associations (`realizes`, `constrained_by`, `governed_by`, `relies_on`) record how the requirement participates in the behaviour.
 | `states-documented` | A workflow state the roles reference's state table and `workflow.<role>.states` do not both declare, in either direction. Relation names in a row are ignored, because a row may name one beside its states.
 | `design-spec-drift` | An accepted design specification whose `describes` path — several paths may be separated by `;` — has a commit newer than every commit touching the specification itself or an item declaring `updates:` to it. A specification with no `describes` attribute is skipped, so a project that has not declared its module mapping is not flooded. Clearing the report is the review it asks for: update the specification, or declare `updates:` from the change that altered the module.
@@ -270,7 +270,7 @@ tspec coverage [options]
 requirements=<total> covered=<with a verifying test> uncovered=<without one> coverage=<percent>
 ----
 
-A test declares `verifies:REQ-NNN[]`, which the graph stores with the requirement as source, so coverage counts requirements whose own relationships carry a test link. Superseded requirements are excluded from `requirements` and from `uncovered`: a requirement kept only for audit is not expected to have a test. The figure matches the site's `requirements-tests` matrix.
+A test declares `verifies=REQ-NNN`, which the graph stores with the requirement as source, so coverage counts requirements whose own relationships carry a test link. Superseded requirements are excluded from `requirements` and from `uncovered`: a requirement kept only for audit is not expected to have a test. The figure matches the site's `requirements-tests` matrix.
 
 Use it before proposing a change, to see which requirements already have verification and which are open, and to decide whether a new requirement needs a test alongside it.
 

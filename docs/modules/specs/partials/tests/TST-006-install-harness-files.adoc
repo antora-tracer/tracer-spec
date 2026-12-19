@@ -1,4 +1,4 @@
-[#TST-006, item, role=test, title="Install harness files without scaffolding"]
+[#TST-006, item, role=test, verifies=REQ-071 REQ-072 REQ-073 REQ-078 REQ-079, title="Install harness files without scaffolding"]
 --
 Test method: Run `node --test test/tspec-install.test.js`. Initialize a project, edit `traceability.yml` and a skill copy, then run `tspec install --tools oh-my-pi --force`. Also run `install` in an empty directory and with no harness selected.
 
@@ -6,10 +6,5 @@ Expected evidence: Harness files refresh while the edited `traceability.yml`, `d
 
 Automated test path: `test/tspec-install.test.js`.
 
-verifies:REQ-071[]
-verifies:REQ-072[]
-verifies:REQ-073[]
-verifies:REQ-078[]
-verifies:REQ-079[]
 tracer:links[]
 --

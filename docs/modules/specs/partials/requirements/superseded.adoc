@@ -1,41 +1,35 @@
 == Superseded items
 
-[#REQ-092, item, role=requirement, level=software, status=superseded, title="State the approach, impact, and trade-offs in the design"]
+[#REQ-092, item, role=requirement, level=software, status=superseded, supersedes=REQ-028 REQ-053, refines=REQ-091, title="State the approach, impact, and trade-offs in the design"]
 --
 The design SHALL explain how the relevant software requirements are addressed, name the affected architecture items and ADRs, and record the material alternatives and trade-offs.
 
 Scenario:: Given a refined change with architecture impact, when its design is recorded, then the durable DSN item links the change, addressed requirements, affected ARC items, and relevant ADRs.
 
-supersedes:REQ-028[]
-supersedes:REQ-053[]
-refines:REQ-091[]
 tracer:links[]
 --
 
 
-[#REQ-065, item, role=requirement, level=software, status=superseded, title="Scaffold projects with working diagram rendering"]
+[#REQ-065, item, role=requirement, level=software, status=superseded, refines=REQ-101, title="Scaffold projects with working diagram rendering"]
 --
 WHEN a project is scaffolded, the system SHALL include the diagram rendering configuration, its dependency, and the architecture page's diagram sections, so a new project renders diagrams after installing dependencies.
 
-refines:REQ-101[]
 tracer:links[]
 --
 
-[#REQ-061, item, role=requirement, level=component, status=superseded, title="Document each architecture view with a diagram"]
+[#REQ-061, item, role=requirement, level=component, status=superseded, refines=REQ-086, title="Document each architecture view with a diagram"]
 --
 The workflow SHALL document each arc42 view — Context and Scope, Building Block View, Runtime View, Deployment View, and Crosscutting Concepts — with a diagram that shows the structure the view describes, and SHALL keep each diagram's source with the item it describes.
 
-refines:REQ-086[]
 tracer:links[]
 --
 
-[#REQ-062, item, role=requirement, level=software, status=superseded, title="Present a diagram in each architecture view"]
+[#REQ-062, item, role=requirement, level=software, status=superseded, refines=REQ-101, title="Present a diagram in each architecture view"]
 --
 WHEN the arc42 baseline is published, the system SHALL present a rendered diagram in each of the Context and Scope, Building Block, Runtime, Deployment, and Crosscutting Concepts sections.
 
 Example: Given the site is built, when a reader opens the Building Block View, then it shows a diagram of the building blocks and not only prose.
 
-refines:REQ-101[]
 tracer:links[]
 --
 
@@ -48,7 +42,7 @@ The system SHALL ship agent definitions alongside the workflow skills and instal
 tracer:links[]
 --
 
-[#REQ-058, item, role=requirement, level=software, status=superseded, title="Install harness files with a command that scaffolds nothing"]
+[#REQ-058, item, role=requirement, level=software, status=superseded, refines=REQ-070, title="Install harness files with a command that scaffolds nothing"]
 --
 WHEN the user runs `tspec install`, the system SHALL install the workflow skills, slash commands, and agent definitions for the selected harnesses and SHALL NOT write or overwrite any scaffold file, including when `--force` is set.
 
@@ -56,11 +50,10 @@ IF no harness is selected, THEN the command SHALL exit nonzero with an error and
 
 Example: Given an initialized project whose `traceability.yml` and `docs/` were edited, when `tspec install --tools oh-my-pi --force` runs, the harness files are refreshed and `traceability.yml` and `docs/` are byte-identical afterwards.
 
-refines:REQ-070[]
 tracer:links[]
 --
 
-[#REQ-059, item, role=requirement, level=software, status=superseded, title="Install shipped agent definitions into harness agent directories"]
+[#REQ-059, item, role=requirement, level=software, status=superseded, refines=REQ-070, title="Install shipped agent definitions into harness agent directories"]
 --
 The system SHALL ship agent definitions and install them, in each selected harness's own agent format and directory, with the same harness selection, installation scope, linking, overwrite, and preview options it applies to skills.
 
@@ -70,15 +63,13 @@ The system SHALL name every shipped agent so that it never replaces a harness's 
 
 Example: Given `--tools oh-my-pi,claude,codex --link`, when `tspec install` runs, the shipped agent appears under `.omp/agents/`, `.claude/agents/`, and `.codex/agents/` in that harness's format, and no harness's bundled agent is replaced.
 
-refines:REQ-070[]
 tracer:links[]
 --
 
-[#REQ-060, item, role=requirement, level=software, status=superseded, title="Preview harness-only installation without writing"]
+[#REQ-060, item, role=requirement, level=software, status=superseded, refines=REQ-070, title="Preview harness-only installation without writing"]
 --
 WHEN `tspec install` runs with `--dry-run`, the system SHALL list only the harness files that would be created and SHALL write nothing.
 
-refines:REQ-070[]
 tracer:links[]
 --
 
@@ -97,40 +88,37 @@ The system SHALL let a change reach the accepted state only on a human's instruc
 tracer:links[]
 --
 
-[#REQ-038, item, role=requirement, level=component, status=superseded, title="Roll up parent change actionability"]
+[#REQ-038, item, role=requirement, level=component, status=superseded, refines=REQ-035, title="Roll up parent change actionability"]
 --
 WHEN an upper-level change is not `closed` or `rejected` and has one or more child changes linked to it by `refines`, the system SHALL report it as actionable exactly when every linked child change is actionable.
 
 The same rule SHALL apply recursively to child changes that have their own refined children.
 
-refines:REQ-035[]
 tracer:links[]
 --
 
-[#REQ-050, item, role=requirement, level=component, status=superseded, title="Represent architecture elements in an arc42-aligned baseline"]
+[#REQ-050, item, role=requirement, level=component, status=superseded, refines=REQ-051, title="Represent architecture elements in an arc42-aligned baseline"]
 --
 The workflow SHALL represent independently meaningful architectural elements, such as solution strategies, building blocks, runtime or deployment elements, and cross-cutting concepts, as durable, typed architecture items with stable identifiers.
 An arc42-aligned baseline SHALL organize and describe those items and reflect the implemented architecture.
 When an element is materially replaced, its prior record SHALL remain traceable rather than being silently repurposed.
 Headings and explanatory prose alone do not require graph items.
 
-refines:REQ-051[]
 
 tracer:links[]
 --
 
-[#REQ-052, item, role=requirement, level=software, status=superseded, title="Author traceable architecture elements"]
+[#REQ-052, item, role=requirement, level=software, status=superseded, refines=REQ-086, title="Author traceable architecture elements"]
 --
 The system SHALL let authors record each independently meaningful architecture element as a durable `architecture` item with a unique `ARC` identifier, a `kind` value, and links to related requirements, changes, and ADRs.
 The architecture documentation SHALL present those items within the applicable arc42 section.
 
 Scenario:: Given a contributor records a cross-cutting concept, when it is published, then it appears as an ARC item classified as a cross-cutting concept in the arc42-aligned baseline and its links resolve.
 
-refines:REQ-086[]
 tracer:links[]
 --
 
-[#REQ-053, item, role=requirement, level=software, status=superseded, title="Create durable change design items"]
+[#REQ-053, item, role=requirement, level=software, status=superseded, refines=REQ-051, title="Create durable change design items"]
 --
 Each refined change SHALL have a durable `design` item with a unique `DSN` identifier before its temporary task list is created.
 The design SHALL link the change, relevant software requirements, and affected architecture items and ADRs; describe the proposed approach and material trade-offs, or explicitly state that there is no architecture impact.
@@ -138,68 +126,58 @@ The design item SHALL remain available after the change is closed.
 
 Scenario:: Given a refined change with architecture impact, when its design is recorded, then the durable DSN item links to the change, addressed requirements, affected ARC items, and relevant ADRs before tasks are created.
 
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-054, item, role=requirement, level=software, status=superseded, title="Reconcile architecture baseline after implementation"]
+[#REQ-054, item, role=requirement, level=software, status=superseded, refines=REQ-086, title="Reconcile architecture baseline after implementation"]
 --
 When an implemented change alters architecture, the workflow SHALL ensure the arc42 baseline and current architecture items reflect the as-built system before the change is closed.
 If an architecture item is materially replaced, its prior record and trace links SHALL remain available; archiving SHALL retain design and ADR items while removing temporary tasks.
 
 Scenario:: Given an implemented change materially replaces an architecture element, when the change is archived, then the baseline reflects the implemented element, the prior item remains traceable, and the design and ADR records remain available.
 
-refines:REQ-086[]
 tracer:links[]
 --
 
-[#REQ-028, item, role=requirement, level=component, status=superseded, title="Require a durable design item for each change"]
+[#REQ-028, item, role=requirement, level=component, status=superseded, refines=REQ-051, title="Require a durable design item for each change"]
 --
 Each refined implementation change SHALL have a durable, reviewable design item before its execution tasks are created.
 The design SHALL explain how the relevant software requirements are addressed, identify affected architecture items, and record material alternatives and trade-offs.
 If the change has no architecture impact, the design SHALL state that explicitly.
 
-refines:REQ-051[]
 
 tracer:links[]
 --
 
-[#REQ-029, item, role=requirement, level=component, status=superseded, title="Resolve and trace architecture decisions"]
+[#REQ-029, item, role=requirement, level=component, status=superseded, refines=REQ-051, title="Resolve and trace architecture decisions"]
 --
 When a change design leaves a material architecture choice unresolved, the workflow SHALL request the user's decision before finalizing the design.
 The chosen option SHALL be recorded in an ADR linked to the change, relevant requirements, and affected architecture items.
 
-refines:REQ-051[]
 
 tracer:links[]
 --
 
-[#REQ-066, item, role=requirement, level=software, status=superseded, title="Scaffold projects with diagram rendering configured and slots ready"]
+[#REQ-066, item, role=requirement, level=software, status=superseded, supersedes=REQ-065, refines=REQ-101, title="Scaffold projects with diagram rendering configured and slots ready"]
 --
 WHEN a project is scaffolded, the system SHALL include the diagram rendering configuration and its dependency, and SHALL provide an authoring slot in each architecture view where a diagram is added, so a new project renders diagrams once an author adds one.
 
-supersedes:REQ-065[]
-refines:REQ-101[]
 tracer:links[]
 --
 
-[#REQ-067, item, role=requirement, level=component, status=superseded, title="Keep architecture diagram source in external files"]
+[#REQ-067, item, role=requirement, level=component, status=superseded, supersedes=REQ-061, refines=REQ-086, title="Keep architecture diagram source in external files"]
 --
 The workflow SHALL keep each architecture diagram's source in its own file under the module's `examples/` family and SHALL reference it from the view with an include, so the source is discoverable and reviewable independently of the page.
 
-supersedes:REQ-061[]
-refines:REQ-086[]
 tracer:links[]
 --
 
-[#REQ-068, item, role=requirement, level=software, status=superseded, title="Present one or more diagrams in each architecture view"]
+[#REQ-068, item, role=requirement, level=software, status=superseded, supersedes=REQ-062, refines=REQ-101, title="Present one or more diagrams in each architecture view"]
 --
 WHEN the arc42 baseline is published, the system SHALL present at least one rendered diagram in each of the Context and Scope, Building Block, Runtime, Deployment, and Crosscutting Concepts sections, and SHALL allow more than one where the view needs them.
 
 Example: Given a Building Block View that holds a container diagram and a component diagram, when the site is built, then both render in that section.
 
-supersedes:REQ-062[]
-refines:REQ-101[]
 tracer:links[]
 --
 
@@ -217,74 +195,62 @@ A requirement recorded in an area that a use case serves SHALL remain reachable 
 tracer:links[]
 --
 
-[#REQ-146, item, role=requirement, level=software, status=superseded, title="Report a requirement in a served area that no use case reaches"]
+[#REQ-146, item, role=requirement, level=software, status=superseded, refines=REQ-145, title="Report a requirement in a served area that no use case reaches"]
 --
 WHEN `tspec check --all` runs, the system SHALL report every approved requirement in a requirement partial that holds at least one approved requirement a use case leads to, when no use case leads to it.
 
-refines:REQ-145[]
 tracer:links[]
 --
 
-[#REQ-147, item, role=requirement, level=software, status=superseded, title="Ask for the goal level while a requirement is recorded"]
+[#REQ-147, item, role=requirement, level=software, status=superseded, refines=REQ-145, title="Ask for the goal level while a requirement is recorded"]
 --
 The change-recording and change-refinement skills SHALL ask for the use case that serves a recorded requirement's area, and report an addressed requirement that no use case reaches.
 
-refines:REQ-145[]
 tracer:links[]
 --
 
-[#REQ-151, item, role=requirement, level=software, status=superseded, title="Ask for a requirement's trace disposition"]
+[#REQ-151, item, role=requirement, level=software, status=superseded, supersedes=REQ-147, refines=REQ-149, title="Ask for a requirement's trace disposition"]
 --
 The change-recording and change-refinement skills SHALL ask for a requirement's trace disposition, either a use case that realizes, is constrained by, is governed by, or depends on it, or the structure that handles it, and SHALL report an addressed requirement whose disposition is unrecorded.
 
-supersedes:REQ-147[]
-refines:REQ-149[]
 tracer:links[]
 --
 
-[#REQ-162, item, role=requirement, level=software, status=superseded, title="Name the ADRs a design rests on"]
+[#REQ-162, item, role=requirement, level=software, status=superseded, supersedes=REQ-092, refines=REQ-091, title="Name the ADRs a design rests on"]
 --
 A design SHALL link each ADR its approach rests on.
 
-supersedes:REQ-092[]
-refines:REQ-091[]
 tracer:links[]
 --
 
-[#REQ-098, item, role=requirement, level=software, status=superseded, title="Keep design and ADR records after archive"]
+[#REQ-098, item, role=requirement, level=software, status=superseded, supersedes=REQ-054, refines=REQ-091, title="Keep design and ADR records after archive"]
 --
 Archiving SHALL retain the design and ADR items while consuming the temporary task list.
 
 Scenario:: Given an implemented change materially replaces an architecture element, when the change is archived, then the baseline reflects the element, the prior record stays traceable, and the design and ADR records remain available.
 
-supersedes:REQ-054[]
-refines:REQ-091[]
 tracer:links[]
 --
 
-[#REQ-095, item, role=requirement, level=component, status=superseded, title="Record the chosen option in an ADR"]
+[#REQ-095, item, role=requirement, level=component, status=superseded, supersedes=REQ-029, refines=REQ-051, title="Record the chosen option in an ADR"]
 --
 The chosen option SHALL be recorded in an ADR linked to the change, the relevant requirements, and the affected architecture items.
 
-supersedes:REQ-029[]
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-027, item, role=requirement, level=software, status=superseded, title="Distinguish architecture decision records from business decisions"]
+[#REQ-027, item, role=requirement, level=software, status=superseded, refines=REQ-095, title="Distinguish architecture decision records from business decisions"]
 --
 The system SHALL preserve software architecture decisions that are costly to reverse as distinct `adr` items, separate from domain or business `decision` items.
 Scenario:: Given a finalized change design contains a costly-to-reverse architecture choice, when the choice is resolved, then the graph records a distinct ADR linked to the change, relevant requirements, and affected architecture items.
 
-refines:REQ-095[]
 
 tracer:links[]
 --
 
-[#REQ-168, item, role=requirement, level=software, status=superseded, title="Name the declared transition in the refine-feature skill and its eval case"]
+[#REQ-168, item, role=requirement, level=software, status=superseded, refines=REQ-167, title="Name the declared transition in the refine-feature skill and its eval case"]
 --
 The `tspec-refine-feature` skill and its eval case SHALL name the `draft` → `approved` transition that `workflow.requirement.transitions` declares.
 
-refines:REQ-167[]
 tracer:links[]
 --

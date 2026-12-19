@@ -1,4 +1,4 @@
-[#TST-007, item, role=test, title="Install agent definitions per harness"]
+[#TST-007, item, role=test, verifies=REQ-074 REQ-075 REQ-076 REQ-080 REQ-077, title="Install agent definitions per harness"]
 --
 Test method: Run `node --test test/tspec-install.test.js`. Install with `--tools oh-my-pi,claude,codex --link` and inspect each harness's agent directory; install with `--tools pi,agents` to cover harnesses without an agent convention; install with `--scope user` against a temporary `HOME`.
 
@@ -6,10 +6,5 @@ Expected evidence: The agent appears under `.omp/agents/` and `.claude/agents/` 
 
 Automated test path: `test/tspec-install.test.js`.
 
-verifies:REQ-074[]
-verifies:REQ-075[]
-verifies:REQ-076[]
-verifies:REQ-080[]
-verifies:REQ-077[]
 tracer:links[]
 --

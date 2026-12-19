@@ -1,108 +1,99 @@
-[#REQ-086, item, role=requirement, level=component, status=approved, title="Represent architectural elements as durable items"]
+[#REQ-086, item, role=requirement, level=component, status=approved, supersedes=REQ-050, refines=REQ-051, title="Represent architectural elements as durable items"]
 --
 The workflow SHALL represent each independently meaningful architectural element as a durable, typed architecture item with a stable identifier.
 
 Headings and explanatory prose do not require graph items.
 
-supersedes:REQ-050[]
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-087, item, role=requirement, level=component, status=approved, title="Organize architecture items in an arc42-aligned baseline"]
+[#REQ-087, item, role=requirement, level=component, status=approved, supersedes=REQ-050, refines=REQ-051, title="Organize architecture items in an arc42-aligned baseline"]
 --
 The workflow SHALL organize and describe the architecture items in an arc42-aligned baseline that reflects the implemented architecture.
 
-supersedes:REQ-050[]
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-088, item, role=requirement, level=component, status=approved, title="Retain the record of a materially replaced element"]
+[#REQ-088, item, role=requirement, level=component, status=approved, supersedes=REQ-050, refines=REQ-051, title="Retain the record of a materially replaced element"]
 --
 WHEN an architecture element is materially replaced, the workflow SHALL keep its prior record traceable rather than silently repurposing it.
 
-supersedes:REQ-050[]
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-140, item, role=requirement, level=component, status=approved, title="Report a trace link that points at a superseded item"]
+[#REQ-140, item, role=requirement, level=component, status=approved, refines=REQ-051, title="Report a trace link that points at a superseded item"]
 --
 WHEN an item that is not superseded has a functional trace link to a superseded item, the workflow SHALL report that link unless a successor of the superseded item carries the same link.
 
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-153, item, role=requirement, level=component, status=approved, title="Record the current design of an implementation module"]
+[#REQ-153, item, role=requirement, level=component, status=approved, refines=REQ-051, title="Record the current design of an implementation module"]
 --
 The workflow SHALL record the current design of an implementation module as a durable design-specification item with a stable identifier.
 
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-176, item, role=requirement, level=component, status=approved, title="Report an approved requirement whose named transition the configuration does not declare"]
+[#REQ-176, item, role=requirement, level=component, status=approved, refines=REQ-081, title="Report an approved requirement whose named transition the configuration does not declare"]
 --
 WHEN `tspec check --all` runs, the system SHALL report each transition an approved requirement names that `workflow.<role>.transitions` does not declare.
 
-refines:REQ-081[]
 tracer:links[]
 --
 
-[#REQ-178, item, role=requirement, level=component, status=approved, title="Report a design specification its module has moved past"]
+[#REQ-178, item, role=requirement, level=component, status=approved, refines=REQ-153, title="Report a design specification its module has moved past"]
 --
 WHEN a design specification's module changes after the change that last updated the specification, the workflow SHALL report the specification and the module.
 
-refines:REQ-153[]
 tracer:links[]
 --
 
-[#REQ-181, item, role=requirement, level=component, status=approved, title="Verify the graph-reading commands against a project playbook"]
+[#REQ-181, item, role=requirement, level=component, status=approved, refines=REQ-001, title="Verify the graph-reading commands against a project playbook"]
 --
 WHEN the graph-reading commands are tested, the tests SHALL build the graph from a project playbook as well as from a single AsciiDoc directory.
 
-refines:REQ-001[]
 tracer:links[]
 --
 
-[#REQ-187, item, role=requirement, level=component, status=approved, title="Record a decision as one item kind"]
+[#REQ-187, item, role=requirement, level=component, status=approved, refines=REQ-003, title="Record a decision as one item kind"]
 --
 The workflow SHALL record every decision as one item kind whose subject is carried as an attribute, so a decision is reached the same way whatever its subject.
 
-refines:REQ-003[]
 tracer:links[]
 --
 
-[#REQ-188, item, role=requirement, level=component, status=approved, title="Report a relation whose target does not author its reverse"]
+[#REQ-188, item, role=requirement, level=component, status=approved, refines=REQ-051, title="Report a relation whose target does not author its reverse"]
 --
 WHEN an item authors a relation, the workflow SHALL report a target that does not author the configured reverse relation back to it.
 
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-195, item, role=requirement, level=component, status=approved, title="Present a module's structure as a diagram"]
+[#REQ-195, item, role=requirement, level=component, status=approved, refines=REQ-153, title="Present a module's structure as a diagram"]
 --
 WHEN a design specification's description turns on relations between parts, the workflow SHALL state those relations as a rendered diagram in the specification item.
 
-refines:REQ-153[]
 tracer:links[]
 --
 
-[#REQ-197, item, role=requirement, level=component, status=approved, title="Declare a scaffolded role for each guidance page it ships"]
+[#REQ-197, item, role=requirement, level=component, status=approved, refines=REQ-051, title="Declare a scaffolded role for each guidance page it ships"]
 --
 WHEN a project is scaffolded, the workflow SHALL declare the same set of roles as the guidance pages it ships.
 
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-199, item, role=requirement, level=component, status=approved, title="State the role set a scaffolded project receives"]
+[#REQ-199, item, role=requirement, level=component, status=approved, refines=REQ-087, title="State the role set a scaffolded project receives"]
 --
 The deployment element for the CLI SHALL state the role set a scaffolded project receives and that a project declares every further role it uses.
 
-refines:REQ-087[]
+tracer:links[]
+--
+
+[#REQ-201, item, role=requirement, level=component, status=approved, refines=REQ-051, title="Record every change that updated an architecture item"]
+--
+An architecture item SHALL carry one `updated_by` edge for each change that has updated it.
+
 tracer:links[]
 --

@@ -1,4 +1,4 @@
-[#CHG-010, item, role=change, status=closed, title="Complete Diátaxis site structure with CLI and skills documentation"]
+[#CHG-010, item, role=change, status=closed, addresses=REQ-021 REQ-022 REQ-023 REQ-024, records=DEC-013 DEC-014, title="Complete Diátaxis site structure with CLI and skills documentation"]
 --
 Rationale:: The site explains the workflow and its traceability.
 The CLI and workflow skills still need task-oriented guides and reference pages.
@@ -15,11 +15,5 @@ Out-of-scope:: Splitting the workflow how-to into per-skill pages.
 Documenting the full `antora-tracer` CLI beyond `validate` (linked out to its own reference).
 Rewriting unrelated historical item content.
 
-addresses:REQ-021[]
-addresses:REQ-022[]
-addresses:REQ-023[]
-addresses:REQ-024[]
-records:DEC-013[]
-records:DEC-014[]
 tracer:links[]
 --

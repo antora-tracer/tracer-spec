@@ -1,4 +1,4 @@
-[#CHG-004, item, role=change, status=closed, title="Redesign the tspec workflow: minimal grammar, stage skills, and thin tooling"]
+[#CHG-004, item, role=change, status=closed, addresses=REQ-001 REQ-002 REQ-003 REQ-004 REQ-081 REQ-082 REQ-083 REQ-084, records=DEC-001 DEC-002 DEC-016 DEC-027 DEC-004, title="Redesign the tspec workflow: minimal grammar, stage skills, and thin tooling"]
 --
 Rationale:: The traceability grammar came from the presets and grew through hand edits, without a clear set of workflow questions to guide it.
 OpenSpec provides a useful workflow model, but its store and engine cannot reach antora-tracer.
@@ -46,18 +46,5 @@ Out-of-scope:: Resetting the example content to the new grammar.
 Field-level enforcement and matrix presentation details.
 The `skip-specs` escape for requirement-free changes remains unenforced.
 
-addresses:REQ-001[]
-addresses:REQ-002[]
-addresses:REQ-003[]
-addresses:REQ-004[]
-addresses:REQ-081[]
-addresses:REQ-082[]
-addresses:REQ-083[]
-addresses:REQ-084[]
-records:DEC-001[]
-records:DEC-002[]
-records:DEC-016[]
-records:DEC-027[]
-records:DEC-004[]
 tracer:links[]
 --

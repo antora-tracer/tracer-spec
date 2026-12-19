@@ -1,4 +1,4 @@
-[#DSN-005, item, role=design, status=accepted, architecture=none, title="Design for CHG-019: Externalize diagram source"]
+[#DSN-005, item, role=design, status=accepted, architecture=none, recorded_by=CHG-019, realizes=REQ-101 REQ-102 REQ-103 REQ-104, title="Design for CHG-019: Externalize diagram source"]
 --
 Context:: CHG-018 renders diagrams from blocks embedded in `architecture.adoc` and `ARC-002-staged-change-lifecycle.adoc`. The diagram reviewer shipped in `antora-tracer` finds diagram files by extension, so inline source is invisible to it. Antora resolves `example$` to `docs/modules/<module>/examples/`, which a partial can reference just as a page can. Three include forms were tested against a real build: a diagram block whose body is `include::example$diagrams/<file>.puml[]` renders; the `c4plantuml::<target>[]` block macro renders; `[c4plantuml, <target>, <format>]` followed by a bare `include::` renders as a paragraph of raw source and must not be used.
 
@@ -8,10 +8,5 @@ Architecture impact:: No ARC item is added or changed. The architecture page and
 
 Alternatives and trade-offs:: Naming by section alone cannot express a second diagram in the same section, which the Building Block and Runtime views are expected to need; the two-axis scheme keeps the section role in the name and gives element diagrams the same identity as their ARC item. Naming by purpose alone reads better in a listing but loses the explicit link to the section or element a diagram belongs to. Keeping source inline is the smallest change and renders identically, but leaves every diagram undiscoverable to the reviewer and to any file-oriented tooling, which is the problem this change exists to solve. The include form inside a delimited block is preferred over the block macro because it keeps the notation and the source visibly adjacent in the page.
 
-recorded_by:CHG-019[]
-realizes:REQ-101[]
-realizes:REQ-102[]
-realizes:REQ-103[]
-realizes:REQ-104[]
 tracer:links[]
 --

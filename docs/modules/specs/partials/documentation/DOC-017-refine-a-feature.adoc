@@ -1,9 +1,6 @@
 ////
-[#DOC-017, item, role=documentation, title="How to Refine a Feature"]
+[#DOC-017, item, role=documentation, documents=REQ-031 REQ-032 REQ-114 REQ-115, title="How to Refine a Feature"]
 --
-documents:REQ-031[]
-documents:REQ-032[]
-documents:REQ-114[]
-documents:REQ-115[]
+tracer:links[]
 --
 ////

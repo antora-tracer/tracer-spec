@@ -1,4 +1,4 @@
-[#CHG-020, item, role=change, status=closed, title="State one obligation per requirement and split the harness-install requirements"]
+[#CHG-020, item, role=change, status=closed, addresses=REQ-069 REQ-070 REQ-071 REQ-072 REQ-073 REQ-074 REQ-075 REQ-076 REQ-077 REQ-078 REQ-079 REQ-080, records=DEC-020 DSN-006, title="State one obligation per requirement and split the harness-install requirements"]
 --
 Rationale:: The requirement guidance already said "one SHALL per block", but every approved multi-SHALL item passed validation because each block held one SHALL. REQ-059 stated four obligations, REQ-058 and REQ-060 each paired a positive SHALL with a prohibition, and REQ-057 absorbed child detail. The conformance reviewer then had to return one verdict per multi-obligation item. No authoring surface enforced the rule, so new items repeated the defect.
 
@@ -6,19 +6,5 @@ Outcome:: The rule is one obligation per item: same-level obligations split into
 
 Out-of-scope:: Adding a validation or lint rule for SHALL counts; changing the approved REQ-028, REQ-029, REQ-066, REQ-067, or REQ-068 bodies; changing the supersession or archive lifecycle.
 
-addresses:REQ-069[]
-addresses:REQ-070[]
-addresses:REQ-071[]
-addresses:REQ-072[]
-addresses:REQ-073[]
-addresses:REQ-074[]
-addresses:REQ-075[]
-addresses:REQ-076[]
-addresses:REQ-077[]
-addresses:REQ-078[]
-addresses:REQ-079[]
-addresses:REQ-080[]
-records:DEC-020[]
-records:DSN-006[]
 tracer:links[]
 --

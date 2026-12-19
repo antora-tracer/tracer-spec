@@ -39,10 +39,10 @@ Rendering runs during the documentation build through `asciidoctor-kroki`, regis
 Summary:: What the element is and its purpose.
 Description:: Relevant structure, responsibilities, or constraints.
 
-composes:ARC-NNN[]
-realizes:REQ-NNN[]
-decided_by:DEC-NNN[]
-updated_by:CHG-NNN[]
+composes=ARC-NNN
+realizes=REQ-NNN
+decided_by=DEC-NNN
+updated_by=CHG-NNN
 tracer:links[]
 --
 ----

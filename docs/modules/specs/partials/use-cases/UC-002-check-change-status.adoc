@@ -1,4 +1,4 @@
-[#UC-002, item, role=use_case, title="Change owner checks actionability and completion"]
+[#UC-002, item, role=use_case, leads_to=REQ-035 REQ-036 REQ-037 REQ-085 REQ-039 REQ-040 REQ-142 REQ-148, realizes=REQ-035 REQ-036 REQ-037 REQ-085 REQ-142 REQ-148, constrained_by=REQ-039 REQ-040, title="Change owner checks actionability and completion"]
 --
 .Use Case: Change owner checks actionability and completion
 [width=100%, cols="25h,75a"]
@@ -23,22 +23,6 @@
 | Notes | The initial user request is the local feature source. No external ticket or externalId was supplied. Assumptions: accepted changes are actionable; closed changes are finished; a child change links to its parent through `refines`; the next action is a hint derived from the lifecycle state, not a separate record.
 |===
 
-leads_to:REQ-035[]
-leads_to:REQ-036[]
-leads_to:REQ-037[]
-leads_to:REQ-085[]
-leads_to:REQ-039[]
-leads_to:REQ-040[]
-leads_to:REQ-142[]
-leads_to:REQ-148[]
 
-realizes:REQ-035[]
-realizes:REQ-036[]
-realizes:REQ-037[]
-realizes:REQ-085[]
-realizes:REQ-142[]
-realizes:REQ-148[]
-constrained_by:REQ-039[]
-constrained_by:REQ-040[]
 tracer:links[]
 --

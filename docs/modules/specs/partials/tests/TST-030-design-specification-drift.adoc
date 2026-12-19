@@ -1,4 +1,4 @@
-[#TST-030, item, role=test, title="A design specification its module has moved past is reported"]
+[#TST-030, item, role=test, verifies=REQ-179 REQ-180, title="A design specification its module has moved past is reported"]
 --
 Test method: Run `node --test test/design-spec-drift.test.js`, which builds a git repository in a temporary directory and commits with fixed author and committer dates: a specification declaring `describes=src/mod.js` beside its module, then a module commit, then a specification commit, then a module commit followed by a `change` item declaring `updates:` to the specification, and a specification declaring two `;`-separated `describes` paths, one of which drifts, and a specification with no `describes` attribute. Then run `tspec check --all` on this repository's graph.
 
@@ -8,7 +8,5 @@ Limit: the check reads git, so uncommitted work is not a review; a specification
 
 Automated test path: `node --test test/design-spec-drift.test.js`; `node bin/tspec.js check --all` in the repository root.
 
-verifies:REQ-179[]
-verifies:REQ-180[]
 tracer:links[]
 --

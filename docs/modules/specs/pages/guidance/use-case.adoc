@@ -5,22 +5,22 @@ Keep the flow at a business level; requirements state detailed system obligation
 
 == Traceability
 
-A use case may link to one or more requirements with `leads_to:REQ-NNN[]`.
+A use case may link to one or more requirements with `leads_to=REQ-NNN`.
 The inverse relation is `is_derived_from` when linking from a requirement to a use case.
 `leads_to` records provenance: the requirement exists because of this use case's goal.
 It is not a claim that the use case's flow fulfills the requirement, so pair it with a semantic association, which says how the requirement participates in the behaviour:
 
 | Association | Relation | Meaning |
 |---|---|---|
-| Realization | `realizes:REQ-NNN[]` | The flow describes externally observable behaviour that fulfills the requirement |
-| Constraint | `constrained_by:REQ-NNN[]` | The requirement bounds execution: a quality, security, reliability, or interface limit |
-| Governance | `governed_by:REQ-NNN[]` | A business, legal, regulatory, or policy requirement controls permitted behaviour |
-| Dependency | `relies_on:REQ-NNN[]` | Execution depends on an interface, data contract, external resource, or prerequisite |
+| Realization | `realizes=REQ-NNN` | The flow describes externally observable behaviour that fulfills the requirement |
+| Constraint | `constrained_by=REQ-NNN` | The requirement bounds execution: a quality, security, reliability, or interface limit |
+| Governance | `governed_by=REQ-NNN` | A business, legal, regulatory, or policy requirement controls permitted behaviour |
+| Dependency | `relies_on=REQ-NNN` | Execution depends on an interface, data contract, external resource, or prerequisite |
 
 A requirement that no use case flow can reach — a regulatory, conformance, or resource requirement — is not associated by force; trace it through the architecture element, decision, or external structure that handles it instead.
 A more detailed requirement does not inherit its parent's association: a latency bound or a regulatory restriction under a functional parent constrains rather than realizes, so record the association the child has.
 `tspec check --all` reports an approved requirement a use case leads to without an association to it.
-A requirement may refine a more general requirement with `refines:REQ-NNN[]`; the reverse relation is `refined_by`.
+A requirement may refine a more general requirement with `refines=REQ-NNN`; the reverse relation is `refined_by`.
 Use cases do not refine other use cases: a use case's obligations are decomposed into the requirements it leads to, and those requirements carry the refinement relation.
 Use only configured relations and real target IDs; omit a link when no relevant target exists yet.
 Put `tracer:links[]` in the item body when its links should be displayed.
@@ -76,7 +76,7 @@ Record realistic priority, frequency, and any open assumptions or references.
 | Notes | <open questions, assumptions, or references>
 |===
 
-leads_to:REQ-NNN[]
+leads_to=REQ-NNN
 tracer:links[]
 --
 ----

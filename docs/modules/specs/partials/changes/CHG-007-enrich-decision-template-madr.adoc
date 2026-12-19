@@ -1,4 +1,4 @@
-[#CHG-007, item, role=change, status=closed, title="Enrich the decision template with MADR-style fields"]
+[#CHG-007, item, role=change, status=closed, addresses=REQ-013, records=DEC-007, title="Enrich the decision template with MADR-style fields"]
 --
 Rationale:: The decision role records context, the selected option, and consequences.
 It leaves out the alternatives and the reasons for choosing one, so readers cannot reconstruct the decision.
@@ -15,7 +15,5 @@ The core repository's `adr.adoc`.
 Rewriting the existing DEC-001 to DEC-006 items, which remain historical records.
 A Drivers field can wait until decisions need an explicit force list.
 
-addresses:REQ-013[]
-records:DEC-007[]
 tracer:links[]
 --

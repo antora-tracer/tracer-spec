@@ -32,8 +32,8 @@ Approval is never automatic: requirements advance through `reviewed` to `approve
 
 == 3. Link what leads where
 
-Use cases link to the requirements they produce with `leads_to:REQ-NNN[]`; from the requirement's side that reads as `is_derived_from`.
-A more detailed requirement links to the broader one it refines with `refines:REQ-NNN[]`.
+Use cases link to the requirements they produce with `leads_to=REQ-NNN`; from the requirement's side that reads as `is_derived_from`.
+A more detailed requirement links to the broader one it refines with `refines=REQ-NNN`.
 
 When a use case leads to requirements in one functional area, name it in that area's `*Goals served:*` line on the requirements page, so the actor goal is visible beside the requirements it produced.
 

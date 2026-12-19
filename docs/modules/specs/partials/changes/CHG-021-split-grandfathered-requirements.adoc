@@ -1,4 +1,4 @@
-[#CHG-021, item, role=change, status=closed, title="Split the grandfathered multi-obligation requirements"]
+[#CHG-021, item, role=change, status=closed, addresses=REQ-069, records=DSN-007, title="Split the grandfathered multi-obligation requirements"]
 --
 Rationale:: CHG-020 enforced one obligation per requirement but left twelve earlier approved items carrying several SHALLs each. The conformance reviewer therefore still had to return one verdict per multi-obligation item, and the oldest product requirements — the ones most changes address — carried the ambiguity.
 
@@ -6,7 +6,5 @@ Outcome:: Every approved requirement in the graph states one obligation; the two
 
 Out-of-scope:: Changing the meaning of any requirement; adding a validation rule for SHALL counts; editing approved bodies in place.
 
-addresses:REQ-069[]
-records:DSN-007[]
 tracer:links[]
 --

@@ -1,4 +1,4 @@
-[#DSN-034, item, role=design, status=accepted, architecture=none, title="Design for CHG-048: present a module's structure as a diagram"]
+[#DSN-034, item, role=design, status=accepted, architecture=none, recorded_by=CHG-048, realizes=REQ-196, updates=DSP-002 DSP-007, title="Design for CHG-048: present a module's structure as a diagram"]
 --
 Context:: `REQ-195` requires a specification whose description turns on relations between parts to state them as a rendered diagram, and no surface said where a module's internal structure is drawn.
 `pages/guidance/architecture.adoc` allows a per-element diagram inside an ARC item, which covers an architecture element, while a specification `describes=` one source path.
@@ -15,9 +15,5 @@ Alternatives and trade-offs:: A specification is edited in place rather than sup
 The structure is drawn in the specification rather than in the ARC element. The architecture view answers what the system's elements are and how they relate; a specification answers how one module works, changes at a different rate, and is baselined separately.
 `DSP-003` stays prose: its description is a list of five delegations, and a diagram would restate the list rather than show a relation the prose hides.
 
-recorded_by:CHG-048[]
-realizes:REQ-196[]
-updates:DSP-002[]
-updates:DSP-007[]
 tracer:links[]
 --

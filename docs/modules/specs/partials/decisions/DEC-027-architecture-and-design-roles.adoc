@@ -1,4 +1,4 @@
-[#DEC-027, item, role=decision, kind=business, status=accepted, title="Model architecture elements and change designs; every choice is one decision item"]
+[#DEC-027, item, role=decision, kind=business, status=accepted, supersedes=DEC-016, title="Model architecture elements and change designs; every choice is one decision item"]
 --
 Context:: `DEC-016` added an `architecture` role for independently meaningful elements and a durable `design` item per refined change, and kept a separate `adr` role for costly-to-reverse choices.
 `DEC-025` collapsed the two choice roles into one, so the clause that keeps ADRs distinct no longer holds, while the architecture and design roles it introduced do.
@@ -20,6 +20,5 @@ Consequences:: The traceability model and templates need `architecture`, `design
 Each change's design remains after closure, and archive updates the architecture baseline to reflect the implemented system.
 The retired `adr` role is named only as the target of `decision → adr: supersedes`.
 
-supersedes:DEC-016[]
 tracer:links[]
 --

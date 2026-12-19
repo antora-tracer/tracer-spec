@@ -1,4 +1,4 @@
-[#CHG-046, item, role=change, status=closed, title="Collapse the decision and ADR roles into one"]
+[#CHG-046, item, role=change, status=closed, addresses=REQ-187, records=DEC-025, title="Collapse the decision and ADR roles into one"]
 --
 Rationale:: Two roles record one kind of artifact. Both are baselined in `accepted`, both run `proposed → accepted → rejected/superseded`, and both bodies hold Context, Options, Decision, Rationale, Consequences.
 The corpus is 24 decisions to one ADR, so the classification is not in use; what it costs is reachability, because `design → adr: references` is the only edge from a design to a choice and `decision` has no such edge.
@@ -15,7 +15,5 @@ Out-of-scope:: The reciprocity rule reported separately, though it is what prove
 Renaming `records` to authorship vocabulary.
 Changing the decision lifecycle states or its baselined state.
 
-addresses:REQ-187[]
-records:DEC-025[]
 tracer:links[]
 --

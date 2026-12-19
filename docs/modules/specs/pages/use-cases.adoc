@@ -27,7 +27,7 @@ Add use cases below, following the guidance in xref:guidance/use-case.adoc[Writi
 | Notes | <open questions or references>
 |===
 
-leads_to:REQ-NNN[]
+leads_to=REQ-NNN
 tracer:links[]
 --
 ----

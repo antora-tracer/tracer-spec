@@ -1,4 +1,4 @@
-[#DSN-013, item, role=design, status=accepted, architecture=none, title="Design for CHG-027: Read the workflow graph from the playbook"]
+[#DSN-013, item, role=design, status=accepted, architecture=none, recorded_by=CHG-027, realizes=REQ-137, title="Design for CHG-027: Read the workflow graph from the playbook"]
 --
 Context:: `src/change-status.js` `loadGraph` walks one directory with its own `collectAdocFiles` and feeds `RequirementsTraceabilityExtension.processFiles`, then reports duplicates by bare ID. The three commands that use it (`status`, `check`, `coverage`) and every skill's `antora-tracer validate -i <docsRoot>` therefore see one content root. `@antora-tracer/core@0.35.0` exports `harvestIntoGraph(target, playbook)` and `harvestSiteFiles` (`lib/src/index.js`), the same path `site-graph`, `seed`, and `export neo4j` use; the Antora modules it resolves (`@antora/content-aggregator`, `@antora/content-classifier`, `@antora/playbook-builder`) are transitive through the scaffolded project's `@antora/cli` and `@antora/site-generator` devDependencies, so no new dependency is needed. Measured here: the harvest and `validate -i docs` return the same 231 items and 515 relationships, and the harvest scopes each item by `component` and `version`; the harvest runs in ~0.2s against the local walk's ~0.28s.
 
@@ -8,7 +8,5 @@ Architecture impact:: None. No ARC item is added, replaced, or superseded. `ARC-
 
 Alternatives and trade-offs:: Keeping the local walk as the default and adding a `--playbook` flag inverts the priority, so a multi-source project must remember the flag and its default behavior stays wrong. Reading a `site-graph` snapshot adds a build step and a stale-file failure mode for no gain. Listing content roots in `traceability.yml` duplicates the playbook's `content.sources`, which is the very duplication the change removes, and Antora already resolves those sources. Requiring the playbook unconditionally would break a project with no playbook, so the local walk stays as the fallback; the cost is two code paths, chosen by one `existsSync` and one explicit-flag check. `harvestIntoGraph` needs a git worktree with at least one commit; a Tracer Spec project is a git repository (archive already uses `git worktree`), and a zero-commit repository yields an empty graph, which `loadGraph` reports as an error rather than an empty success.
 
-recorded_by:CHG-027[]
-realizes:REQ-137[]
 tracer:links[]
 --

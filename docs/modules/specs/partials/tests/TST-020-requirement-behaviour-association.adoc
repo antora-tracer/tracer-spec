@@ -1,4 +1,4 @@
-[#TST-020, item, role=test, title="A provenance link without a semantic association is reported"]
+[#TST-020, item, role=test, verifies=REQ-149 REQ-150 REQ-152, title="A provenance link without a semantic association is reported"]
 --
 Test method: Run `node --test test/change-status.test.js`, which covers seven cases for this rule: an approved requirement a use case leads to with no association, the same pair carrying each of the four associations, an association authored from the requirement side, a provenance link from a decision, a provenance link to a draft requirement, an association made by a different use case, and a requirement that refines an associated requirement without an association of its own. Then run `tspec check --all` on this repository's graph, where `UC-001` and `UC-002` carry their associations.
 
@@ -8,8 +8,5 @@ The skill-side obligations (`REQ-156`, `REQ-157`) are checked by reading `skills
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
 
-verifies:REQ-149[]
-verifies:REQ-150[]
-verifies:REQ-152[]
 tracer:links[]
 --

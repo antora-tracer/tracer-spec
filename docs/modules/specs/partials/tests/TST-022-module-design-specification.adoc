@@ -1,4 +1,4 @@
-[#TST-022, item, role=test, title="A module's current design is a durable, gated item"]
+[#TST-022, item, role=test, verifies=REQ-153 REQ-154 REQ-155, title="A module's current design is a durable, gated item"]
 --
 Test method: Read the `DSP` items under `docs/modules/specs/partials/design-specs/`, match each against a module under `src/` or `bin/`, and run `npm run validate` and `npx antora-tracer diff` on this repository.
 
@@ -6,8 +6,5 @@ Expected evidence: DSP-001, DSP-002, and DSP-003 are `role=design_spec` and `sta
 
 Automated test path: `npm run validate`; `npx antora-tracer diff --from <committed-baseline>/docs --to docs` in the repository root.
 
-verifies:REQ-153[]
-verifies:REQ-154[]
-verifies:REQ-155[]
 tracer:links[]
 --

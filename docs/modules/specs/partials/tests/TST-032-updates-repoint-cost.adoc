@@ -1,4 +1,4 @@
-[#TST-032, item, role=test, title="The repointing duty on a specification supersession is documented"]
+[#TST-032, item, role=test, verifies=REQ-184, title="The repointing duty on a specification supersession is documented"]
 --
 Test method: Read the `updates:DSP-NNN[]` row of the relation table in `pages/reference/roles.adoc` and the decision `DEC-024`. Then run `npm run validate` and `npm run build`.
 
@@ -8,6 +8,5 @@ Limit: the rule that enforces the duty is `stale-link`, whose behaviour is cover
 
 Automated test path: `npm run validate`; `npm run build`.
 
-verifies:REQ-184[]
 tracer:links[]
 --

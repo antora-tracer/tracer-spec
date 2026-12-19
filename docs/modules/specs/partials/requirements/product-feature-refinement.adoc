@@ -47,10 +47,9 @@ The workflow SHALL NOT infer estimatability or approve requirements without the 
 tracer:links[]
 --
 
-[#REQ-149, item, role=requirement, level=product, status=approved, title="Record how each approved requirement participates in behaviour"]
+[#REQ-149, item, role=requirement, level=product, status=approved, supersedes=REQ-145, title="Record how each approved requirement participates in behaviour"]
 --
 The workflow SHALL record for every approved requirement how it participates in externally observable behaviour: a use case that realizes, is constrained by, is governed by, or depends on it, or the architecture, decision, or external structure that handles it.
 
-supersedes:REQ-145[]
 tracer:links[]
 --

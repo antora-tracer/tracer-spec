@@ -1,4 +1,4 @@
-[#DSN-032, item, role=design, status=proposed, architecture=none, title="Design for CHG-046: Collapse the decision and ADR roles into one"]
+[#DSN-032, item, role=design, status=proposed, architecture=none, recorded_by=CHG-046, realizes=REQ-189, references=DEC-025, title="Design for CHG-046: Collapse the decision and ADR roles into one"]
 --
 Context:: `REQ-189` asks for one decision item kind, and `DEC-025` records the choice. The graph holds 24 decisions and one ADR, both baselined in `accepted`, both four-state, both holding context, options, decision, rationale, and consequences; `DEC-026` carries the ADR's content.
 Two constraints shape the migration. Core rejects an item whose role is not declared (`DocumentParser` reports an unknown role), and `npm run validate` runs `antora-tracer lint --max-warnings 0`, whose prefix rule warns when an item's ID prefix does not match its role's configured prefix. So the retired ADR cannot change role in place, and the `adr` role cannot vanish while `ADR-001` exists.
@@ -19,8 +19,5 @@ Renaming the existing decisions to `ADR` preserves the acronym and renumbers 24 
 Deleting `ADR-001` closes the role cleanly and destroys a decision record; the legacy declaration is the smaller cost, and it is visible in the configuration rather than implied.
 `kind` is a judgment at authoring time. The two documented values are `architecture` and `business`, and a wrong choice costs a reclassification, not a broken edge.
 
-recorded_by:CHG-046[]
-realizes:REQ-189[]
-references:DEC-025[]
 tracer:links[]
 --

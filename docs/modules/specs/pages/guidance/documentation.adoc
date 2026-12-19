@@ -15,7 +15,7 @@ A superseded requirement's own successors and links say nothing about the prose 
 
 == Traceability
 
-A documentation item links to each requirement whose behaviour the page describes, with `documents:REQ-NNN[]`.
+A documentation item links to each requirement whose behaviour the page describes, with `documents=REQ-NNN`.
 The reverse relation is `documented_by`, shown on the requirement's links.
 Use only configured relations and real target IDs, and link a requirement only when the page genuinely describes its behaviour.
 
@@ -28,7 +28,7 @@ The relation still lives in the graph and still triggers the stale-link warning;
 Write each documentation item as its own partial under `docs/modules/specs/partials/documentation/` and include it near the top of the prose page it documents, before that page's sections.
 
 An item block cannot contain section headings, so it never wraps the page it stamps; it is a sibling that closes before the page's first `==` section.
-Keep the item body to relationship macros alone — no heading, no explanatory prose.
+Keep the item body to `tracer:links[]` alone — no heading, no explanatory prose.
 Include it once, from the prose page itself.
 
 [source,asciidoc]
@@ -54,7 +54,7 @@ Link every requirement the page describes, and no others.
 ----
 [#DOC-NNN, item, role=documentation, title="<the page's subject>"]
 --
-documents:REQ-NNN[]
+documents=REQ-NNN
 tracer:links[]
 --
 ----

@@ -1,11 +1,9 @@
-[#DSN-031, item, role=design, status=proposed, architecture=none, title="Design for CHG-044: Accept the repointing of updates edges on every specification supersession"]
+[#DSN-031, item, role=design, status=proposed, architecture=none, recorded_by=CHG-044, realizes=REQ-184, title="Design for CHG-044: Accept the repointing of updates edges on every specification supersession"]
 --
 Context:: `updates` names the specification a change or a design altered, and `stale-link` reports an edge to a superseded item that no successor carries. `tspec check --all` treats that as an error, so a specification supersession forces every design that updated the lineage to be repointed; `CHG-041` repointed `DSN-014`, `DSN-020`, and `DSN-023` from `DSP-005` to `DSP-006`, and `CHG-042` repointed them and `DSN-028` to `DSP-007`. `DEC-024` accepts the cost and rejects exempting the relation: exempting would end the report that a design names a retired specification, which is what `REQ-155` asks for, and `design-spec-drift` covers a different failure. Nothing in the repository states the consequence, so an author meets it as a surprise.
 Approach:: Two edits and one record. The `updates:DSP-NNN[]` row of the relation table in `pages/reference/roles.adoc` gains its On-supersession entry — re-point the edge to the successor, with the cost accepted in `DEC-024` — so the obligation is read where the relation is documented. `DEC-024` records the choice, the rejected alternative, and the signal it would have given up. `REQ-184` states the re-pointing duty the table documents. No code, no rule, and no baseline statement changes: `stale-link` already enforces the obligation, and its own row already says a successor must carry the link.
 Architecture impact:: None. No ARC item, `DSP`, or arc42 statement describes the relation table's supersession column, and the change touches a reference row, a decision, and a requirement.
 Alternatives and trade-offs:: Exempting `updates` beside `supersedes` is `DEC-024`'s rejected option: it would end the churn and also the report. A lineage identifier on items would keep the edge stable, but the configuration cannot express one and every relation would then need it. Re-pointing automatically was rejected because the graph is AsciiDoc edited by hand and no command writes items.
 
-recorded_by:CHG-044[]
-realizes:REQ-184[]
 tracer:links[]
 --

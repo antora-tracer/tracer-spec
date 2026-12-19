@@ -12,17 +12,17 @@ tspec-refine-change <change-id>
 ----
 
 `tspec-refine-change` refines exactly one change per invocation.
-It reads the change and links only the applicable approved product or component requirements with `addresses:REQ-NNN[]`.
+It reads the change and links only the applicable approved product or component requirements with `addresses=REQ-NNN`.
 
 == 2. Write software requirements and the design
 
-Each software-level requirement refines the approved requirement it realises with `refines:REQ-NNN[]`.
+Each software-level requirement refines the approved requirement it realises with `refines=REQ-NNN`.
 Software-level requirements are created only here; product and component requirements belong to feature refinement.
 Each software-level requirement is created `draft`, reaches `reviewed` once the refinement the user reviewed is recorded, and `approved` on approval.
 
 Read the arc42 baseline and the linked architecture and decision items, then create one durable design item before the task list.
 State the approach, the architecture impact, and the material alternatives and trade-offs, or say the change has no architecture impact.
-Link the requirements the design realizes with `realizes:REQ-NNN[]` and each decision it rests on with `references:DEC-NNN[]`.
+Link the requirements the design realizes with `realizes=REQ-NNN` and each decision it rests on with `references=DEC-NNN`.
 
 If a costly-to-reverse architecture choice is still open, ask the user to select an option, and do not finalize the design or create tasks until they decide.
 Record the selected choice as a decision with `kind=architecture` linked to the change, the relevant requirements, and the affected architecture items; record domain or business choices as decisions with `kind=business`.

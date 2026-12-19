@@ -1,4 +1,4 @@
-[#DSN-033, item, role=design, status=accepted, architecture=none, title="Design for CHG-045: present a design's structure as a diagram"]
+[#DSN-033, item, role=design, status=accepted, architecture=none, recorded_by=CHG-045, realizes=REQ-193 REQ-194, title="Design for CHG-045: present a design's structure as a diagram"]
 --
 Context:: `REQ-185` requires a design whose approach turns on relations between parts to state them as a rendered diagram, and `REQ-186` requires the proposal to show the proposed structure before the change is written.
 The site already renders diagrams and `docs/modules/specs/examples/diagrams/` held seven sources before this change; no skill asked for one, and `pages/guidance/design.adoc` said a design MAY carry a diagram, weaker than the requirement it documents.
@@ -15,8 +15,5 @@ Alternatives and trade-offs:: ASCII in the proposal and PlantUML in the design, 
 Mermaid was rejected for consistency with the existing PlantUML sources, which `REQ-064` leaves as the default with a project alternative stated in the architecture guidance.
 A mandatory diagram for every design was rejected: a design that is three mechanical steps gains a picture that restates its prose.
 
-recorded_by:CHG-045[]
-realizes:REQ-193[]
-realizes:REQ-194[]
 tracer:links[]
 --

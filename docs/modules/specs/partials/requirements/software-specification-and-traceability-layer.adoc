@@ -1,77 +1,59 @@
-[#REQ-189, item, role=requirement, level=software, status=approved, title="Carry a decision's subject in a kind attribute"]
+[#REQ-189, item, role=requirement, level=software, status=approved, supersedes=REQ-027, refines=REQ-187, title="Carry a decision's subject in a kind attribute"]
 --
 WHEN a writer records a decision, they SHALL record it as a `decision` item whose `kind` attribute is `architecture` for a costly-to-reverse architecture choice and `business` for a domain or workflow choice.
 
-supersedes:REQ-027[]
-refines:REQ-187[]
 tracer:links[]
 --
-[#REQ-089, item, role=requirement, level=software, status=approved, title="Record architecture elements as traceable items"]
+[#REQ-089, item, role=requirement, level=software, status=approved, supersedes=REQ-052, refines=REQ-086, title="Record architecture elements as traceable items"]
 --
 The system SHALL let authors record each independently meaningful architecture element as a durable `architecture` item with a unique `ARC` identifier and a `kind` value.
 
-supersedes:REQ-052[]
-refines:REQ-086[]
 tracer:links[]
 --
 
-[#REQ-090, item, role=requirement, level=software, status=approved, title="Present architecture items in their arc42 section"]
+[#REQ-090, item, role=requirement, level=software, status=approved, supersedes=REQ-052, refines=REQ-087, title="Present architecture items in their arc42 section"]
 --
 The architecture documentation SHALL present each recorded architecture item within the applicable arc42 section.
 
 Scenario:: Given a contributor records a cross-cutting concept, when it is published, then it appears as an ARC item classified as a cross-cutting concept in the arc42-aligned baseline and its links resolve.
 
-supersedes:REQ-052[]
-refines:REQ-087[]
 tracer:links[]
 --
 
-[#REQ-091, item, role=requirement, level=software, status=approved, title="Create the design before the execution tasks"]
+[#REQ-091, item, role=requirement, level=software, status=approved, supersedes=REQ-028 REQ-053, refines=REQ-051, title="Create the design before the execution tasks"]
 --
 Each refined change SHALL have a durable design item before its execution tasks are created.
 
-supersedes:REQ-028[]
-supersedes:REQ-053[]
-refines:REQ-051[]
 tracer:links[]
 --
 
-[#REQ-093, item, role=requirement, level=software, status=approved, title="Declare when a change has no architecture impact"]
+[#REQ-093, item, role=requirement, level=software, status=approved, supersedes=REQ-028 REQ-053, refines=REQ-091, title="Declare when a change has no architecture impact"]
 --
 IF a change has no architecture impact, THEN the design SHALL state that explicitly.
 
-supersedes:REQ-028[]
-supersedes:REQ-053[]
-refines:REQ-091[]
 tracer:links[]
 --
 
-[#REQ-096, item, role=requirement, level=software, status=approved, title="Reconcile the baseline with the as-built system"]
+[#REQ-096, item, role=requirement, level=software, status=approved, supersedes=REQ-054, refines=REQ-087, title="Reconcile the baseline with the as-built system"]
 --
 WHEN an implemented change alters architecture, the workflow SHALL ensure the arc42 baseline and current architecture items reflect the as-built system before the change is closed.
 
-supersedes:REQ-054[]
-refines:REQ-087[]
 tracer:links[]
 --
 
-[#REQ-097, item, role=requirement, level=software, status=approved, title="Retain trace links when an element is replaced"]
+[#REQ-097, item, role=requirement, level=software, status=approved, supersedes=REQ-054, refines=REQ-088, title="Retain trace links when an element is replaced"]
 --
 IF an architecture element is materially replaced, THEN its prior record and trace links SHALL remain available.
 
-supersedes:REQ-054[]
-refines:REQ-088[]
 tracer:links[]
 --
 
-[#REQ-191, item, role=requirement, level=software, status=approved, title="Keep design and decision records after archive"]
+[#REQ-191, item, role=requirement, level=software, status=approved, supersedes=REQ-098, refines=REQ-091, title="Keep design and decision records after archive"]
 --
 Archiving SHALL retain the design and decision items while consuming the temporary task list.
 
 Scenario:: Given an implemented change materially replaces an architecture element, when the change is archived, then the baseline reflects the element, the prior record stays traceable, and the design and decision records remain available.
 
-supersedes:REQ-098[]
-refines:REQ-091[]
 tracer:links[]
 --
 
@@ -91,13 +73,12 @@ Example: Given a graph of 1000 items, when `antora-tracer validate` runs, then i
 tracer:links[]
 --
 
-[#REQ-127, item, role=requirement, level=software, status=draft, title="Check that a change with tasks records a design"]
+[#REQ-127, item, role=requirement, level=software, status=draft, refines=REQ-091, title="Check that a change with tasks records a design"]
 --
 WHEN a change has a temporary task checklist, the system SHALL verify that the graph records a durable design item for it, and SHALL report a nonzero result naming the change when it does not.
 
 Example: Given `tspec/CHG-001/tasks.md` exists and no design item carries `recorded_by:CHG-001[]`, when `tspec check CHG-001` runs, then it exits nonzero and names `CHG-001`.
 
-refines:REQ-091[]
 tracer:links[]
 --
 
@@ -110,11 +91,10 @@ Example: Given 106 current requirements and 46 with a verifying test, when `tspe
 tracer:links[]
 --
 
-[#REQ-132, item, role=requirement, level=software, status=approved, title="Keep the temporary task directory out of version control"]
+[#REQ-132, item, role=requirement, level=software, status=approved, refines=REQ-004, title="Keep the temporary task directory out of version control"]
 --
 The repository and the scaffold SHALL exclude `tspec/` from version control, so the temporary task checklists stay untracked like the other disposable artifacts.
 
-refines:REQ-004[]
 tracer:links[]
 --
 
@@ -139,19 +119,17 @@ WHEN the graph-wide rule check runs, the system SHALL report every item whose `s
 tracer:links[]
 --
 
-[#REQ-136, item, role=requirement, level=software, status=approved, title="Report a change past acceptance that addresses no requirement"]
+[#REQ-136, item, role=requirement, level=software, status=approved, refines=REQ-084, title="Report a change past acceptance that addresses no requirement"]
 --
 WHEN the graph-wide rule check runs, the system SHALL report every change whose status is `accepted` or reachable from it in `workflow.change.transitions` that addresses no requirement named by `validation.change.accepted.requiresRoles`.
 
-refines:REQ-084[]
 tracer:links[]
 --
 
-[#REQ-137, item, role=requirement, level=software, status=approved, title="Build the workflow graph from the project's playbook"]
+[#REQ-137, item, role=requirement, level=software, status=approved, refines=REQ-001, title="Build the workflow graph from the project's playbook"]
 --
 WHEN a project root contains an Antora playbook, the workflow commands `tspec status`, `tspec check`, and `tspec coverage` SHALL build the graph they report on from that playbook's content sources, so the graph is scoped by component and version and includes every content source.
 
-refines:REQ-001[]
 tracer:links[]
 --
 
@@ -162,94 +140,80 @@ WHEN the graph-wide rule check runs, the system SHALL report every relation that
 tracer:links[]
 --
 
-[#REQ-139, item, role=requirement, level=software, status=approved, title="Report a role guidance page that declares no item template"]
+[#REQ-139, item, role=requirement, level=software, status=approved, refines=REQ-129, title="Report a role guidance page that declares no item template"]
 --
 WHEN the graph-wide rule check runs, the system SHALL report every guidance page under the project's role guidance directory that declares no `== Item template` heading.
 
-refines:REQ-129[]
 tracer:links[]
 --
 
-[#REQ-141, item, role=requirement, level=software, status=approved, title="Report stale trace links from the graph rule check"]
+[#REQ-141, item, role=requirement, level=software, status=approved, refines=REQ-140, title="Report stale trace links from the graph rule check"]
 --
 WHEN `tspec check --all` runs, the system SHALL report every functional trace link declared in the body of an item that is not superseded whose other endpoint is superseded and that no successor of the superseded endpoint carries, naming the declaring item, the relation, and the superseded endpoint.
 
-refines:REQ-140[]
 tracer:links[]
 --
 
-[#REQ-143, item, role=requirement, level=software, status=approved, title="Mark a design that affects no architecture item"]
+[#REQ-143, item, role=requirement, level=software, status=approved, refines=REQ-093, title="Mark a design that affects no architecture item"]
 --
 A design that affects no architecture item SHALL carry the `architecture=none` attribute on its item header.
 
-refines:REQ-093[]
 tracer:links[]
 --
 
-[#REQ-144, item, role=requirement, level=software, status=approved, title="Report a design whose architecture impact is undeclared"]
+[#REQ-144, item, role=requirement, level=software, status=approved, refines=REQ-161, title="Report a design whose architecture impact is undeclared"]
 --
 WHEN the graph-wide rule check runs, the system SHALL report every design whose architecture impact is not declared as exactly one of an `affects:ARC-NNN[]` link or the `architecture=none` attribute on its item header.
 
-refines:REQ-161[]
 tracer:links[]
 --
 
-[#REQ-154, item, role=requirement, level=software, status=approved, title="Mark a current design specification as baselined"]
+[#REQ-154, item, role=requirement, level=software, status=approved, refines=REQ-153, title="Mark a current design specification as baselined"]
 --
 The workflow SHALL mark each current design specification as baselined, so that an in-place body change is reported rather than accepted silently.
 
-refines:REQ-153[]
 tracer:links[]
 --
 
-[#REQ-155, item, role=requirement, level=software, status=approved, title="Link a change design to the design specifications it updates"]
+[#REQ-155, item, role=requirement, level=software, status=approved, refines=REQ-153, title="Link a change design to the design specifications it updates"]
 --
 A change design SHALL link each current design specification whose subject the change alters.
 
-refines:REQ-153[]
 tracer:links[]
 --
 
-[#REQ-150, item, role=requirement, level=software, status=approved, title="Report a provenance link without a semantic association"]
+[#REQ-150, item, role=requirement, level=software, status=approved, supersedes=REQ-146, refines=REQ-149, title="Report a provenance link without a semantic association"]
 --
 WHEN `tspec check --all` runs, the system SHALL report every approved requirement that a use case leads to when the same use case carries no configured semantic association to that requirement.
 
-supersedes:REQ-146[]
-refines:REQ-149[]
 tracer:links[]
 --
 
-[#REQ-156, item, role=requirement, level=software, status=approved, title="Ask for a requirement's trace disposition"]
+[#REQ-156, item, role=requirement, level=software, status=approved, supersedes=REQ-151, refines=REQ-149, title="Ask for a requirement's trace disposition"]
 --
 The change-recording and change-refinement skills SHALL ask for a requirement's trace disposition, either a use case that realizes, is constrained by, is governed by, or relies on it, or the structure that handles it.
 
-supersedes:REQ-151[]
-refines:REQ-149[]
 tracer:links[]
 --
 
-[#REQ-157, item, role=requirement, level=software, status=approved, title="Report an addressed requirement with no trace disposition"]
+[#REQ-157, item, role=requirement, level=software, status=approved, supersedes=REQ-151, refines=REQ-149, title="Report an addressed requirement with no trace disposition"]
 --
 The change-refinement review pass SHALL report every addressed requirement whose trace disposition is unrecorded.
 
-supersedes:REQ-151[]
-refines:REQ-149[]
 tracer:links[]
 --
 
-[#REQ-158, item, role=requirement, level=software, status=approved, title="Describe the enforcement the pinned core performs"]
+[#REQ-158, item, role=requirement, level=software, status=approved, refines=REQ-133, title="Describe the enforcement the pinned core performs"]
 --
 The documented surfaces SHALL describe the enforcement the pinned core version performs, naming that version, rather than the enforcement of an earlier release.
 
-refines:REQ-133[]
 tracer:links[]
 --
 
-[#REQ-159, item, role=requirement, level=software, status=approved, title="Attribute each declared rule to the command that enforces it"]
+[#REQ-159, item, role=requirement, level=software, status=approved, refines=REQ-133, title="Attribute each declared rule to the command that enforces it"]
 --
 The validation reference SHALL state, for each declared rule, whether the pinned core's `validate` or `lint` enforces it or this repository's own check does.
 
-refines:REQ-133[]
 tracer:links[]
 --
 
@@ -260,19 +224,17 @@ WHEN the graph-wide rule check runs, the system SHALL report every workflow stat
 tracer:links[]
 --
 
-[#REQ-165, item, role=requirement, level=software, status=approved, title="Report a state the reference documents but the configuration does not declare"]
+[#REQ-165, item, role=requirement, level=software, status=approved, refines=REQ-164, title="Report a state the reference documents but the configuration does not declare"]
 --
 WHEN `tspec check --all` runs, the system SHALL report each state the roles reference's state table documents for a role that `workflow.<role>.states` does not declare.
 
-refines:REQ-164[]
 tracer:links[]
 --
 
-[#REQ-166, item, role=requirement, level=software, status=approved, title="Report a declared state the reference does not document"]
+[#REQ-166, item, role=requirement, level=software, status=approved, refines=REQ-164, title="Report a declared state the reference does not document"]
 --
 WHEN `tspec check --all` runs, the system SHALL report each state `workflow.<role>.states` declares that the roles reference's state table does not document for that role.
 
-refines:REQ-164[]
 tracer:links[]
 --
 
@@ -283,136 +245,115 @@ The shipped workflow skills SHALL name only transitions that `workflow.<role>.tr
 tracer:links[]
 --
 
-[#REQ-152, item, role=requirement, level=software, status=approved, title="Do not infer an association from the requirement it refines"]
+[#REQ-152, item, role=requirement, level=software, status=approved, refines=REQ-149, title="Do not infer an association from the requirement it refines"]
 --
 The workflow SHALL NOT derive a requirement's semantic association with a use case from the requirement it refines.
 
-refines:REQ-149[]
 tracer:links[]
 --
 
-[#REQ-160, item, role=requirement, level=software, status=approved, title="Link the requirements a design realizes"]
+[#REQ-160, item, role=requirement, level=software, status=approved, supersedes=REQ-092, refines=REQ-091, title="Link the requirements a design realizes"]
 --
 A design SHALL link each applicable approved software requirement it realizes, so the requirements a design addresses are readable from the graph.
 
-supersedes:REQ-092[]
-refines:REQ-091[]
 tracer:links[]
 --
 
-[#REQ-161, item, role=requirement, level=software, status=approved, title="Name the architecture items a design affects"]
+[#REQ-161, item, role=requirement, level=software, status=approved, supersedes=REQ-092, refines=REQ-091, title="Name the architecture items a design affects"]
 --
 A design SHALL link each architecture item its approach affects.
 
-supersedes:REQ-092[]
-refines:REQ-091[]
 tracer:links[]
 --
 
-[#REQ-192, item, role=requirement, level=software, status=approved, title="Name the decisions a design rests on"]
+[#REQ-192, item, role=requirement, level=software, status=approved, supersedes=REQ-162, refines=REQ-091, title="Name the decisions a design rests on"]
 --
 A design SHALL link each decision its approach rests on.
 
-supersedes:REQ-162[]
-refines:REQ-091[]
 tracer:links[]
 --
 
-[#REQ-163, item, role=requirement, level=software, status=approved, title="Record the material alternatives and trade-offs"]
+[#REQ-163, item, role=requirement, level=software, status=approved, supersedes=REQ-092, refines=REQ-091, title="Record the material alternatives and trade-offs"]
 --
 A design SHALL record the material alternatives it considered and the trade-off each alternative carried.
 
-supersedes:REQ-092[]
-refines:REQ-091[]
 tracer:links[]
 --
 
-[#REQ-172, item, role=requirement, level=software, status=approved, title="Make approval reachable only from review"]
+[#REQ-172, item, role=requirement, level=software, status=approved, refines=REQ-171, title="Make approval reachable only from review"]
 --
 The requirement lifecycle SHALL make `approved` reachable only from `reviewed`.
 
-refines:REQ-171[]
 tracer:links[]
 --
 
-[#REQ-173, item, role=requirement, level=software, status=approved, title="Scaffold the reviewed state into every new project"]
+[#REQ-173, item, role=requirement, level=software, status=approved, refines=REQ-171, title="Scaffold the reviewed state into every new project"]
 --
 WHEN a project is scaffolded, its configuration SHALL declare `reviewed` between `draft` and `approved` for a requirement.
 
-refines:REQ-171[]
 tracer:links[]
 --
 
-[#REQ-174, item, role=requirement, level=software, status=approved, title="Record the review before the refine skills approve"]
+[#REQ-174, item, role=requirement, level=software, status=approved, refines=REQ-171, title="Record the review before the refine skills approve"]
 --
 The refine skills SHALL advance a requirement to `reviewed` before they advance it to `approved`.
 
-refines:REQ-171[]
 tracer:links[]
 --
 
-[#REQ-175, item, role=requirement, level=software, status=approved, title="Name the declared transitions in the refine-feature skill and its eval case"]
+[#REQ-175, item, role=requirement, level=software, status=approved, supersedes=REQ-168, refines=REQ-167, title="Name the declared transitions in the refine-feature skill and its eval case"]
 --
 The `tspec-refine-feature` skill and its eval case SHALL name the transitions that `workflow.requirement.transitions` declares.
 
-supersedes:REQ-168[]
-refines:REQ-167[]
 tracer:links[]
 --
 
-[#REQ-177, item, role=requirement, level=software, status=approved, title="Read a named transition from two backticked states joined by an arrow"]
+[#REQ-177, item, role=requirement, level=software, status=approved, refines=REQ-176, title="Read a named transition from two backticked states joined by an arrow"]
 --
 A transition check SHALL read a transition only from two backticked state names that an approved requirement's body joins with `→` or `->`, and compare it with `workflow.requirement.transitions`.
 
-refines:REQ-176[]
 tracer:links[]
 --
 
-[#REQ-179, item, role=requirement, level=software, status=approved, title="Declare the source path a design specification describes"]
+[#REQ-179, item, role=requirement, level=software, status=approved, refines=REQ-178, title="Declare the source path a design specification describes"]
 --
 A design-specification item SHALL name each source path it describes in a `describes` item attribute.
 
-refines:REQ-178[]
 tracer:links[]
 --
 
-[#REQ-180, item, role=requirement, level=software, status=approved, title="Compare module and specification commits to detect drift"]
+[#REQ-180, item, role=requirement, level=software, status=approved, refines=REQ-178, title="Compare module and specification commits to detect drift"]
 --
 The drift check SHALL compare the newest commit touching a specification's `describes` path with the newest commit touching the specification item or an item declaring `updates:` to it, and SHALL report the specification when the module's commit is newer.
 
-refines:REQ-178[]
 tracer:links[]
 --
 
-[#REQ-182, item, role=requirement, level=software, status=approved, title="Compare playbook and directory findings over one content source"]
+[#REQ-182, item, role=requirement, level=software, status=approved, refines=REQ-181, title="Compare playbook and directory findings over one content source"]
 --
 The command tests SHALL compare the findings `tspec check --all` reports from a project's playbook with those `--docs` reports over the same content source, where that source is outside `docsRoot`.
 
-refines:REQ-181[]
 tracer:links[]
 --
 
-[#REQ-183, item, role=requirement, level=software, status=approved, title="Declare two components that share an item ID"]
+[#REQ-183, item, role=requirement, level=software, status=approved, refines=REQ-181, title="Declare two components that share an item ID"]
 --
 The command tests SHALL declare two components that share an item ID.
 
-refines:REQ-181[]
 tracer:links[]
 --
 
-[#REQ-184, item, role=requirement, level=software, status=approved, title="Re-point an updates edge when its specification is superseded"]
+[#REQ-184, item, role=requirement, level=software, status=approved, refines=REQ-155, title="Re-point an updates edge when its specification is superseded"]
 --
 WHEN a design specification is superseded, the `updates:` edges naming it SHALL be re-pointed to its successor.
 
-refines:REQ-155[]
 tracer:links[]
 --
 
-[#REQ-200, item, role=requirement, level=software, status=approved, title="Name the scaffolded role set's source in the deployment element"]
+[#REQ-200, item, role=requirement, level=software, status=approved, refines=REQ-199, title="Name the scaffolded role set's source in the deployment element"]
 --
 The deployment element for the CLI SHALL name the configuration that defines the scaffolded role set and the decision that keeps that set smaller than this repository's.
 
-refines:REQ-199[]
 tracer:links[]
 --
 
@@ -421,6 +362,15 @@ tracer:links[]
 The design-specifications page SHALL present each current design-specification item within its own section, headed with the item's identifier and title.
 
 Scenario:: Given a contributor records a specification for a module, when the site is built, then the design-specifications page renders that specification under its own section.
+
+tracer:links[]
+--
+
+[#REQ-204, item, role=requirement, level=software, status=approved, refines=REQ-138, title="Read a documented relation in either spelling"]
+--
+WHEN the graph-wide rule check reads the relation table in the roles reference, the system SHALL accept a relation stated as an item header attribute as well as one stated as a link macro, so a table restating the configuration in the attribute form is not reported as undocumented.
+
+Scenario:: Given the roles reference states a declared relation as an item header attribute, when `tspec check --all` runs, then the rule reports no undocumented relation.
 
 tracer:links[]
 --

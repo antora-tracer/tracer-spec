@@ -1,4 +1,4 @@
-[#CHG-045, item, role=change, status=closed, title="Present a design's structure as a diagram"]
+[#CHG-045, item, role=change, status=closed, addresses=REQ-185 REQ-186, title="Present a design's structure as a diagram"]
 --
 Rationale:: The site already renders diagrams: `antora-playbook.yml` loads `asciidoctor-kroki`, and `docs/modules/specs/examples/diagrams/` holds seven PlantUML sources, including `DSN-003-install-write-path.puml` and `ARC-002-stage-flow.puml`.
 The capability is unused by the workflow's own writing: no skill asks for a diagram, and a design that turns on the relation between parts, a sequence, or a lifecycle states it in prose alone.
@@ -12,7 +12,5 @@ Out-of-scope:: Changing the rendering toolchain or the Kroki configuration.
 Retrofitting diagrams into designs already recorded.
 The artifact taxonomy explored separately, which may restate how designs are read.
 
-addresses:REQ-185[]
-addresses:REQ-186[]
 tracer:links[]
 --

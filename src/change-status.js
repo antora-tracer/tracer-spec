@@ -229,10 +229,17 @@ async function loadGraph(projectDirectory, options = {}) {
  * reading as a declaration.
  */
 function macrosIn(text) {
-  return [...text.matchAll(/`?([a-z_]+):([A-Z]+)-[A-Z0-9]+\[\]`?/g)].map(([, name, prefix]) => ({
-    name,
-    prefix,
-  }));
+  // A relation is named in the reference table's first cell in the form the
+  // items state it: the header attribute `addresses=REQ-001`, or the link macro
+  // `addresses:REQ-001[]` a table written before the migration spells.
+  const found = [];
+  for (const match of text.matchAll(
+    /`?([a-z_]+):([A-Z]+)-[A-Z0-9]+\[\]`?|`?([a-z_]+)=([A-Z]+)-[A-Z0-9]+`?/g,
+  )) {
+    const [, macroName, macroPrefix, attributeName, attributePrefix] = match;
+    found.push({ name: macroName ?? attributeName, prefix: macroPrefix ?? attributePrefix });
+  }
+  return found;
 }
 
 /**

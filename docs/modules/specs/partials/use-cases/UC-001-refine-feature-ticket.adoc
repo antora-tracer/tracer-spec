@@ -1,4 +1,4 @@
-[#UC-001, item, role=use_case, title="Feature owner refines an existing ticket into traceable product requirements"]
+[#UC-001, item, role=use_case, leads_to=REQ-030 REQ-031 REQ-114, realizes=REQ-030 REQ-031 REQ-114, title="Feature owner refines an existing ticket into traceable product requirements"]
 --
 .Use Case: Feature owner refines an existing ticket into traceable product requirements
 [width=100%, cols="25h,75a"]
@@ -23,12 +23,6 @@
 | Notes | The tracker remains authoritative for estimate, backlog position, and ticket status
 |===
 
-leads_to:REQ-030[]
-leads_to:REQ-031[]
-leads_to:REQ-114[]
 
-realizes:REQ-030[]
-realizes:REQ-031[]
-realizes:REQ-114[]
 tracer:links[]
 --

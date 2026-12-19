@@ -1,4 +1,4 @@
-[#DEC-020, item, role=decision, status=accepted, kind=business, title="Enforce requirement atomicity at authoring and review, not in validation"]
+[#DEC-020, item, role=decision, status=accepted, kind=business, recorded_by=CHG-020, leads_to=REQ-069, title="Enforce requirement atomicity at authoring and review, not in validation"]
 --
 Context:: Approved requirements stated several obligations each, and the conformance reviewer had to return one verdict per item. The inherited guidance already stated the rule, but only per block, and no authoring or review surface applied it.
 
@@ -19,7 +19,5 @@ Rationale:: Atomicity is semantic at the edges, so the structural check would tr
 
 Consequences:: The four superseded offenders are replaced by atomic successors. Earlier approved items that carried several SHALLs — REQ-005, REQ-006, REQ-028, REQ-029, REQ-038, REQ-050, REQ-052, REQ-053, REQ-054, and the REQ-066/067/068 diagram trio — were grandfathered at the time of this decision; CHG-021 has since superseded all twelve with atomic successors. Reviewers flag multi-obligation items as ambiguous verdicts and must exempt single-outcome "and" joins. If approved offenders keep appearing, revisit a validation warning.
 
-recorded_by:CHG-020[]
-leads_to:REQ-069[]
 tracer:links[]
 --

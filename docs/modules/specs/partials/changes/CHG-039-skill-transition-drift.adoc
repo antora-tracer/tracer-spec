@@ -1,9 +1,8 @@
-[#CHG-039, item, role=change, status=closed, title="Name the configured transitions in the refine-feature skill"]
+[#CHG-039, item, role=change, status=closed, addresses=REQ-167, title="Name the configured transitions in the refine-feature skill"]
 --
 Rationale:: `skills/tspec-refine-feature/SKILL.md` tells the author to advance eligible requirements "through the configured `draft -> reviewed -> approved` transitions", and its eval case repeats "through reviewed to approved", while `traceability.yml` declares `draft: [approved]` and no `reviewed` state. An author who follows the skill sets a status the `status-state` rule rejects, and the eval case teaches the same wrong transition to the model under test. `CHG-037` corrected the roles reference's state table but its declared surfaces were the rule, that page, and the test, so the skill was out of scope. The how-to page `pages/how-to/refine-a-feature.adoc` says "the reviewed product/component requirements", which reads as a state rather than a past participle.
 Outcome:: The refine-feature skill and its eval case name the `draft` → `approved` transition the configuration declares, the how-to page no longer reads as a state, and `npm run validate` stays green.
 Out-of-scope:: Adding a `reviewed` or `withdrawn` state to the configuration; the `states-documented` rule; the other skills' step wording; a lint rule over skill prose.
 
-addresses:REQ-167[]
 tracer:links[]
 --

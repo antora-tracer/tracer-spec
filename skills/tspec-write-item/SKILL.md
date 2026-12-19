@@ -28,7 +28,7 @@ Write one item of any declared role.
   * `architecture` — one partial per item; the architecture page includes it from the relevant arc42 section.
   * `design_spec` — one partial per item; the design specifications page includes it.
 6. Route a superseded item to `<docsRoot>/modules/specs/partials/<role>/superseded.adoc` instead of leaving it among the live items, and include that file from the listing page with `[opts=optional]`. Never keep a `status=superseded` item in a normal collection partial.
-7. Add only configured relation macros to existing IDs. Use a configured reverse relation when the canonical edge points from another role.
+7. Add only configured relations to existing IDs. Use a configured reverse relation when the canonical edge points from another role.
 
 ## Roles, prefixes, initial status
 
@@ -46,22 +46,22 @@ Write one item of any declared role.
 | test | partials/tests/ | pages/tests.adoc | TST | none |
 
 
-## Relation macros
+## Relations
 
-- use_case → requirement: `leads_to:REQ-NNN[]`
-- change → requirement: `addresses:REQ-NNN[]`
+- use_case → requirement: `leads_to=REQ-NNN`
+- change → requirement: `addresses=REQ-NNN`
 - change → decision or design: `records:<ID>[]`
-- change → architecture: `updates:ARC-NNN[]`
-- architecture → architecture: `composes:ARC-NNN[]`; architecture → requirement: `realizes:REQ-NNN[]`
-- architecture → decision and change → design reverse links: `decided_by:DEC-NNN[]`, `recorded_by:CHG-NNN[]`
-- design → requirement, architecture, or decision: `realizes:REQ-NNN[]`, `affects:ARC-NNN[]`, `references:DEC-NNN[]`
-- decision → requirement, architecture, or the retired adr: `leads_to:REQ-NNN[]`, `decides:ARC-NNN[]`, `supersedes:ADR-NNN[]`
-- change → design_spec, and design → design_spec: `updates:DSP-NNN[]`
-- design_spec → requirement: `realizes:REQ-NNN[]`; design_spec → design_spec: `supersedes:DSP-OLD[]`
-- decision → requirement or architecture: `leads_to:REQ-NNN[]`, `decides:ARC-NNN[]`; decision → change reverse link: `recorded_by:CHG-NNN[]`
-- decision → decision: `supersedes:DEC-NNN[]`
-- requirement → requirement: `refines:REQ-PARENT[]`, `supersedes:REQ-OLD[]`
-- test → requirement: `verifies:REQ-NNN[]`
+- change → architecture: `updates=ARC-NNN`
+- architecture → architecture: `composes=ARC-NNN`; architecture → requirement: `realizes=REQ-NNN`
+- architecture → decision and change → design reverse links: `decided_by=DEC-NNN`, `recorded_by=CHG-NNN`
+- design → requirement, architecture, or decision: `realizes=REQ-NNN`, `affects=ARC-NNN`, `references=DEC-NNN`
+- decision → requirement, architecture, or the retired adr: `leads_to=REQ-NNN`, `decides=ARC-NNN`, `supersedes=ADR-NNN`
+- change → design_spec, and design → design_spec: `updates=DSP-NNN`
+- design_spec → requirement: `realizes=REQ-NNN`; design_spec → design_spec: `supersedes=DSP-OLD`
+- decision → requirement or architecture: `leads_to=REQ-NNN`, `decides=ARC-NNN`; decision → change reverse link: `recorded_by=CHG-NNN`
+- decision → decision: `supersedes=DEC-NNN`
+- requirement → requirement: `refines=REQ-PARENT`, `supersedes=REQ-OLD`
+- test → requirement: `verifies=REQ-NNN`
 
 Use only relations enabled by the project's `traceability.yml`; configured reverse names may also be authored.
 

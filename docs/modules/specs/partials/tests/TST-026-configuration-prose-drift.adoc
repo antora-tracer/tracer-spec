@@ -1,4 +1,4 @@
-[#TST-026, item, role=test, title="Configuration and prose drift are reported at relation level"]
+[#TST-026, item, role=test, verifies=REQ-129 REQ-138 REQ-139, title="Configuration and prose drift are reported at relation level"]
 --
 Test method: Run `node --test test/change-status.test.js`, whose `check --all` cases cover a declared relation the relation table does not document and a table row no declared relation matches; a relation the table documents for only one of its two role pairs; the `decision` to `requirement` `leads_to` pair, where the name is documented for `use_case` alone; and a guidance page that declares no `== Item template` heading, reported by role when the configuration names the page and by page when it does not. Then run `tspec check --all` on this repository's graph.
 
@@ -6,8 +6,5 @@ Expected evidence: A drift exits 1 naming the relation or the role with `[relati
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
 
-verifies:REQ-129[]
-verifies:REQ-138[]
-verifies:REQ-139[]
 tracer:links[]
 --

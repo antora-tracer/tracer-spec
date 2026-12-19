@@ -64,12 +64,12 @@ The rule exists because a silently repurposed element breaks every link and deci
 Summary:: What the element is and its architectural purpose.
 Description:: The relevant structure, responsibilities, or constraints.
 
-composes:ARC-NNN[]
-realizes:REQ-NNN[]
-decided_by:DEC-NNN[]
-updated_by:CHG-NNN[]
+composes=ARC-NNN
+realizes=REQ-NNN
+decided_by=DEC-NNN
+updated_by=CHG-NNN
 tracer:links[]
 --
 ----
 
-Use only the relation macros relevant to the item.
+Use only the relations relevant to the item.

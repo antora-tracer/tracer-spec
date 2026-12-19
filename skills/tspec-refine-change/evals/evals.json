@@ -131,7 +131,7 @@
           "configuration": "with_skill",
           "type": "new_file_contains",
           "path": "docs/modules/specs/partials/requirements",
-          "value": "refines:REQ-002[]",
+          "value": "refines=REQ-002",
           "text": "Each new software requirement refines the addressed component requirement."
         },
         {
@@ -153,7 +153,7 @@
           "configuration": "with_skill",
           "type": "new_file_contains",
           "path": "docs/modules/specs",
-          "value": "refines:REQ-002[]",
+          "value": "refines=REQ-002",
           "text": "The new software requirement refines the addressed component requirement."
         },
         {

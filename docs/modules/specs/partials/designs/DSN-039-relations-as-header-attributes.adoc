@@ -1,0 +1,24 @@
+[#DSN-039, item, role=design, status=proposed, architecture=none, recorded_by=CHG-053, realizes=REQ-204 REQ-205, references=DEC-030, updates=DSP-007, title="Design for CHG-053: State every item's relations as header attributes"]
+--
+Context:: The graph states its relations as body link macros — 914 lines across 179 partials, naming 15 configured relations — while every other structured fact about an item is a header attribute, and `@antora-tracer/core`'s parser builds the same relationship from either form.
+`GraphDiff` reads only `content` and `title`, so moving a relation between the forms is a body edit the `Baselined items edited in place` section reports, while retargeting a relation in a header attribute is metadata no immutability section names.
+`DEC-030` decides the form, `REQ-204` obliges the rule check to read either spelling from the relation table, and `REQ-205` obliges the guidance templates to declare relations as attributes.
+`DSP-007` states that `macrosIn` reads "the macro a row's first cell spells", so the rule change falsifies a sentence in the accepted specification of `src/change-status.js`.
+
+Approach:: `macrosIn` (`src/change-status.js:231`) gains the attribute spelling, so a row's first cell may state a relation in the link-macro spelling or in the item header-attribute spelling; `documentedRelations` keeps its table header, its reverse reading, and its target-prefix pairing unchanged, so `declaredRelations` compares the same two keys and `relations-documented` reports the same violations in both directions. `test/change-status.test.js` gains a case whose reference table states the attribute form.
+The relation table in `reference/roles.adoc` states each relation in the attribute form, and the `== Item template` block on every guidance page, `reference/config.adoc`, and `explanation/workflow.adoc` state the form the items use.
+The three skills that quote the macro form — the relation list in `tspec-write-item`, the fallback item format in `tspec-new-change`, and the relation names in `tspec-refine-change` — state the attribute form, and the guidance pages under `templates/__DOCS__` move with the project's own.
+The sweep moves each item's relations from its body into its header, one `key=value` per line, with `tracer:links[]` staying in the body; repeated names collapse to one attribute listing every target, and no item's status, title, or body prose changes. It lands as one commit, so `tspec-archive`'s baseline at `HEAD` presents no swept item as edited in place.
+`DSP-007` is corrected where it describes the matcher, and the change declares the update through its `updates` link.
+Evidence: `npx antora-tracer diff --from <the commit before the sweep>/docs --to docs` lists the swept items with `content` changed and reports no relationship added and none removed; `npm run validate` exits 0 with `graph rules=ok`, and `npm run build` renders the site with every item anchor intact.
+
+Architecture impact:: None. No ARC item names the check engine or the item syntax, and the change falsifies no claim in the arc42 baseline: §11's statement that `tspec check --all` compares `traceability.yml` with the relation and state tables stays true, since the rule still reads that table and only the spelling it accepts widens.
+`DSP-007` is kept current rather than superseded: the module carries nine rules before and after, and one matcher sentence changes, so the specification is edited through a change that declares the edit — unlike CHG-041, which added a rule and superseded the specification with a successor.
+
+Alternatives and trade-offs:: Leaving `macrosIn` on the macro spelling and keeping the table's rows in macro form was rejected: the reference would document a spelling no item uses, which is the drift §11 warns about, and restating the configuration for readers is what that table is for.
+Matching a bare relation name in the cell, whatever its spelling, was rejected because the target's prefix is what pairs a row with the role that authors the relation, so a row without a prefix would document a relation for no role.
+Superseding `DSP-007` with a successor was rejected because no rule is added or removed and no module is replaced; a reader comparing the two specifications would find one sentence.
+Migrating the items alone, leaving the templates and the skills on the macro form, was rejected because the templates are what authors copy, so the corpus would drift back to the old spelling item by item.
+
+tracer:links[]
+--

@@ -1,13 +1,6 @@
 ////
-[#DOC-001, item, role=documentation, title="How to Scaffold a Project"]
+[#DOC-001, item, role=documentation, documents=REQ-056 REQ-070 REQ-071 REQ-072 REQ-075 REQ-076 REQ-099 REQ-100, title="How to Scaffold a Project"]
 --
-documents:REQ-056[]
-documents:REQ-070[]
-documents:REQ-071[]
-documents:REQ-072[]
-documents:REQ-075[]
-documents:REQ-076[]
-documents:REQ-099[]
-documents:REQ-100[]
+tracer:links[]
 --
 ////

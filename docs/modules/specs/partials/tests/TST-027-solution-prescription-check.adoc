@@ -1,4 +1,4 @@
-[#TST-027, item, role=test, title="Requirement-writing skills apply the solution-prescription checklist"]
+[#TST-027, item, role=test, verifies=REQ-169 REQ-170, title="Requirement-writing skills apply the solution-prescription checklist"]
 --
 Test method: Read the three skills that write requirement items — `skills/tspec-refine-feature/SKILL.md`, `skills/tspec-refine-change/SKILL.md`, and `skills/tspec-write-item/SKILL.md` — against the requirement guidance's `Solution prescription` section. Then parse the evaluation suite and run the repository checks: `jq empty skills/tspec-refine-change/evals/evals.json`, `npm run validate`.
 
@@ -8,7 +8,5 @@ Limit: the case's behaviour is not executed automatically. `scripts/evaluate-ski
 
 Automated test path: `jq empty skills/tspec-refine-change/evals/evals.json`; `npm run validate` in the repository root.
 
-verifies:REQ-169[]
-verifies:REQ-170[]
 tracer:links[]
 --

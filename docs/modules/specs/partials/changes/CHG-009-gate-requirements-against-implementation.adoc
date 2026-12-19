@@ -1,4 +1,4 @@
-[#CHG-009, item, role=change, status=closed, title="Gate proposed requirements against implementation detail"]
+[#CHG-009, item, role=change, status=closed, addresses=REQ-020, records=DEC-012 DSN-026, title="Gate proposed requirements against implementation detail"]
 --
 Rationale:: The requirement-writing skills tell authors that requirements should state what the system does, not how it does it.
 The rule is advisory, so requirements still include implementation details, such as a `trackerId` attribute in the change item block header.
@@ -13,8 +13,5 @@ The distinction is semantic and cannot be linted.
 A new review skill.
 Changes to the human acceptance gate or the archive cold reviewer.
 
-addresses:REQ-020[]
-records:DEC-012[]
-records:DSN-026[]
 tracer:links[]
 --

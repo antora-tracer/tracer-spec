@@ -1,4 +1,4 @@
-[#CHG-052, item, role=change, status=closed, title="Give each specification its own section on the design-specifications page"]
+[#CHG-052, item, role=change, status=closed, addresses=REQ-196, title="Give each specification its own section on the design-specifications page"]
 --
 Rationale:: `pages/design-specs.adoc` carries no `==` heading, and only `pages/tests.adoc` and `pages/adrs.adoc` share that shape: `architecture.adoc` groups by arc42 view, `requirements.adoc` by container and area, `decisions.adoc` by status, and `designs.adoc` by one `== CHG-NNN — <title>` section per item.
 REQ-196 states that a specification's diagram renders "in the specification's section of the design-specifications page", and no such section exists: the three current specifications are flat includes, so the requirement names a home the page does not have.
@@ -11,6 +11,5 @@ The `[#DSP-NNN]` item anchors and the page anchor are unchanged, so the xref fro
 
 Out-of-scope:: The specification bodies and their field vocabulary, including replacing `Description::` with named sections; the same flat shape on `pages/tests.adoc` and `pages/adrs.adoc`; the `Placement` and `Item template` prose of `guidance/design-spec.adoc`; any rule that reports a page structure.
 
-addresses:REQ-196[]
 tracer:links[]
 --

@@ -1,4 +1,4 @@
-[#DSN-004, item, role=design, status=accepted, title="Design for CHG-018: Architecture diagrams in the arc42 views"]
+[#DSN-004, item, role=design, status=accepted, recorded_by=CHG-018, realizes=REQ-101 REQ-102 REQ-103 REQ-104 REQ-063 REQ-064 REQ-099 REQ-100, affects=ARC-002, title="Design for CHG-018: Architecture diagrams in the arc42 views"]
 --
 Context:: The arc42 baseline is prose-only. Diagram source must stay reviewable in a pull request, and the published page must not depend on a diagram service at view time. `asciidoctor-kroki` renders diagram blocks; its 0.18.2 line accepts `@asciidoctor/core >=2.2 <4.0`, matching Antora 3.2's `~2.2`, while 2.0.0 requires core 4 and fails here. Antora reads `asciidoc.extensions` from the playbook, not from the component descriptor, so the extension cannot be registered in `docs/antora.yml`.
 
@@ -8,15 +8,5 @@ Architecture impact:: No ARC item is added or replaced. The deployment view (§7
 
 Alternatives and trade-offs:: DEC-019 records the rendering choice and its alternatives; DEC-018 records the notation default. One diagram per view rather than a single overview keeps each diagram beside the structure it explains, at the cost of more source blocks to maintain. Section-level diagrams cover every view; per-element diagrams are limited to ARC-002 because ARC-001 and ARC-003 have no internal structure that a diagram would show better than their prose. The build already fetches the UI bundle from a URL, so a build-time rendering service adds no new class of network dependency; a local rendering service configured through `kroki-server-url` covers an air-gapped build, and an unreachable service degrades to showing the diagram source with a warning rather than failing the build.
 
-recorded_by:CHG-018[]
-realizes:REQ-101[]
-realizes:REQ-102[]
-realizes:REQ-103[]
-realizes:REQ-104[]
-realizes:REQ-063[]
-realizes:REQ-064[]
-realizes:REQ-099[]
-realizes:REQ-100[]
-affects:ARC-002[]
 tracer:links[]
 --

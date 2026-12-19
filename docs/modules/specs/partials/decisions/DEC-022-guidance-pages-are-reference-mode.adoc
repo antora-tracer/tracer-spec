@@ -1,4 +1,4 @@
-[#DEC-022, item, role=decision, status=accepted, kind=business, title="Count the guidance pages as reference mode, not a sixth mode"]
+[#DEC-022, item, role=decision, status=accepted, kind=business, leads_to=REQ-023, title="Count the guidance pages as reference mode, not a sixth mode"]
 --
 Context:: Every site page must belong to exactly one Diátaxis mode, and the modes are tutorial, how-to, reference, explanation, and self-traceability.
 The seven authoring-guidance pages live under `pages/guidance/` rather than `pages/reference/`, so the directory count exceeds the mode count and the mode of those pages was unstated.
@@ -25,6 +25,5 @@ Consequences:: `pages/guidance/` holds reference-mode pages, so a reader listing
 The nav presents the guidance pages within the Reference section, since that is the mode they belong to.
 A future move of those files remains possible but would still require the `traceability.yml` edit DEC-014 rejected.
 
-leads_to:REQ-023[]
 tracer:links[]
 --

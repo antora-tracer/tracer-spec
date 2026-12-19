@@ -707,6 +707,22 @@ relations:
   assert.match(result.stderr, /graph rules=1 violation\(s\)/)
 })
 
+test('check --all reads a relation table written in the item header-attribute form', (t) => {
+  // Every row states its relation the way items state theirs, so the only
+  // finding left is the pair the rows never carried.
+  const rows = presetRelationRows.map((row) =>
+    row.replace(/`([a-z_]+):([A-Z]+)-([A-Z0-9]+)\[\]`/g, '`$1=$2-$3`'),
+  )
+  assert.match(rows[0], /depends_on=REQ-NNN/)
+
+  const directory = proseProject(t, { rows })
+
+  const result = checkAll(directory)
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /relation 'refines' from 'change' to 'change' .*does not document it.*\[relations-documented\]/)
+  assert.match(result.stderr, /graph rules=1 violation\(s\)/)
+})
+
 test('check --all reports a guidance page without an item template, by role or by page', (t) => {
   const directory = proseProject(t, {
     rows: null,

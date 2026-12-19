@@ -1,14 +1,9 @@
-[#DSN-017, item, role=design, status=accepted, title="Design for CHG-032: Give the deployment view item identity"]
+[#DSN-017, item, role=design, status=accepted, recorded_by=CHG-032, realizes=REQ-089 REQ-090, affects=ARC-004 ARC-005, title="Design for CHG-032: Give the deployment view item identity"]
 --
 Context:: §7 Deployment View describes the CLI install surface and the published site in prose that names no `ARC` item, so every change that shaped that view recorded no affected item and no `affected_by` link exists in the graph. §4, §5, and §8 include their items from the baseline, leaving §3, §7, and §10 as the sections described only in prose; §3 and §10 describe scope and quality properties rather than built elements.
 Approach:: Record each §7 element as an `architecture` item with `kind=deployment_element` and include it from §7: ARC-004, the CLI deploy surface that scaffolds a project and installs harness files, and ARC-005, the Antora publishing pipeline. Link each to the requirements it realizes and record the change that brought it to its current state. Keep the descriptive prose where it is: an item states what the element is, and §7's paragraph keeps the reader's framing, as §5 does with a naming sentence. The designs that predate the items stay as they are; each stated the architecture impact that was true when it was written.
 Architecture impact:: Adds ARC-004 and ARC-005 and includes both from §7; no existing item is replaced or superseded. §7's prose is otherwise unchanged, because it already describes both elements, and `view-deployment.puml` is unchanged because it already draws the publish pipeline.
 Alternatives and trade-offs:: Repointing the historical designs at the new items would assert an impact that did not exist when they were written, and DSN-003 and DSN-009 state explicitly that no item was affected; that no link existed is the historical fact these items exist to change. A single "deployment" item covering both elements would give the CLI and the publishing pipeline one identity, so a later change to either would supersede or edit a record about both. Describing the elements only in §7's prose, as today, keeps the baseline shorter but leaves the `affects` link with nothing to point at, which CHG-031's rule now requires a design to declare.
 
-recorded_by:CHG-032[]
-realizes:REQ-089[]
-realizes:REQ-090[]
-affects:ARC-004[]
-affects:ARC-005[]
 tracer:links[]
 --

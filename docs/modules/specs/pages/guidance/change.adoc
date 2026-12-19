@@ -32,10 +32,10 @@ Superseded Requirements::
 * superseded requirements
 
 
-addresses:REQ-NNN[]
-records:DEC-NNN[]
-records:DSN-NNN[]
-updates:ARC-NNN[]
+addresses=REQ-NNN
+records=DEC-NNN
+records=DSN-NNN
+updates=ARC-NNN
 tracer:links[]
 --
 ----

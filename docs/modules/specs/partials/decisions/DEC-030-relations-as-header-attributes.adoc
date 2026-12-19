@@ -1,0 +1,27 @@
+[#DEC-030, item, role=decision, status=accepted, kind=business, title="State relations as item header attributes, not body link macros"]
+--
+Context:: Every item in this graph states its relations as AsciiDoc link macros in the body, while every other structured fact about an item sits in its header: `level=`, `describes=`, `architecture=`, `kind=`, `externalId=`.
+`@antora-tracer/core`'s `DocumentParser` accepts a configured relation name as a header attribute and builds the same relationship as the macro, splitting the value on commas and whitespace, so the two forms hold the same graph and differ only in where a relation sits.
+They are not equivalent in the delta: `GraphDiff`'s `BODY_FIELDS` is `content` and `title`, so moving a relation between the two forms edits the body and is reported as a change of meaning, while retargeting a relation in a header attribute is metadata that no immutability section names.
+The relation table in `reference/roles.adoc` is read by the `relations-documented` rule through `macrosIn` (`src/change-status.js:231`), which matches the macro spelling alone, so the table cannot state the attribute form while the rule reads only the macro one.
+
+Options::
+* State relations as header attributes, beside the other item facts.
+** Good: the header states every fact about an item but its prose, the graph's structure stops living inside the body, and the form matches the convention the repository already uses for `level`, `describes`, `architecture`, `kind`, and `externalId`.
+** Bad: retargeting a relation on a baselined item no longer appears in `diff`'s `Baselined items edited in place` section, and closing that gap means changing `@antora-tracer/core`.
+* Keep relations as body macros.
+** Good: a relation edit stays a body edit, so the immutability report already covers relations and no upstream change is needed.
+** Bad: the graph's structure sits in the body while its metadata sits in the header, so an author cannot predict how an edit will be reported, and a body reflow that touches no target is reported as a change of meaning.
+* Support both forms, migrating an item when it is next touched.
+** Good: the smallest diff per change, and no baselined item is edited for syntax alone.
+** Bad: one fact with two spellings, of which only one is reported, and a reference table that must document both or pick one — the second way of stating one fact that the repository's rules exist to prevent.
+
+Decision:: State every relation as a header attribute. Each relation is one `key=value` on the item's single header line, its value space-separated, and its name the configured one.
+Rationale:: The header already carries every structured fact but the prose, so the macros are the outlier, and the parser makes the two forms interchangeable in the graph — which leaves how an edit is reported as the only difference between them. That difference is a defect in the report rather than a property worth keeping the syntax for: a retargeted header attribute still appears in `diff` as a removed and an added relationship, so the graph change stays visible and only the section that calls a baselined edit a change of meaning stays silent. `immutabilityViolations` already computes the relationship rows and discards them, so closing the gap is a small change to `@antora-tracer/core`, recorded separately from this decision.
+Consequences:: The widest headers become long lines: Asciidoctor accepts a block attribute list only when it is on one line, so the form cannot be wrapped, and the 179 partials that carry relations today carry them in their headers instead.
+The role guidance `Item template` blocks, the relation table, the skills that quote the macro form, and the scaffolded pages state the attribute form, and `macrosIn` reads it, so `relations-documented` keeps reporting a relation the configuration and the reference do not both declare.
+An edit that retargets a relation on a baselined item remains visible in `diff` as a removed and an added relationship and is named by no immutability section; nothing in this repository gates on that section, so the exposure is a missing report rather than a failing check.
+A project scaffolded after this change starts in the attribute form, and a project on macros keeps working, since both forms parse, and migrates when it chooses.
+
+tracer:links[]
+--

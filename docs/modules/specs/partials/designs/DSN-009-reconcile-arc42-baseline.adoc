@@ -1,4 +1,4 @@
-[#DSN-009, item, role=design, status=accepted, architecture=none, title="Design for CHG-023: Reconcile the arc42 baseline and reference pages with the as-built system"]
+[#DSN-009, item, role=design, status=accepted, architecture=none, recorded_by=CHG-023, realizes=REQ-087 REQ-096, title="Design for CHG-023: Reconcile the arc42 baseline and reference pages with the as-built system"]
 --
 Context:: Several statements in the arc42 baseline and the reference pages no longer match the repository. On the architecture page: §2 places the graph items under `pages/` when they live under `partials/`; the building-block CLI container describes only scaffolding and harness install and names a `propose` stage that no skill implements; §10 lists REQ-023, a draft Diátaxis-mode requirement, as an approved ISO 25010 quality requirement; §11 states that duplicate item IDs are a live parser defect that "keeps the first block and silently discards the rest", although the pinned `@antora-tracer/core@0.35.0` reports a duplicate and exits nonzero, and points at a closed upstream issue as the open tracker for the REQ-084 risk. On the reference and how-to pages: the CLI reference lists three commands when the CLI ships five, claims `validate` enforces the acceptance gate when `validation.change.accepted.requiresRoles` has no consumer, and documents `npm run eval:skills`, which `package.json` does not define; the workflow explanation, the workflow how-to, and the roles reference repeat the acceptance-gate claim; and Section 11's opening risk claims workflow smoke checks that no artifact backs.
 
@@ -8,8 +8,5 @@ Architecture impact:: None. No ARC item is added, replaced, or superseded, and n
 
 Alternatives and trade-offs:: Editing the baseline prose and its diagram source in place is the only way to make the page describe the system that exists; superseding is for ARC items, not for arc42 prose. Adding a software requirement for each sentence would inflate the graph without adding an obligation the anchors lack.
 
-recorded_by:CHG-023[]
-realizes:REQ-087[]
-realizes:REQ-096[]
 tracer:links[]
 --

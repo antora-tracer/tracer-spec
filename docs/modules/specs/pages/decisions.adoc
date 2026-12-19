@@ -13,7 +13,7 @@ Decision:: What was decided.
 Rationale:: Why the chosen option was selected.
 Consequences:: What follows.
 
-recorded_by:CHG-NNN[]
+recorded_by=CHG-NNN
 tracer:links[]
 --
 ----
@@ -72,6 +72,8 @@ include::partial$decisions/DEC-026-harness-install-command.adoc[]
 include::partial$decisions/DEC-027-architecture-and-design-roles.adoc[]
 
 include::partial$decisions/DEC-028-role-set-opt-in.adoc[]
+
+include::partial$decisions/DEC-030-relations-as-header-attributes.adoc[]
 
 == Proposed
 

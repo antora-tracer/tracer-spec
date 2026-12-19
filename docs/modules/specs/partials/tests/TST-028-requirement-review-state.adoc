@@ -1,4 +1,4 @@
-[#TST-028, item, role=test, title="Requirement review precedes approval across graph, scaffold, and skills"]
+[#TST-028, item, role=test, verifies=REQ-172 REQ-173 REQ-174 REQ-175, title="Requirement review precedes approval across graph, scaffold, and skills"]
 --
 Test method: Read the requirement workflow in `traceability.yml` and `templates/traceability.yml`, the `requirement` row and the creation paragraph in `pages/reference/roles.adoc`, step 5 of `skills/tspec-refine-feature/SKILL.md`, the Rules of `skills/tspec-refine-change/SKILL.md`, and the two how-to pages. Scaffold a project into a temporary directory with `tspec init` and read the `traceability.yml` it writes. Then run `jq empty skills/tspec-refine-feature/evals/evals.json`, `npm run validate`, and `npm run build`.
 
@@ -8,9 +8,5 @@ Limit: no rule reads an item's history, so the tests verify the declarations and
 
 Automated test path: `jq empty skills/tspec-refine-feature/evals/evals.json`; `npm run validate`; `npm run build`.
 
-verifies:REQ-172[]
-verifies:REQ-173[]
-verifies:REQ-174[]
-verifies:REQ-175[]
 tracer:links[]
 --

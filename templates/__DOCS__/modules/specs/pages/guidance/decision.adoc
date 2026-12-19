@@ -23,7 +23,7 @@ Decision:: What was decided.
 Rationale:: Why the chosen option was selected.
 Consequences:: What follows.
 
-recorded_by:CHG-NNN[]
+recorded_by=CHG-NNN
 tracer:links[]
 --
 ----

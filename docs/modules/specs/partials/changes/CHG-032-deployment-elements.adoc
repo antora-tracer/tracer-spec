@@ -1,10 +1,8 @@
-[#CHG-032, item, role=change, status=closed, title="Give the deployment view item identity"]
+[#CHG-032, item, role=change, status=closed, addresses=REQ-086 REQ-087, title="Give the deployment view item identity"]
 --
 Rationale:: The arc42 baseline's §7 Deployment View describes the CLI install surface and the published site in prose alone, while the changes that shaped them recorded no affected item: CHG-016 renamed the CLI, CHG-017 added `tspec install`, and CHG-018 added the build-time diagram rendering step, each stating that no ARC item was affected because no item existed to name. REQ-086 requires each independently meaningful architectural element to be a durable item and REQ-087 requires the baseline to organize them, so an element described only in a paragraph is absent from the model that answers impact questions.
 Outcome:: §7 names two architecture items: ARC-004, the CLI deploy surface that scaffolds a project and installs harness files, and ARC-005, the Antora publishing pipeline. Both are `deployment_element` items included from §7, linked to the requirements they realize, and carrying `updated_by:CHG-032` when this change recorded them.
 Out-of-scope:: Rewriting the §7 prose beyond naming the items; an item for the repository's own source layout; the scaffold templates' internal structure; superseding or repointing any existing item.
 
-addresses:REQ-086[]
-addresses:REQ-087[]
 tracer:links[]
 --

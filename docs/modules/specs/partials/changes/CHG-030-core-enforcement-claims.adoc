@@ -1,10 +1,8 @@
-[#CHG-030, item, role=change, status=closed, title="Reconcile the enforcement claims with the pinned core version"]
+[#CHG-030, item, role=change, status=closed, addresses=REQ-158 REQ-159, title="Reconcile the enforcement claims with the pinned core version"]
 --
 Rationale:: The arc42 baseline's §11 risk note, the CLI and validation references, the roles reference, and the `tspec-validate` skill all state that `validation.change.accepted.requiresRoles` is read by nothing and that core does not read `workflow.<role>.states`, citing the pinned `@antora-tracer/core@0.35.0`. The repository pins `^0.42.0`, where `antora-tracer validate` exits nonzero on an accepted change that addresses no required role, and `antora-tracer lint` reports a status outside its role's declared states, so those pages describe a version the project no longer runs. The same staleness reaches the scaffold: `templates/traceability.yml` declares only `leads_to` between `use_case` and `requirement`, so a scaffolded project has no association relation to author and the `use-case-association` rule never fires, and its use-case guidance copy documents only `leads_to`.
 Outcome:: Every statement names the pinned core version and what it does: `antora-tracer validate` enforces `validation.<role>.<status>.requiresRoles`, and `antora-tracer lint` reports a status outside `workflow.<role>.states`. `tspec check --all` is described as this repository's own check for the rules those two commands leave uncovered, and the validation reference attributes each declared rule to the command that enforces it. The architecture page's risk note is restated against the pinned version, and no page or skill claims a core behaviour the pinned version does not have. The shipped scaffold declares the four use-case associations and documents them, so a scaffolded project's `use-case-association` rule is live rather than inert.
 Out-of-scope:: Removing the rules `tspec check --all` duplicates now that the pinned core enforces them; changing core or its version pin; the `closed` counterpart of `requiresRoles`; the scaffold's other drift from this repository's configuration, such as the missing `decision: requirement: leads_to` relation.
 
-addresses:REQ-158[]
-addresses:REQ-159[]
 tracer:links[]
 --

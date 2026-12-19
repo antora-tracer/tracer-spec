@@ -1,4 +1,4 @@
-[#CHG-028, item, role=change, status=closed, title="Check the configuration and the prose against each other"]
+[#CHG-028, item, role=change, status=closed, addresses=REQ-129 REQ-138, records=DSN-014, title="Check the configuration and the prose against each other"]
 --
 Rationale:: `traceability.yml`, the roles reference, and the role guidance pages restate the same facts, and nothing in the graph reads prose, so a change on either side leaves them silently disagreeing.
 The relation table named the change as the author of `records` and `updates` while four guidance templates authored the reverse names instead, `cli.adoc` stated that reverse "is not authored", REQ-129's `== Item template` heading was enforced by nothing, and five declared relation types are authored by no item at all.
@@ -10,8 +10,5 @@ The roles reference states what each relation asserts, where it is authored, wha
 The module specification for `src/change-status.js` follows the rule engine it records: `DSP-005` supersedes `DSP-004`, and the counts in `TST-001` name the shipped skill suites.
 Out-of-scope:: Changing `@antora-tracer/core` or `antora-tracer validate`; removing the reverse-authored relations that the write-item skill permits; migrating the items that already author one; adding a role, a relation, or a user-experience artifact type.
 
-addresses:REQ-129[]
-addresses:REQ-138[]
-records:DSN-014[]
 tracer:links[]
 --

@@ -12,26 +12,23 @@ The system SHALL report each declared expectation's pass or fail result and evid
 tracer:links[]
 --
 
-[#REQ-169, item, role=requirement, level=software, status=approved, title="Check a requirement's obligation against the solution-prescription list before writing it"]
+[#REQ-169, item, role=requirement, level=software, status=approved, refines=REQ-020, title="Check a requirement's obligation against the solution-prescription list before writing it"]
 --
 WHEN a shipped skill writes a requirement item, it SHALL evaluate the item's obligation against the requirement guidance's `Solution prescription` checklist before the item is saved.
 
-refines:REQ-020[]
 tracer:links[]
 --
 
-[#REQ-170, item, role=requirement, level=software, status=approved, title="Restate a flagged requirement as an outcome and record its mechanism as a decision"]
+[#REQ-170, item, role=requirement, level=software, status=approved, refines=REQ-020, title="Restate a flagged requirement as an outcome and record its mechanism as a decision"]
 --
 WHEN the `Solution prescription` checklist flags an obligation, the skill SHALL restate the requirement as the observable outcome and record the flagged mechanism as a decision item.
 
-refines:REQ-020[]
 tracer:links[]
 --
 
-[#REQ-194, item, role=requirement, level=software, status=approved, title="Show a proposed structure as an ASCII diagram"]
+[#REQ-194, item, role=requirement, level=software, status=approved, refines=REQ-186, title="Show a proposed structure as an ASCII diagram"]
 --
 WHEN the agent proposes a change to a design, a workflow, or a lifecycle, the proposal SHALL present the proposed structure as an ASCII diagram before the change item is written.
 
-refines:REQ-186[]
 tracer:links[]
 --

@@ -1,7 +1,6 @@
 ////
-[#DOC-003, item, role=documentation, title="How to Evaluate Workflow Skills"]
+[#DOC-003, item, role=documentation, documents=REQ-025 REQ-026, title="How to Evaluate Workflow Skills"]
 --
-documents:REQ-025[]
-documents:REQ-026[]
+tracer:links[]
 --
 ////

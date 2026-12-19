@@ -10,20 +10,18 @@ An item is an AsciiDoc block with an ID, a role, and a status:
 
 [source,asciidoc]
 ----
-[#CHG-010, item, role=change, status=proposed, title="..."]
+[#CHG-010, item, role=change, status=proposed, addresses=REQ-021, records=DEC-013, title="..."]
 --
-addresses:REQ-021[]
-records:DEC-013[]
 tracer:links[]
 --
 ----
 
-The relation macros (`addresses:`, `records:`, `verifies:`, `supersedes:`) are written in the source item.
+The relations (`addresses`, `records`, `verifies`, `supersedes`) are written as attributes on the item's header, beside its role and status.
 The reverse name is derived for queries, so `addresses` from a change is `addressed_by` from a requirement's perspective.
 
 == The graph is parsed, not stored separately
 
-`antora-tracer` reads the item blocks from the AsciiDoc pages and builds the graph from the role attributes and relation macros.
+`antora-tracer` reads the item blocks from the AsciiDoc pages and builds the graph from the attributes on each item's header.
 There is no separate database: the documentation *is* the model.
 
 == The graph source

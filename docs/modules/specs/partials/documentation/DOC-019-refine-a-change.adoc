@@ -1,18 +1,6 @@
 ////
-[#DOC-019, item, role=documentation, title="How to Refine a Change"]
+[#DOC-019, item, role=documentation, documents=REQ-004 REQ-091 REQ-160 REQ-161 REQ-192 REQ-163 REQ-094 REQ-190 REQ-191 REQ-113 REQ-115 REQ-117 REQ-127, title="How to Refine a Change"]
 --
-documents:REQ-004[]
-documents:REQ-091[]
-documents:REQ-160[]
-documents:REQ-161[]
-documents:REQ-192[]
-documents:REQ-163[]
-documents:REQ-094[]
-documents:REQ-190[]
-documents:REQ-191[]
-documents:REQ-113[]
-documents:REQ-115[]
-documents:REQ-117[]
-documents:REQ-127[]
+tracer:links[]
 --
 ////

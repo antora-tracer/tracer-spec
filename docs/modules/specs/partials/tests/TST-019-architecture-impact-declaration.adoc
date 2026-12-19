@@ -1,4 +1,4 @@
-[#TST-019, item, role=test, title="A design's architecture impact is declared and reported"]
+[#TST-019, item, role=test, verifies=REQ-143 REQ-144, title="A design's architecture impact is declared and reported"]
 --
 Test method: Run `node --test test/change-status.test.js`, which covers a design that declares neither form, one that declares both, one that declares `affects`, and one that declares `architecture=none`. Then run `tspec check --all` on this repository's graph.
 
@@ -6,7 +6,5 @@ Expected evidence: The undeclared and the contradictory design each exit 1 with 
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
 
-verifies:REQ-143[]
-verifies:REQ-144[]
 tracer:links[]
 --

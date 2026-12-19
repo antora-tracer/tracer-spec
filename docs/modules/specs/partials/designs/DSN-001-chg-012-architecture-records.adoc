@@ -1,28 +1,9 @@
-[#DSN-001, item, role=design, status=accepted, title="Design for CHG-012: Trace architecture elements and change designs"]
+[#DSN-001, item, role=design, status=accepted, recorded_by=CHG-012, realizes=REQ-091 REQ-161 REQ-093 REQ-094 REQ-190 REQ-086 REQ-087 REQ-088 REQ-051 REQ-189 REQ-089 REQ-090 REQ-096 REQ-097 REQ-191, affects=ARC-001 ARC-002 ARC-003, title="Design for CHG-012: Trace architecture elements and change designs"]
 --
 Context:: CHG-012 adds a current-system architecture model and a per-change technical design artifact without conflating either with requirements or decision records.
 Approach:: Declare one `architecture` role with a `kind` attribute for independently meaningful elements and organize those elements under arc42 sections. Use one durable `design` item per refined change. Keep ADRs separate for costly-to-reverse architecture decisions and keep domain or workflow choices as `DEC` items.
 Architecture impact:: The traceability strategy, staged change lifecycle, and durable-versus-temporary artifact concept are represented by ARC-001 through ARC-003. The new design and ADR relations link future changes to those items.
 Alternatives and trade-offs:: One role with `kind` metadata avoids a role for every arc42 section while retaining typed links. This leaves kind values as documented conventions rather than a validator-enforced enum.
 
-recorded_by:CHG-012[]
-realizes:REQ-091[]
-realizes:REQ-161[]
-realizes:REQ-093[]
-realizes:REQ-094[]
-realizes:REQ-190[]
-realizes:REQ-086[]
-realizes:REQ-087[]
-realizes:REQ-088[]
-realizes:REQ-051[]
-realizes:REQ-189[]
-realizes:REQ-089[]
-realizes:REQ-090[]
-realizes:REQ-096[]
-realizes:REQ-097[]
-realizes:REQ-191[]
-affects:ARC-001[]
-affects:ARC-002[]
-affects:ARC-003[]
 tracer:links[]
 --

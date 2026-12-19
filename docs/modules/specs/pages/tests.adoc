@@ -72,4 +72,8 @@ include::partial$tests/TST-037-arc-deployment-role-set.adoc[]
 
 include::partial$tests/TST-038-specification-page-sections.adoc[]
 
+include::partial$tests/TST-039-relation-table-spelling.adoc[]
+
+include::partial$tests/TST-040-item-template-attributes.adoc[]
+
 include::partial$tests/superseded.adoc[opts=optional]

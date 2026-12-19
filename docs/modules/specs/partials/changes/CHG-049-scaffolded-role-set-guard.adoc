@@ -1,4 +1,4 @@
-[#CHG-049, item, role=change, status=closed, title="Report a scaffolded role set that disagrees with the guidance pages"]
+[#CHG-049, item, role=change, status=closed, addresses=REQ-197, title="Report a scaffolded role set that disagrees with the guidance pages"]
 --
 Rationale:: `templates/traceability.yml` declares six roles and `templates/__DOCS__/modules/specs/pages/guidance/` ships six pages, one per role. Nothing compares them: a role added to the configuration without a guidance page, or a page shipped for a role the configuration does not declare, passes `npm run validate` and every test.
 `DEC-028` records that the scaffold's role set is deliberately smaller than this repository's, so the two configurations must be compared with each other and never against `docs/`; a reviewer that compared them the other way read a correct difference as drift.
@@ -10,6 +10,5 @@ The comparison pairs `use_case` with `use-case.adoc`, so the file naming convent
 Out-of-scope:: Comparing `templates/` against this repository's own content, which `DEC-028` establishes as a difference by design.
 A graph rule in `tspec check --all`, since the scaffold is repository content rather than part of any project's graph.
 
-addresses:REQ-197[]
 tracer:links[]
 --

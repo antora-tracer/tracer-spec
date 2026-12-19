@@ -1,4 +1,4 @@
-[#CHG-008, item, role=change, status=closed, title="Configurable issue tracker bridge for the workflow"]
+[#CHG-008, item, role=change, status=closed, addresses=REQ-014 REQ-105 REQ-015 REQ-106 REQ-107 REQ-016 REQ-108 REQ-017 REQ-109 REQ-110 REQ-018 REQ-111 REQ-019, records=DEC-008 DEC-009 DEC-010 DEC-011, title="Configurable issue tracker bridge for the workflow"]
 --
 Rationale:: Changes belong in the traceability graph; backlog, assignment, priority, and reporting belong in an issue tracker such as Jira or GitHub.
 Today, people connect the two by pasting a tracker URL into change prose, leaving the graph and board out of sync.
@@ -15,22 +15,5 @@ Webhooks.
 Comment mirroring.
 Providers beyond GitHub, Jira, and Forgejo, which shipped later as a provider rather than in this change.
 
-addresses:REQ-014[]
-addresses:REQ-105[]
-addresses:REQ-015[]
-addresses:REQ-106[]
-addresses:REQ-107[]
-addresses:REQ-016[]
-addresses:REQ-108[]
-addresses:REQ-017[]
-addresses:REQ-109[]
-addresses:REQ-110[]
-addresses:REQ-018[]
-addresses:REQ-111[]
-addresses:REQ-019[]
-records:DEC-008[]
-records:DEC-009[]
-records:DEC-010[]
-records:DEC-011[]
 tracer:links[]
 --
