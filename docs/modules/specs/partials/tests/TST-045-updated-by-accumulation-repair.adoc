@@ -1,10 +1,10 @@
 [#TST-045, item, role=test, verifies=REQ-201, title="Every architecture item names each change that has updated it"]
 --
-Test method: Read the `updated_by` attribute of each current `architecture` item under `docs/modules/specs/partials/architecture/` against the changes whose own items record that they updated it — `CHG-012` and `CHG-018` for `ARC-002`, `CHG-032` for `ARC-004` and `ARC-005`, `CHG-050` for `ARC-004`, and `CHG-056` for `ARC-002`. Then run `npm run validate` and `npm run build`.
+Test method: Read the `updated_by` attribute of each current `architecture` item under `docs/modules/specs/partials/architecture/` and the `updates` edges the change items author; the graph's edge set for an item is the union of the two spellings, which `npx antora-tracer query reverse <item> --playbook antora-playbook.yml` lists. Then run `npm run validate` and `npm run build`.
 
-Expected evidence: Every current architecture item lists one `updated_by` edge per change that has updated it, newest last, and none replaces an earlier updater. `ARC-002` carries `CHG-012 CHG-018 CHG-056`; `ARC-004` carries `CHG-032 CHG-050`, where commit `feeb663` had replaced `CHG-032` with `CHG-050`; `ARC-005` keeps `CHG-032`. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes the architecture page.
+Expected evidence: Every current architecture item's edge set names each change that has updated it, newest last, and none replaces an earlier updater. Commit `feeb663` replaced `ARC-004`'s `CHG-032` edge with `CHG-050`, and `CHG-058` restored it, so the item that followed the retired singular rule is the one this test reads. The sets are read from the graph rather than enumerated here, because an item gains an edge whenever a change updates it and a list would go stale between the writing and the reading. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes the architecture page.
 
-Automated test path: `npm run validate`; `npm run build`. The item headers and the change records are read; no test judges prose.
+Automated test path: `npx antora-tracer query reverse ARC-004 --playbook antora-playbook.yml` for that item's edges; `npm run validate`; `npm run build`. The item headers and the change records are read; no test judges prose.
 
 tracer:links[]
 --

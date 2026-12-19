@@ -189,4 +189,8 @@ include::partial$designs/DSN-045-describe-harness-receipts.adoc[]
 
 include::partial$designs/DSN-046-supersede-stale-decision.adoc[]
 
+== CHG-061 — Make TST-045 read the edges it expects
+
+include::partial$designs/DSN-047-test-reads-its-edges.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
