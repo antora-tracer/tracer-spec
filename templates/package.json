@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "antora-tracer validate -i {{docsRoot}} --config traceability.yml && tspec check --all",
+    "validate": "antora-tracer validate -i {{docsRoot}} --config traceability.yml && antora-tracer lint -i {{docsRoot}} --config traceability.yml --max-warnings 0 && tspec check --all",
     "build": "npx antora antora-playbook.yml"
   },
   "devDependencies": {
