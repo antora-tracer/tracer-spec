@@ -6,6 +6,10 @@
 # `specs/`). Change it here and in antora-playbook.yml's content source.
 docsRoot: docs
 
+# The Antora playbook the graph-reading commands harvest. Absent here: this
+# repository keeps one playbook at the default path.
+# playbook: antora-playbook.yml
+
 tracker:
   # none | github | jira | forgejo
   provider: none
