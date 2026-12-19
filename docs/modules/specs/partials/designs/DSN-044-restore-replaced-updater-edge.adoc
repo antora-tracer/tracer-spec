@@ -1,4 +1,4 @@
-[#DSN-044, item, role=design, status=proposed, recorded_by=CHG-058, realizes=REQ-201, affects=ARC-004, references=DEC-029, title="Design for CHG-058: restore ARC-004's replaced updater edge"]
+[#DSN-044, item, role=design, status=proposed, recorded_by=CHG-058, realizes=REQ-201, affects=ARC-004, references=DEC-031, title="Design for CHG-058: restore ARC-004's replaced updater edge"]
 --
 Context:: `REQ-201` obliges every architecture item to carry one `updated_by` edge per change that has updated it, and `DEC-029` chose accumulation over replacement.
 `ARC-004` carries one edge, `CHG-050`, while `CHG-032` recorded itself on it when it created the item and on `ARC-005`, which still shows `updated_by=CHG-032`.

@@ -185,4 +185,8 @@ include::partial$designs/DSN-044-restore-replaced-updater-edge.adoc[]
 
 include::partial$designs/DSN-045-describe-harness-receipts.adoc[]
 
+== CHG-060 — Supersede DEC-029 with a record of the accumulation that stays true
+
+include::partial$designs/DSN-046-supersede-stale-decision.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

@@ -28,6 +28,7 @@ include::partial$tests/TST-030-design-specification-drift.adoc[]
 include::partial$tests/TST-032-updates-repoint-cost.adoc[]
 include::partial$tests/TST-044-updated-by-accumulation.adoc[]
 include::partial$tests/TST-045-updated-by-accumulation-repair.adoc[]
+include::partial$tests/TST-047-superseded-decision.adoc[]
 
 === Graph sources and configuration
 

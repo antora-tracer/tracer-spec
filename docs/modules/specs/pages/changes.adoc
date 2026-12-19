@@ -126,4 +126,6 @@ include::partial$changes/CHG-058-restore-replaced-updater-edge.adoc[]
 
 include::partial$changes/CHG-059-describe-harness-receipts.adoc[]
 
+include::partial$changes/CHG-060-supersede-stale-decision.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

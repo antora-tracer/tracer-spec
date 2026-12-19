@@ -1,4 +1,4 @@
-[#DSN-037, item, role=design, status=proposed, architecture=none, recorded_by=CHG-051, realizes=REQ-202, references=DEC-029, title="Design for CHG-051: record every change that updated an item"]
+[#DSN-037, item, role=design, status=proposed, architecture=none, recorded_by=CHG-051, realizes=REQ-202, references=DEC-031, title="Design for CHG-051: record every change that updated an item"]
 --
 Context:: The relation table and two guidance sentences describe `updated_by` as a single edge, and `ARC-002` carries one edge per updating change. `DEC-029` chooses accumulation, so the prose is what moves; no item changes.
 `REQ-202` asks the roles reference and the design-specification guidance to define the edge that way.

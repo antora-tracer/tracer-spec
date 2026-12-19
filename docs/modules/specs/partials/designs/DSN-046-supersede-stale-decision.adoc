@@ -1,0 +1,23 @@
+[#DSN-046, item, role=design, status=proposed, architecture=none, recorded_by=CHG-060, realizes=REQ-140 REQ-217, references=DEC-024, title="Design for CHG-060: supersede the drifted decision and re-point its links"]
+--
+Context:: `DEC-029` records the accumulation choice, and its Context states the edge counts the architecture items carried when it was written; `CHG-056` and `CHG-058` moved those counts, so the accepted item now makes a claim about today that is false.
+`REQ-217` requires such a decision to be superseded rather than edited, `REQ-003` keeps decisions as durable items recorded by the change that made them, and `DEC-024` decided that a supersession re-points the edges naming the superseded item rather than exempting them.
+`DEC-029`'s three functional links are `CHG-051`'s `records` and `DSN-037`'s and `DSN-044`'s `references`; `REQ-140`'s `stale-link` rule reports each one unless a successor carries the same link.
+
+Approach:: `DEC-031` restates the same choice — one `updated_by` edge per change that has updated the item, newest last — with the Context stated as the shape rather than the counts, so no later edge makes it stale, and declares `supersedes:DEC-029[]`, `recorded_by:CHG-060[]`, and `leads_to:REQ-201[]`, the requirement the choice led to.
+`DEC-029` keeps its body, moves to the superseded collection, and takes `status=superseded`; as a retained record its counts are then a statement about the moment of the decision, which is what they were.
+The three links are re-pointed to `DEC-031`, the repair `CHG-029` made for `CHG-004` → `DEC-016`.
+The change declares `records:DSN-046[]` and `records:DEC-031[]`, and the design `architecture=none`, since no architecture item changes.
+
+Architecture impact:: None. The change edits a decision, three relation headers, and the listing pages; no architecture element, its prose, or its relations change.
+
+Alternatives and trade-offs:: Editing `DEC-029`'s Context was rejected: it is baselined, and its counts would drift again on the next `updated_by` edge.
+Leaving the stale claim was rejected: the item states a fact about today that `tspec check --all` cannot see and only a review found.
+Exempting the three links instead of re-pointing them was rejected on `DEC-024`, whose choice this change follows rather than revisits.
+Stating the shape instead of the counts in the successor was chosen over restating them: the numbers are what went stale, and the shape is what the decision is about.
+
+Out-of-scope:: Re-deciding accumulation or replacement.
+The other decision items' contexts.
+
+tracer:links[]
+--

@@ -34,3 +34,22 @@ The accepted DEC-003 policy that design is recorded only as `decision` must be s
 
 tracer:links[]
 --
+
+[#DEC-029, item, role=decision, status=superseded, kind=business, title="Accumulate updated_by across every change that updated an item"]
+--
+Context:: `ARC-002` carries `updated_by:CHG-012[]` and `updated_by:CHG-018[]`; every other live item carries one. `pages/reference/roles.adoc` and `pages/guidance/design-spec.adoc` say the change that brought the item to its current state records itself, which reads as one edge. No code reads the relation.
+
+Options::
+* Accumulate: one edge per change that updated the item, never replacing.
+** Good: the item states its own history, nothing is lost, and `ARC-002` becomes the worked example instead of a deviation.
+** Bad: a long-lived item gathers edges, and the item no longer points at a single "latest".
+* Replace: one edge, naming the change that brought the item to its current state.
+** Good: the item names one writer, and the set of updating items stays small.
+** Bad: the earlier pointer exists only in the change's own record, and `ARC-002` must be edited down — a change to a baselined item for a wording.
+
+Decision:: Accumulate. `updated_by` records each change that has updated the item, newest last.
+Rationale:: Appending one line costs what replacing one line costs, so the choice is between keeping the history and discarding it. The repository's purpose is a trustworthy record of what changed and why, and an architecture element that lists only its latest writer makes a reader reconstruct the rest from change items. Nothing reads the relation today, and the one reader that might — the design-specification drift check, which walks items that name a specification — only widens its candidate set with older commits.
+Consequences:: An architecture item and a design specification grow one line per update. `ARC-002` is correct as it stands. The documentation states the accumulation instead of the singular rule.
+
+tracer:links[]
+--

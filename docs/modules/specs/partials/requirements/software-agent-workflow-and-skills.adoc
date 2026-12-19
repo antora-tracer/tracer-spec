@@ -66,3 +66,12 @@ Scenario:: Given the deployment element states the obligation of a requirement, 
 
 tracer:links[]
 --
+
+[#REQ-217, item, role=requirement, level=software, status=approved, refines=REQ-003, title="Supersede a decision whose context no longer describes the repository"]
+--
+A decision whose Context no longer describes the repository SHALL be superseded rather than edited in place.
+
+Scenario:: Given an accepted decision whose Context no longer describes the repository, when the drift is corrected, then a successor decision supersedes it and the retained record keeps its original text.
+
+tracer:links[]
+--
