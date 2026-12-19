@@ -39,3 +39,17 @@ WHEN a change owner asks for the status of the project's changes rather than of 
 
 tracer:links[]
 --
+
+[#REQ-246, item, role=requirement, level=component, status=reviewed, title="Check that a change's tasks name the requirements its design realizes"]
+--
+WHEN the workflow checks a change that has a task checklist, the system SHALL report each requirement the design of that change realizes that no task names, and exit nonzero.
+
+tracer:links[]
+--
+
+[#REQ-247, item, role=requirement, level=component, status=reviewed, title="Check the identifiers a change's tasks name"]
+--
+WHEN the workflow checks a change that has a task checklist, the system SHALL report each identifier a task names that the graph does not hold, and exit nonzero.
+
+tracer:links[]
+--
