@@ -1,4 +1,4 @@
-[#DEC-033, item, role=decision, status=proposed, kind=business, recorded_by=CHG-072, leads_to=REQ-250 REQ-251, title="Allocate identifiers locally by default, from a shared allocator when a project configures one"]
+[#DEC-033, item, role=decision, status=accepted, kind=business, recorded_by=CHG-072, leads_to=REQ-250 REQ-251, title="Allocate identifiers locally by default, from a shared allocator when a project configures one"]
 --
 Context:: Identifiers are allocated as the next unused number for a prefix, computed over the working tree.
 On a repository with many concurrent authors, two branches both compute the same next number off the same `HEAD`, so identifiers collide — constantly at scale, not occasionally.
