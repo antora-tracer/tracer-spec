@@ -1,0 +1,14 @@
+[#CHG-064, item, role=change, status=proposed, addresses=REQ-218 REQ-219, title="Report an empty content root and the declarations the workflow did not recognize"]
+--
+Rationale:: A content root that declares no items passes every check the workflow runs.
+`antora-tracer validate` reports no validation errors and `tspec check --all` reports `graph rules=ok`, so a project whose corpus parses to nothing passes its own pipeline and publishes an empty graph.
+The graph engine locates an item only in the header form `[#ID, item, ...]`; the block form an earlier release shipped — `[item, id=ID, role=...]` inside a `====` fence — is never located, so such a corpus parses to zero items and raises no diagnostic at all.
+
+Outcome:: A graph rule check over a content root that declares no items reports the empty content root and exits nonzero.
+When it reports one, it names each declaration in that root the workflow did not recognize and the file the declaration appears in, so an adopted corpus written in the earlier form is pointed at rather than reported as merely empty.
+
+Out-of-scope:: Reading or migrating the earlier declaration form.
+Recognizing declaration forms the workflow has never shipped.
+
+tracer:links[]
+--

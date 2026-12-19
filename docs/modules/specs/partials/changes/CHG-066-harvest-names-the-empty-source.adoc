@@ -1,0 +1,13 @@
+[#CHG-066, item, role=change, status=proposed, addresses=REQ-222, title="Name the content source and the condition when a playbook harvest yields no items"]
+--
+Rationale:: Two of the conditions that prevent reading a graph already name their source and the condition: a content source outside a git worktree, and a source with no commit at `HEAD`.
+The third does not.
+A harvest that resolves to a commit and yields no items reports the playbook and a hedge — that its sources should match a commit and define items — without naming a source, so an operator cannot tell which source produced nothing.
+
+Outcome:: When a playbook harvest yields no items, the workflow names the content source that yielded them and the condition that produced the empty result, and exits nonzero.
+
+Out-of-scope:: The conditions that already name their source and condition.
+Diagnosing a content source the playbook does not declare.
+
+tracer:links[]
+--
