@@ -217,6 +217,49 @@ test('rejects unreadable explicit status paths without a status line', (t) => {
   }
 })
 
+test('check reports a requirement the tasks do not name and an identifier they invent', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-check-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), `extends: minimal
+roles:
+  - change
+  - design
+relations:
+  change:
+    design:
+      records:
+        reverse: recorded_by
+  design:
+    requirement:
+      realizes:
+        reverse: realized_by
+`)
+  writeFileSync(join(directory, 'docs/changes.adoc'), [
+    change('CHG-Y', 'refined').replace('--\n', '--\nrecords:DSN-Y[]\n'),
+    '[#DSN-Y, item, role=design, status=accepted, realizes=REQ-1, title="Design"]\n--\nApproach:: It works.\n--\n',
+    '[#REQ-1, item, role=requirement, status=approved, title="REQ-1"]\n--\nThe system SHALL respond.\n--\n'
+  ].join('\n'))
+  mkdirSync(join(directory, 'tspec/CHG-Y'), { recursive: true })
+
+  writeFileSync(join(directory, 'tspec/CHG-Y/tasks.md'), '# Tasks\n\n- [ ] REQ-1: build it.\n')
+  const ok = spawnSync(process.execPath, [cli, 'check', 'CHG-Y'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(ok.status, 0, ok.stderr)
+  assert.match(ok.stdout, /check=ok design=DSN-Y/)
+
+  // A requirement the design realizes that no task plans.
+  writeFileSync(join(directory, 'tspec/CHG-Y/tasks.md'), '# Tasks\n\n- [ ] Build it.\n')
+  const unplanned = spawnSync(process.execPath, [cli, 'check', 'CHG-Y'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(unplanned.status, 1)
+  assert.match(unplanned.stderr, /realizes REQ-1, which no task/)
+
+  // An identifier a task names that the graph does not hold.
+  writeFileSync(join(directory, 'tspec/CHG-Y/tasks.md'), '# Tasks\n\n- [ ] REQ-1: build it.\n- [ ] REQ-999: impossible.\n')
+  const unknown = spawnSync(process.execPath, [cli, 'check', 'CHG-Y'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(unknown.status, 1)
+  assert.match(unknown.stderr, /names REQ-999 .*which the graph does not hold/)
+})
+
 test('check reports a change whose tasks have no recorded design', (t) => {
   const directory = mkdtempSync(join(tmpdir(), 'tracer-check-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))

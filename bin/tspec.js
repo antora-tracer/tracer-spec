@@ -327,9 +327,21 @@ program
       console.log(`${result.id} check=ok design=${result.designs.join(",")}`);
       return;
     }
-    console.error(
-      `Error: ${result.id} has ${result.tasksFile} but the graph records no design item for it.`,
-    );
+    if (result.designs.length === 0) {
+      console.error(
+        `Error: ${result.id} has ${result.tasksFile} but the graph records no design item for it.`,
+      );
+    }
+    for (const id of result.unplanned) {
+      console.error(
+        `Error: ${result.id} realizes ${id}, which no task in ${result.tasksFile} names.`,
+      );
+    }
+    for (const id of result.unknown) {
+      console.error(
+        `Error: ${result.id} names ${id} in ${result.tasksFile}, which the graph does not hold.`,
+      );
+    }
     process.exit(1);
   });
 

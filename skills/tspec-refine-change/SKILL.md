@@ -22,7 +22,8 @@ If a costly-to-reverse architecture choice remains unresolved, ask the user to s
 3. Show the proposed requirements, complete design item, and any decision items with IDs, relations, and paths. Ask before saving. Save only the approved items to the resolved location.
 4. Ask whether the user considers the slice estimatable. Mark the change `refined` only when the user confirms the scope and testable requirements are complete enough to estimate; otherwise keep its prior status, report gaps, and create no checklist.
 5. Only after marking an estimatable change `refined`, create `tspec/<change-id>/tasks.md` from the accepted requirements and durable design. Tasks remain temporary; the design remains in the graph after archive.
-   Verify the ordering rule holds: `tspec check <change-id>` must report `check=ok design=DSN-NNN`. A nonzero result means the checklist exists without a recorded design; create the design before proceeding, since `validate` cannot see task files and will not catch this.
+   Every task line names the requirement or the design it serves — `REQ-NNN` or `DSN-NNN` — so the checklist can be read against the graph. A line that serves no single requirement cites the design.
+   Verify the ordering rule holds: `tspec check <change-id>` must report `check=ok design=DSN-NNN`. A nonzero result means the checklist exists without a recorded design, or a requirement the design realizes is named by no task, or a task names an identifier the graph does not hold; resolve it before proceeding, since `validate` cannot see task files and will not catch any of the three.
 
 ## Review before proposing
 

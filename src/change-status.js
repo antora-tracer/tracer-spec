@@ -1067,12 +1067,40 @@ export async function checkChangeReadiness(projectDirectory, changeId, options =
     .filter((target) => target?.role === "design")
     .map((design) => design.id);
 
+  // The graph and the checklist are read together nowhere else. A requirement
+  // a design realizes but no task names is a slice of the change nobody planned
+  // to build; an identifier a task names that the graph does not hold is a task
+  // pointing at nothing. Neither is visible to a rule that reads the graph
+  // alone, because the checklist is a file.
+  const taskLines = readFileSync(tasksFile, "utf8")
+    .split("\n")
+    .filter((line) => /^\s*[-*] \[[ xX]\]/.test(line));
+  const named = new Set();
+  for (const line of taskLines) {
+    for (const match of line.matchAll(/\b(REQ|DSN)-(\d+)\b/g)) named.add(`${match[1]}-${match[2]}`);
+  }
+
+  // The requirements a design realizes are read from the design's own edges, so
+  // a change whose design realizes several requirements is checked against all
+  // of them.
+  const realized = new Set();
+  for (const designId of designs) {
+    for (const relation of graph.getRelationships(designId, "realizes")) {
+      const target = graph.getItem(relation.targetId);
+      if (target?.role === "requirement") realized.add(target.id);
+    }
+  }
+  const unplanned = [...realized].filter((id) => !named.has(id)).sort();
+  const unknown = [...named].filter((id) => !graph.getItem(id)).sort();
+
   return {
     id: changeId,
     checked: true,
     tasksFile: `tspec/${changeId}/tasks.md`,
     designs,
-    satisfied: designs.length > 0,
+    satisfied: designs.length > 0 && unplanned.length === 0 && unknown.length === 0,
+    unplanned,
+    unknown,
   };
 }
 
