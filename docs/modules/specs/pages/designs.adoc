@@ -217,4 +217,8 @@ include::partial$designs/DSN-052-harvest-names-the-empty-source.adoc[]
 
 include::partial$designs/DSN-053-scaffold-revision.adoc[]
 
+== CHG-068 — Run the workflow's hygiene checks from the scaffolded validation entrypoint and pin the scaffolded engine to the workflow's own
+
+include::partial$designs/DSN-054-scaffolded-validation-and-engine-pin.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

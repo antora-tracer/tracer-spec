@@ -142,4 +142,6 @@ include::partial$changes/CHG-066-harvest-names-the-empty-source.adoc[]
 
 include::partial$changes/CHG-067-scaffold-revision-and-one-skill-copy.adoc[]
 
+include::partial$changes/CHG-068-scaffolded-validation-and-engine-pin.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

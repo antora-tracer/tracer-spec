@@ -1,0 +1,17 @@
+[#DSN-054, item, role=design, status=proposed, architecture=none, recorded_by=CHG-068, realizes=REQ-241 REQ-242, updates=DSP-002, title="Design for CHG-068: run the workflow's hygiene checks from the scaffolded entrypoint and pin the scaffolded engine"]
+--
+Context:: The validation entrypoint a scaffolded project receives chains `antora-tracer validate` and `tspec check --all`, while this repository's own entrypoint chains `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`. A scaffolded project therefore never sees the hygiene findings, and one of them — `role-guidance-page-missing` — is an error that nothing else reports.
+The dependency of a scaffolded project on `@antora-tracer/core` names an older line than the workflow package depends on, so what its entrypoint reports is whatever that engine reports rather than what the workflow's own entrypoint reports.
+
+Approach:: Both values come from the packaged template, so the scaffold cannot drift from the workflow: `templates/package.json` names the range the workflow package's own `package.json` declares, and its `validate` script chains the hygiene check between the other two with `--max-warnings 0`.
+No command, rule, or item changes; the scaffold ships two edited lines.
+
+Architecture impact:: None. The change edits two values in one packaged template; no architecture element, its prose, or its relations change. `DSP-002` describes this module and is updated.
+
+Alternatives and trade-offs:: Adding the gate without the pin ships an entrypoint whose findings come from an engine the workflow does not run, so the two entrypoints can disagree without either being wrong.
+Comparing the template's range against the workflow's at build time catches drift, but it adds a check for a value a reader can see; the template is one file and one line.
+
+Out-of-scope:: What the hygiene checks are. The role set a scaffolded project receives, which `DEC-028` keeps smaller than this repository's. Further additions a project makes to its own entrypoint.
+
+tracer:links[]
+--

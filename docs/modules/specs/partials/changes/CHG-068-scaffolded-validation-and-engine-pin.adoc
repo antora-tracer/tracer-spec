@@ -1,0 +1,12 @@
+[#CHG-068, item, role=change, status=refined, addresses=REQ-239 REQ-240, records=DSN-054, title="Run the workflow's hygiene checks from the scaffolded validation entrypoint and pin the scaffolded engine to the workflow's own"]
+--
+Rationale:: The validation entrypoint a scaffolded project receives ran the structural check and the graph-rule check but not the hygiene check, so a scaffolded project never saw the findings this repository gates on — including `role-guidance-page-missing`, which is an error and which nothing else reports.
+Its dependency line also named an older engine line than the workflow depends on, so what the entrypoint reports is whatever that engine reports rather than what the workflow's own entrypoint reports.
+
+Outcome:: The scaffolded entrypoint chains the hygiene check with `--max-warnings 0` between the structural and graph-rule checks.
+The scaffolded project's dependency on the traceability engine names the range the workflow package declares.
+
+Out-of-scope:: What the hygiene checks are. The role set a scaffolded project receives, which `DEC-028` keeps smaller than this repository's. Further additions a project makes to its own entrypoint.
+
+tracer:links[]
+--

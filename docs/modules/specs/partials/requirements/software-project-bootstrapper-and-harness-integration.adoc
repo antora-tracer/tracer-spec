@@ -32,3 +32,10 @@ WHEN `tspec install --force` runs in a project the workflow scaffolded, the syst
 
 tracer:links[]
 --
+
+[#REQ-241, item, role=requirement, level=software, status=reviewed, refines=REQ-239, title="Chain the hygiene check into the scaffolded validate script"]
+--
+The `validate` script of a scaffolded project SHALL run `antora-tracer lint --max-warnings 0` between `antora-tracer validate` and `tspec check --all`.
+
+tracer:links[]
+--
