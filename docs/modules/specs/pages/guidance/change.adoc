@@ -15,7 +15,7 @@ An accepted change must address at least one requirement.
 
 [source,asciidoc]
 ----
-[#CHG-NNN, item, role=change, status=proposed, title="<change>"]
+[#CHG-NNN, item, role=change, status=proposed, addresses=REQ-NNN, records=DEC-NNN DSN-NNN, updates=ARC-NNN, title="<change>"]
 --
 Rationale:: Why this change is needed.
 Outcome:: What it produces.
@@ -32,10 +32,6 @@ Superseded Requirements::
 * superseded requirements
 
 
-addresses=REQ-NNN
-records=DEC-NNN
-records=DSN-NNN
-updates=ARC-NNN
 tracer:links[]
 --
 ----

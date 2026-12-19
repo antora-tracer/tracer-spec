@@ -52,9 +52,8 @@ Link every requirement the page describes, and no others.
 
 [source,asciidoc]
 ----
-[#DOC-NNN, item, role=documentation, title="<the page's subject>"]
+[#DOC-NNN, item, role=documentation, documents=REQ-NNN, title="<the page's subject>"]
 --
-documents=REQ-NNN
 tracer:links[]
 --
 ----

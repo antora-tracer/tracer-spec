@@ -50,7 +50,7 @@ Write one item of any declared role.
 
 - use_case → requirement: `leads_to=REQ-NNN`
 - change → requirement: `addresses=REQ-NNN`
-- change → decision or design: `records:<ID>[]`
+- change → decision or design: `records=<ID>`
 - change → architecture: `updates=ARC-NNN`
 - architecture → architecture: `composes=ARC-NNN`; architecture → requirement: `realizes=REQ-NNN`
 - architecture → decision and change → design reverse links: `decided_by=DEC-NNN`, `recorded_by=CHG-NNN`
@@ -68,11 +68,10 @@ Use only relations enabled by the project's `traceability.yml`; configured rever
 ## Item format
 
 ```asciidoc
-[#<ID>, item, role=<role>, status=<state>, title="..."]
+[#<ID>, item, role=<role>, status=<state>, <relation>=<ID>, title="..."]
 --
 <body>
 
-<relation>:<ID>[]
 tracer:links[]
 --
 ```

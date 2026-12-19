@@ -51,7 +51,7 @@ Record realistic priority, frequency, and any open assumptions or references.
 
 [source,asciidoc]
 ----
-[#UC-001, item, role=use_case, title="<Specific actor> <action> <outcome>"]
+[#UC-001, item, role=use_case, leads_to=REQ-NNN, title="<Specific actor> <action> <outcome>"]
 --
 .Use Case: <title>
 [width=100%, cols="25h,75a"]
@@ -76,7 +76,6 @@ Record realistic priority, frequency, and any open assumptions or references.
 | Notes | <open questions, assumptions, or references>
 |===
 
-leads_to=REQ-NNN
 tracer:links[]
 --
 ----

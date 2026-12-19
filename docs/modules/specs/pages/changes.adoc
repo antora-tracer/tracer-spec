@@ -5,16 +5,12 @@ Add your changes here using the `tspec-new-change` skill.
 
 [source,asciidoc]
 ----
-[#CHG-001, item, role=change, status=proposed, title="Your feature"]
+[#CHG-001, item, role=change, status=proposed, addresses=REQ-NNN, records=DEC-NNN DSN-NNN, updates=ARC-NNN, title="Your feature"]
 --
 Rationale:: Why this change is needed.
 Outcome:: What the change produces.
 Out-of-scope:: What the change excludes.
 
-addresses=REQ-NNN
-records=DEC-NNN
-records=DSN-NNN
-updates=ARC-NNN
 tracer:links[]
 --
 ----

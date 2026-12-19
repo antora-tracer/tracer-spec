@@ -34,15 +34,11 @@ Rendering runs during the documentation build through `asciidoctor-kroki`, regis
 
 [source,asciidoc]
 ----
-[#ARC-NNN, item, role=architecture, status=accepted, kind=<kind>, title="<specific element>"]
+[#ARC-NNN, item, role=architecture, status=accepted, kind=<kind>, composes=ARC-NNN, realizes=REQ-NNN, decided_by=DEC-NNN, updated_by=CHG-NNN, title="<specific element>"]
 --
 Summary:: What the element is and its purpose.
 Description:: Relevant structure, responsibilities, or constraints.
 
-composes=ARC-NNN
-realizes=REQ-NNN
-decided_by=DEC-NNN
-updated_by=CHG-NNN
 tracer:links[]
 --
 ----

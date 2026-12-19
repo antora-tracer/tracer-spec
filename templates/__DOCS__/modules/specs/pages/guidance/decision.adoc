@@ -15,7 +15,7 @@ A superseded decision moves to `partials/decisions/superseded.adoc` instead of s
 
 [source,asciidoc]
 ----
-[#DEC-NNN, item, role=decision, status=proposed, title="<decision>"]
+[#DEC-NNN, item, role=decision, status=proposed, recorded_by=CHG-NNN, title="<decision>"]
 --
 Context:: Why this decision is needed.
 Options:: Material alternatives and their advantages and disadvantages.
@@ -23,7 +23,6 @@ Decision:: What was decided.
 Rationale:: Why the chosen option was selected.
 Consequences:: What follows.
 
-recorded_by=CHG-NNN
 tracer:links[]
 --
 ----

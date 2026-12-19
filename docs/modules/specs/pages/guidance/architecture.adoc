@@ -59,15 +59,11 @@ The rule exists because a silently repurposed element breaks every link and deci
 
 [source,asciidoc]
 ----
-[#ARC-NNN, item, role=architecture, status=accepted, kind=<kind>, title="<specific element>"]
+[#ARC-NNN, item, role=architecture, status=accepted, kind=<kind>, composes=ARC-NNN, realizes=REQ-NNN, decided_by=DEC-NNN, updated_by=CHG-NNN, title="<specific element>"]
 --
 Summary:: What the element is and its architectural purpose.
 Description:: The relevant structure, responsibilities, or constraints.
 
-composes=ARC-NNN
-realizes=REQ-NNN
-decided_by=DEC-NNN
-updated_by=CHG-NNN
 tracer:links[]
 --
 ----

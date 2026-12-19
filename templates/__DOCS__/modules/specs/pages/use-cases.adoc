@@ -5,7 +5,7 @@ Add use cases below, following the guidance in xref:guidance/use-case.adoc[Writi
 
 [source,asciidoc]
 ----
-[#UC-001, item, role=use_case, title="<Specific actor> <action> <outcome>"]
+[#UC-001, item, role=use_case, leads_to=REQ-NNN, title="<Specific actor> <action> <outcome>"]
 --
 .Use Case: <title>
 [width=100%, cols="25h,75a"]
@@ -27,7 +27,6 @@ Add use cases below, following the guidance in xref:guidance/use-case.adoc[Writi
 | Notes | <open questions or references>
 |===
 
-leads_to:REQ-NNN[]
 tracer:links[]
 --
 ----

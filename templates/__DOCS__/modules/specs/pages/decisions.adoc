@@ -5,7 +5,7 @@ Every choice is a `decision` item: `kind=business` for a domain or workflow choi
 
 [source,asciidoc]
 ----
-[#DEC-NNN, item, role=decision, status=proposed, title="<decision>"]
+[#DEC-NNN, item, role=decision, status=proposed, recorded_by=CHG-NNN, title="<decision>"]
 --
 Context:: Why this decision is needed.
 Options:: Alternatives with advantages and disadvantages.
@@ -13,7 +13,6 @@ Decision:: What was decided.
 Rationale:: Why this option was selected.
 Consequences:: What follows.
 
-recorded_by:CHG-NNN[]
 tracer:links[]
 --
 ----

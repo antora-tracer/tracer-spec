@@ -27,17 +27,13 @@ Keep the source as `<DSN-id>-<slug>.puml` under `{{docsRoot}}/modules/specs/exam
 
 [source,asciidoc]
 ----
-[#DSN-NNN, item, role=design, status=proposed, title="Design for CHG-NNN: <change>"]
+[#DSN-NNN, item, role=design, status=proposed, recorded_by=CHG-NNN, realizes=REQ-NNN, affects=ARC-NNN, references=DEC-NNN, title="Design for CHG-NNN: <change>"]
 --
 Context:: Requirements and architectural context.
 Approach:: How the change realizes the requirements.
 Architecture impact:: Affected ARC items and proposed updates, or none.
 Alternatives and trade-offs:: Material choices and consequences.
 
-recorded_by=CHG-NNN
-realizes=REQ-NNN
-affects=ARC-NNN
-references=DEC-NNN
 tracer:links[]
 --
 ----

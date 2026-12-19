@@ -25,13 +25,12 @@ The proposal is chat text rather than a file, so it carries an ASCII sketch; a r
 ## Fallback change format
 
 ```asciidoc
-[#CHG-NNN, item, role=change, status=proposed, title="..."]
+[#CHG-NNN, item, role=change, status=proposed, addresses=REQ-NNN, title="..."]
 --
 Rationale:: Why this independently deliverable change is needed.
 Outcome:: What observable result it produces.
 Out-of-scope:: What it excludes.
 
-addresses=REQ-NNN
 tracer:links[]
 --
 ```

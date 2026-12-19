@@ -14,7 +14,7 @@ Write a `decision` item, not an ADR:
 
 [source,asciidoc]
 ----
-[#DEC-NNN, item, role=decision, kind=architecture, status=proposed, title="<architecture decision>"]
+[#DEC-NNN, item, role=decision, kind=architecture, status=proposed, recorded_by=CHG-NNN, leads_to=REQ-NNN, decides=ARC-NNN, title="<architecture decision>"]
 --
 Context:: Why this choice is needed.
 Options:: Material alternatives and their advantages and disadvantages.
@@ -22,9 +22,6 @@ Decision:: The selected option.
 Rationale:: Why this option was selected.
 Consequences:: Resulting benefits and costs.
 
-recorded_by=CHG-NNN
-leads_to=REQ-NNN
-decides=ARC-NNN
 tracer:links[]
 --
 ----

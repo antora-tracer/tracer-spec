@@ -29,17 +29,13 @@ Keep the source as `<DSN-id>-<slug>.puml` under `docs/modules/specs/examples/dia
 
 [source,asciidoc]
 ----
-[#DSN-NNN, item, role=design, status=proposed, title="Design for CHG-NNN: <change>"]
+[#DSN-NNN, item, role=design, status=proposed, recorded_by=CHG-NNN, realizes=REQ-NNN, affects=ARC-NNN, references=DEC-NNN, title="Design for CHG-NNN: <change>"]
 --
 Context:: The requirements and architectural context for this change.
 Approach:: How the change realizes its requirements.
 Architecture impact:: The affected ARC items and proposed updates, or none.
 Alternatives and trade-offs:: Material options and their consequences.
 
-recorded_by=CHG-NNN
-realizes=REQ-NNN
-affects=ARC-NNN
-references=DEC-NNN
 tracer:links[]
 --
 ----

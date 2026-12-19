@@ -13,13 +13,11 @@ Link it to the requirements it realizes with `realizes=REQ-NNN`, and let the cha
 
 [source,asciidoc]
 ----
-[#DSP-NNN, item, role=design_spec, status=accepted, title="<the module or the responsibility it owns>"]
+[#DSP-NNN, item, role=design_spec, status=accepted, realizes=REQ-NNN, updated_by=CHG-NNN, title="<the module or the responsibility it owns>"]
 --
 Summary:: What the module is and the responsibility it owns.
 Description:: The structure, algorithms, invariants, and guards true of it as built.
 
-realizes=REQ-NNN
-updated_by=CHG-NNN
 tracer:links[]
 --
 ----

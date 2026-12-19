@@ -17,11 +17,10 @@ An area with a use case leading to it carries a `*Goals served:*` line above its
 
 [source,asciidoc]
 ----
-[#REQ-NNN, item, role=requirement, level=component, status=draft, title="<observable obligation>"]
+[#REQ-NNN, item, role=requirement, level=component, status=draft, refines=REQ-PARENT, title="<observable obligation>"]
 --
 The system SHALL <observable behavior>.
 
-refines:REQ-PARENT[]
 tracer:links[]
 --
 ----
