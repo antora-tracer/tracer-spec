@@ -1,4 +1,4 @@
-[#CHG-067, item, role=change, status=verified, records=DSN-053, updates=ARC-004, addresses=REQ-223 REQ-224, title="Record the scaffolded workflow revision and ship the workflow skills only into the harness directories"]
+[#CHG-067, item, role=change, status=closed, records=DSN-053, updates=ARC-004, addresses=REQ-223 REQ-224, title="Record the scaffolded workflow revision and ship the workflow skills only into the harness directories"]
 --
 Rationale:: A scaffolded project records nothing about the workflow revision it came from, and its `package.json` does not depend on the workflow, so neither the project nor its package manager can tell whether the workflow files it holds are current.
 The scaffold also writes the skills into `./skills/` in addition to the harness directories it installs them into, and `tspec install` refreshes only the harness directories, so the project holds one copy that can be refreshed and one that silently rots.

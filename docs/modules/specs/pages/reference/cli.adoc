@@ -146,7 +146,7 @@ tspec status --all [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
+| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to the playbook `tspec.yml` names, then `antora-playbook.yml` at the project root.
 | `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
 | `--all` | Report every change that is neither closed nor rejected, instead of one change.
 |===
@@ -156,7 +156,7 @@ Pass one change ID, or `--all`; passing neither, or both, is an error.
 The graph source is chosen so the graph is the one the site publishes:
 
 . `--docs <path>` reads that one directory, exactly as before.
-. Otherwise, a playbook at `--playbook` (default `antora-playbook.yml`) is harvested, so the graph spans every content source and each item is scoped by component and version.
+. Otherwise, the playbook that resolves is harvested — `--playbook`, then `tspec.yml`'s `playbook`, then `antora-playbook.yml` at the project root — so the graph spans every content source and each item is scoped by component and version. The traceability model comes from that playbook's `configPath` when `--config` is absent, and the content root from its `content.sources[].start_path`.
 . Otherwise, the local walk over `tspec.yml`'s `docsRoot` (default `docs`) runs, so a project with no playbook still works.
 
 `--config` and `--docs` resolve independently relative to the command's current working directory. When running outside the project root, pass both paths.
@@ -205,7 +205,7 @@ tspec check --all [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
+| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to the playbook `tspec.yml` names, then `antora-playbook.yml` at the project root.
 | `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
 | `--all` | Check the graph-wide rules instead of one change: the declared `workflow` and `validation` rules, trace links left pointing at a superseded item, and the prose pages that restate `traceability.yml`.
 |===
@@ -268,7 +268,7 @@ tspec coverage [options]
 | Option | Description
 
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
-| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to `antora-playbook.yml`.
+| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to the playbook `tspec.yml` names, then `antora-playbook.yml` at the project root.
 | `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
 | `--list` | Also print every uncovered requirement ID, one per line.
 |===

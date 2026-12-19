@@ -52,7 +52,7 @@ include::partial$architecture/ARC-004-tspec-cli-install-surface.adoc[]
 
 include::partial$architecture/ARC-005-published-specification-site.adoc[]
 
-The repository contains the Antora source and the scaffolding templates. `tspec init` copies templates into a project and installs the selected workflow skills, slash commands, and agent definitions into the assistant's harness directories; `tspec install` installs those harness files alone, without scaffolding, so an existing project can refresh them. Harnesses with a declared agent convention receive skills and agents in their own directory and format; the rest receive skills only. Antora publishes the documentation site from those pages.
+The repository contains the Antora source and the scaffolding templates. `tspec init` copies templates into a project, places them under the content root the project's own playbook declares, records the workflow revision it came from, and installs the selected workflow skills, slash commands, and agent definitions into the assistant's harness directories; `tspec install` installs those harness files alone, without scaffolding, so an existing project can refresh them, and reports each destination it considered as one to create, one that already matches the shipped source, or one that differs. Harnesses with a declared agent convention receive skills and agents in their own directory and format; the rest receive skills only. Antora publishes the documentation site from those pages.
 
 [plantuml]
 ----
