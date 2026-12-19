@@ -122,4 +122,6 @@ include::partial$changes/CHG-056-design-specifications-in-conformance-review.ado
 
 include::partial$changes/CHG-057-change-linked-design-specifications.adoc[]
 
+include::partial$changes/CHG-058-restore-replaced-updater-edge.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

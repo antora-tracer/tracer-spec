@@ -1,6 +1,6 @@
-[#CHG-051, item, role=change, status=proposed, addresses=REQ-201, records=DEC-029, title="Record every change that updated an item, not only the latest"]
+[#CHG-051, item, role=change, status=closed, addresses=REQ-201, records=DEC-029, title="Record every change that updated an item, not only the latest"]
 --
-Rationale:: `ARC-002` carries two `updated_by` edges, `CHG-012` and `CHG-018`, while the roles reference and the design-specification guidance say the change that brought the item to its current state records itself, which reads as one edge.
+Rationale:: `ARC-002` carries one `updated_by` edge per change that has updated it — `CHG-012`, `CHG-018`, and `CHG-056` — while the roles reference and the design-specification guidance say the change that brought the item to its current state records itself, which reads as one edge.
 No code reads the relation: `src/` holds no reader of `updated_by`, and only two test fixtures declare it, so the graph has accumulated where an author found it useful and the prose has said otherwise.
 The conformance review of `CHG-050` raised it and called the double edge a deviation, so the repository states one rule and holds an item that follows another.
 

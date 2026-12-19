@@ -1,0 +1,10 @@
+[#TST-044, item, role=test, verifies=REQ-202, title="The reference and guidance define updated_by as one edge per updating change"]
+--
+Test method: Read the architecture row of the relation table in `docs/modules/specs/pages/reference/roles.adoc`, the paragraph under "Design specifications" in the same page, and the matching paragraph in `docs/modules/specs/pages/guidance/design-spec.adoc`, against the `updated_by` edges the architecture items carry. Then run `npm run validate` and `npm run build`.
+
+Expected evidence: Each surface states that every change which has updated the item records itself with `updated_by`, rather than that the latest change replaces the edge; none keeps "the change that brought it to its current state". `ARC-002` carries `updated_by=CHG-012 CHG-018 CHG-056`, so the accumulated shape the prose now describes is the one the graph holds, and `DEC-029` records the choice. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes the reference and guidance pages.
+
+Automated test path: `npm run validate`; `npm run build`. The relation table and the two paragraphs are prose; no test judges prose.
+
+tracer:links[]
+--

@@ -26,6 +26,8 @@ include::partial$tests/TST-019-architecture-impact-declaration.adoc[]
 include::partial$tests/TST-022-module-design-specification.adoc[]
 include::partial$tests/TST-030-design-specification-drift.adoc[]
 include::partial$tests/TST-032-updates-repoint-cost.adoc[]
+include::partial$tests/TST-044-updated-by-accumulation.adoc[]
+include::partial$tests/TST-045-updated-by-accumulation-repair.adoc[]
 
 === Graph sources and configuration
 

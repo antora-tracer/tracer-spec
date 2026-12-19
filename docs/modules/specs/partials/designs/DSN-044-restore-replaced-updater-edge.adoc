@@ -1,0 +1,21 @@
+[#DSN-044, item, role=design, status=proposed, recorded_by=CHG-058, realizes=REQ-201, affects=ARC-004, references=DEC-029, title="Design for CHG-058: restore ARC-004's replaced updater edge"]
+--
+Context:: `REQ-201` obliges every architecture item to carry one `updated_by` edge per change that has updated it, and `DEC-029` chose accumulation over replacement.
+`ARC-004` carries one edge, `CHG-050`, while `CHG-032` recorded itself on it when it created the item and on `ARC-005`, which still shows `updated_by=CHG-032`.
+Commit `feeb663` replaced the edge under the prose then in force, which `CHG-051` retired, and the conformance review of `CHG-051` named this item as the requirement's remaining violation.
+
+Approach:: Add `CHG-032` to `ARC-004`'s `updated_by`, before `CHG-050`, so the item lists both changes newest last: `updated_by=CHG-032 CHG-050`.
+The change declares `updates:ARC-004[]` and the design `affects:ARC-004[]`, so the edit to a baselined item is recorded as this change's doing.
+`ARC-004`'s Summary and Description are unchanged: the element still describes the CLI deploy surface, so this is a relation-only reconcile rather than a supersession.
+`CHG-032`'s and `CHG-050`'s own records are left as they are; each says what its change did.
+
+Architecture impact:: `ARC-004` gains one `updated_by` edge, naming `CHG-032` and `CHG-050`, and the reverse `updated_by:CHG-058[]`; no element is added, replaced, or superseded, and its prose still describes the as-built deployment surface. §7's framing prose and `ARC-005` are untouched.
+
+Alternatives and trade-offs:: Superseding `ARC-004` with a successor carrying both edges was rejected: the element is unchanged and its description still accurate, so a supersession would retire a correct item to repair its relation list.
+Leaving the edge and reading `REQ-201` as a rule for future edits was rejected: the requirement states what an architecture item carries, and the conformance review reports the item against it.
+Deriving updater edges from commit history was rejected: a change records what it did through its own item, and a history scan would re-derive four items that are already right.
+
+Out-of-scope:: `ARC-002`, `ARC-003`, and `ARC-005`, which each name the changes that updated them.
+
+tracer:links[]
+--

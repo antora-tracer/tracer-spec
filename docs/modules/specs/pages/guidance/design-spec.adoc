@@ -7,7 +7,7 @@ Keep it current. The item is baselined in `accepted`: a change that alters a mod
 == Placement
 
 Write each specification as its own partial under `docs/modules/specs/partials/design-specs/` and include it from `docs/modules/specs/pages/design-specs.adoc`.
-Link it to the requirements it realizes with `realizes=REQ-NNN`, and let the change that brought it to its current state record itself with `updated_by=CHG-NNN`.
+Link it to the requirements it realizes with `realizes=REQ-NNN`, and let each change that has updated it record itself with `updated_by=CHG-NNN`.
 
 == Item template
 

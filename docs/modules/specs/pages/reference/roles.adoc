@@ -109,7 +109,7 @@ Keep it after the change closes; archive removes only the temporary checklist.
 
 Use one durable `design_spec` item for each implementation module with internal structure worth stating.
 Create it under `partials/design-specs/` and include it from `pages/design-specs.adoc`.
-Link it to the requirements it realizes; a change design that alters the module declares `updates=DSP-NNN`, and the change that brought it to its current state records itself with `updated_by=CHG-NNN`.
+Link it to the requirements it realizes; a change design that alters the module declares `updates=DSP-NNN`, and each change that has updated it records itself with `updated_by=CHG-NNN`.
 The item is baselined in `accepted`, so `antora-tracer diff` reports an in-place body change without a superseding successor, and archive shows that report before it closes a change.
 
 == Architecture Decision Records
@@ -152,7 +152,7 @@ One authored side is enough: writing both spellings stores one relationship.
 | `addresses=REQ-NNN` / `addressed_by` | This change is where the requirement's implementation is specified | change | `changes-to-requirements`; an accepted change must address at least one | Re-point the edge to the successor requirement
 | `records=DEC-NNN` / `recorded_by` | This change is where the decision was made | change | — | —
 | `records=DSN-NNN` / `recorded_by` | This change is the one the design records | change | `tspec check` reports a change whose task checklist has no recorded design | —
-| `updates=ARC-NNN` / `updated_by` | This change brings the architecture item to its current state | change | — | —
+| `updates=ARC-NNN` / `updated_by` | Each change that has updated the architecture item records itself, one edge per change | change | — | —
 | `updates=DSP-NNN` / `updated_by` | This design or change alters the subject the module specification records | design, change | — | Re-point the edge to the successor specification, so a supersession moves the edge on every design that updated the lineage. The cost is accepted in `DEC-024`
 | `realizes=REQ-NNN` / `realized_by` | The source is part of how the requirement is met: a design or architecture element realizes it structurally, and a use case's flow fulfills it as externally observable behaviour | design, architecture, design_spec, use_case | `designs-to-requirements`, `architecture-to-requirements`, `use-case-association` | Add the association, or the structure that handles the requirement
 | `affects=ARC-NNN` / `affected_by` | This design changes the architecture item's shape | design | — | —

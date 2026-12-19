@@ -177,4 +177,8 @@ include::partial$designs/DSN-042-design-specifications-in-archive-review.adoc[]
 
 include::partial$designs/DSN-043-change-linked-design-specifications.adoc[]
 
+== CHG-058 — Restore the updater edge CHG-050 replaced on the deployment element
+
+include::partial$designs/DSN-044-restore-replaced-updater-edge.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

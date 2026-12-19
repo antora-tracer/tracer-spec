@@ -357,7 +357,7 @@ The deployment element for the CLI SHALL name the configuration that defines the
 tracer:links[]
 --
 
-[#REQ-202, item, role=requirement, level=software, status=draft, refines=REQ-201, title="Define updated_by as one edge per updating change"]
+[#REQ-202, item, role=requirement, level=software, status=approved, refines=REQ-201, title="Define updated_by as one edge per updating change"]
 --
 The roles reference and the design-specification guidance SHALL define `updated_by` as one edge for each change that has updated the item.
 
