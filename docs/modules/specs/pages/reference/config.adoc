@@ -231,7 +231,8 @@ asciidoc:
 |===
 
 `content.sources[].start_path` is the AsciiDoc content root, which `tspec init --docs-root` sets from the same value as `tspec.yml`'s `docsRoot`.
-Keep the two in step when relocating the content tree. The playbook is what Antora reads and the first source `tspec status`, `tspec check`, and `tspec coverage` harvest; `docsRoot` is the fallback the workflow uses when a project has no playbook, and the root `--docs` selects explicitly.
+The playbook is what Antora reads and the first source `tspec status`, `tspec check`, and `tspec coverage` harvest; `docsRoot` is the fallback the workflow uses when a project has no playbook, and the root `--docs` selects explicitly.
+A project with a playbook therefore keeps one value: the playbook's `content.sources[].start_path`. `tspec init` reads it, and the commands read it, so the two cannot disagree.
 
 `asciidoctor-kroki` is pinned to the `0.18.2` line: the `2.x` line requires `@asciidoctor/core` 4, while Antora 3.2 uses `~2.2`.
 
@@ -265,7 +266,9 @@ tracker:
 |===
 | Key | Purpose
 
-| `docsRoot` | The AsciiDoc content root, relative to the project root. Defaults to `docs`. It is the fallback the workflow skills and `tspec status`, `tspec check`, and `tspec coverage` read when the project has no Antora playbook; with a playbook, they harvest its `content.sources` first and `--docs` overrides both. Keep it in step with `content.sources[].start_path` in `antora-playbook.yml`.
+| `scaffoldedWith` | The workflow revision the project was scaffolded from. `tspec init` writes it from the version of the CLI that ran, or from the commit of the checkout when the package declares no version. Nothing compares it; it is the record a reader or a later command starts from.
+| `playbook` | The Antora playbook the graph-reading commands harvest, relative to the project root. Optional: when it is absent the default playbook at the project root applies, and `--playbook` overrides both. Name it when the project keeps more than one playbook and one of them is canonical for the graph.
+| `docsRoot` | The AsciiDoc content root, relative to the project root. Defaults to `docs`. It applies only when no playbook resolves: with a playbook, the commands take the root from its `content.sources[].start_path`, and `--docs` overrides both. It is what the workflow skills write under, so it must name a directory the playbook harvests.
 | `tracker.provider` | The issue-ticket provider: `none` (default), `github`, `jira`, or `forgejo`. `none` disables external ticket access.
 | `tracker.github.repo` | For `github`: the `owner/repo` reached by authenticated `gh`.
 | `tracker.jira.url` | For Jira Cloud: the REST base URL; authenticate with the user's existing `~/.netrc` entry for that host.

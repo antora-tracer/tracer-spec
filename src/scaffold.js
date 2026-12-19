@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import {
   existsSync,
   lstatSync,
@@ -14,6 +15,43 @@ import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+/**
+ * The revision of the workflow that is running.
+ *
+ * A scaffold records it, so a project can tell which workflow it came from
+ * without depending on the workflow as a package. The package declares a
+ * version when it has one; this repository ships by git and declares none, so a
+ * checkout is identified by its own commit — which names the source a scaffold
+ * came from, where an empty value would name nothing.
+ */
+export function workflowRevision() {
+  const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf8"));
+  if (typeof pkg.version === "string" && pkg.version.trim() !== "") return pkg.version.trim();
+  try {
+    return execFileSync("git", ["-C", join(__dirname, ".."), "rev-parse", "--short", "HEAD"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    return "unknown";
+  }
+}
+
+/**
+ * True when a destination already holds the shipped source byte for byte.
+ *
+ * The read follows a symlink, so a `--link` destination counts as matching: it
+ * resolves to the source itself. An unreadable destination is not a match, and
+ * is reported as differing so the operator sees it.
+ */
+function sameContent(dest, source) {
+  try {
+    return readFileSync(dest, "utf8") === readFileSync(source, "utf8");
+  } catch {
+    return false;
+  }
+}
 
 /** Normalize a project name into an Antora component / npm-safe slug. */
 export function slugify(name) {
@@ -75,7 +113,7 @@ export function scaffold(opts = {}) {
   };
 
   const templatesDir = join(__dirname, "..", "templates");
-  const skillsDir = join(__dirname, "..", "skills");
+  const revision = workflowRevision();
 
   const created = [];
   const skipped = [];
@@ -84,7 +122,8 @@ export function scaffold(opts = {}) {
     content
       .replace(/\{\{name\}\}/g, name)
       .replace(/\{\{title\}\}/g, title)
-      .replace(/\{\{docsRoot\}\}/g, docsRoot);
+      .replace(/\{\{docsRoot\}\}/g, docsRoot)
+      .replace(/\{\{version\}\}/g, revision);
 
 
   const walk = (dir, base) => {
@@ -106,16 +145,10 @@ export function scaffold(opts = {}) {
     write(join("scripts", script), readFileSync(join(__dirname, "..", "scripts", script), "utf8"));
   }
 
-  if (!opts.skipSkills && existsSync(skillsDir)) {
-    for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const skillFile = join(skillsDir, entry.name, "SKILL.md");
-      if (!existsSync(skillFile)) continue;
-      write(join("skills", entry.name, "SKILL.md"), readFileSync(skillFile, "utf8"));
-    }
-  }
-
-  return { name, title, docsRoot, created, skipped };
+  // No second copy of the skills is written into the project: the harness
+  // installers are the only place a skill lands, so every copy a scaffolded
+  // project holds is one `tspec install` can refresh.
+  return { name, title, docsRoot, version: revision, created, skipped };
 }
 
 /**
@@ -209,6 +242,8 @@ export function installSkills(opts = {}) {
   const target = resolve(opts.directory ?? (opts.scope === "user" ? homedir() : process.cwd()));
   const skillsDir = join(__dirname, "..", "skills");
   const created = [];
+  const unchanged = [];
+  const differ = [];
   const skipped = [];
   const dirs = [...new Set((opts.tools ?? []).map((id) => TOOLS[id][opts.scope === "user" ? "userDir" : "dir"]))];
   // Deduplicate tool IDs that resolve to the same skill destination.
@@ -223,7 +258,7 @@ export function installSkills(opts = {}) {
       // replaced rather than written through.
       const present = lstatSync(dest, { throwIfNoEntry: false }) !== undefined;
       if (present && !opts.force) {
-        skipped.push(rel);
+        (sameContent(dest, skillFile) ? unchanged : differ).push(rel);
         continue;
       }
       if (!opts.dryRun) {
@@ -237,7 +272,7 @@ export function installSkills(opts = {}) {
       created.push(rel);
     }
   }
-  return { created, skipped };
+  return { created, unchanged, differ, skipped };
 }
 
 /**
@@ -249,8 +284,10 @@ export function installAgents(opts = {}) {
   const target = resolve(opts.directory ?? (opts.scope === "user" ? homedir() : process.cwd()));
   const agentsDir = join(__dirname, "..", "agents");
   const created = [];
+  const unchanged = [];
+  const differ = [];
   const skipped = [];
-  if (!existsSync(agentsDir)) return { created, skipped };
+  if (!existsSync(agentsDir)) return { created, unchanged, differ, skipped };
   for (const id of opts.tools ?? []) {
     const tool = TOOLS[id];
     if (!tool.agentDir) continue;
@@ -263,7 +300,7 @@ export function installAgents(opts = {}) {
       const dest = join(target, rel);
       const present = lstatSync(dest, { throwIfNoEntry: false }) !== undefined;
       if (present && !opts.force) {
-        skipped.push(rel);
+        (sameContent(dest, join(source, entry.name)) ? unchanged : differ).push(rel);
         continue;
       }
       if (!opts.dryRun) {
@@ -277,7 +314,7 @@ export function installAgents(opts = {}) {
       created.push(rel);
     }
   }
-  return { created, skipped };
+  return { created, unchanged, differ, skipped };
 }
 
 /**
@@ -290,8 +327,10 @@ export function installCommands(opts = {}) {
   const target = resolve(opts.directory ?? process.cwd());
   const commandsDir = join(__dirname, "..", "commands");
   const created = [];
+  const unchanged = [];
+  const differ = [];
   const skipped = [];
-  if (!existsSync(commandsDir)) return { created, skipped };
+  if (!existsSync(commandsDir)) return { created, unchanged, differ, skipped };
   for (const id of opts.tools ?? []) {
     const tool = TOOLS[id];
     if (!tool.commands) continue;
@@ -302,7 +341,7 @@ export function installCommands(opts = {}) {
       const dest = join(target, rel);
       const present = lstatSync(dest, { throwIfNoEntry: false }) !== undefined;
       if (present && !opts.force) {
-        skipped.push(rel);
+        (sameContent(dest, join(commandsDir, entry.name)) ? unchanged : differ).push(rel);
         continue;
       }
       if (!opts.dryRun) {
@@ -319,5 +358,5 @@ export function installCommands(opts = {}) {
       created.push(rel);
     }
   }
-  return { created, skipped };
+  return { created, unchanged, differ, skipped };
 }

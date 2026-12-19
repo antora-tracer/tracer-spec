@@ -6,6 +6,8 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 
+import { workflowRevision } from '../src/scaffold.js'
+
 const cli = fileURLToPath(new URL('../bin/tspec.js', import.meta.url))
 const sourceAgent = fileURLToPath(new URL('../agents/oh-my-pi/tspec-conformance-reviewer.md', import.meta.url))
 
@@ -199,7 +201,9 @@ test('install skips a dangling symlink without --force', (t) => {
 
   assert.equal(existsSync(dangling), false)
   assert.equal(lstatSync(dest).isSymbolicLink(), true)
-  assert.match(result.stdout, /Skipped \d+ existing harness file/)
+  // A dangling symlink is present but cannot match the shipped source, so it is
+  // reported as differing — the class `--force` would replace.
+  assert.match(result.stdout, /differ from the shipped source/)
 })
 
 test('install does not claim a skill install when only agents were written', (t) => {
@@ -217,8 +221,10 @@ test('install does not write through a symlinked harness directory', (t) => {
   const directory = projectDir(t)
   assert.equal(run(directory, ['init', '--tools', 'oh-my-pi']).status, 0)
 
-  // A scaffold file whose content must survive, reachable via a symlinked
-  // harness directory.
+  // A project file whose content must survive, reachable via a symlinked
+  // harness directory. The scaffold writes no skills tree, so the guarded file
+  // is built here.
+  mkdirSync(join(directory, 'skills/tspec-archive'), { recursive: true })
   const guarded = join(directory, 'skills/tspec-archive/SKILL.md')
   writeFileSync(guarded, 'USER EDIT - MUST SURVIVE\n')
   rmSync(join(directory, '.omp/skills'), { recursive: true, force: true })
@@ -227,7 +233,7 @@ test('install does not write through a symlinked harness directory', (t) => {
   const result = run(directory, ['install', '--tools', 'oh-my-pi', '--force'])
   assert.equal(result.status, 0, result.stderr)
   assert.equal(readFileSync(guarded, 'utf8'), 'USER EDIT - MUST SURVIVE\n')
-  assert.match(result.stdout, /Skipped \d+ existing harness file/)
+  assert.match(result.stdout, /Skipped \d+ harness file\(s\) behind a symlinked directory/)
 })
 
 test('install does not write commands through a symlinked harness directory', (t) => {
@@ -301,5 +307,74 @@ test('install reports skipped files without claiming an install', (t) => {
   const second = run(directory, ['install', '--tools', 'oh-my-pi'])
   assert.equal(second.status, 0, second.stderr)
   assert.doesNotMatch(second.stdout, /Installed skills for/)
-  assert.match(second.stdout, /Skipped \d+ existing harness file/)
+  assert.match(second.stdout, /already match the shipped source/)
+})
+
+test('install --dry-run classifies each destination against the shipped source', (t) => {
+  const directory = projectDir(t)
+  assert.equal(run(directory, ['init', '--tools', 'oh-my-pi']).status, 0)
+
+  const drifted = join(directory, '.omp/skills/tspec-explore/SKILL.md')
+  writeFileSync(drifted, 'STALE\n')
+
+  const result = run(directory, ['install', '--tools', 'oh-my-pi', '--dry-run'])
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /Files that already match the shipped source:/)
+  assert.match(result.stdout, /Files that differ from the shipped source:/)
+  assert.match(result.stdout, /- \.omp\/skills\/tspec-explore\/SKILL\.md/)
+  assert.equal(readFileSync(drifted, 'utf8'), 'STALE\n')
+})
+
+test('install --force refreshes every workflow skill file the project holds', (t) => {
+  const directory = projectDir(t)
+  assert.equal(run(directory, ['init', '--tools', 'oh-my-pi']).status, 0)
+
+  const skill = join(directory, '.omp/skills/tspec-explore/SKILL.md')
+  writeFileSync(skill, 'STALE\n')
+
+  const result = run(directory, ['install', '--tools', 'oh-my-pi', '--force'])
+  assert.equal(result.status, 0, result.stderr)
+  assert.notEqual(readFileSync(skill, 'utf8'), 'STALE\n')
+  // No copy exists that install cannot refresh.
+  assert.equal(existsSync(join(directory, 'skills')), false)
+})
+
+test('init records the workflow revision and ships no second copy of the skills', (t) => {
+  const directory = projectDir(t)
+  assert.equal(run(directory, ['init', '--tools', 'oh-my-pi']).status, 0)
+
+  const revision = workflowRevision()
+  assert.notEqual(revision, '')
+  assert.match(readFileSync(join(directory, 'tspec.yml'), 'utf8'), new RegExp(`scaffoldedWith: ${revision.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
+  assert.equal(existsSync(join(directory, 'skills')), false)
+  assert.equal(existsSync(join(directory, '.omp/skills/tspec-explore/SKILL.md')), true)
+})
+
+test('init takes the content root from the project playbook and names what it left in place', (t) => {
+  const directory = projectDir(t)
+  mkdirSync(join(directory, 'specs'), { recursive: true })
+  writeFileSync(join(directory, 'antora-playbook.yml'), [
+    'site:',
+    '  title: Fixture',
+    'content:',
+    '  sources:',
+    '    - url: .',
+    '      start_path: specs',
+    '      branches: HEAD',
+    'ui:',
+    '  bundle:',
+    '    url: https://example.org/ui-bundle.zip',
+    ''
+  ].join('\n'))
+  writeFileSync(join(directory, 'package.json'), '{ "name": "fixture", "private": true }\n')
+
+  const result = run(directory, ['init', '--tools', 'none'])
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(existsSync(join(directory, 'specs/modules/specs/nav.adoc')), true)
+  assert.equal(existsSync(join(directory, 'docs')), false)
+  assert.match(readFileSync(join(directory, 'tspec.yml'), 'utf8'), /docsRoot: specs/)
+  assert.match(result.stdout, /Left \d+ existing file\(s\) in place/)
+  assert.match(result.stdout, /- antora-playbook\.yml/)
+  assert.match(result.stdout, /- package\.json/)
 })

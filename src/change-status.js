@@ -7,8 +7,9 @@ import {
   harvestFilesIntoGraph,
   harvestSiteFiles,
   itemBlockBoundsAtLine,
+  playbookConfigPath,
 } from "@antora-tracer/core";
-import { resolveDocsRoot } from "./docs-root.js";
+import { resolveContentRoot, resolvePlaybook } from "./docs-root.js";
 
 const SKIP_DIRS = new Set(["node_modules", "build", "public", ".git", ".pnpm-store"]);
 
@@ -172,9 +173,15 @@ async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath)
   assertSourcesAreCommitted(files, projectDirectory);
   const diagnostics = harvestFilesIntoGraph(extension, files);
   if (extension.getAllItems().length === 0) {
+    // Every source the harvest read is named, not only the playbook: the
+    // sources resolved to a commit, since `assertSourcesAreCommitted` ran, so
+    // the empty result is a property of the content under them, and an operator
+    // has to know which source to open.
+    const roots = [...new Set(files.map((file) => file.sourceRoot).filter(Boolean))];
+    const where = roots.length > 0 ? roots.join(", ") : resolve(projectDirectory);
     throw new Error(
-      `Playbook '${playbookPath}' harvested no items. ` +
-        "Check that its content sources match a commit and that the content defines items.",
+      `Playbook '${playbookPath}' harvested no items from ${where}. ` +
+        "The content sources resolved to a commit, so no item is declared under them.",
     );
   }
   // The graph reports a duplicate per component version, which is the identity
@@ -190,6 +197,7 @@ async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath)
     config: configLoader.getConfig(),
     files,
     warnings: diagnostics.warnings,
+    source: { kind: "playbook", path: playbookPath },
   };
 }
 
@@ -210,19 +218,25 @@ async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath)
  * exactly what is missing — so it reads the file and the parser's own report.
  */
 async function loadGraph(projectDirectory, options = {}) {
-  const configPath = resolve(projectDirectory, options.config ?? "traceability.yml");
+  // An explicit `--docs` path keeps the local walk and bypasses the playbook.
+  const playbookPath =
+    options.docs === undefined ? resolvePlaybook(projectDirectory, options.playbook) : undefined;
 
-  if (options.docs === undefined) {
-    const playbookPath = options.playbook ?? "antora-playbook.yml";
-    if (existsSync(resolve(projectDirectory, playbookPath))) {
-      return loadGraphFromPlaybook(projectDirectory, playbookPath, configPath);
-    }
+  // The traceability model comes from the playbook that resolves when the
+  // command names none, which is the precedence the core CLI applies.
+  const declared = playbookPath
+    ? await playbookConfigPath(resolve(projectDirectory, playbookPath)).catch(() => undefined)
+    : undefined;
+  const configPath = resolve(projectDirectory, options.config ?? declared ?? "traceability.yml");
+
+  if (playbookPath) {
+    return loadGraphFromPlaybook(projectDirectory, playbookPath, configPath);
   }
 
   const configLoader = new ConfigLoader();
   configLoader.load(configPath);
   const extension = new RequirementsTraceabilityExtension(configLoader);
-  const docsRoot = resolveDocsRoot(projectDirectory, options.docs);
+  const docsRoot = resolveContentRoot(projectDirectory, options);
   const files = collectAdocFiles(resolve(projectDirectory, docsRoot));
   const parsed = extension.processFiles(files);
   const duplicateIds = duplicateItemIds(parsed);
@@ -234,6 +248,7 @@ async function loadGraph(projectDirectory, options = {}) {
     config: configLoader.getConfig(),
     files,
     warnings: parsed.result.warnings,
+    source: { kind: "directory", path: docsRoot },
   };
 }
 
@@ -397,9 +412,38 @@ function reachableStates(start, transitions = {}) {
  * the same graph core produces. Read-only; the caller decides what to do.
  */
 export async function checkGraphRules(projectDirectory, options = {}) {
-  const { graph, config, files, warnings } = await loadGraph(projectDirectory, options);
-  const docsRoot = resolveDocsRoot(projectDirectory, options.docs);
+  const { graph, config, files, warnings, source } = await loadGraph(projectDirectory, options);
+  const docsRoot = resolveContentRoot(projectDirectory, options);
   const violations = [];
+
+  // Every rule below reads parsed items, so a content root that declares none
+  // passes all of them and the command reports a clean graph. The graph source
+  // is named because a reader has to open it to find out why it is empty.
+  const graphSource = source?.path ?? docsRoot;
+  if (graph.getAllItems().length === 0) {
+    violations.push({
+      rule: "empty-graph",
+      id: graphSource,
+      message: `the graph source '${graphSource}' declares no items`,
+    });
+
+    // The block form an earlier release shipped declares an item through `id`
+    // and `role` attributes, and the parser locates an item only in the
+    // anchor-block form, so such a corpus parses to zero items and raises
+    // nothing at all. Naming each block is what tells it apart from a root that
+    // holds prose only.
+    const legacyDeclaration = /^\s*\[item\s*,[^\]]*\bid\s*=[^\]]*\brole\s*=/;
+    for (const file of files ?? []) {
+      for (const line of String(file.content ?? "").split("\n")) {
+        if (!legacyDeclaration.test(line)) continue;
+        violations.push({
+          rule: "unrecognized-declaration",
+          id: file.path,
+          message: `declares an item in a form the workflow does not recognize: ${line.trim()}`,
+        });
+      }
+    }
+  }
 
   for (const item of graph.getAllItems()) {
     const states = config.workflow?.[item.role]?.states;
@@ -846,7 +890,7 @@ export async function checkGraphRules(projectDirectory, options = {}) {
  */
 export async function checkDesignSpecDrift(projectDirectory, options = {}) {
   const { graph } = await loadGraph(projectDirectory, options);
-  const docsRoot = resolveDocsRoot(projectDirectory, options.docs);
+  const docsRoot = resolveContentRoot(projectDirectory, options);
   const docsRelative = relative(projectDirectory, docsRoot);
   const violations = [];
 

@@ -1,4 +1,4 @@
-[#CHG-066, item, role=change, status=accepted, records=DSN-052, addresses=REQ-222, title="Name the content source and the condition when a playbook harvest yields no items"]
+[#CHG-066, item, role=change, status=implemented, records=DSN-052, addresses=REQ-222, title="Name the content source and the condition when a playbook harvest yields no items"]
 --
 Rationale:: Two of the conditions that prevent reading a graph already name their source and the condition: a content source outside a git worktree, and a source with no commit at `HEAD`.
 The third does not.

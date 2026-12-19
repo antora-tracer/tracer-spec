@@ -12,7 +12,7 @@ Archive (close) a verified change.
 
 ## Behavior
 
-1. Resolve the graph source: prefer the project's Antora playbook (`antora-playbook.yml`) so the graph spans every content source; fall back to `tspec.yml`'s `docsRoot` (default `docs`) when there is no playbook.
+1. Resolve the graph source: prefer the project's Antora playbook — the one `tspec.yml`'s `playbook` names, or `antora-playbook.yml` when it names none — so the graph spans every content source; fall back to `tspec.yml`'s `docsRoot` (default `docs`) when there is no playbook.
 2. Run `antora-tracer validate -i <docsRoot> --config traceability.yml` and fix any validation errors before continuing. Use `<docsRoot>` for the baseline diff below, which compares files, not the playbook.
 3. Read the change's durable DSN design and its linked ARC, design specification, and decision items.
 4. If the design records architecture impact, reconcile the arc42 baseline and affected ARC items with the implemented system. **Supersede** a replaced ARC item — create a new ARC item with its own identifier and a `supersedes` link to the old one — rather than editing the old item into a new meaning. Update only the baseline prose and any item whose description is still accurate. Preserve the design and decision links. Reconcile the design specifications the change updates the same way: a body that still describes its module is edited only through a change that records the edit, and a materially replaced module gets a new `DSP` item declaring `supersedes` on the old one.

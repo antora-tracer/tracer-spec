@@ -24,7 +24,7 @@ workflow:
       superseded: []
 `
 
-function playbook (sources) {
+function playbook (sources, configPath = 'traceability.yml') {
   const entries = sources
     .map((source) => `    - url: .\n      start_path: ${source}\n      branches: HEAD`)
     .join('\n')
@@ -40,7 +40,7 @@ antora:
   extensions:
     - require: '@antora-tracer/core/antora-extension'
       config:
-        configPath: traceability.yml
+        configPath: ${configPath}
 `
 }
 
@@ -147,4 +147,91 @@ test('a dropped item header is reported through the playbook harvest as well as 
   assert.equal(harvested.status, 1, harvested.stderr)
   assert.match(harvested.stderr, /REQ-2 item header at .*items\.adoc:\d+ \(role 'requirement'\).*\[item-header-dropped\]/)
   assert.equal(walked.stderr, harvested.stderr)
+})
+
+test('a configured playbook is harvested when it is not the default', (t) => {
+  const directory = project(t, {
+    sources: ['specs'],
+    files: {
+      'specs/antora.yml': 'name: fixture\nversion: ~\n',
+      'specs/modules/specs/pages/items.adoc': requirement
+    }
+  })
+  // The default playbook names a source that declares nothing, so a graph of one
+  // item can only come from the configured one.
+  writeFileSync(join(directory, 'antora-playbook.yml'), playbook(['empty']))
+  mkdirSync(join(directory, 'empty'), { recursive: true })
+  writeFileSync(join(directory, 'empty/antora.yml'), 'name: empty\nversion: ~\n')
+  writeFileSync(join(directory, 'antora-playbook-local.yml'), playbook(['specs']))
+  writeFileSync(join(directory, 'tspec.yml'), 'docsRoot: docs\nplaybook: antora-playbook-local.yml\n')
+  git(directory, 'add', '.')
+  commit(directory, 'fixture', 0)
+
+  const result = coverage(directory)
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /requirements=1 /)
+})
+
+test('the traceability model is read from the playbook that declares it', (t) => {
+  const directory = project(t, {
+    sources: ['specs'],
+    files: {
+      'specs/antora.yml': 'name: fixture\nversion: ~\n',
+      'specs/modules/specs/pages/items.adoc': requirement
+    }
+  })
+  // The model sits outside the project root, where only the playbook names it.
+  mkdirSync(join(directory, 'config'), { recursive: true })
+  writeFileSync(join(directory, 'config/traceability.yml'), config)
+  rmSync(join(directory, 'traceability.yml'))
+  writeFileSync(join(directory, 'antora-playbook.yml'), playbook(['specs'], 'config/traceability.yml'))
+  git(directory, 'add', '.')
+  commit(directory, 'fixture', 0)
+
+  const result = coverage(directory)
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /requirements=1 /)
+})
+
+test('the content root comes from the resolved playbook, not the stored root', (t) => {
+  const directory = project(t, {
+    sources: ['specs'],
+    files: {
+      'specs/antora.yml': 'name: fixture\nversion: ~\n',
+      'specs/modules/specs/pages/items.adoc': requirement,
+      // A guidance page under the root the playbook declares, without its
+      // item-template heading. Reading the stored root instead of the playbook
+      // would find no guidance directory at all.
+      'specs/modules/specs/pages/guidance/change.adoc': '= Writing Changes\n\nNo item template heading here.\n'
+    }
+  })
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'tspec.yml'), 'docsRoot: docs\n')
+  git(directory, 'add', '.')
+  commit(directory, 'fixture', 0)
+
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 1, result.stderr)
+  assert.match(result.stderr, /guidance page 'specs\/modules\/specs\/pages\/guidance\/change\.adoc' declares no '== Item template' heading \[guidance-page\]/)
+})
+
+test('an empty harvest names every content source it read', (t) => {
+  const directory = project(t, {
+    sources: ['specs'],
+    files: {
+      'specs/antora.yml': 'name: fixture\nversion: ~\n',
+      'specs/modules/specs/pages/prose.adoc': '= Prose\n\nNo item is declared here.\n'
+    }
+  })
+  git(directory, 'add', '.')
+  commit(directory, 'fixture', 0)
+
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 1, result.stderr)
+  assert.match(result.stderr, /harvested no items from .*\/specs/)
+  assert.match(result.stderr, /content sources resolved to a commit/)
 })

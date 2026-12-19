@@ -30,22 +30,29 @@ npm install
 * `docs/` — the Antora content source and site.
 * `antora-playbook.yml` — the site build playbook.
 * `AGENTS.md` — the project's agent instructions.
-* `skills/` — a local copy of the nine workflow skills.
+
+The workflow skills reach the project through the harness installation, not through the scaffold: the scaffold writes no second copy, so every skill a project holds is one `tspec install` can refresh.
+`tspec.yml` records the workflow revision the scaffold came from, under `scaffoldedWith`.
 
 The scaffold renders diagrams without further setup: `antora-playbook.yml` registers `asciidoctor-kroki` with `kroki-fetch-diagram: true`, `package.json` declares the matching dependency, and each architecture view carries a commented slot where a diagram is added.
 Running `npm install` after `init` is what puts the renderer in place.
 
 Omit the name to use the current directory name.
 
-The AsciiDoc content root defaults to `docs`.
-Put it elsewhere with `--docs-root`, which records the value as `docsRoot` in `tspec.yml` and uses it as the playbook's content source:
+The AsciiDoc content root comes from the playbook the project already holds, so the scaffold writes where the graph is read:
 
 [source,bash]
 ----
-tspec init "My Project" --docs-root specs   # content lives in specs/, not docs/
+tspec init "My Project"                    # content root = the playbook's content source
+tspec init "My Project" --docs-root specs  # or name it yourself
 ----
 
-The workflow skills and `tspec status`, `tspec check`, and `tspec coverage` read the playbook's `content.sources` first and fall back to `docsRoot`, so the root stays one value across the scaffold, the playbook, and the commands.
+`--docs-root` records the value as `docsRoot` in `tspec.yml`.
+Without it, `init` reads `content.sources[].start_path` from the project's playbook and records that, so the root stays one value across the scaffold, the playbook, and the commands.
+A project with no playbook falls back to `docs`.
+
+`init` writes a file only when the project does not already hold it.
+In a project that already has content, it names each file it left in place, one per line, as a file to merge — those are the files whose content the scaffold would otherwise have supplied.
 
 == 3. Pick the agent harnesses
 

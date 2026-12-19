@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { readFileSync } from "node:fs";
 import { stdin as input } from "node:process";
 import { Option, program } from "commander";
 import {
@@ -10,7 +9,10 @@ import {
   TOOLS,
   DEFAULT_TOOLS,
   parseTools,
+  workflowRevision,
 } from "../src/scaffold.js";
+
+import { resolvePlaybook, resolvePlaybookContentRoot } from "../src/docs-root.js";
 
 import {
   readChangeStatus,
@@ -20,10 +22,6 @@ import {
   checkGraphRules,
   readCoverage,
 } from "../src/change-status.js";
-
-const pkg = JSON.parse(
-  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
-);
 
 const TOOL_IDS = Object.keys(TOOLS).join(", ");
 
@@ -82,8 +80,35 @@ function installHarness(tools, scope, options) {
   };
 }
 
-/** Print what a harness installation created or skipped. */
+/**
+ * Every harness file a dry run considered, grouped by the class it falls in.
+ *
+ * The three classes are the whole point of a dry run: a file it would create, a
+ * file that already matches the shipped source, and a file whose installed
+ * content differs from it. Without the last one a project cannot tell that it
+ * runs a stale workflow, because an installed skill is a copy.
+ */
+function printHarnessBuckets({ skills, commands, agents }) {
+  const buckets = [skills, commands, agents];
+  const classes = [
+    ["Files that would be created", "created"],
+    ["Files that already match the shipped source", "unchanged"],
+    ["Files that differ from the shipped source", "differ"],
+    ["Files skipped behind a symlinked directory", "skipped"],
+  ];
+  for (const [label, key] of classes) {
+    const files = buckets.flatMap((bucket) => bucket?.[key] ?? []);
+    if (files.length === 0) continue;
+    console.log(`  ${label}:`);
+    for (const file of files) console.log(`    - ${file}`);
+  }
+}
+
+/** Print what a harness installation created, found current, or found stale. */
 function reportHarnessInstall({ skills, commands, agents }, tools, scope) {
+  const buckets = [skills, commands, agents];
+  const filesOf = (key) => buckets.flatMap((bucket) => bucket?.[key] ?? []);
+
   if (tools.length > 0 && skills.created.length > 0) {
     console.log(`Installed skills for: ${describeTools(tools, scope)}`);
   }
@@ -95,9 +120,18 @@ function reportHarnessInstall({ skills, commands, agents }, tools, scope) {
       `Installed ${commands.created.length} slash command(s) (tspec:...).`,
     );
   }
-  const skipped = skills.skipped.length + commands.skipped.length + agents.skipped.length;
-  if (skipped > 0) {
-    console.log(`Skipped ${skipped} existing harness file(s) (use --force to overwrite).`);
+  const unchanged = filesOf("unchanged");
+  if (unchanged.length > 0) {
+    console.log(`${unchanged.length} harness file(s) already match the shipped source.`);
+  }
+  const differing = filesOf("differ");
+  if (differing.length > 0) {
+    console.log(`${differing.length} harness file(s) differ from the shipped source:`);
+    for (const file of differing) console.log(`    - ${file}`);
+  }
+  const skipped = filesOf("skipped");
+  if (skipped.length > 0) {
+    console.log(`Skipped ${skipped.length} harness file(s) behind a symlinked directory.`);
   }
 }
 
@@ -106,7 +140,7 @@ program
   .description(
     "Tracer Spec Workflow - scaffold a project and install the workflow skills",
   )
-  .version(pkg.version);
+  .version(workflowRevision());
 
 program
   .command("init")
@@ -115,7 +149,7 @@ program
   )
   .argument("[name]", "Project name (defaults to current directory name)")
   .option("--force", "Overwrite existing files")
-  .option("--skip-skills", "Do not install the workflow skills")
+  .option("--skip-skills", "Scaffold only: install no skill, command, or agent into any harness")
   .option("--link", "Link installed skills to the package source")
   .addOption(
     new Option("--scope <scope>", "Choose project or user skill installation").choices(["project", "user"]),
@@ -123,7 +157,7 @@ program
   .option("--dry-run", "Preview actions without writing files")
   .option(
     "--docs-root <path>",
-    "AsciiDoc content root, recorded as docsRoot in tspec.yml (default: docs)",
+    "AsciiDoc content root, recorded as docsRoot in tspec.yml (default: the content source of the project playbook, else docs)",
   )
   .option(
     "--tools <ids>",
@@ -134,12 +168,18 @@ program
       options.skipSkills === true ? [] : await resolveTools(options);
     const scope = tools.length > 0 ? await resolveScope(options) : "project";
 
+    // The playbook of the project decides where its content lives when the
+    // command names no root, so the scaffold and the graph agree without an
+    // operator keeping two values in step.
+    const docsRoot =
+      options.docsRoot ??
+      resolvePlaybookContentRoot(process.cwd(), resolvePlaybook(process.cwd(), undefined));
+
     const result = scaffold({
       name,
       directory: process.cwd(),
-      docsRoot: options.docsRoot,
+      docsRoot,
       force: options.force === true,
-      skipSkills: options.skipSkills === true,
       dryRun: options.dryRun === true,
     });
 
@@ -155,25 +195,32 @@ program
       if (tools.length > 0) {
         console.log(`  Skills for: ${describeTools(tools, scope)}`);
       }
-      console.log("  Files that would be created:");
-      for (const f of [
-        ...result.created,
-        ...installed.skills.created,
-        ...installed.commands.created,
-        ...installed.agents.created,
-      ]) {
+      console.log(`  Content root: ${result.docsRoot}`);
+      console.log("  Scaffold files that would be created:");
+      for (const f of result.created) {
         console.log(`    - ${f}`);
       }
+      if (result.skipped.length > 0) {
+        console.log("  Files the project already holds, to merge by hand:");
+        for (const f of result.skipped) {
+          console.log(`    - ${f}`);
+        }
+      }
+      if (tools.length > 0) printHarnessBuckets(installed);
       return;
     }
 
     console.log(`Initialized Tracer Spec Workflow project '${result.name}'.`);
     console.log(`Created ${result.created.length} file(s).`);
+    console.log(`Recorded workflow revision ${result.version} and content root ${result.docsRoot}.`);
     if (tools.length > 0) reportHarnessInstall(installed, tools, scope);
     if (result.skipped.length > 0) {
       console.log(
-        `Skipped ${result.skipped.length} existing file(s) (use --force to overwrite).`,
+        `Left ${result.skipped.length} existing file(s) in place — merge each by hand (or use --force to overwrite):`,
       );
+      for (const f of result.skipped) {
+        console.log(`    - ${f}`);
+      }
     }
     console.log("");
     console.log("Next steps:");
@@ -213,14 +260,7 @@ program
     if (options.dryRun === true) {
       console.log("[DRY RUN] Would install harness files:");
       console.log(`  Skills for: ${describeTools(tools, scope)}`);
-      console.log("  Files that would be created:");
-      for (const f of [
-        ...installed.skills.created,
-        ...installed.commands.created,
-        ...installed.agents.created,
-      ]) {
-        console.log(`    - ${f}`);
-      }
+      printHarnessBuckets(installed);
       return;
     }
 

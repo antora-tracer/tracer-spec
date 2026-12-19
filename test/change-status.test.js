@@ -1395,3 +1395,37 @@ test('check --all accepts a whitespace-only body and an item header inside a ind
   )
   assert.doesNotMatch(literal.stderr, /item-header-dropped/)
 })
+
+test('check --all reports a content root that declares no items', (t) => {
+  const directory = project(t, 'Prose only, and no item anywhere in the root.\n')
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+
+  assert.equal(result.status, 1, result.stderr)
+  assert.match(result.stderr, /the graph source 'docs' declares no items \[empty-graph\]/)
+})
+
+test('check --all names an item declaration the workflow does not recognize', (t) => {
+  const directory = project(t, [
+    '[item, id=REQ-001, role=requirement, title="Legacy block form"]',
+    '====',
+    'The system shall respond.',
+    '====',
+    ''
+  ].join('\n'))
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+
+  assert.equal(result.status, 1, result.stderr)
+  assert.match(result.stderr, /\[empty-graph\]/)
+  assert.match(result.stderr, /declares an item in a form the workflow does not recognize: \[item, id=REQ-001, role=requirement, title="Legacy block form"\] \[unrecognized-declaration\]/)
+})
+
+test('check --all reports nothing empty about a root that declares an item', (t) => {
+  const directory = project(t, change('CHG-ONE', 'proposed'))
+
+  const result = spawnSync(process.execPath, [cli, 'check', '--all'], { cwd: directory, encoding: 'utf8' })
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.doesNotMatch(result.stderr, /empty-graph|unrecognized-declaration/)
+})
