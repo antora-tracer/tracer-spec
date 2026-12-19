@@ -1,0 +1,28 @@
+[#UC-007, item, role=use_case, leads_to=REQ-246 REQ-247, realizes=REQ-246 REQ-247, title="Change owner refines a change whose task checklist traces to its requirements"]
+--
+.Use Case: Change owner refines a change whose task checklist traces to its requirements
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-007
+| Title | Change owner refines a change whose task checklist traces to its requirements
+| Goal | The owner can tell, before implementing, that every requirement the change refined has a task and that every identifier a task names resolves
+| Primary Actor | Change owner (the person or agent refining a change)
+| Preconditions | The change is accepted and a task checklist exists at `tspec/<change-id>/tasks.md`
+| Trigger | The owner runs the check for that change after refining it
+| Basic Flow |
+. The owner refines a change, recording software requirements, a durable design, and a task checklist
+. The owner runs the check for that change
+. The check reports each requirement the design realizes that no task names
+. The check reports each identifier a task names that the graph does not hold
+. The owner corrects the checklist and runs the check again
+| Alternate Flows | none identified
+| Exception Flows | The change has no checklist — the check reports that it does not apply and exits zero
+| Success Postconditions | Every software requirement the design realizes is named by at least one task, and every identifier a task names resolves in the graph
+| Minimal Guarantee | The checklist and the graph are unchanged
+| Priority | High
+| Frequency | Once per change
+| Notes | The check reads two things the graph alone cannot join: the temporary checklist and the requirements it serves
+|===
+
+tracer:links[]
+--

@@ -58,7 +58,7 @@ include::partial$requirements/product-change-status-reporting.adoc[]
 
 === Change status CLI
 
-*Goals served:* xref:use-cases.adoc#UC-002[UC-002 — Change owner checks actionability and completion]
+*Goals served:* xref:use-cases.adoc#UC-002[UC-002 — Change owner checks actionability and completion], xref:use-cases.adoc#UC-007[UC-007 — Change owner refines a change whose task checklist traces to its requirements]
 
 include::partial$requirements/component-change-status-cli.adoc[]
 
