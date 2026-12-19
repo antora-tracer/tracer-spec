@@ -39,3 +39,10 @@ The `validate` script of a scaffolded project SHALL run `antora-tracer lint --ma
 
 tracer:links[]
 --
+
+[#REQ-242, item, role=requirement, level=software, status=reviewed, refines=REQ-240, title="Name the workflow's engine range in the scaffolded package.json"]
+--
+The `package.json` a scaffolded project receives SHALL name, for `@antora-tracer/core`, the range the workflow package's own `package.json` declares.
+
+tracer:links[]
+--
