@@ -85,3 +85,17 @@ WHEN `tspec status --all` runs, the system SHALL print one line per change that 
 
 tracer:links[]
 --
+
+[#REQ-248, item, role=requirement, level=software, status=reviewed, refines=REQ-246, title="Report a requirement the change realizes that no task names"]
+--
+WHEN `tspec check <change-id>` runs over a change whose design realizes a requirement that no task line names, the system SHALL name the change and the requirement, and exit nonzero.
+
+tracer:links[]
+--
+
+[#REQ-249, item, role=requirement, level=software, status=reviewed, refines=REQ-247, title="Report an identifier a task names that the graph does not hold"]
+--
+WHEN `tspec check <change-id>` reads a task checklist, the system SHALL report each `REQ` or `DSN` identifier a task line names that the graph does not hold, and exit nonzero.
+
+tracer:links[]
+--

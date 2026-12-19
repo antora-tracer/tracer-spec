@@ -229,4 +229,8 @@ include::partial$designs/DSN-055-empty-graph-through-the-rule.adoc[]
 
 include::partial$designs/DSN-056-identifier-instruction-names-the-playbook.adoc[]
 
+== CHG-071 — Check a change's task checklist against the requirements it serves
+
+include::partial$designs/DSN-057-task-checklist-traceability.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

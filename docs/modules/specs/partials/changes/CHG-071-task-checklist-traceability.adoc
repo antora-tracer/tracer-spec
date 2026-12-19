@@ -1,0 +1,13 @@
+[#CHG-071, item, role=change, status=refined, addresses=REQ-246 REQ-247, records=DSN-057, title="Check a change's task checklist against the requirements it serves"]
+--
+Rationale:: `tspec check <change-id>` answers one question about a checklist: whether the graph records a design for the change that owns it. Nothing checks that the checklist covers the requirements the design realizes, or that the identifiers it names resolve.
+`plans/refinement-lint-rules.md` recorded both gaps as rule candidates and left them unimplemented; the archive-time conformance review is the only reader that notices a requirement no task implements, and it runs after the implementation exists.
+The checklists of this repository name no identifier today — the two recoverable historical ones name none in twenty-two task lines — so the check is only meaningful with the authoring convention it enforces.
+
+Outcome:: `tspec check <change-id>` reports each requirement the design of the change realizes that no task line names, and each identifier a task line names that the graph does not hold, and exits nonzero for either.
+The refine-change guidance states that a task names the requirement or the design it serves.
+
+Out-of-scope:: The design-before-tasks check it sits beside. The rule about `refines` targets, which belongs to the pinned engine. A structured task-to-requirement field, which the checklist does not carry.
+
+tracer:links[]
+--

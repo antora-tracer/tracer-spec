@@ -1,0 +1,20 @@
+[#DSN-057, item, role=design, status=proposed, architecture=none, recorded_by=CHG-071, realizes=REQ-248 REQ-249, updates=DSP-008, title="Design for CHG-071: check a task checklist against the requirements it serves"]
+--
+Context:: `checkChangeReadiness` reads `tspec/<change-id>/tasks.md`, resolves the change, and reads the `records` edge to its design. That is the whole check: a checklist whose tasks implement none of the requirements the design realizes passes, and a task naming `REQ-999` passes too, because nothing reads the identifiers a task line carries.
+The graph and the checklist are read together nowhere else, and the archive-time conformance review sees the divergence only once the implementation exists.
+
+Approach:: `checkChangeReadiness` gains two reads of the same file.
+It takes the requirements the design realizes — the `realizes` edges of the design items the change records, filtered to role `requirement` — and reports each one whose identifier appears in no task line.
+It scans every task line for `REQ-` and `DSN-` identifiers and reports each one the graph does not hold.
+Both findings carry the change and the requirement or identifier, and the command exits nonzero, matching the design-before-tasks result beside them.
+The refine-change guidance states the convention the first check enforces: a task line names the requirement or the design it serves.
+
+Architecture impact:: None. The change extends one reader in the check engine; no architecture element, its prose, or its relations change. `DSP-008` describes this module and is updated.
+
+Alternatives and trade-offs:: Requiring a structured field per task would make coverage exact rather than textual, but the checklist is free Markdown and a structured field is a different artifact with its own authoring surface.
+Warning instead of failing keeps a partially refined checklist usable, but the gap this closes is silent omission, which a warning reproduces: the design-before-tasks check beside it fails, and the two are one gate.
+
+Out-of-scope:: The design-before-tasks check. The rule about `refines` targets, which belongs to the pinned engine. A structured task-to-requirement field.
+
+tracer:links[]
+--
