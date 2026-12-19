@@ -12,35 +12,35 @@ The system SHALL install the workflow skills and agent definitions into the sele
 tracer:links[]
 --
 
-[#REQ-220, item, role=requirement, level=component, status=reviewed, title="Report the files an initializer leaves for the project owner to merge"]
+[#REQ-220, item, role=requirement, level=component, status=approved, title="Report the files an initializer leaves for the project owner to merge"]
 --
 WHEN `tspec init` skips a file because the project already holds it, the system SHALL report that file as one the project owner must merge.
 
 tracer:links[]
 --
 
-[#REQ-221, item, role=requirement, level=component, status=reviewed, title="Place the workflow content under the content root the playbook declares"]
+[#REQ-221, item, role=requirement, level=component, status=approved, title="Place the workflow content under the content root the playbook declares"]
 --
 WHEN `tspec init` runs in a project that already has an Antora playbook, the system SHALL place the workflow content under the content root that playbook declares.
 
 tracer:links[]
 --
 
-[#REQ-222, item, role=requirement, level=component, status=reviewed, title="Name the condition that prevents reading a project's graph"]
+[#REQ-222, item, role=requirement, level=component, status=approved, title="Name the condition that prevents reading a project's graph"]
 --
 WHEN the workflow cannot read a project's graph from its content sources, the system SHALL name the content source and the condition that prevents the read, and exit nonzero.
 
 tracer:links[]
 --
 
-[#REQ-223, item, role=requirement, level=component, status=reviewed, title="Record the workflow revision a project was scaffolded from"]
+[#REQ-223, item, role=requirement, level=component, status=approved, title="Record the workflow revision a project was scaffolded from"]
 --
 WHEN a project is scaffolded, the system SHALL record the workflow revision the project was scaffolded from.
 
 tracer:links[]
 --
 
-[#REQ-224, item, role=requirement, level=component, status=reviewed, title="Ship the workflow skills only into the selected harness directories"]
+[#REQ-224, item, role=requirement, level=component, status=approved, title="Ship the workflow skills only into the selected harness directories"]
 --
 WHEN a project is scaffolded, the system SHALL place each workflow skill only in the harness directories the project selects.
 
