@@ -193,4 +193,12 @@ include::partial$designs/DSN-046-supersede-stale-decision.adoc[]
 
 include::partial$designs/DSN-047-test-reads-its-edges.adoc[]
 
+== CHG-062 — Resolve the graph source, its configuration, and the content root from one canonical playbook
+
+include::partial$designs/DSN-048-canonical-playbook.adoc[]
+
+== CHG-063 — Report harness files that differ from the shipped source
+
+include::partial$designs/DSN-049-install-drift-report.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

@@ -1,0 +1,28 @@
+[#DSN-048, item, role=design, status=proposed, architecture=none, recorded_by=CHG-062, realizes=REQ-225 REQ-226 REQ-227 REQ-228 REQ-229, references=DEC-032, title="Design for CHG-062: resolve the graph source, its configuration, and the content root from one canonical playbook"]
+--
+Context:: `REQ-137` obliges `tspec status`, `tspec check`, and `tspec coverage` to build their graph from the playbook of the project, and today they name one literally and read the traceability model from the project root, while the core CLI resolves a `configPath` the playbook declares first.
+A project holding a second playbook, or a configuration outside the root, therefore selects the wrong graph or stops with a missing-file error naming neither.
+Two shipped skills name the default playbook literally, so the commands and the workflow agree only while the project has exactly one playbook at the default path.
+`REQ-181` obliges the command tests to cover a playbook.
+
+Approach:: `tspec.yml` gains an optional `playbook` key.
+`loadGraph` resolves the playbook from the `--playbook` of the command, then the configured value, then the default playbook at the project root; an explicit `--docs` keeps the directory walk and short-circuits the rest.
+When `--config` is absent, the traceability model is read from the `antora.extensions[].config.configPath` of the resolved playbook, resolved against the directory that holds it, matching the precedence the core CLI applies.
+`docsRoot` is read from the `content.sources[].start_path` of the resolved playbook; the stored value serves only a project with no playbook, so the two cannot disagree.
+The two skills that name the default playbook literally read `tspec.yml` instead.
+
+Architecture impact:: None. The change resolves which files the graph-reading commands read; no architecture element, its prose, or its relations change. The baseline holds no element for the input resolution of the graph-reading commands, and this change introduces none.
+
+Alternatives and trade-offs:: Discovering the canonical playbook from the tracer extension entry needs no configuration, but it builds every candidate playbook with the Antora builder, each of which must be independently valid, and it is ambiguous the moment two playbooks declare the extension, which is the case this change exists for.
+Keeping the convention and adding only `--playbook` is the smallest diff, but it cannot express the canonical choice of a project for the commands the skills drive, and it leaves two shipped files naming a playbook the project may not use.
+Reading `docsRoot` from the playbook while leaving the configuration path at the project root keeps one hand-kept invariant instead of removing it, and the point of the change is that one resolved file supplies all three facts.
+
+Out-of-scope:: A project whose spec-bearing content is split across several playbooks. Per-playbook configurations. Discovering the canonical playbook.
+
+[plantuml]
+----
+include::example$diagrams/DSN-048-playbook-resolution.puml[]
+----
+
+tracer:links[]
+--

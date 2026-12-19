@@ -1,4 +1,4 @@
-[#CHG-020, item, role=change, status=closed, addresses=REQ-069 REQ-070 REQ-071 REQ-072 REQ-073 REQ-074 REQ-075 REQ-076 REQ-077 REQ-078 REQ-079 REQ-080, records=DEC-020 DSN-006, title="State one obligation per requirement and split the harness-install requirements"]
+[#CHG-020, item, role=change, status=closed, addresses=REQ-069 REQ-070 REQ-071 REQ-072 REQ-073 REQ-074 REQ-075 REQ-076 REQ-077 REQ-230 REQ-079 REQ-080, records=DEC-020 DSN-006, title="State one obligation per requirement and split the harness-install requirements"]
 --
 Rationale:: The requirement guidance already said "one SHALL per block", but every approved multi-SHALL item passed validation because each block held one SHALL. REQ-059 stated four obligations, REQ-058 and REQ-060 each paired a positive SHALL with a prohibition, and REQ-057 absorbed child detail. The conformance reviewer then had to return one verdict per multi-obligation item. No authoring surface enforced the rule, so new items repeated the defect.
 

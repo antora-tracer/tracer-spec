@@ -401,3 +401,40 @@ Scenario:: Given an item header inside a `----` or `....` verbatim block, when t
 
 tracer:links[]
 --
+
+[#REQ-225, item, role=requirement, level=software, status=reviewed, refines=REQ-137, title="Resolve the graph source in a fixed precedence"]
+--
+WHEN a graph-reading command resolves its graph source, the workflow SHALL prefer the AsciiDoc directory the command names, then the playbook the command names, then the playbook the project configuration names, then the default playbook at the project root.
+
+Example: Given a project whose configuration names a playbook the root does not hold as its default, when `tspec status` runs with no `--playbook`, then the graph comes from the configured playbook.
+
+tracer:links[]
+--
+
+[#REQ-226, item, role=requirement, level=software, status=reviewed, refines=REQ-137, title="Read the traceability model from the resolved playbook"]
+--
+WHEN a playbook resolves and the command names no configuration path, the workflow SHALL read the traceability model from the path that playbook declares, resolved against the directory that holds the playbook.
+
+tracer:links[]
+--
+
+[#REQ-227, item, role=requirement, level=software, status=reviewed, refines=REQ-137, title="Take the content root from the resolved playbook"]
+--
+WHEN a playbook resolves, the workflow SHALL take the content root from that playbook rather than from the configured content root.
+
+tracer:links[]
+--
+
+[#REQ-228, item, role=requirement, level=software, status=reviewed, refines=REQ-137, title="Name the resolved playbook in the shipped workflow files"]
+--
+WHEN a shipped workflow file names the playbook a project graph comes from, it SHALL name the playbook the project configuration resolves.
+
+tracer:links[]
+--
+
+[#REQ-229, item, role=requirement, level=software, status=reviewed, refines=REQ-181, title="Test the graph-reading commands against a configured playbook"]
+--
+WHEN the graph-reading commands are tested, the tests SHALL cover a project whose configured playbook is not the default playbook at the project root.
+
+tracer:links[]
+--

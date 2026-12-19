@@ -277,3 +277,13 @@ Superseded because six of the forty-one tests verify requirements held by two co
 
 tracer:links[]
 --
+
+[#REQ-078, item, role=requirement, level=software, status=superseded, supersedes=REQ-060, refines=REQ-070, title="List the harness files a dry run would create"]
+--
+WHEN `tspec install` runs with `--dry-run`, the system SHALL list only the harness files that would be created.
+
+Superseded because a report that names a file it would not create contradicts the "only the files that would be created" the requirement states, and the extended report covers every destination the installer considers.
+`REQ-230` replaces it with the classification of each destination against the shipped source.
+
+tracer:links[]
+--

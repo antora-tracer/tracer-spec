@@ -1,0 +1,20 @@
+[#DSN-049, item, role=design, status=proposed, recorded_by=CHG-063, realizes=REQ-230, affects=ARC-004, title="Design for CHG-063: report the standing of each destination against the shipped source"]
+--
+Context:: `REQ-078` obliges `tspec install --dry-run` to list only the files it would create, and installed skills, commands, and agent definitions are copies of the package sources.
+A file that has drifted from its source therefore prints nothing: a project cannot tell that it runs a stale workflow without running `--force` and reading `git diff`, which is the operation the report exists to make unnecessary.
+`REQ-072` and `REQ-123` hold the installer to the harness directories and to writing no scaffold file, so a report is the only signal reachable without a write.
+
+Approach:: The shared write path already probes each destination with `lstat` before writing, and that probe gains a third outcome: the bytes of the destination are compared with the shipped source, classifying it as one to create, one that already matches, or one that differs.
+`tspec install --dry-run` prints the three classes and writes nothing; a run without `--dry-run` keeps its current behavior, and `--force` overwrites as before.
+`REQ-078` is superseded because a report naming a file it would not create contradicts the "only the files that would be created" it states.
+
+Architecture impact:: `ARC-004` gains a reporting mode, and its Description states that `tspec install` reports the standing of each destination against the shipped source. No other element changes.
+
+Alternatives and trade-offs:: A separate command for the comparison keeps `--dry-run` meaning one thing, but it adds a surface that duplicates the destination walk of the installer and can disagree with it, and the dry run already walks exactly those destinations.
+Recording a content hash in the project makes the comparison cheap at scale, but it introduces a second copy of the truth that goes stale itself, and the comparison here is over a handful of small files.
+Reporting only the differing files is the smallest useful signal and is what a reader acts on; the `unchanged` class is kept because a run that reports nothing at all is indistinguishable from a run that failed to look.
+
+Out-of-scope:: Choosing which side is authoritative. Rewriting an installed file without `--force`. Stamping a scaffold revision, which `CHG-067` covers.
+
+tracer:links[]
+--

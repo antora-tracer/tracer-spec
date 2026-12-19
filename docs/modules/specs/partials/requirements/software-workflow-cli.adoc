@@ -69,9 +69,9 @@ The system SHALL name every shipped agent so that installing it never replaces a
 tracer:links[]
 --
 
-[#REQ-078, item, role=requirement, level=software, status=approved, supersedes=REQ-060, refines=REQ-070, title="List the harness files a dry run would create"]
+[#REQ-230, item, role=requirement, level=software, status=reviewed, refines=REQ-070, supersedes=REQ-078, title="Classify each destination against the shipped source"]
 --
-WHEN `tspec install` runs with `--dry-run`, the system SHALL list only the harness files that would be created.
+WHEN `tspec install` runs with `--dry-run`, the system SHALL classify each destination it considers as one it would create, one that already matches the shipped source, or one whose installed content differs from it.
 
 tracer:links[]
 --

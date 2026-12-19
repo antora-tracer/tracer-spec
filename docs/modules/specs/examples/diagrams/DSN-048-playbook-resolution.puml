@@ -1,0 +1,32 @@
+@startuml
+title Playbook resolution — how a graph-reading command picks its graph source
+skinparam defaultTextAlignment center
+
+start
+if (--docs given?) then (yes)
+  :walk that AsciiDoc directory;
+  stop
+else (no)
+endif
+
+if (--playbook given?) then (yes)
+  :harvest the named playbook;
+else (no)
+  if (tspec.yml names a playbook?) then (yes)
+    :harvest the configured playbook;
+  else (no)
+    if (the project root holds the default playbook?) then (yes)
+      :harvest it;
+    else (no)
+      :walk the configured content root;
+      stop
+    endif
+  endif
+endif
+
+:read the traceability model from the configPath
+of the playbook, unless --config is given;
+:read the content root from the start_path
+of the playbook;
+stop
+@enduml

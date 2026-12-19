@@ -1,0 +1,21 @@
+[#DEC-032, item, role=decision, status=proposed, kind=business, recorded_by=CHG-062, leads_to=REQ-225, title="Name the canonical playbook in the project configuration rather than discovering it"]
+--
+Context:: A project may hold more than one Antora playbook, and the graph-reading commands must agree with the workflow on which one the graph comes from. Nothing today states where that choice lives.
+
+Options::
+* Configured: `tspec.yml` names the playbook, with the default at the project root as the fallback.
+** Good: one key, one precedence rung, and it expresses a choice the repository cannot infer.
+** Bad: a project must set it, and a wrong value fails at run time rather than at review.
+* Discovered: the workflow finds the playbook whose tracer extension declares the configuration.
+** Good: no configuration at all.
+** Bad: every candidate must be built by the Antora builder to be read, and two playbooks declaring the extension make the answer ambiguous, which is the case that motivates the choice.
+* Convention only: the default name, with `--playbook` as the only override.
+** Good: the smallest surface.
+** Bad: it cannot express a second playbook for the commands the skills drive, and it leaves two shipped files naming a file the project may not use.
+
+Decision:: Configured. `tspec.yml` names the playbook, and the default playbook at the project root applies when the key is absent.
+Rationale:: Discovery is the only option that removes the configuration, and it is the only one that cannot answer when the answer matters. Building every candidate costs more than reading one key, and a repository with two playbooks that declare the tracer extension has no discoverable answer at all. The default name keeps the key optional, so a project with one playbook at the default path configures nothing.
+Consequences:: `tspec.yml` gains a second key beside `docsRoot`. The two skills that name the default playbook read the configuration instead, and `REQ-225` states the precedence.
+
+tracer:links[]
+--

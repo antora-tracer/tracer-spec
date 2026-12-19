@@ -1,4 +1,4 @@
-[#CHG-017, item, role=change, status=closed, addresses=REQ-070 REQ-071 REQ-072 REQ-073 REQ-074 REQ-075 REQ-076 REQ-077 REQ-078 REQ-079, records=DSN-003 DEC-026, title="Install only harness files without scaffolding"]
+[#CHG-017, item, role=change, status=closed, addresses=REQ-070 REQ-071 REQ-072 REQ-073 REQ-074 REQ-075 REQ-076 REQ-077 REQ-230 REQ-079, records=DSN-003 DEC-026, title="Install only harness files without scaffolding"]
 --
 Rationale:: `tspec init` always scaffolds the project and installs harness files together. Testing edits to the workflow skills or agent definitions on an existing project therefore requires a redundant scaffold pass or `--force`, which also overwrites `traceability.yml`, `docs/`, and `AGENTS.md`. There is no way to refresh harness files alone.
 

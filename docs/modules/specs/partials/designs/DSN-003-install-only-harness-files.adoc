@@ -1,4 +1,4 @@
-[#DSN-003, item, role=design, status=accepted, architecture=none, recorded_by=CHG-017, realizes=REQ-071 REQ-072 REQ-073 REQ-074 REQ-075 REQ-076 REQ-080 REQ-077 REQ-078 REQ-079, title="Design for CHG-017: Install only harness files without scaffolding"]
+[#DSN-003, item, role=design, status=accepted, architecture=none, recorded_by=CHG-017, realizes=REQ-071 REQ-072 REQ-073 REQ-074 REQ-075 REQ-076 REQ-080 REQ-077 REQ-230 REQ-079, title="Design for CHG-017: Install only harness files without scaffolding"]
 --
 Context:: `tspec init` always calls `scaffold()` before installing harness files, so refreshing skills or agent definitions on an existing project requires a scaffold pass; with `--force` that pass overwrites `traceability.yml`, `docs/`, and `AGENTS.md`. `installSkills()` and `installCommands()` are already standalone in `src/scaffold.js` and are coupled to scaffolding only by the `init` action in `bin/tspec.js`. No agent definitions ship today.
 
