@@ -106,6 +106,10 @@ Where installed skills, commands, and agents live.
 
 === Project bootstrapper and harness integration
 
+*Goals served:* xref:use-cases.adoc#UC-006[UC-006 — Project owner scaffolds a project whose validation checks what the workflow checks]
+
+include::partial$requirements/component-project-bootstrapper-and-harness-integration.adoc[]
+
 include::partial$requirements/software-project-bootstrapper-and-harness-integration.adoc[]
 
 include::partial$requirements/superseded.adoc[opts=optional]

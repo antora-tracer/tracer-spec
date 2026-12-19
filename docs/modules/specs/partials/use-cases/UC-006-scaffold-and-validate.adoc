@@ -1,0 +1,27 @@
+[#UC-006, item, role=use_case, leads_to=REQ-239 REQ-240, realizes=REQ-239 REQ-240, title="Project owner scaffolds a project whose validation checks what the workflow checks"]
+--
+.Use Case: Project owner scaffolds a project whose validation checks what the workflow checks
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-006
+| Title | Project owner scaffolds a project whose validation checks what the workflow checks
+| Goal | The owner starts a project whose validation entrypoint reports what the workflow's own entrypoint reports
+| Primary Actor | Project owner
+| Preconditions | The workflow CLI is installed and the directory holds no project
+| Trigger | The owner initializes the workflow in the project
+| Basic Flow |
+. The owner initializes the workflow in the project
+. The owner installs the project's dependencies
+. The owner runs the project's validation
+. The validation runs the checks the workflow's own validation runs
+| Alternate Flows | none identified
+| Exception Flows | The graph holds no item — the validation fails, naming the condition
+| Success Postconditions | The project's validation entrypoint runs the workflow's structural, hygiene, and graph-rule checks, over a dependency on the engine line the workflow ships
+| Minimal Guarantee | The project holds the scaffold files
+| Priority | High
+| Frequency | Once per project
+| Notes | The dependency line decides which engine reports the findings
+|===
+
+tracer:links[]
+--

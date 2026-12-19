@@ -43,4 +43,6 @@ include::partial$use-cases/UC-004-adopt-in-existing-project.adoc[]
 
 include::partial$use-cases/UC-005-keep-project-in-step.adoc[]
 
+include::partial$use-cases/UC-006-scaffold-and-validate.adoc[]
+
 include::partial$use-cases/superseded.adoc[opts=optional]
