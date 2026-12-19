@@ -12,8 +12,9 @@ antora-tracer validate -i {{docsRoot}} --config traceability.yml
 
 == Workflow
 
-The workflow skills live in `skills/`. Install them into your AI assistant's
-skill directory (see `AGENTS.md`), then drive the workflow:
+The scaffold installs the workflow skills into your AI assistant's harness
+directories, one copy each, and `tspec install` refreshes every one of them
+(see `AGENTS.md`). Drive the workflow:
 
 [source,bash]
 ----
