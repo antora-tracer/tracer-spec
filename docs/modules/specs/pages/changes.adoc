@@ -150,4 +150,6 @@ include::partial$changes/CHG-070-identifier-instruction-names-the-playbook.adoc[
 
 include::partial$changes/CHG-071-task-checklist-traceability.adoc[]
 
+include::partial$changes/CHG-072-record-the-identifier-allocation-decision.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

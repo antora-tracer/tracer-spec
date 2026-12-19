@@ -1,0 +1,13 @@
+[#CHG-072, item, role=change, status=refined, addresses=REQ-250 REQ-251, records=DSN-058, title="Record the identifier-allocation strategy as a decision"]
+--
+Rationale:: The strategy that governs identifier allocation — local by default, a shared allocator a project opts into, and identifiers monotonic with holes — was recorded only in `plans/id-allocation.md`, a handoff note the repository declares is not a durable item.
+The engine implements it and the configuration reference documents the endpoint, but nothing in the graph states why the project chose it or what it gave up.
+The note is spent as a handoff, and its reasoning would otherwise survive only in git history.
+
+Outcome:: A decision item records the strategy, with the options that were weighed, the choice, its rationale, and its consequences.
+The decision leads to the two requirements that state the obligations it creates, and the configuration reference that states the behaviour links them.
+
+Out-of-scope:: The allocator's implementation, which the pinned engine provides. The alternatives the decision records as options, which are reasoning rather than work.
+
+tracer:links[]
+--

@@ -233,4 +233,8 @@ include::partial$designs/DSN-056-identifier-instruction-names-the-playbook.adoc[
 
 include::partial$designs/DSN-057-task-checklist-traceability.adoc[]
 
+== CHG-072 — Record the identifier-allocation strategy as a decision
+
+include::partial$designs/DSN-058-record-the-identifier-allocation-decision.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

@@ -1,0 +1,17 @@
+[#DSN-058, item, role=design, status=proposed, architecture=none, recorded_by=CHG-072, realizes=REQ-250 REQ-251, title="Design for CHG-072: record the identifier-allocation strategy as a decision"]
+--
+Context:: The strategy behind identifier allocation lives only in a handoff note the repository declares is not a durable item. The engine implements it, the configuration reference documents the endpoint, and the shipped instructions pass the playbook so the configuration loads, but the graph holds no statement of why.
+
+Approach:: One decision item records the strategy: the options that were weighed, the choice of a local default with an opt-in allocator, the rationale that dropped the two options fusing tracker and graph identity, and the consequence that identifiers are monotonic with holes.
+The configuration reference that states the behaviour links the two requirements the decision leads to, so a reader of the page reaches the obligations and a reader of the requirements reaches the reasoning.
+No code changes: the engine already implements the strategy.
+
+Architecture impact:: None. The change records a decision and links a page; no architecture element, its prose, or its relations change.
+
+Alternatives and trade-offs:: Leaving the note in `plans/` keeps the reasoning next to nothing that reads it, and the note is already spent as a handoff.
+Restating the strategy in the configuration reference duplicates it where the graph already holds decisions, and a page is not where a choice is recorded.
+
+Out-of-scope:: The allocator's implementation. The alternatives the decision records as options.
+
+tracer:links[]
+--

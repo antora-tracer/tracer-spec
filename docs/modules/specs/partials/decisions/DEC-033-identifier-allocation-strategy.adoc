@@ -1,0 +1,29 @@
+[#DEC-033, item, role=decision, status=proposed, kind=business, recorded_by=CHG-072, leads_to=REQ-250 REQ-251, title="Allocate identifiers locally by default, from a shared allocator when a project configures one"]
+--
+Context:: Identifiers are allocated as the next unused number for a prefix, computed over the working tree.
+On a repository with many concurrent authors, two branches both compute the same next number off the same `HEAD`, so identifiers collide — constantly at scale, not occasionally.
+The graph is files in git, so a service can mint an identifier but cannot own the item it names.
+
+Options::
+* Local only: the next number is computed over the working tree.
+** Good: no infrastructure, and a project with one author never sees a collision.
+** Bad: two authors on the same `HEAD` compute the same identifier, and a merge is where it surfaces.
+* The tracker's identifier as the graph identifier.
+** Good: nothing to allocate; the ticket number is the identity.
+** Bad: Jira keys are per project, so `ABC-123` and `XYZ-123` collide, and a project that moves between trackers loses its identity.
+* Identifiers scoped under the change that introduced them.
+** Good: an identifier reads as belonging to one slice of work.
+** Bad: it inherits the tracker's non-uniqueness and adds a nesting level to every reference.
+* An opaque identifier with a separate human label.
+** Good: no infrastructure, no collisions, offline.
+** Bad: the identifier stops being readable, and every reference in the graph changes form.
+* A central allocator service.
+** Good: consecutive and monotonic across authors.
+** Bad: a runtime dependency, and the one the workflow was built to avoid.
+
+Decision:: Local by default, with a shared allocator a project opts into by naming an endpoint. Graph identity stays internal and the tracker association stays an item attribute, so neither depends on the other.
+Rationale:: The two options that fuse tracker identity with graph identity were dropped because a project may move between trackers, which is the case they cannot survive. The allocator is the only option that removes collisions between authors, and making it opt-in keeps the zero-infrastructure default for a project that does not need it. An unreachable allocator fails the command rather than falling back, because a silent fallback reintroduces exactly the collision the allocator was configured to prevent.
+Consequences:: Identifiers are monotonic with holes: an abandoned branch leaves its identifier unused, which is the price of git owning the items. The configuration carries an optional `idAllocation` block, the shipped instructions pass the playbook so that configuration loads, and `--local` remains available to a project that wants the scan.
+
+tracer:links[]
+--
