@@ -1,0 +1,17 @@
+[#DSN-055, item, role=design, status=proposed, architecture=none, recorded_by=CHG-069, realizes=REQ-243 REQ-244, updates=DSP-008, title="Design for CHG-069: report a graph of no items through the rule, whatever the graph source"]
+--
+Context:: `loadGraphFromPlaybook` throws when the harvest yields no items, so `checkGraphRules` never sees an empty graph that came from a playbook. The `empty-graph` rule therefore fires only on the directory walk, and the two paths report the same condition as a rule and as a command failure respectively.
+The throw is not only a report: `readChangeStatus`, `readChangeOverview`, and `readCoverage` also call `loadGraph`, and for them an empty graph is an error rather than a finding.
+
+Approach:: `loadGraph` and `loadGraphFromPlaybook` take an `allowEmpty` option. `checkGraphRules` and `checkDesignSpecDrift` — the two readers `tspec check --all` runs together — pass it, so the empty graph reaches the rule and the rule summary is printed with the other violations. Every other reader keeps the throw, so a command that has no rule to report through still fails loudly.
+The graph source the rule names carries the content sources a playbook harvest read, so the report keeps the detail the throw supplied.
+
+Architecture impact:: None. The change moves one report from an exception to a rule inside the check engine; no architecture element, its prose, or its relations change. `DSP-008` describes this module and is updated.
+
+Alternatives and trade-offs:: Reporting the empty graph only from the harvest and dropping the rule keeps one code path, but the reference documents the rule, and a rule that fires only when the graph was read one way is a rule a reader cannot rely on.
+Having every reader tolerate the empty graph and report it silently would let `tspec status --all` and `tspec coverage` succeed over a project that declares nothing, which reads as a clean result.
+
+Out-of-scope:: What the other rules report. The conditions a content source that cannot be read produces, which the harvest already names.
+
+tracer:links[]
+--

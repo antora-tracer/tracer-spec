@@ -221,4 +221,12 @@ include::partial$designs/DSN-053-scaffold-revision.adoc[]
 
 include::partial$designs/DSN-054-scaffolded-validation-and-engine-pin.adoc[]
 
+== CHG-069 — Report a graph of no items through the rule, whatever the graph source
+
+include::partial$designs/DSN-055-empty-graph-through-the-rule.adoc[]
+
+== CHG-070 — Pass the resolved playbook to the identifier command in the shipped agent instructions
+
+include::partial$designs/DSN-056-identifier-instruction-names-the-playbook.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

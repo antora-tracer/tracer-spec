@@ -1,0 +1,16 @@
+[#DSN-056, item, role=design, status=proposed, architecture=none, recorded_by=CHG-070, realizes=REQ-245, updates=DSP-002, title="Design for CHG-070: pass the resolved playbook to the identifier command"]
+--
+Context:: `templates/AGENTS.md` instructs a scaffolded project to allocate identifiers with `antora-tracer next-id --prefix <PREFIX> -i {{docsRoot}}`, while this repository's own `AGENTS.md` passes the playbook and names the hazard: a bare directory scan reads configuration only from the working directory, so it can miss an `idAllocation.endpoint` and silently return a local identifier.
+`CHG-062` updated the two skills that named the default playbook and left this file.
+
+Approach:: The instruction names the playbook the project configuration resolves, and states the hazard a directory scan carries, matching this repository's own `AGENTS.md`.
+One paragraph in a file the scaffold copies; no code changes.
+
+Architecture impact:: None. The change edits one instruction in a packaged template; no architecture element, its prose, or its relations change. `DSP-002` describes the module that ships the file and is updated.
+
+Alternatives and trade-offs:: Passing `--config traceability.yml -i {{docsRoot}}` also loads the configuration and is shorter, but the playbook is what resolves the configuration in a project that keeps one, and the form a reader copies should be the form the other shipped files use.
+
+Out-of-scope:: The other instructions those files carry. The allocator itself, which the pinned core provides.
+
+tracer:links[]
+--
