@@ -37,6 +37,7 @@ include::partial$tests/TST-017-playbook-graph-source.adoc[]
 include::partial$tests/TST-031-playbook-graph-source.adoc[]
 include::partial$tests/TST-040-item-template-attributes.adoc[]
 include::partial$tests/TST-049-playbook-resolution-and-content-root.adoc[]
+include::partial$tests/TST-053-empty-graph-rule-every-source.adoc[]
 
 == Stage Skills
 
@@ -85,3 +86,4 @@ include::partial$tests/TST-007-install-agents.adoc[]
 include::partial$tests/TST-009-scaffold-diagram-slots.adoc[]
 include::partial$tests/TST-036-scaffolded-role-set-guard.adoc[]
 include::partial$tests/TST-052-scaffolded-validation-entrypoint.adoc[]
+include::partial$tests/TST-054-identifier-instruction-uses-the-playbook.adoc[]

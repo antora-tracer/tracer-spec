@@ -1,0 +1,10 @@
+[#TST-054, item, role=test, verifies=REQ-245, title="Shipped agent instructions allocate with the playbook"]
+--
+Test method: Run `node --test test/tracker-scaffold.test.js`. Initialize a project, then read the `AGENTS.md` it receives.
+
+Expected evidence: The instructions allocate every identifier with `antora-tracer next-id --prefix <PREFIX> <playbook>` and carry no bare `-i <docsRoot>` scan, so a project that configures an allocator cannot silently allocate a local identifier.
+
+Automated test path: `test/tracker-scaffold.test.js`.
+
+tracer:links[]
+--

@@ -1,4 +1,4 @@
-[#CHG-069, item, role=change, status=implemented, addresses=REQ-231 REQ-236, records=DSN-055, title="Report a graph of no items through the rule, whatever the graph source"]
+[#CHG-069, item, role=change, status=verified, addresses=REQ-231 REQ-236, records=DSN-055, title="Report a graph of no items through the rule, whatever the graph source"]
 --
 Rationale:: `tspec check --all` reports a graph that holds no items two ways.
 With a directory graph source it reports the `empty-graph` rule, naming the source, and prints the rule summary.

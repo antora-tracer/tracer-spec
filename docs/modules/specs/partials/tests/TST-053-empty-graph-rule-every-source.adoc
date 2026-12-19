@@ -1,0 +1,10 @@
+[#TST-053, item, role=test, verifies=REQ-243 REQ-244, title="Empty graph reported through the rule for every graph source"]
+--
+Test method: Run `node --test test/playbook-graph-source.test.js` and `node --test test/change-status.test.js`. Build a project whose committed playbook source declares no items, and one whose content root declares none with no playbook, then run `tspec check --all` over each.
+
+Expected evidence: The playbook-sourced graph reports the `empty-graph` rule, naming the graph source and the content source the harvest read, and prints the rule summary; the directory-walked graph reports the rule naming its root. Both exit nonzero, and a graph that declares one item reports neither.
+
+Automated test path: `test/playbook-graph-source.test.js`, `test/change-status.test.js`.
+
+tracer:links[]
+--
