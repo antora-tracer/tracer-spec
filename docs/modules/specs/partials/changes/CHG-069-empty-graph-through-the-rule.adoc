@@ -1,0 +1,14 @@
+[#CHG-069, item, role=change, status=proposed, addresses=REQ-231 REQ-236, title="Report a graph of no items through the rule, whatever the graph source"]
+--
+Rationale:: `tspec check --all` reports a graph that holds no items two ways.
+With a directory graph source it reports the `empty-graph` rule, naming the source, and prints the rule summary.
+With a playbook it fails inside the harvest with a different message, before any rule runs, so the rule the reference documents never fires on the path every scaffolded project takes.
+Both paths exit nonzero, so neither is silent; the divergence is that one report is a rule and the other is a command failure, and the coverage of the rule depends on how the graph was read.
+
+Outcome:: A graph that holds no items is reported as a graph-rule violation for every graph source, alongside the other rule violations and the rule summary.
+The report still names each content source a playbook harvest read.
+
+Out-of-scope:: What the other rules report. The harvest's report of the conditions it already names, which a content source that cannot be read still produces.
+
+tracer:links[]
+--

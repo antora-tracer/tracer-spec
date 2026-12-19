@@ -1,0 +1,12 @@
+[#CHG-070, item, role=change, status=proposed, addresses=REQ-228, title="Pass the resolved playbook to the identifier command in the shipped agent instructions"]
+--
+Rationale:: `REQ-228` obliges a shipped workflow file that names the playbook a project's graph comes from to name the playbook the project configuration resolves.
+`skills/tspec-archive/SKILL.md` and `skills/tspec-validate/SKILL.md` were updated to do so; `templates/AGENTS.md` was not, and it instructs a scaffolded project to allocate identifiers with `-i {{docsRoot}}` instead.
+A bare directory scan reads configuration only from the working directory, so a project that configures an allocator would silently allocate a local identifier — the hazard this repository's own `AGENTS.md` names.
+
+Outcome:: The agent instructions a scaffolded project receives allocate identifiers by passing the playbook the project configuration resolves, and name the hazard a directory scan carries.
+
+Out-of-scope:: The other instructions those files carry. The allocator itself, which the pinned core provides.
+
+tracer:links[]
+--

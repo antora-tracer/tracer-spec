@@ -144,4 +144,8 @@ include::partial$changes/CHG-067-scaffold-revision-and-one-skill-copy.adoc[]
 
 include::partial$changes/CHG-068-scaffolded-validation-and-engine-pin.adoc[]
 
+include::partial$changes/CHG-069-empty-graph-through-the-rule.adoc[]
+
+include::partial$changes/CHG-070-identifier-instruction-names-the-playbook.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]
