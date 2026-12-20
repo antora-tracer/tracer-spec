@@ -18,7 +18,7 @@ tracer:links[]
 --
 The site SHALL state every flag, option, and argument of `antora-tracer validate`, each with its default and the effect it has.
 
-Scenario:: Given `antora-tracer validate` accepts `-i, --input <path>` and defaults it to `docs`, when a reader opens the validation reference, then the entry names the flag, its argument, its default, and what it changes.
+Scenario:: Given `antora-tracer validate` takes its graph from either `-i, --input <path>` or a playbook and refuses both together, when a reader opens the validation reference, then the entry names every option, states that neither source has a default, and states the effect of each.
 
 tracer:links[]
 --

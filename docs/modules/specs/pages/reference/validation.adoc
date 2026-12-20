@@ -6,6 +6,40 @@ include::partial$documentation/DOC-016-validation-reference.adoc[]
 accepted and again before it closes.
 This page states what it checks, what it refuses, and what it does not police.
 
+== The command
+
+`antora-tracer validate` takes its graph from one source: a directory of AsciiDoc files, or an Antora playbook. Neither has a default, and naming both is refused.
+
+[cols="28a,12a,60a"]
+|===
+| Option | Default | Effect
+
+| `[playbook]` (positional) | none | Harvests every content source the playbook declares and validates the graph they yield. A playbook resolving no source is an error, not a clean graph.
+| `-i`, `--input <path>` | none | Validates every `.adoc` file below `<path>`. Refused together with the playbook argument.
+| `--json` | off | Prints the findings as a JSON document instead of the summary text.
+| `-h`, `--help` | — | Prints this command's usage and options.
+|===
+
+Naming neither source is a usage error, as is naming both:
+
+[source,text]
+----
+$ antora-tracer validate
+Error: Provide -i <dir> or a playbook path
+----
+
+The root command's options are accepted before the subcommand:
+
+[cols="28a,72a"]
+|===
+| Root option | Effect on this command
+
+| `--config <path>` | Reads the traceability configuration from `<path>` rather than `traceability.yml` in the working directory.
+| `--preset <name>` | Supplies a built-in configuration when none is given; defaults to `requirements-engineering`.
+| `--dry-run` | No effect: validation writes nothing.
+| `-V`, `--version` | Prints the version and exits.
+|===
+
 == What validation checks
 
 Validation reads `traceability.yml` and the AsciiDoc sources, then reports the

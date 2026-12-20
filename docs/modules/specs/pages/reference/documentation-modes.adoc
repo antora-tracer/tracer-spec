@@ -1,0 +1,55 @@
+= Documentation Modes
+
+Every page this site publishes belongs to exactly one Diátaxis mode: tutorial, how-to, reference, explanation, or self-traceability.
+This page states which.
+
+The five modes are fixed by REQ-023.
+`self-traceability` is the mode for the pages that present this project's own traceable items rather than teaching, guiding, describing, or explaining the tooling; DEC-037 records the pages that carry it.
+DEC-022 records the authoring-guidance pages as reference mode, which is why they are listed here under Reference although their files sit in `pages/guidance/`.
+
+[cols="60a,40a"]
+|===
+| Page | Mode
+
+| `tutorial/getting-started.adoc` — xref:tutorial/getting-started.adoc[Getting Started] | Tutorial
+
+| `how-to/scaffold-project.adoc` — xref:how-to/scaffold-project.adoc[Scaffold a Project] | How-to
+| `how-to/refine-a-feature.adoc` — xref:how-to/refine-a-feature.adoc[Refine a Feature] | How-to
+| `how-to/refine-a-change.adoc` — xref:how-to/refine-a-change.adoc[Refine a Change] | How-to
+| `how-to/drive-the-workflow.adoc` — xref:how-to/drive-the-workflow.adoc[Drive the Workflow] | How-to
+| `how-to/evaluate-workflow-skills.adoc` — xref:how-to/evaluate-workflow-skills.adoc[Evaluate Workflow Skills] | How-to
+
+| `reference/cli.adoc` — xref:reference/cli.adoc[CLI] | Reference
+| `reference/config.adoc` — xref:reference/config.adoc[Configuration] | Reference
+| `reference/roles.adoc` — xref:reference/roles.adoc[Roles] | Reference
+| `reference/skills.adoc` — xref:reference/skills.adoc[Skills] | Reference
+| `reference/validation.adoc` — xref:reference/validation.adoc[Validation] | Reference
+| `reference/documentation-modes.adoc` — this page | Reference
+
+| `guidance/change.adoc` — xref:guidance/change.adoc[Writing Changes] | Reference
+| `guidance/use-case.adoc` — xref:guidance/use-case.adoc[Writing Use Cases] | Reference
+| `guidance/decision.adoc` — xref:guidance/decision.adoc[Writing Decisions] | Reference
+| `guidance/architecture.adoc` — xref:guidance/architecture.adoc[Writing Architecture Items] | Reference
+| `guidance/design.adoc` — xref:guidance/design.adoc[Writing Change Designs] | Reference
+| `guidance/design-spec.adoc` — xref:guidance/design-spec.adoc[Writing Design Specifications] | Reference
+| `guidance/adr.adoc` — xref:guidance/adr.adoc[Writing ADRs (retired)] | Reference
+| `guidance/documentation.adoc` — xref:guidance/documentation.adoc[Writing Documentation Items] | Reference
+
+| `explanation/workflow.adoc` — xref:explanation/workflow.adoc[Why the Workflow Works This Way] | Explanation
+| `explanation/traceability.adoc` — xref:explanation/traceability.adoc[How Traceability Works] | Explanation
+| `explanation/architecture-impact.adoc` — xref:explanation/architecture-impact.adoc[Architecture and Change Impact] | Explanation
+
+| `index.adoc` — xref:index.adoc[Home] | Self-traceability
+| `changes.adoc` — xref:changes.adoc[Changes] | Self-traceability
+| `requirements.adoc` — xref:requirements.adoc[Requirements] | Self-traceability
+| `use-cases.adoc` — xref:use-cases.adoc[Use Cases] | Self-traceability
+| `decisions.adoc` — xref:decisions.adoc[Decisions] | Self-traceability
+| `architecture.adoc` — xref:architecture.adoc[Architecture] | Self-traceability
+| `designs.adoc` — xref:designs.adoc[Change Designs] | Self-traceability
+| `design-specs.adoc` — xref:design-specs.adoc[Design Specifications] | Self-traceability
+| `adrs.adoc` — xref:adrs.adoc[Architecture Decisions] | Self-traceability
+| `tests.adoc` — xref:tests.adoc[Tests] | Self-traceability
+|===
+
+The listing pages render this project's own graph, and the home page links into them, so all ten carry self-traceability.
+A new listing page is a self-traceability page and belongs in the table above.

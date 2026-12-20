@@ -53,13 +53,28 @@ Expectations are deterministic checks, not a measure of reasoning quality.
 Enter explore mode — a thinking partner that produces a change sketch (rationale, outcome, scope) without writing durable content.
 Read-only by discipline: it may read files, search code, and run commands, but must not edit the repo or `docs/modules/specs/pages/`.
 
+Trigger:: Use before proposing or recording a change, requirement, or design decision when the user wants to think it through, including without naming the workflow.
+Arguments:: `<topic>`
+Operations:: Read relevant code, documentation, and traceability items; clarify goals and unknowns; compare options; sketch rationale, outcome, scope, and (for rough feature ideas) candidate use cases and outcomes. Do not write durable content or modify external systems.
+Configuration:: No configuration reads are specified.
+
 == tspec-refine-feature
 
 Refine an existing feature ticket into product-level behavior, use cases, and requirements. Related canonical graph items may carry shared scalar metadata `externalId=<id>`; one ticket may be associated with many independent changes. The ticket remains authoritative for backlog position, status, and estimate.
 
+Trigger:: Use when an existing feature ticket needs scope, use cases, product/component requirements, readiness, or a TSPEC refinement summary.
+Arguments:: `<feature-ticket-id>`
+Operations:: Read the graph, ticket, and role guidance; interactively shape use cases and requirements; plan and review the proposed graph; request approval before writing; assess readiness; prepare a ticket refinement section and request separate approval before updating the ticket (or return it for manual use when tracking is disabled).
+Configuration:: Read `tspec.yml` (`docsRoot`, optional playbook, and `tracker.provider`) and `traceability.yml` (role guidance and workflow). Do not contact a provider when `tracker.provider: none`.
+
 == tspec-new-change
 
 Record one proposed implementation change from conversation context and approved requirements. Domain/business choices use `decision`; costly-to-reverse architecture choices are resolved during design refinement and recorded as decisions with `kind=architecture`. `externalId` is optional.
+
+Trigger:: Use when the user wants an implementation change recorded from conversation context or confirms a change sketch; not for a rough feature idea that needs exploration.
+Arguments:: `<change idea>`
+Operations:: Gather rationale, outcome, boundaries, applicable approved requirement links, and any existing external ID; prepare and show the proposed item and decisions; request approval before writing; write only approved items and propose validation.
+Configuration:: Read `tspec.yml` for `docsRoot` (default `docs`) and playbook selection, and `traceability.yml` for graph relations and validation.
 
 Proposing is deliberately narrow.
 It records the change alone: it creates no detailed software requirements and no task checklist, both of which belong to `tspec-refine-change`.
@@ -70,13 +85,28 @@ The temporary task checklist is created only after the user confirms the change'
 
 Refine one proposed change into software requirements and a durable DSN design item linked to those requirements, affected ARC items, and decisions. Create temporary tasks only after the design is approved and the change is marked `refined`.
 
+Trigger:: Use when one independently deliverable implementation change needs bounded scope, detailed software requirements, test examples, or an estimatability decision.
+Arguments:: `<change-id>`
+Operations:: Define scope and exclusions; plan testable requirements, design, architecture impacts, decisions, and specification updates; request review and approval before saving; confirm estimatability before marking refined and creating the temporary task list. Run a candidate-set review before proposing items.
+Configuration:: Read `tspec.yml` for `docsRoot` and playbook selection; read `traceability.yml` and role guidance for relations, workflow states, and requirement writing constraints.
+
 == tspec-apply-change
 
 Implement an accepted change from its temporary task list and durable DSN design, using related ARC and decision items as context. Record verification evidence for requirements; revise a materially changed design with user review and reconcile architecture at archive.
 
+Trigger:: Use for an accepted change with an existing `tspec/<change-id>/tasks.md` checklist.
+Arguments:: `<change-id>`
+Operations:: Read tasks, design, linked architecture, decisions, and addressed requirements; implement and check off pending tasks; record requirement verification with test items or notes; revise materially changed design with user review; advance status to `implemented` and then `verified` when their conditions are met.
+Configuration:: No configuration reads are specified.
+
 == tspec-archive
 
 Close a verified change after validation and an independent review of requirements, DSN design, decisions, affected architecture, and the design specifications the change updates. Reconcile the arc42 baseline and those specifications to the implemented system, retain durable items, remove `tspec/<change-id>/`, and advance the change to `closed`.
+
+Trigger:: Use to close a verified change after validation, conformance review, and architecture/design-specification reconciliation.
+Arguments:: `<change-id>`
+Operations:: Resolve and validate the graph; inspect durable design and linked items; compute and present the graph delta for approval; run independent conformance review; stop on failures; remove the temporary `tspec/<change-id>/` directory and advance the change from `verified` to `closed` only after checks pass.
+Configuration:: Read `tspec.yml` for `playbook` and `docsRoot` (default `docs`); read `traceability.yml` for validation workflow and roles.
 
 Reconcile edits are approved from a computed delta, not from a narrated list: the skill captures a `git worktree` baseline at `HEAD` and shows `antora-tracer diff` between it and the working tree. Because the baseline is the committed state, the delta covers every uncommitted change in the repository, so unrelated work appears in it too and should be excluded by the reviewer rather than approved silently.
 
@@ -85,10 +115,20 @@ Reconcile edits are approved from a computed delta, not from a narrated list: th
 Run `antora-tracer validate` and report the summary plus any errors with file and line.
 Never changes state.
 
+Trigger:: Use to validate the traceability graph and report errors and warnings.
+Arguments:: No argument hint is specified.
+Operations:: Resolve graph source; run `antora-tracer validate` and `tspec check --all`; report item/relationship summary and errors or warnings with file and line, with suggested fixes for errors. Commands do not change item state.
+Configuration:: Read `tspec.yml` for `playbook` and `docsRoot` (default `docs`), and `traceability.yml` for roles, relations, workflow, and validation rules.
+
 == tspec-write-item
 
 Write one item of any declared role (`change`, `requirement`, `decision`, `test`, `use_case`, `architecture`, `design`, or `design_spec`) and wire its configured relations.
 Resolve the collection directory, listing page, identifier prefix, status, and item template from role guidance; items are written as partials and included by their listing page.
+
+Trigger:: Use when writing one item of any declared role and wiring its configured relations.
+Arguments:: `<role> [<id>]`
+Operations:: Resolve role guidance, destination, and next ID; compose the item using role-specific status and fields; route superseded items separately; add listing-page includes and only configured relations to existing IDs.
+Configuration:: Read `traceability.yml` for declared roles, role guidance, and relations; read `tspec.yml` for `docsRoot` and playbook selection, including any configured shared ID allocator endpoint.
 
 == tspec-track
 

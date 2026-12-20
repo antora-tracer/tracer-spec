@@ -196,6 +196,7 @@ Other transitions are declarative and reviewed via Git.
 == Guidance pairs
 
 Role guidance is reference material for authoring an item of a role, so the guidance pages are reference mode; their `guidance/` directory is a placement choice, not a sixth documentation mode.
+xref:reference/documentation-modes.adoc[Documentation Modes] states the mode of every page this site publishes, these included.
 
 Each role's authoring guidance exists twice: under `docs/modules/specs/pages/guidance/` and, for the scaffold, under `templates/__DOCS__/modules/specs/pages/guidance/`, which the scaffold resolves to the new project's `docsRoot`.
 

@@ -16,6 +16,7 @@
 * xref:reference/roles.adoc[Roles]
 * xref:reference/skills.adoc[Skills]
 * xref:reference/validation.adoc[Validation]
+* xref:reference/documentation-modes.adoc[Documentation Modes]
 ** xref:guidance/change.adoc[Writing Changes]
 ** xref:guidance/use-case.adoc[Writing Use Cases]
 ** xref:guidance/decision.adoc[Writing Decisions]
