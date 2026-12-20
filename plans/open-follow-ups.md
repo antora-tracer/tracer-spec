@@ -67,16 +67,21 @@ and `REQ-241` pins the scaffolded `validate` chain, `--max-warnings 0` included.
 
 A green bootstrap is a change against those requirements, not a scaffold edit.
 
-## This repository: documentation still names the fixed levels
+## Skills: the eval scenarios still name the default levels
 
-`CHG-074` scoped its rewording to the refinement skills, their commands, and the
-scaffold's guidance. These still assert `product`, `component`, and `software`,
-and each statement stays true under the default ladder:
-`explanation/workflow.adoc`, `guidance/design.adoc`,
-`how-to/drive-the-workflow.adoc`, `how-to/refine-a-change.adoc`,
-`reference/roles.adoc` (the requirement-level paragraph),
-`tutorial/getting-started.adoc`, and
-`skills/tspec-refine-change/evals/evals.json`.
+The pages and the scaffold now speak of the ladder and of stage ownership;
+`guidance/design.adoc` needed nothing — its only "component" mentions are the
+architecture and Antora senses. The eval scenarios were left alone, deliberately.
+`scripts/evaluate-skills.js` greps an expectation's literal `value` against the
+files a run wrote, and the fixtures declare no ladder, so `level=software` and
+`level=product` are what the default ladder produces:
+`skills/tspec-refine-change/evals/evals.json`,
+`skills/tspec-refine-feature/evals/evals.json`, and
+`skills/tspec-explore/evals/evals.json`. A prompt is also the measured input of a
+skill run, so rewording one is an eval revision to make with a run, not a
+documentation edit.
+
+## Historical items keep their fixed-level statements
 
 Closed changes `CHG-036`, `CHG-038`, `CHG-047`, `CHG-048`, and `CHG-055` keep
 their historical statements about the specifications they created; rewording

@@ -26,8 +26,8 @@ Should see: `No validation errors found`.
 
 Update the pages under `docs/modules/specs/pages/`:
 
-* `use-cases.adoc` — product actors, goals, and observable flows.
-* `requirements.adoc` — product, component, and software-level requirements.
+* `use-cases.adoc` — the actors, goals, and observable flows.
+* `requirements.adoc` — requirements at the levels the project declares.
 * `changes.adoc` — independently deliverable implementation slices.
 * `decisions.adoc` — durable domain and specification decisions.
 
@@ -36,15 +36,15 @@ Related graph items may carry the optional shared `externalId` when linked to th
 
 == 4. Use the workflow
 
-For feature work, refine the existing ticket into use cases and product/component requirements, then record one or more independently deliverable changes. Local changes without an external ticket can also be recorded when applicable approved graph requirements already exist.
-Refine each change into testable software requirements and a task checklist before accepting and applying it.
+For feature work, refine the existing ticket into use cases and the requirements at the levels feature refinement owns, then record one or more independently deliverable changes. Local changes without an external ticket can also be recorded when applicable approved graph requirements already exist.
+Refine each change into testable requirements at the level change refinement owns and a task checklist before accepting and applying it.
 
 [source,bash]
 ----
-tspec-explore "Add user authentication"       # sketch product intent
+tspec-explore "Add user authentication"       # sketch the intent
 tspec-refine-feature AUTH-001                 # feature ticket -> use cases and requirements
 tspec-new-change "Improve saved filters"      # one implementation slice
-tspec-refine-change CHG-001                   # software requirements and tasks
+tspec-refine-change CHG-001                   # the change's requirements and tasks
 # review, then accept
 tspec-apply-change CHG-001                    # implement tasks
 tspec-archive CHG-001                         # verify and close

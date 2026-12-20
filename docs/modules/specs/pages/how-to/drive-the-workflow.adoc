@@ -2,7 +2,7 @@
 
 include::partial$documentation/DOC-002-drive-the-workflow.adoc[]
 
-Move from feature intent to one or more implemented changes. Refine product behavior from an existing feature ticket first; refine each implementation change before creating its tasks.
+Move from feature intent to one or more implemented changes. Refine the feature's requirements from an existing feature ticket first; refine each implementation change before creating its tasks.
 
 == 1. Explore the feature
 
@@ -20,7 +20,7 @@ Use `tspec-explore` to investigate the feature and shape its rationale, outcome,
 tspec-refine-feature <feature-ticket-id>
 ----
 
-Start from an existing feature ticket when refining product behavior, use cases, and requirements; related graph items may share optional `externalId=<id>` metadata. One feature ticket may support many independent implementation changes. A local change can omit `externalId` when it addresses applicable approved requirements.
+Start from an existing feature ticket when refining use cases and the requirements at the levels feature refinement owns; related graph items may share optional `externalId=<id>` metadata. One feature ticket may support many independent implementation changes. A local change can omit `externalId` when it addresses applicable approved requirements.
 See xref:how-to/refine-a-feature.adoc[How to Refine a Feature] for partial refinement, unresolved questions, and the confirmation that precedes approval.
 
 == 3. Record an implementation change
@@ -30,7 +30,7 @@ See xref:how-to/refine-a-feature.adoc[How to Refine a Feature] for partial refin
 tspec-new-change "Save review filters"
 ----
 
-`tspec-new-change` records one change against applicable approved product/component requirements. Every choice is recorded as a `DEC` item, with `kind=business` for a domain or workflow choice and `kind=architecture` for a costly-to-reverse architecture choice.
+`tspec-new-change` records one change against applicable approved requirements at the levels feature refinement owns. Every choice is recorded as a `DEC` item, with `kind=business` for a domain or workflow choice and `kind=architecture` for a costly-to-reverse architecture choice.
 
 == 4. Refine the change
 
@@ -39,7 +39,7 @@ tspec-new-change "Save review filters"
 tspec-refine-change CHG-001
 ----
 
-Refine the change into detailed software requirements and create one durable DSN design item that links the requirements, affected ARC items, and related decisions. Record material trade-offs or state that the change has no architecture impact. Create the design before its execution checklist at `tspec/CHG-001/tasks.md`.
+Refine the change into detailed requirements at the level change refinement owns and create one durable DSN design item that links the requirements, affected ARC items, and related decisions. Record material trade-offs or state that the change has no architecture impact. Create the design before its execution checklist at `tspec/CHG-001/tasks.md`.
 `tspec status CHG-001` reports the stored lifecycle state and actionable/finished results without changing the graph.
 
 == 5. Accept and apply the change

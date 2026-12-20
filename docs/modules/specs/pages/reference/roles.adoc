@@ -69,7 +69,7 @@ A requirement may carry exactly one project convention for `level`, and the proj
 The default ladder is `product`, `component`, `software`, broad to narrow, and `tspec levels requirement` reports the ladder in effect with the refinement stage that owns each level.
 These values are ordinary item metadata, not separate roles or a core-validated enum.
 Use the same `requirement` role at every level; a more detailed requirement points to the broader one with `refines=REQ-NNN`.
-A requirement need not point to a broader one: when a new element introduces an obligation of its own — a component's duty to be invokable, say — the requirement stands without a parent and is anchored by its trace disposition rather than by a higher level.
+A requirement need not point to a broader one: when a new element introduces an obligation of its own — a container's duty to be invokable, say — the requirement stands without a parent and is anchored by its trace disposition rather than by a higher level.
 A refinement link is read for its direction: when it points to a narrower requirement, it is suspect, because the narrower item should have been split off or promoted rather than linked down.
 Behavior scenarios, including BDD-style examples, remain prose in requirement items; tests remain separate `test` items linked with `verifies`.
 
@@ -104,7 +104,7 @@ Arc42 headings and explanatory prose remain documentation, not graph items by de
 == Change designs
 
 Use one durable `design` item for each refined change.
-Create it after software requirements and before temporary tasks.
+Create it after the change's requirements and before temporary tasks.
 Link it to the change, requirements it realizes, affected architecture items, and related decisions.
 Keep it after the change closes; archive removes only the temporary checklist.
 
@@ -191,7 +191,7 @@ Use the `status` attribute to mark progression.
 | documentation | No configured lifecycle states; a page is edited in place and rechecked via the requirements it documents.
 |===
 
-A requirement is created `draft`. A software requirement written while refining a change is created `draft` as well: it reaches `reviewed` when the refinement the user reviewed is recorded, and `approved` on approval.
+A requirement is created `draft`. A requirement written while refining a change is created `draft` as well: it reaches `reviewed` when the refinement the user reviewed is recorded, and `approved` on approval.
 
 The workflow requires an accepted change to address at least one requirement, declared in `validation.change.accepted.requiresRoles`. The pinned `@antora-tracer/core` `^0.43.0` enforces it through `antora-tracer validate` for the declared state, and `tspec check --all` extends it to every state reachable from `accepted`; `npm run validate` runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
 Other transitions are declarative and reviewed via Git.

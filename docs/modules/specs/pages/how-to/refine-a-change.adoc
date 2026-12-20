@@ -2,7 +2,7 @@
 
 include::partial$documentation/DOC-019-refine-a-change.adoc[]
 
-This guide turns one implementation change into a bounded, estimatable slice: testable software-level requirements, one durable design item, and any decision the design needs.
+This guide turns one implementation change into a bounded, estimatable slice: testable requirements at the level change refinement owns, one durable design item, and any decision the design needs.
 
 == 1. Start from the change
 
@@ -12,13 +12,13 @@ tspec-refine-change <change-id>
 ----
 
 `tspec-refine-change` refines exactly one change per invocation.
-It reads the change and links only the applicable approved product or component requirements with `addresses=REQ-NNN`.
+It reads the change and links only the applicable approved requirements at the broad levels with `addresses=REQ-NNN`.
 
-== 2. Write software requirements and the design
+== 2. Write the requirements and the design
 
-Each software-level requirement refines the approved requirement it realises with `refines=REQ-NNN`.
-Software-level requirements are created only here; product and component requirements belong to feature refinement.
-Each software-level requirement is created `draft`, reaches `reviewed` once the refinement the user reviewed is recorded, and `approved` on approval.
+Each new requirement refines the approved requirement it realises with `refines=REQ-NNN`.
+Requirements at the level change refinement owns are created only here; the broader levels belong to feature refinement.
+Each new requirement is created `draft`, reaches `reviewed` once the refinement the user reviewed is recorded, and `approved` on approval.
 
 Read the arc42 baseline and the linked architecture and decision items, then create one durable design item before the task list.
 State the approach, the architecture impact, and the material alternatives and trade-offs, or say the change has no architecture impact.

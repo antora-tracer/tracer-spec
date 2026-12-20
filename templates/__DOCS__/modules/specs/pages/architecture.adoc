@@ -5,7 +5,7 @@ Use this tailored arc42 structure to describe the current system. Keep useful na
 
 == 1. Introduction and Goals
 
-Describe the system's purpose, stakeholders, and quality goals. Link the relevant product requirements.
+Describe the system's purpose, stakeholders, and quality goals. Link the requirements those goals yield.
 
 == 2. Constraints
 
