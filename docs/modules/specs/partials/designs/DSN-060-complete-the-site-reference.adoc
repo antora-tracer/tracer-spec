@@ -1,0 +1,28 @@
+[#DSN-060, item, role=design, status=proposed, architecture=none, recorded_by=CHG-073, realizes=REQ-257 REQ-258 REQ-259, references=DEC-013 DEC-014 DEC-022, title="Design for CHG-073: complete the site reference"]
+--
+Context:: Three approved requirements ask the site for reference depth it does not have, and one closed change declared that depth delivered.
+`CHG-010` claimed exhaustive CLI, skills, roles, and configuration references and put the full `antora-tracer` CLI out of scope beyond `validate`, so `validate` was in scope and never got its own flags, options, and arguments.
+`reference/skills.adoc` carries an operations table and configuration for `tspec-track`, and a purpose paragraph for the other eight, which REQ-022 asks to carry a trigger, arguments, operations, and configuration each.
+The five modes are tutorial, how-to, reference, explanation, and self-traceability, fixed by REQ-023 and restated in DEC-022, and nothing states which page belongs to which.
+`nav.adoc` names a mode for four of its groups — Tutorial, How-to guides, Reference, Explanation — so the pages beneath them are placed by their group label; DEC-022 records reference mode for the authoring-guidance pages and `reference/roles.adoc` states it.
+The home page sits above every group in `nav.adoc` and the nine listing pages share one group named Project items, so neither their placement nor their label states a mode: ten published pages belong to a mode no page names.
+
+Approach:: Three edits to published pages, and no code.
+`reference/validation.adoc` gains a table of every `antora-tracer validate` flag, option, and argument with its default and its effect, keeping the rule-to-command table and the invocation the page already carries.
+`reference/skills.adoc` gains, for each of the eight skills that lack them, the trigger, the arguments, the operations, and the configuration, in the shape the `tspec-track` entry already uses; the summary table stays as the index to them.
+A new reference page, `pages/reference/documentation-modes.adoc`, states the mode of every published page in one table, and `nav.adoc` lists it in the Reference group beside `reference/roles.adoc`.
+The map records the four sections' pages under the mode their nav group names, the eight authoring-guidance pages as reference mode per DEC-022, and the ten pages that state none — the home page and the nine listing pages — as self-traceability, the mode the site keeps for the pages that present the project's own traceable items rather than teaching, guiding, describing, or explaining the tooling.
+`reference/roles.adoc` keeps its Guidance pairs explanation and drops the mode sentence to a cross-reference to the map, so the mode of the authoring-guidance pages is stated once, in the page that states every page's mode.
+
+Architecture impact:: None. No ARC item states the mode vocabulary or the page inventory, and no item body lists the pages. The change edits published pages and adds one.
+
+Alternatives and trade-offs:: Stating the modes in the navigation group labels alone was rejected: a label covers a group, REQ-023 asks per page, the home page sits outside every group, and renaming the nine listing pages' group to a mode name would assert one mode for pages with different jobs.
+Extending `reference/roles.adoc` with the full map was the first shape considered and rejected as the address: Roles is where a reader looks up authoring guidance, not how the site is organised, and the page already answers a different question.
+Keeping the mode sentence in `reference/roles.adoc` beside the map would state the same fact twice; it becomes a cross-reference instead.
+Naming the modes in the listing pages themselves would state each page's own mode where it is read, but leaves the site unable to answer which pages carry a mode, which is what REQ-023 asks to be organised.
+Documenting the full `antora-tracer` CLI rather than `validate` alone would exceed REQ-021 and the boundary CHG-010 drew.
+
+Out-of-scope:: The `antora-tracer` CLI beyond `validate`. Splitting the workflow how-to into per-skill pages, which DEC-013 rejected. Moving the authoring-guidance pages, which DEC-014 rejected. The scaffolded copies of the site pages, which the scaffold ships separately. Any CLI or skill behaviour.
+
+tracer:links[]
+--
