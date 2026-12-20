@@ -3,21 +3,28 @@
 Context:: A requirement's `level` is item metadata nothing reads. `antora-tracer validate` accepts any value, no lint rule checks it, `tspec check --all` has no rule for it, and `antora-tracer diff` reports a change to it as `attributes` without naming the key.
 The three names are fixed in skill prose instead: `tspec-refine-feature` states that requirement levels are exactly `product`, `component`, or `software` and that feature refinement writes only the first two, `tspec-refine-change` states that software-level requirements are created only there, REQ-030, REQ-034, and REQ-113 carry the same convention, and `reference/roles.adoc` repeats it.
 A project whose tiers are named differently cannot use the skills unmodified, and a level a project never declares is silent rather than reported.
+Core `0.43.0` added `roleMetadata`: a role's declared vocabulary, merged through `extends` per role and per key, reported by `antora-tracer role-guidance --json`, and nameable by a validation gate's `attributes`. A declaration can therefore live where the merge keeps it, which the plain `metadata` key could not.
 
-Approach:: One declaration, read by everything that needs it. The project's `traceability.yml` carries the ordered levels under `metadata.levels.<role>`; absent, the ladder the workflow already assumes applies — `product`, `component`, `software`, broad to narrow — with the narrowest declared level owned by change refinement and every broader level by feature refinement.
+Approach:: One declaration, read by everything that needs it. The project's `traceability.yml` carries the ordered levels under `roleMetadata.<role>.levels`; absent, the ladder the workflow already assumes applies — `product`, `component`, `software`, broad to narrow — with the narrowest declared level owned by change refinement and every broader level by feature refinement.
+`roleMetadata` is the key core `0.43.0` added for a per-role vocabulary: the merge keeps it across `extends` per role and per key, so a project overrides one role's levels without restating the rest, and `role-guidance --json` reports it to a skill with no new command.
 `tspec levels <role>` reports the resolved ladder, in declared order, for the code and for a skill that must choose the level an item carries; the skills, their slash commands, and the scaffold's guidance and configuration reference are reworded to read the ladder and stage ownership rather than to assert names.
 Two rules join `tspec check --all` in `src/change-status.js`: a requirement at a level the project does not declare, and a `refines` link that points to a requirement at a narrower declared level. Both read the ladder through the `ConfigLoader` the command already loads; the second asks only whether a link points up or down, because an obligation may legitimately stand on its own (DEC-036).
-The ladder lives in the project's configuration because core merges only the overriding configuration's `metadata`, so a preset cannot carry it, and the default lives in the tool so no project must declare it to keep working.
+The ladder lives in the project's configuration because naming tiers is the workflow's vocabulary rather than the engine's, and the default lives in the tool so no project must declare it to keep working; because `roleMetadata` merges through `extends`, a preset may ship the same default later without a project's declaration being dropped.
+
+[plantuml]
+----
+include::example$diagrams/DSN-059-level-ladder.puml[]
+----
 
 Architecture impact:: None. No ARC item states the requirement vocabulary or the level names, no item body lists the three levels, and ARC-002's stage pipeline and ARC-004's deploy surface are unchanged: the change adds a read-only report command, two graph rules, and wording in files that describe the workflow.
 
 Alternatives and trade-offs:: Keeping the three names in skill prose leaves every project with other tiers unable to use the skills and leaves the value unchecked.
-Declaring the ladder in core's configuration would need a core change and would put a domain concept in a component that can use it nowhere else.
-Shipping the ladder in a preset does not work: the merge keeps only the overriding configuration's `metadata`, so a preset's ladder is dropped.
+Declaring the ladder in core's preset was rejected: the workflow's vocabulary would live in a component that does not define the workflow, even though `roleMetadata` now makes the key available to a preset.
+Keeping the ladder under the plain `metadata` key was rejected: `mergeConfig` takes `metadata` from the overriding configuration alone, so a preset's ladder is dropped and a project extending one cannot override a single role's levels.
 Duplicating each level into a `tags` value makes a matrix filter possible today, but authors one fact twice and still leaves a misspelled level unchecked.
 Requiring every requirement below the broadest level to carry a `refines` link was considered and rejected: 60 of this repository's 231 component and software requirements carry none, and a linter cannot tell an obligation that stands on its own from one whose parent is missing (DEC-036).
 
-Out-of-scope:: Level-driven coverage reporting and per-document site matrices, which need a metadata-aware row filter core does not have; the core counterpart change carries them.
+Out-of-scope:: Level-driven coverage reporting and per-document site matrices. Core `0.43.0`'s attribute row filter makes `level == 'platform'` expressible, so this is a scope choice rather than a missing capability: the matrix work is a separate deliverable, not this change.
 Renaming the levels the workflow already assumes, and migrating any existing project's items.
 Any change to core.
 

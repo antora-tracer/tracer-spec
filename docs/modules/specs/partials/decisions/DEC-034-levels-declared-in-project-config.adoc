@@ -1,27 +1,32 @@
 [#DEC-034, item, role=decision, kind=business, status=proposed, recorded_by=CHG-074, leads_to=REQ-252 REQ-253, title="Declare a project's requirement levels in its configuration, with the default in the tool"]
 --
 Context:: The workflow assumes three requirement levels and writes them into skill prose and requirement text, so a project whose tiers are named differently cannot use the skills unmodified, and no project has a check that a level is one it uses.
-The names are workflow vocabulary rather than a decision the engine makes: the engine reads an item's `level` as metadata and never interprets it.
+The names are workflow vocabulary rather than a decision the engine makes: the engine reads an item's `level` as metadata.
+Core `0.43.0` added `roleMetadata` — a role's declared vocabulary, merged through `extends` per role and per key, reported by `antora-tracer role-guidance --json`, and nameable by a validation gate's `attributes`. Before it the only per-project vocabulary key was `metadata`, which the merge takes from the overriding configuration alone, so a preset could not carry a value and a project extending one could not override a single role's entry.
 
 Options::
-* Declare the levels per role in the project's `traceability.yml`, and default to the names the workflow already assumes when a project declares none.
-** Good: one declaration the CLI, the check rules, and the skills all read; a project with platform and component tiers needs no skill edit; existing projects and the scaffold are unchanged by the default.
+* Declare the levels per role in the project's `traceability.yml` under `roleMetadata`, and default to the names the workflow already assumes when a project declares none.
+** Good: one declaration the CLI, the check rules, and the skills all read; it merges through `extends`, so a preset can ship a default later without the merge dropping it; `antora-tracer role-guidance --json` reports it to a skill with no new command; a project with platform and component tiers needs no skill edit; existing projects and the scaffold are unchanged by the default.
 ** Bad: one more configuration section a project may not know it can set.
 * Keep the three names fixed in skill prose.
 ** Good: no new configuration, no new code.
 ** Bad: a project with other tier names cannot use the skills unmodified, and a misspelled level stays silent; every consumer asserts the vocabulary independently.
-* Declare the levels in the engine's own configuration.
+* Declare the levels in the engine's own preset.
 ** Good: one declaration for every consumer of the engine, including projects that do not use the workflow skills.
-** Bad: the engine stores and reports a domain concept it can use nowhere else, and every project depends on a new engine release to name its tiers.
+** Bad: the workflow's vocabulary would live in a component that does not define the workflow, and every project would depend on a new engine release to name its tiers.
+* Keep the ladder under the plain `metadata` key.
+** Good: the key the project configuration already exposes.
+** Bad: the merge takes `metadata` from the overriding configuration alone, so a preset cannot carry a ladder and a project extending one cannot override a single role's levels.
 
-Decision:: The levels a role's items carry are declared per role in the project's `traceability.yml` under `metadata.levels.<role>`, ordered broad to narrow. A project that declares none gets `product`, `component`, `software`, the ladder the workflow already assumes.
+Decision:: The levels a role's items carry are declared per role in the project's `traceability.yml` under `roleMetadata.<role>.levels`, ordered broad to narrow. A project that declares none gets `product`, `component`, `software`, the ladder the workflow already assumes.
 
-Rationale:: Naming tiers is a project's own vocabulary, and the engine cannot act on it: it stores `level` as metadata, so a ladder in the engine's configuration would be a domain concept in a component with no use for it. Declaring it in the project's configuration keeps the vocabulary where the items are, and defaulting in the tool keeps every existing project, and every scaffolded one, working without a declaration.
+Rationale:: Naming tiers is a project's own vocabulary, so it belongs in the project's configuration rather than in the engine's preset. `roleMetadata` is the key that carries it: core merges it through `extends` per role and per key, reports it through `role-guidance --json`, and lets a gate name one of its values, so the one declaration reaches the CLI, the rules, and the skills. Defaulting in the tool keeps every existing project, and every scaffolded one, working without a declaration.
 
-Consequences:: A skill reads the ladder instead of asserting names, and the CLI reports it.
+Consequences:: A skill reads the ladder instead of asserting names.
 A requirement at a level the project does not declare is reported rather than accepted silently.
 The workflow's own default names stay in force for this repository.
 A project that wants a tier the workflow cannot express can declare it, and no core release is needed to name a tier.
+A preset may later ship the default ladder, because `roleMetadata` merges rather than being replaced.
 
 tracer:links[]
 --

@@ -1,0 +1,22 @@
+@startuml
+title The declared ladder: its order, its stage ownership, and its readers
+skinparam defaultTextAlignment center
+
+[roleMetadata.<role>.levels] as LADDER
+[product] as P
+[component] as C
+[software] as S
+[tspec-refine-feature] as RF
+[tspec-refine-change] as RC
+[tspec levels] as LV
+[tspec check --all] as CHK
+
+LADDER --> P : 1 broad
+LADDER --> C : 2
+LADDER --> S : 3 narrow
+P --> RF
+C --> RF
+S --> RC
+LADDER --> LV
+LADDER --> CHK
+@enduml

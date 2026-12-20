@@ -481,14 +481,14 @@ The agent instructions a scaffolded project receives SHALL allocate identifiers 
 tracer:links[]
 --
 
-[#REQ-253, item, role=requirement, level=software, status=draft, refines=REQ-030, title="Report a requirement at an undeclared level"]
+[#REQ-253, item, role=requirement, level=software, status=reviewed, refines=REQ-030, title="Report a requirement at an undeclared level"]
 --
 WHEN `tspec check --all` runs, the system SHALL report each requirement whose level is not one the project declares for the requirement role.
 
 tracer:links[]
 --
 
-[#REQ-256, item, role=requirement, level=software, status=draft, refines=REQ-113, title="Report a refinement link that points to a narrower requirement"]
+[#REQ-256, item, role=requirement, level=software, status=reviewed, refines=REQ-113, title="Report a refinement link that points to a narrower requirement"]
 --
 WHEN a requirement carries a `refines` link to a requirement whose declared level is narrower than the declaring requirement's own level, `tspec check --all` SHALL report it, naming the declaring requirement, the relation, and the target.
 

@@ -76,14 +76,14 @@ Scenario:: Given an accepted decision whose Context no longer describes the repo
 tracer:links[]
 --
 
-[#REQ-252, item, role=requirement, level=software, status=draft, refines=REQ-030, title="Resolve a requirement's level from the project's declared levels"]
+[#REQ-252, item, role=requirement, level=software, status=reviewed, refines=REQ-030, title="Resolve a requirement's level from the project's declared levels"]
 --
 WHEN a project declares the levels its requirements use, the workflow skills SHALL resolve the level each new requirement carries from that declaration rather than from a fixed level name.
 
 tracer:links[]
 --
 
-[#REQ-254, item, role=requirement, level=software, status=draft, refines=REQ-034, title="Own each declared level by one refinement stage"]
+[#REQ-254, item, role=requirement, level=software, status=reviewed, refines=REQ-034, title="Own each declared level by one refinement stage"]
 --
 The workflow SHALL assign each declared level to exactly one refinement stage, so change refinement writes only the narrowest declared level.
 
