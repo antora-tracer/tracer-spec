@@ -1,5 +1,5 @@
 ---
-description: Refine one implementation change into estimatable software requirements
+description: Refine one implementation change into estimatable requirements at the level change refinement owns
 argument-hint: "<change-id>"
 ---
 

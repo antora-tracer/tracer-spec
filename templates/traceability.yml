@@ -31,6 +31,18 @@ roleGuidance:
     page: {{docsRoot}}/modules/specs/pages/guidance/adr.adoc
     idPrefix: ADR
 
+# The ordered requirement levels this project uses, broad to narrow, plus any
+# other per-role vocabulary the workflow should read. The workflow skills and
+# `tspec check --all` resolve a requirement's `level` from here. The merge keeps
+# a project's override for one role without restating the rest, so a preset may
+# declare the same key. Absent, the ladder is `product`, `component`,
+# `software`, with the narrowest level owned by change refinement and the
+# broader levels by feature refinement. Uncomment to declare your own:
+#
+# roleMetadata:
+#   requirement:
+#     levels: [product, component, software]
+
 relations:
   change:
     requirement:

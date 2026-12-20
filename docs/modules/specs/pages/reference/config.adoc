@@ -194,6 +194,7 @@ validation:
 | `roles` | Additional roles declared by this project (`change`, `decision`, `use_case`, `architecture`, `design`, `design_spec`, `adr`); they do not replace inherited `requirement` and `test` roles.
 | `roleGuidance.<role>.page` | The page containing an item's role-specific template. `tspec-write-item` and refinement skills resolve it from `traceability.yml`.
 | `roleGuidance.<role>.idPrefix` | The identifier prefix (`CHG`, `DEC`, `UC`, `ARC`, `DSN`, `DSP`, and `ADR` for the retired role; inherited roles use `REQ` and `TST`).
+| `roleMetadata.<role>.<key>` | A role's declared vocabulary, merged through `extends` per role and per key. `requirement.levels` holds the ordered level ladder, broad to narrow: `tspec levels requirement` reports it and `tspec check --all` reads it for `undeclared-level` and `refines-narrower`. Absent, the ladder is `product`, `component`, `software`.
 | `relations` | Typed edges between roles with reverse names. Changes record designs and decisions and update architecture and module design specifications; designs realize requirements, affect ARC items, update module design specifications, and reference decisions; design specifications realize requirements and supersede one another; decisions influence requirements, decide architecture items, and supersede one another and the retired ADR; architecture items compose and realize requirements.
 | `matrices` | Cross-role coverage views. In addition to changes and use cases, architecture items and change designs are traceable to the requirements they realize; inherited `requirements-tests` remains.
 | `workflow.<role>.states` | The ordered, declarative states a role may occupy; they do not enforce state transitions.
@@ -203,7 +204,7 @@ validation:
 | `idAllocation` | Optional remote ID allocation. With an `endpoint` set, `antora-tracer next-id` requests the next identifier from an allocator service instead of scanning local files, so concurrent authors cannot claim the same ID. `--local` forces a local scan anyway.
 |===
 
-Use one `requirement` role for each abstraction level. `level=product`, `level=component`, and `level=software` are ordinary item metadata conventions, not separate roles or a core-validated enum.
+Use one `requirement` role for each abstraction level. The `level` values are ordinary item metadata conventions, not separate roles or a core-validated enum, and the ladder they come from is declared under `roleMetadata.requirement.levels`, defaulting to `product`, `component`, `software`.
 Link a more detailed requirement to the broader requirement it refines with `refines`; behavior scenarios remain prose in requirement items, and verification evidence remains separate `test` items.
 
 

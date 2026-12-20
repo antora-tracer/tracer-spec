@@ -207,7 +207,7 @@ tspec check --all [options]
 | `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
 | `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to the playbook `tspec.yml` names, then `antora-playbook.yml` at the project root.
 | `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
-| `--all` | Check the graph-wide rules instead of one change: the declared `workflow` and `validation` rules, trace links left pointing at a superseded item, and the prose pages that restate `traceability.yml`.
+| `--all` | Check the graph-wide rules instead of one change: the declared `workflow` and `validation` rules, the declared requirement level ladder, trace links left pointing at a superseded item, and the prose pages that restate `traceability.yml`.
 |===
 
 With a change id, the command answers whether a change that has a temporary task checklist at `tspec/<change-id>/tasks.md` also has a durable design item recording it in the graph. Execution tasks are files rather than graph items — `validate` never sees them — so a rule about their ordering spans the filesystem and the graph and needs a command that reads both.
@@ -230,6 +230,8 @@ With `--all`, the command reads `traceability.yml`'s declarations, the graph's o
 | Rule | Meaning
 
 | `status-state` | An item's `status` is not among the states declared for its role in `workflow.<role>.states`.
+| `undeclared-level` | A requirement whose `level` is not one the project declares for role `requirement` under `roleMetadata.requirement.levels`. Absent that declaration the ladder is `product`, `component`, `software`. A requirement carrying no `level` at all is not reported: the ladder says which values are legal, not that the attribute is required.
+| `refines-narrower` | A `refines` link whose target sits at a narrower declared level than the requirement declaring it. A link that points up the ladder is correct, and a requirement carrying no link is not reported, because nothing can tell an obligation that stands on its own from one whose parent is missing. A reverse-authored `refined_by` link is read the same way: core flips it to its primary direction when it canonicalizes the graph.
 | `accepted-requires-role` | A change whose status is `accepted` or any state reachable from it in `workflow.change.transitions` addresses no requirement named by `validation.change.accepted.requiresRoles`.
 | `stale-link` | A functional trace link declared by an item that is not superseded points at a superseded item that no successor carries. The declaring item is resolved from the graph, because a relation's stored direction follows the configuration rather than the item that authored the relation.
 | `design-architecture-impact` | A design whose architecture impact is not declared as exactly one of an `affects=ARC-NNN` link or the `architecture=none` attribute on its item header.
@@ -281,6 +283,32 @@ requirements=<total> covered=<with a verifying test> uncovered=<without one> cov
 A test declares `verifies=REQ-NNN`, which the graph stores with the requirement as source, so coverage counts requirements whose own relationships carry a test link. Superseded requirements are excluded from `requirements` and from `uncovered`: a requirement kept only for audit is not expected to have a test. The figure matches the site's `requirements-tests` matrix.
 
 Use it before proposing a change, to see which requirements already have verification and which are open, and to decide whether a new requirement needs a test alongside it.
+
+=== levels
+
+Report the level ladder a project declares for a role, and the refinement stage that owns each level. Run from a Tracer Spec project root.
+
+[source,bash]
+----
+tspec levels [role] [options]
+----
+
+[cols="25a,75a"]
+|===
+| Option | Description
+
+| `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
+| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to the playbook `tspec.yml` names, then `antora-playbook.yml` at the project root.
+| `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
+| `--json` | Output the resolved ladder as a JSON object.
+|===
+
+[source,text]
+----
+role=<role> levels=<broad>,<...>,<narrow> change-refinement=<narrow> feature-refinement=<broad>,<...>
+----
+
+`role` defaults to `requirement`. The ladder is read from `roleMetadata.<role>.levels`; a project that declares none gets `product`, `component`, `software`. The narrowest level belongs to change refinement and every broader level to feature refinement, so a skill resolves the level an item carries from this report rather than from a fixed name, and a project whose tiers are named differently uses the skills unmodified.
 
 == antora-tracer
 

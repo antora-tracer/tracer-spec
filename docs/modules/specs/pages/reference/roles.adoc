@@ -12,7 +12,7 @@ This page is the authoritative reference for authoring items.
 | Role | Prefix | Initial status | Purpose
 
 | `change` | `CHG` | `proposed` | The entry point: rationale, outcome, and scope of one change.
-| `requirement` | `REQ` | `draft` | One observable obligation at product, component, or software level.
+| `requirement` | `REQ` | `draft` | One observable obligation at one of the levels the project declares.
 | `use_case` | `UC` | — | An actor goal and observable interaction leading to requirements.
 | `decision` | `DEC` | `proposed` | A durable choice; `kind` carries its subject, `architecture` or `business`.
 | `architecture` | `ARC` | `accepted` | An independently meaningful system architecture element classified by `kind`.
@@ -65,7 +65,8 @@ Use EARS patterns:
 
 Scenarios stay as prose inside the requirement body.
 
-A requirement may carry exactly one project convention for `level`: `product`, `component`, or `software`.
+A requirement may carry exactly one project convention for `level`, and the project declares the ladder those values come from under `roleMetadata.requirement.levels` in `traceability.yml`.
+The default ladder is `product`, `component`, `software`, broad to narrow, and `tspec levels requirement` reports the ladder in effect with the refinement stage that owns each level.
 These values are ordinary item metadata, not separate roles or a core-validated enum.
 Use the same `requirement` role at every level; a more detailed requirement points to the broader one with `refines=REQ-NNN`.
 A requirement need not point to a broader one: when a new element introduces an obligation of its own — a component's duty to be invokable, say — the requirement stands without a parent and is anchored by its trace disposition rather than by a higher level.
@@ -74,7 +75,7 @@ Behavior scenarios, including BDD-style examples, remain prose in requirement it
 
 == Requirement item shape
 
-Use role `requirement` with item metadata `level=product`, `level=component`, or `level=software`.
+Use role `requirement` with item metadata `level=` set to one of the declared ladder, which `tspec levels requirement` reports.
 Keep one observable obligation in the body; a more detailed requirement carries a configured refinement relation to its broader requirement.
 These levels are metadata conventions, not separate roles.
 

@@ -46,7 +46,7 @@ Report only failures, one line per check, with the item IDs and the evidence; an
 * Every new use case leads to at least one requirement, or names the open question that blocks it.
 * No two requirements state the same obligation at the same level.
 * No two use cases share an actor and goal.
-* Every new requirement is `product` or `component` level; a feature refinement creates no `software` requirement.
+* Every new requirement carries a level `tspec levels requirement` reports under `feature-refinement`.
 * Each `refines` child is narrower than the requirement it refines.
 * No requirement contradicts another requirement or a use case postcondition.
 * Every goal in the feature ticket has a use case.

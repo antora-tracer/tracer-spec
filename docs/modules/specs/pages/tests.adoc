@@ -10,6 +10,7 @@ Each section names a requirement container, and a test sits under the container 
 include::partial$tests/TST-016-graph-rule-check.adoc[]
 include::partial$tests/TST-018-stale-trace-link-rule.adoc[]
 include::partial$tests/TST-020-requirement-behaviour-association.adoc[]
+include::partial$tests/TST-058-requirement-level-ladder.adoc[]
 include::partial$tests/TST-023-core-enforcement-claims.adoc[]
 include::partial$tests/TST-024-states-documented.adoc[]
 include::partial$tests/TST-026-configuration-prose-drift.adoc[]

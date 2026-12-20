@@ -21,6 +21,7 @@ import {
   checkDesignSpecDrift,
   checkGraphRules,
   readCoverage,
+  readLevels,
 } from "../src/change-status.js";
 
 const TOOL_IDS = Object.keys(TOOLS).join(", ");
@@ -361,6 +362,25 @@ program
     if (options.list && result.uncovered.length > 0) {
       console.log(result.uncovered.join("\n"));
     }
+  });
+
+program
+  .command("levels [role]")
+  .description("Report the level ladder a project declares for a role, and the refinement stage that owns each level")
+  .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
+  .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
+  .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
+  .option("--json", "Output the resolved ladder as a JSON object")
+  .action(async (role, options) => {
+    const result = await readLevels(process.cwd(), role ?? "requirement", options);
+    if (options.json) {
+      console.log(JSON.stringify(result, null, 2));
+      return;
+    }
+    console.log(
+      `role=${result.role} levels=${result.levels.join(",")} ` +
+        `change-refinement=${result.changeRefinement} feature-refinement=${result.featureRefinement.join(",")}`,
+    );
   });
 
 try {

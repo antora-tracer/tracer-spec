@@ -1,20 +1,20 @@
 ---
 name: tspec-refine-change
 description: >
-  Use when one independently deliverable implementation change needs bounded scope, detailed software requirements, test examples, or an estimatability decision.
+  Use when one independently deliverable implementation change needs bounded scope, detailed requirements, test examples, or an estimatability decision.
 argument-hint: "<change-id>"
 license: MIT
 compatibility: antora-tracer
 allowed-tools: Bash(antora-tracer:*)
 ---
 
-Refine exactly one implementation change into a bounded, estimatable slice and testable software-level requirements.
+Refine exactly one implementation change into a bounded, estimatable slice and testable requirements at the level change refinement owns.
 
 ## Process
 
 0. Read tspec-write-item skill and follow the instructions.
-1. Work with the user to define rationale, outcome, bounded scope, and exclusions. Link only applicable approved product/component requirements with `addresses=REQ-NNN`.
-2. Plan testable software-level requirements, each refining its applicable approved requirement with `refines`. Read the arc42 baseline, the design specifications, and the linked architecture and decision items, then create one durable DSN design item before the temporary task list. Record material alternatives and trade-offs, and declare exactly one form of architecture impact: an `affects=ARC-NNN` link to each architecture item the change touches, or the `architecture=none` attribute on the design header when it touches none. Link the requirements the design realizes with `realizes=REQ-NNN`, and each decision it rests on with `references=DEC-NNN`. Name each module design specification the change alters with `updates=DSP-NNN`.
+1. Work with the user to define rationale, outcome, bounded scope, and exclusions. Link only applicable approved requirements at the broad levels with `addresses=REQ-NNN`.
+2. Plan testable requirements at the level `tspec levels requirement` reports as `change-refinement`, each refining its applicable approved requirement with `refines`. Read the arc42 baseline, the design specifications, and the linked architecture and decision items, then create one durable DSN design item before the temporary task list. Record material alternatives and trade-offs, and declare exactly one form of architecture impact: an `affects=ARC-NNN` link to each architecture item the change touches, or the `architecture=none` attribute on the design header when it touches none. Link the requirements the design realizes with `realizes=REQ-NNN`, and each decision it rests on with `references=DEC-NNN`. Name each module design specification the change alters with `updates=DSP-NNN`.
 When the design's approach turns on relations between parts — an ordered pipeline, a branch or guard sequence, a state transition, or a hand-off between components — state them as a diagram instead of prose.
 Keep the source in `<docsRoot>/modules/specs/examples/diagrams/<DSN-id>-<slug>.puml` and include it from the design body inside a `[plantuml]` block, as `DSN-003-install-write-path.puml` and `ARC-002-stage-flow.puml` show.
 Leave a design whose approach is three mechanical steps or a comparison of options as prose; a picture that restates the text earns nothing.
@@ -42,9 +42,9 @@ The one rule still to be written lives in the pinned engine, tracked in `plans/r
 ## Rules
 
 - Handle one change per invocation. Never refine siblings or use ticket status as the change's readiness signal.
-- Create/refine software-level requirements only here; product/component requirements belong to feature refinement.
+- Create/refine only the level `tspec levels requirement` reports as `change-refinement`; the broader levels belong to feature refinement.
 - Each planned requirement states one SHALL: one obligation, one observable behaviour. Split obligations that sit at the same level; when they sit at different levels, refine the broader approved requirement instead of restating it.
 - Before writing a requirement item, check its obligation against the role guidance's `Solution prescription` section (`antora-tracer role-guidance requirement --config traceability.yml --content`). A flagged mechanism is not a reason to drop the requirement: restate it as the observable outcome and record the mechanism as a `decision` item.
-- Create each software requirement `draft`, move it to `reviewed` once the refinement the user reviewed is recorded, and to `approved` on approval; never write it `approved` outright.
+- Create each requirement you own `draft`, move it to `reviewed` once the refinement the user reviewed is recorded, and to `approved` on approval; never write it `approved` outright.
 - Do not create external tickets, update ticket descriptions/status/estimates, or require epics/stories.
 - Keep behavior scenarios in requirement prose; use distinct test items only when requested.

@@ -1,4 +1,4 @@
-[#CHG-074, item, role=change, status=refined, addresses=REQ-030 REQ-034 REQ-055 REQ-113, records=DSN-059 DEC-034 DEC-035 DEC-036, title="Declare the requirement level ladder in configuration and let the skills read it"]
+[#CHG-074, item, role=change, status=implemented, addresses=REQ-030 REQ-034 REQ-055 REQ-113, records=DSN-059 DEC-034 DEC-035 DEC-036, title="Declare the requirement level ladder in configuration and let the skills read it"]
 --
 Rationale:: The workflow's requirement levels are fixed in skill prose.
 `tspec-refine-feature` states that requirement levels are exactly `product`, `component`, or `software` and that feature refinement creates only the first two; `tspec-refine-change` states that software-level requirements are created only there.

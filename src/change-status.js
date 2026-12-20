@@ -29,6 +29,25 @@ const NEXT_ACTION = {
   verified: "archive",
 };
 
+/**
+ * The ordered level ladder a role's requirements use, broad to narrow.
+ *
+ * The ladder is the project's own vocabulary, declared under
+ * `roleMetadata.<role>.levels`. Core merges that key through `extends` per role
+ * and per key, so a project overrides one role's levels without restating the
+ * rest. A project that declares none gets the ladder the workflow already
+ * assumes, so no existing project changes behavior.
+ */
+const DEFAULT_LEVELS = ["product", "component", "software"];
+
+function resolveLevels(config, role = "requirement") {
+  const declared = config?.roleMetadata?.[role.toLowerCase()]?.levels;
+  const levels = (Array.isArray(declared) ? declared : declared === undefined ? [] : [declared])
+    .map((level) => String(level).trim())
+    .filter(Boolean);
+  return levels.length > 0 ? levels : DEFAULT_LEVELS;
+}
+
 function collectAdocFiles(root) {
   const files = [];
   const walk = (directory, relative = "") => {
@@ -468,6 +487,52 @@ export async function checkGraphRules(projectDirectory, options = {}) {
           : `role '${item.role}' declares states (${states.join(", ")}) but the item carries no status`,
       });
     }
+  }
+
+  // A requirement's `level` is item metadata nothing reads: `validate` accepts
+  // any value, no lint rule names it, and the ladder itself lives in skill
+  // prose, so a misspelled level is silent and a project whose tiers are named
+  // differently cannot use the skills unmodified. REQ-253 and REQ-256 state the
+  // two obligations, and both read the ladder the project declares.
+  const levels = resolveLevels(config, "requirement");
+  const levelIndex = new Map(levels.map((level, index) => [level, index]));
+  const itemsById = new Map(graph.getAllItems().map((item) => [item.id, item]));
+
+  for (const item of graph.getItemsByRole("requirement")) {
+    const level = item.attributes?.level;
+    // A requirement that carries no level is a different defect, and one no
+    // rule here states: the ladder says which values are legal, not that the
+    // attribute is required.
+    if (level === undefined || level === "") continue;
+    if (levelIndex.has(level)) continue;
+    violations.push({
+      rule: "undeclared-level",
+      id: item.id,
+      message: `level '${level}' is not one the project declares for role 'requirement' (${levels.join(", ")})`,
+    });
+  }
+
+  // The direction is the whole question: a `refines` link runs from the narrower
+  // requirement to the broader one, so a link that points down the ladder is the
+  // defect. An obligation that stands on its own carries no link at all, and
+  // nothing here can tell it from a missing parent, so it is not reported
+  // (DEC-036). A reverse-authored link is not read separately: core flips it to
+  // its primary direction and type when it canonicalizes the graph.
+  for (const relation of graph.getAllRelationships()) {
+    if (relation.type !== "refines") continue;
+    const declaring = itemsById.get(relation.fromId);
+    const target = itemsById.get(relation.targetId);
+    if (declaring?.role !== "requirement" || target?.role !== "requirement") continue;
+    const declaringIndex = levelIndex.get(declaring.attributes?.level);
+    const targetIndex = levelIndex.get(target.attributes?.level);
+    // An undeclared or absent level is the rule above's finding, not this one.
+    if (declaringIndex === undefined || targetIndex === undefined) continue;
+    if (targetIndex <= declaringIndex) continue;
+    violations.push({
+      rule: "refines-narrower",
+      id: declaring.id,
+      message: `refines '${target.id}', whose level '${target.attributes.level}' is narrower than its own '${declaring.attributes.level}'`,
+    });
   }
 
   const requiredRoles = config.validation?.change?.accepted?.requiresRoles;
@@ -1126,5 +1191,32 @@ export async function readCoverage(projectDirectory, options = {}) {
     total: current.length,
     covered: covered.length,
     uncovered: current.filter((requirement) => !coveredIds.has(requirement.id)).map((r) => r.id),
+  };
+}
+
+/**
+ * The level ladder a project declares for a role, in declared order.
+ *
+ * A skill resolves the level an item carries from this rather than from a fixed
+ * name, so a project whose tiers are named differently can use the skills
+ * unmodified. A project that declares no ladder reports the default the
+ * workflow assumes.
+ */
+export async function readLevels(projectDirectory, role = "requirement", options = {}) {
+  const name = String(role).toLowerCase();
+  const { config } = await loadGraph(projectDirectory, { ...options, allowEmpty: true });
+  if (!config.roles?.includes(name)) {
+    throw new Error(`Unknown role: ${role}. Declared roles: ${(config.roles ?? []).join(", ")}`);
+  }
+  const levels = resolveLevels(config, name);
+  // Each declared level belongs to exactly one refinement stage: the narrowest
+  // to change refinement, every broader level to feature refinement. The
+  // assignment is derived here rather than restated in each skill, so a project
+  // that declares a longer ladder moves both stages with one declaration.
+  return {
+    role: name,
+    levels,
+    changeRefinement: levels[levels.length - 1],
+    featureRefinement: levels.slice(0, -1),
   };
 }

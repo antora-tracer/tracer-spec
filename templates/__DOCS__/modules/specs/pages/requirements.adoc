@@ -1,7 +1,7 @@
 = Requirements
 :traceability-links: true
 
-Requirements describe observable obligations. Use `level=product`, `level=component`, or `level=software`; detailed requirements link to the broader requirement they refine.
+Requirements describe observable obligations. The `level` values come from the ladder the project declares under `roleMetadata.requirement.levels` in `traceability.yml`, which defaults to `product`, `component`, `software`; `tspec levels requirement` reports it. Detailed requirements link to the broader requirement they refine.
 
 Group requirements by architectural container, then by functional area.
 Each area is one grouped partial named `<level>-<area>.adoc`; an area present at two levels keeps one heading with the broader level first.
