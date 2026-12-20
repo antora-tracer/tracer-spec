@@ -15,9 +15,9 @@ This page states what it checks, what it refuses, and what it does not police.
 | Option | Default | Effect
 
 | `[playbook]` (positional) | none | Harvests every content source the playbook declares and validates the graph they yield. A playbook resolving no source is an error, not a clean graph.
-| `-i`, `--input <path>` | none | Validates every `.adoc` file below `<path>`. Refused together with the playbook argument.
-| `--json` | off | Prints the findings as a JSON document instead of the summary text.
-| `-h`, `--help` | — | Prints this command's usage and options.
+| `-i`, `--input <path>` | none | Validates the file at `<path>`, whatever its extension, or every `.adoc` file below `<path>` when it is a directory, pruning `node_modules`, `build`, `public`, `.git`, and `.pnpm-store` during the walk. A path that does not exist is an `input-not-found` error. Refused together with the playbook argument.
+| `--json` | off | Prints one JSON document carrying `errors`, `warnings`, `itemCount`, and `relationshipCount` instead of the summary text, and exits nonzero when `errors` is non-empty.
+| `-h`, `--help` | — | Prints this command's usage and options; Commander supplies it.
 |===
 
 Naming neither source is a usage error, as is naming both:
@@ -30,14 +30,15 @@ Error: Provide -i <dir> or a playbook path
 
 The root command's options are accepted before the subcommand:
 
-[cols="28a,72a"]
+[cols="28a,14a,58a"]
 |===
-| Root option | Effect on this command
+| Root option | Default | Effect on this command
 
-| `--config <path>` | Reads the traceability configuration from `<path>` rather than `traceability.yml` in the working directory.
-| `--preset <name>` | Supplies a built-in configuration when none is given; defaults to `requirements-engineering`.
-| `--dry-run` | No effect: validation writes nothing.
-| `-V`, `--version` | Prints the version and exits.
+| `--config <path>` | none | Loads the traceability configuration from `<path>`, which wins over every other source. Without it the configuration resolves in order: the `configPath` the named playbook declares, a configuration discovered in the working directory, then `--preset`.
+| `--preset <name>` | `requirements-engineering` | Supplies a built-in configuration, used only when no `--config`, no playbook-declared configuration, and no discovered configuration apply.
+| `--dry-run` | off | No effect: validation writes nothing.
+| `-h`, `--help` | — | Prints the root usage and the command list.
+| `-V`, `--version` | — | Prints the version and exits without validating.
 |===
 
 == What validation checks
