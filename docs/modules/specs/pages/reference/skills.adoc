@@ -77,9 +77,9 @@ Operations:: Gather rationale, outcome, boundaries, applicable approved requirem
 Configuration:: Read `tspec.yml` for `docsRoot` (default `docs`) and playbook selection, and `traceability.yml` for graph relations and validation.
 
 Proposing is deliberately narrow.
-It records the change alone: it creates no detailed software requirements and no task checklist, both of which belong to `tspec-refine-change`.
-If no applicable approved product/component requirement exists to anchor the change, it stops and asks for that requirement to be established first, rather than inventing a link or creating one to get past the gate.
-The temporary task checklist is created only after the user confirms the change's scope and software requirements are complete enough to estimate.
+It records the change alone: it creates no detailed requirements and no task checklist, both of which belong to `tspec-refine-change`.
+If no applicable approved requirement at the broad levels exists to anchor the change, it stops and asks for that requirement to be established first, rather than inventing a link or creating one to get past the gate.
+The temporary task checklist is created only after the user confirms the change's scope and detailed requirements are complete enough to estimate.
 
 == tspec-refine-change
 

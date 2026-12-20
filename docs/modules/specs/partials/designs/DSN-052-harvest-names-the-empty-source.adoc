@@ -1,4 +1,4 @@
-[#DSN-052, item, role=design, status=proposed, recorded_by=CHG-066, realizes=REQ-236, architecture=none, updates=DSP-008, title="Design for CHG-066: name every source a harvest read when it yields no items"]
+[#DSN-052, item, role=design, status=proposed, recorded_by=CHG-066, realizes=REQ-236, architecture=none, updates=DSP-010, title="Design for CHG-066: name every source a harvest read when it yields no items"]
 --
 Context:: A playbook harvest fails in three ways.
 A content source outside a git worktree and a source with no commit at `HEAD` are reported by `assertSourcesAreCommitted`, each naming its source and the condition.

@@ -4,7 +4,7 @@ include::partial$documentation/DOC-013-design-guidance.adoc[]
 
 A *Design* records the technical approach for one implementation change. It is durable and remains with the change after closure; execution tasks remain temporary under `tspec/<change-id>/`.
 
-Create one design item during `tspec-refine-change`, after the software requirements and before the task list. Link the change, the requirements it realizes with `realizes=REQ-NNN`, the architecture items it affects with `affects=ARC-NNN` (or the `architecture=none` attribute), and each decision it rests on with `references=DEC-NNN`. Record material alternatives and trade-offs; for a change with no architecture impact, say so explicitly.
+Create one design item during `tspec-refine-change`, after the requirements at the level change refinement owns and before the task list. Link the change, the requirements it realizes with `realizes=REQ-NNN`, the architecture items it affects with `affects=ARC-NNN` (or the `architecture=none` attribute), and each decision it rests on with `references=DEC-NNN`. Record material alternatives and trade-offs; for a change with no architecture impact, say so explicitly.
 
 == Placement
 

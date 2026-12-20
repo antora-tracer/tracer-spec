@@ -23,9 +23,9 @@ writes scaffold files. The skills:
 | Skill | Purpose |
 |-------|---------|
 | `tspec-explore` | Explore a feature idea and shape its change sketch |
-| `tspec-refine-feature` | Refine an existing feature ticket into product-level graph items |
+| `tspec-refine-feature` | Refine an existing feature ticket into use cases and requirements at the levels feature refinement owns |
 | `tspec-new-change` | Record a context-first implementation change against approved requirements |
-| `tspec-refine-change` | Refine a change into software requirements, durable design, and tasks |
+| `tspec-refine-change` | Refine a change into requirements at the level change refinement owns, durable design, and tasks |
 | `tspec-track` | Read an existing ticket or update its user-approved refinement section |
 | `tspec-apply-change` | Implement the change's refined tasks and advance state |
 | `tspec-archive` | Validate and close a verified change |
@@ -38,7 +38,7 @@ writes scaffold files. The skills:
 tspec-explore → tspec-refine-feature → tspec-new-change → tspec-refine-change → tspec-apply-change → tspec-archive
 ```
 
-Related graph items may share optional `externalId=<id>` metadata when associated with the same external item. `tspec-new-change` records one CHG against applicable approved product/component requirements, but does not author software requirements, design items, or tasks; `tspec-refine-change` creates the durable DSN design before its temporary checklist.
+Related graph items may share optional `externalId=<id>` metadata when associated with the same external item. `tspec-new-change` records one CHG against applicable approved requirements at the broad levels, but does not author detailed requirements, design items, or tasks; `tspec-refine-change` creates the durable DSN design before its temporary checklist.
 
 - The graph is the source of truth for specifications. It includes the arc42-aligned architecture baseline, stable architecture items, per-change design items, requirements, decisions, and ADRs. The external feature ticket remains authoritative for backlog position, status, and estimate.
   Durable items are partials under `docs/modules/specs/partials/<role>/`; temporary tasks go in `tspec/<change-id>/`.

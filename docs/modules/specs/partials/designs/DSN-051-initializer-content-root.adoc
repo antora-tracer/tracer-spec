@@ -1,4 +1,4 @@
-[#DSN-051, item, role=design, status=proposed, recorded_by=CHG-065, realizes=REQ-233 REQ-234 REQ-235, affects=ARC-004, updates=DSP-002 DSP-003, title="Design for CHG-065: take the content root from the playbook and report what the initializer left in place"]
+[#DSN-051, item, role=design, status=proposed, recorded_by=CHG-065, realizes=REQ-233 REQ-234 REQ-235, affects=ARC-004, updates=DSP-002 DSP-009, title="Design for CHG-065: take the content root from the playbook and report what the initializer left in place"]
 --
 Context:: `scaffold` writes a file only when the project does not already hold it, so in a project with existing content `tspec init` becomes a partial adoption.
 It reports a count of skipped files and nothing about which of them the project owner must merge, and its content root defaults to `docs`.

@@ -1,4 +1,4 @@
-[#DSN-039, item, role=design, status=proposed, architecture=none, recorded_by=CHG-053, realizes=REQ-204 REQ-205, references=DEC-030, updates=DSP-008, title="Design for CHG-053: State every item's relations as header attributes"]
+[#DSN-039, item, role=design, status=proposed, architecture=none, recorded_by=CHG-053, realizes=REQ-204 REQ-205, references=DEC-030, updates=DSP-010, title="Design for CHG-053: State every item's relations as header attributes"]
 --
 Context:: The graph states its relations as body link macros — 914 lines across 179 partials, naming 15 configured relations — while every other structured fact about an item is a header attribute, and `@antora-tracer/core`'s parser builds the same relationship from either form.
 `GraphDiff` reads only `content` and `title`, so moving a relation between the forms is a body edit the `Baselined items edited in place` section reports, while retargeting a relation in a header attribute is metadata no immutability section names.

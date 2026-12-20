@@ -35,9 +35,9 @@ skill directory (see `AGENTS.md`), then drive the workflow:
 [source,bash]
 ----
 tspec-explore "your feature"                  # shape the feature intent
-tspec-refine-feature <feature-ticket-id>       # refine existing ticket into product-level graph items
+tspec-refine-feature <feature-ticket-id>       # refine existing ticket into use cases and requirements at the levels feature refinement owns
 tspec-new-change "Your first change"           # record one requirement-anchored change
-tspec-refine-change CHG-001                    # software requirements, durable design, and temporary tasks
+tspec-refine-change CHG-001                    # requirements, durable design, and temporary tasks
 tspec-apply-change CHG-001                     # implement the refined tasks
 tspec status CHG-001                   # report lifecycle, actionable, finished
 tspec-archive CHG-001                          # validate and close

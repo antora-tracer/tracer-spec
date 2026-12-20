@@ -1,4 +1,4 @@
-[#DSN-034, item, role=design, status=accepted, architecture=none, recorded_by=CHG-048, realizes=REQ-196, updates=DSP-002 DSP-008, title="Design for CHG-048: present a module's structure as a diagram"]
+[#DSN-034, item, role=design, status=accepted, architecture=none, recorded_by=CHG-048, realizes=REQ-196, updates=DSP-002 DSP-010, title="Design for CHG-048: present a module's structure as a diagram"]
 --
 Context:: `REQ-195` requires a specification whose description turns on relations between parts to state them as a rendered diagram, and no surface said where a module's internal structure is drawn.
 `pages/guidance/architecture.adoc` allows a per-element diagram inside an ARC item, which covers an architecture element, while a specification `describes=` one source path.

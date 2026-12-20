@@ -1,4 +1,4 @@
-[#CHG-053, item, role=change, status=closed, addresses=REQ-082 REQ-129 REQ-138, updates=DSP-008, records=DSN-039 DEC-030, title="State every item's relations as header attributes instead of body link macros"]
+[#CHG-053, item, role=change, status=closed, addresses=REQ-082 REQ-129 REQ-138, updates=DSP-010, records=DSN-039 DEC-030, title="State every item's relations as header attributes instead of body link macros"]
 --
 Rationale:: The graph states its relations as body link macros — 914 lines across 179 partials, naming 15 configured relations — while every other structured fact about an item is a header attribute, and `@antora-tracer/core`'s parser builds the same relationship from either form, so where a relation sits decides how an edit to it is reported rather than what the graph holds.
 `REQ-082` permits a non-semantic edit in place, and this sweep is one: no relation and no target changes, and the only body sentence it rewrites is `DSP-007`'s description of the matcher, declared through the change's `updates` link.

@@ -13,8 +13,8 @@ Record one independently deliverable implementation change.
 ## Process
 
 1. Read tspec-write-item skill instructions and follow it.
-2. Read the conversation, relevant antora-tracer graph context. Gather rationale, observable outcome, out-of-scope boundaries, applicable approved product/component requirements, and an `externalId` only when already known. Do not repeat information already given or read a tracker to fill gaps.
-3. Keep the change to one independently deliverable slice. If purpose, outcome, exclusions, or applicable approved requirement links are unclear, ask. Do not split an umbrella request automatically. If no applicable approved product/component requirement exists, stop and ask for it and for its trace disposition: the use case whose flow realizes, is constrained by, is governed by, or relies on the requirement, or the architecture, decision, or external structure that handles it. Do not create an unanchored change.
+2. Read the conversation, relevant antora-tracer graph context. Gather rationale, observable outcome, out-of-scope boundaries, applicable approved requirements at the broad levels, and an `externalId` only when already known. Do not repeat information already given or read a tracker to fill gaps.
+3. Keep the change to one independently deliverable slice. If purpose, outcome, exclusions, or applicable approved requirement links are unclear, ask. Do not split an umbrella request automatically. If no applicable approved requirement at the broad levels exists, stop and ask for it and for its trace disposition: the use case whose flow realizes, is constrained by, is governed by, or relies on the requirement, or the architecture, decision, or external structure that handles it. Do not create an unanchored change.
 4. Prepare one proposed change item with `addresses=REQ-NNN` links to only applicable approved requirements. Include `externalId=<existing-id>` only if the change is associated with an existing external item. 
 5. Show the complete proposed change item and any decision items, IDs, requirement links, and destinations. Ask before writing. Record every choice as a `decision` item, carrying `kind=architecture` for a costly-to-reverse architecture choice and `kind=business` for a domain or workflow choice; unresolved material choices are resolved during change design refinement, not chosen or placeholder-recorded here.
 When the change concerns relations between parts, a workflow, or a lifecycle, show the proposed structure as an ASCII diagram in the proposal, before the item is written.
@@ -42,7 +42,7 @@ Add `externalId=<existing-id>` to the header only when applicable.
 
 - `externalId` is optional shared scalar metadata, not a graph relation. Its presence never authorizes tracker access.
 - Do not create, import, read, or update external tickets here. `tspec-track` remains the explicit workflow for supported ticket operations.
-- Do not create detailed software requirements or `tspec/<change-id>/tasks.md`; use `tspec-refine-change` after this proposed change is saved.
+- Do not create detailed requirements or `tspec/<change-id>/tasks.md`; use `tspec-refine-change` after this proposed change is saved.
 - Do not create requirements or decisions merely to complete a template.
 
 ## Next

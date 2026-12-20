@@ -1,4 +1,4 @@
-[#DSN-050, item, role=design, status=proposed, recorded_by=CHG-064, realizes=REQ-231 REQ-232, architecture=none, updates=DSP-008, title="Design for CHG-064: report an empty content root and the declarations the workflow did not recognize"]
+[#DSN-050, item, role=design, status=proposed, recorded_by=CHG-064, realizes=REQ-231 REQ-232, architecture=none, updates=DSP-010, title="Design for CHG-064: report an empty content root and the declarations the workflow did not recognize"]
 --
 Context:: The check engine locates an item only in the anchor-block header form, so the block form an earlier release shipped — a block that declares an item through `id` and `role` attributes — is never located.
 A content root holding only that form parses to zero items, and every rule passes over an empty graph: `tspec check --all` reports `graph rules=ok` and `antora-tracer validate` reports no validation errors, so a project whose corpus parses to nothing passes its own pipeline and publishes an empty graph.

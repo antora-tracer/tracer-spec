@@ -1,4 +1,4 @@
-[#DSN-055, item, role=design, status=proposed, architecture=none, recorded_by=CHG-069, realizes=REQ-243 REQ-244, updates=DSP-008, title="Design for CHG-069: report a graph of no items through the rule, whatever the graph source"]
+[#DSN-055, item, role=design, status=proposed, architecture=none, recorded_by=CHG-069, realizes=REQ-243 REQ-244, updates=DSP-010, title="Design for CHG-069: report a graph of no items through the rule, whatever the graph source"]
 --
 Context:: `loadGraphFromPlaybook` throws when the harvest yields no items, so `checkGraphRules` never sees an empty graph that came from a playbook. The `empty-graph` rule therefore fires only on the directory walk, and the two paths report the same condition as a rule and as a command failure respectively.
 The throw is not only a report: `readChangeStatus`, `readChangeOverview`, and `readCoverage` also call `loadGraph`, and for them an empty graph is an error rather than a finding.
