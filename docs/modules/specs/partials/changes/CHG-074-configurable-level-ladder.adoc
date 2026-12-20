@@ -1,0 +1,23 @@
+[#CHG-074, item, role=change, status=proposed, addresses=REQ-030 REQ-034 REQ-055 REQ-113, records=DSN-059 DEC-034 DEC-035 DEC-036, title="Declare the requirement level ladder in configuration and let the skills read it"]
+--
+Rationale:: The workflow's requirement levels are fixed in skill prose.
+`tspec-refine-feature` states that requirement levels are exactly `product`, `component`, or `software` and that feature refinement creates only the first two; `tspec-refine-change` states that software-level requirements are created only there.
+REQ-030, REQ-034, REQ-055, and REQ-113 carry the same convention, and `reference/roles.adoc` repeats it as the project convention for `level`.
+A project whose tiers are named differently — a design-control project with a platform SRD and a component SRD, for example — can adopt the workflow's roles but not its vocabulary: the skills write items at levels the project does not use, and a project that wants a matrix per document must duplicate each level into a `tags` value because `rowFilter` cannot read metadata.
+Nothing else reads `level` either: `antora-tracer validate` accepts any value, no lint rule checks it, and `validation.<role>.<status>.requiresRoles` names roles only, so "a component-level requirement refines a platform-level requirement" is unexpressible in configuration.
+The value is therefore neither enforced nor reportable, and a misspelled level is silent.
+
+Outcome:: A project declares the ordered levels it uses for a role, and every consumer reads that one declaration.
+The declaration lives in the project's `traceability.yml`, and the default — `product`, `component`, `software`, with feature refinement owning the broad levels and change refinement owning the narrowest — keeps every existing project and scaffolded project unchanged.
+The workflow CLI reports the declared ladder, so a skill resolves levels instead of asserting them.
+`tspec check --all` reports a requirement at a level the project does not declare, and a `refines` link that points to a requirement at a narrower declared level.
+The feature-refinement and change-refinement skills, their slash commands, and the scaffold's guidance speak of levels and ownership rather than of three fixed names.
+
+Out-of-scope:: Changing which levels core knows, or adding a level concept to `@antora-tracer/core`, which stores the declaration as opaque per-role metadata.
+Filtering core's site matrices by level, and reporting coverage by the levels a project declares, both of which need a metadata-aware row filter in core's matrix generator; the core counterpart change carries them.
+Renaming the workflow's default levels, or migrating any existing project's items to other level names.
+Changing the roles, the lifecycle states, or the change/design/tasks pipeline.
+Deciding a project's ladder for it: the declaration is authored per project, and no default is written into a project's configuration without the project declaring one.
+
+tracer:links[]
+--

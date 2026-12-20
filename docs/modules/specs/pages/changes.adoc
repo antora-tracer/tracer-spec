@@ -152,4 +152,6 @@ include::partial$changes/CHG-072-record-the-identifier-allocation-decision.adoc[
 
 include::partial$changes/CHG-073-complete-the-site-reference.adoc[]
 
+include::partial$changes/CHG-074-configurable-level-ladder.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

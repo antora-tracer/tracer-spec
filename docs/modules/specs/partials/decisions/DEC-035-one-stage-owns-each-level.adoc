@@ -1,0 +1,26 @@
+[#DEC-035, item, role=decision, kind=business, status=proposed, recorded_by=CHG-074, leads_to=REQ-254, title="One refinement stage owns each declared level"]
+--
+Context:: Two stages write requirements: feature refinement records the broad product and component obligations from a ticket, and change refinement records the narrow software obligations for one independently deliverable slice.
+Whichever names the levels carry, the split must be decidable by a stage that is choosing what to write, and a project that declares two tiers rather than three must still get a sensible answer.
+
+Options::
+* Derive ownership from the order: the narrowest declared level belongs to change refinement, every broader level to feature refinement.
+** Good: no second declaration to keep consistent with the ladder; a project declaring two tiers gets one feature level and one change level without deciding anything.
+** Bad: a project wanting two change-owned tiers, or a broad level written during change refinement, cannot express it.
+* Declare ownership per level in configuration, beside the ladder.
+** Good: every arrangement is expressible.
+** Bad: two declarations that must agree, and a project must author both to use either.
+* Leave ownership to each stage, with no rule.
+** Good: nothing to declare.
+** Bad: the same level ends up written by both stages, and the check that a narrower level refines a broader one loses its meaning.
+
+Decision:: The narrowest declared level belongs to change refinement; every broader declared level belongs to feature refinement. A project declares only its ladder.
+
+Rationale:: The stages already divide this way — REQ-034 places testable software requirements in change refinement, and feature refinement creates the broader product and component requirements — so deriving ownership from the ladder states the existing division instead of adding a declaration that must agree with it. The narrowest level is the one a single deliverable slice can be held to, which is what change refinement exists for.
+
+Consequences:: A stage resolves which levels it writes from the declared order, and a project declaring two tiers gets the division without configuring it.
+A project needing two change-owned tiers must ask for an ownership declaration, which this decision does not provide.
+The refinement check compares a child's level with its parent's position in the ladder rather than with a table.
+
+tracer:links[]
+--

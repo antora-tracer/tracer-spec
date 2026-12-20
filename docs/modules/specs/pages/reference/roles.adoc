@@ -68,6 +68,8 @@ Scenarios stay as prose inside the requirement body.
 A requirement may carry exactly one project convention for `level`: `product`, `component`, or `software`.
 These values are ordinary item metadata, not separate roles or a core-validated enum.
 Use the same `requirement` role at every level; a more detailed requirement points to the broader one with `refines=REQ-NNN`.
+A requirement need not point to a broader one: when a new element introduces an obligation of its own — a component's duty to be invokable, say — the requirement stands without a parent and is anchored by its trace disposition rather than by a higher level.
+A refinement link is read for its direction: when it points to a narrower requirement, it is suspect, because the narrower item should have been split off or promoted rather than linked down.
 Behavior scenarios, including BDD-style examples, remain prose in requirement items; tests remain separate `test` items linked with `verifies`.
 
 == Requirement item shape

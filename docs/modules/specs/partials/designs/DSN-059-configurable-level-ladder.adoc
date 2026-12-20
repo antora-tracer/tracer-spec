@@ -1,0 +1,25 @@
+[#DSN-059, item, role=design, status=proposed, architecture=none, recorded_by=CHG-074, realizes=REQ-252 REQ-253 REQ-254 REQ-255 REQ-256, title="Design for CHG-074: declare the requirement level ladder in configuration and read it from the skills"]
+--
+Context:: A requirement's `level` is item metadata nothing reads. `antora-tracer validate` accepts any value, no lint rule checks it, `tspec check --all` has no rule for it, and `antora-tracer diff` reports a change to it as `attributes` without naming the key.
+The three names are fixed in skill prose instead: `tspec-refine-feature` states that requirement levels are exactly `product`, `component`, or `software` and that feature refinement writes only the first two, `tspec-refine-change` states that software-level requirements are created only there, REQ-030, REQ-034, and REQ-113 carry the same convention, and `reference/roles.adoc` repeats it.
+A project whose tiers are named differently cannot use the skills unmodified, and a level a project never declares is silent rather than reported.
+
+Approach:: One declaration, read by everything that needs it. The project's `traceability.yml` carries the ordered levels under `metadata.levels.<role>`; absent, the ladder the workflow already assumes applies — `product`, `component`, `software`, broad to narrow — with the narrowest declared level owned by change refinement and every broader level by feature refinement.
+`tspec levels <role>` reports the resolved ladder, in declared order, for the code and for a skill that must choose the level an item carries; the skills, their slash commands, and the scaffold's guidance and configuration reference are reworded to read the ladder and stage ownership rather than to assert names.
+Two rules join `tspec check --all` in `src/change-status.js`: a requirement at a level the project does not declare, and a `refines` link that points to a requirement at a narrower declared level. Both read the ladder through the `ConfigLoader` the command already loads; the second asks only whether a link points up or down, because an obligation may legitimately stand on its own (DEC-036).
+The ladder lives in the project's configuration because core merges only the overriding configuration's `metadata`, so a preset cannot carry it, and the default lives in the tool so no project must declare it to keep working.
+
+Architecture impact:: None. No ARC item states the requirement vocabulary or the level names, no item body lists the three levels, and ARC-002's stage pipeline and ARC-004's deploy surface are unchanged: the change adds a read-only report command, two graph rules, and wording in files that describe the workflow.
+
+Alternatives and trade-offs:: Keeping the three names in skill prose leaves every project with other tiers unable to use the skills and leaves the value unchecked.
+Declaring the ladder in core's configuration would need a core change and would put a domain concept in a component that can use it nowhere else.
+Shipping the ladder in a preset does not work: the merge keeps only the overriding configuration's `metadata`, so a preset's ladder is dropped.
+Duplicating each level into a `tags` value makes a matrix filter possible today, but authors one fact twice and still leaves a misspelled level unchecked.
+Requiring every requirement below the broadest level to carry a `refines` link was considered and rejected: 60 of this repository's 231 component and software requirements carry none, and a linter cannot tell an obligation that stands on its own from one whose parent is missing (DEC-036).
+
+Out-of-scope:: Level-driven coverage reporting and per-document site matrices, which need a metadata-aware row filter core does not have; the core counterpart change carries them.
+Renaming the levels the workflow already assumes, and migrating any existing project's items.
+Any change to core.
+
+tracer:links[]
+--

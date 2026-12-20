@@ -237,6 +237,10 @@ include::partial$designs/DSN-057-task-checklist-traceability.adoc[]
 
 include::partial$designs/DSN-058-record-the-identifier-allocation-decision.adoc[]
 
+== CHG-074 — Declare the requirement level ladder in configuration and let the skills read it
+
+include::partial$designs/DSN-059-configurable-level-ladder.adoc[]
+
 include::partial$designs/DSN-060-complete-the-site-reference.adoc[]
 
 include::partial$designs/superseded.adoc[opts=optional]

@@ -112,3 +112,10 @@ WHEN `tspec init` leaves a file unwritten because the project already holds it, 
 
 tracer:links[]
 --
+
+[#REQ-255, item, role=requirement, level=software, status=draft, refines=REQ-055, title="Report the levels a project declares for a role"]
+--
+The workflow CLI SHALL report the levels declared for a role in declared order, and SHALL report `product`, `component`, `software` when the project declares none.
+
+tracer:links[]
+--

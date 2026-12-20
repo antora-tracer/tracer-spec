@@ -1,0 +1,27 @@
+[#DEC-034, item, role=decision, kind=business, status=proposed, recorded_by=CHG-074, leads_to=REQ-252 REQ-253, title="Declare a project's requirement levels in its configuration, with the default in the tool"]
+--
+Context:: The workflow assumes three requirement levels and writes them into skill prose and requirement text, so a project whose tiers are named differently cannot use the skills unmodified, and no project has a check that a level is one it uses.
+The names are workflow vocabulary rather than a decision the engine makes: the engine reads an item's `level` as metadata and never interprets it.
+
+Options::
+* Declare the levels per role in the project's `traceability.yml`, and default to the names the workflow already assumes when a project declares none.
+** Good: one declaration the CLI, the check rules, and the skills all read; a project with platform and component tiers needs no skill edit; existing projects and the scaffold are unchanged by the default.
+** Bad: one more configuration section a project may not know it can set.
+* Keep the three names fixed in skill prose.
+** Good: no new configuration, no new code.
+** Bad: a project with other tier names cannot use the skills unmodified, and a misspelled level stays silent; every consumer asserts the vocabulary independently.
+* Declare the levels in the engine's own configuration.
+** Good: one declaration for every consumer of the engine, including projects that do not use the workflow skills.
+** Bad: the engine stores and reports a domain concept it can use nowhere else, and every project depends on a new engine release to name its tiers.
+
+Decision:: The levels a role's items carry are declared per role in the project's `traceability.yml` under `metadata.levels.<role>`, ordered broad to narrow. A project that declares none gets `product`, `component`, `software`, the ladder the workflow already assumes.
+
+Rationale:: Naming tiers is a project's own vocabulary, and the engine cannot act on it: it stores `level` as metadata, so a ladder in the engine's configuration would be a domain concept in a component with no use for it. Declaring it in the project's configuration keeps the vocabulary where the items are, and defaulting in the tool keeps every existing project, and every scaffolded one, working without a declaration.
+
+Consequences:: A skill reads the ladder instead of asserting names, and the CLI reports it.
+A requirement at a level the project does not declare is reported rather than accepted silently.
+The workflow's own default names stay in force for this repository.
+A project that wants a tier the workflow cannot express can declare it, and no core release is needed to name a tier.
+
+tracer:links[]
+--

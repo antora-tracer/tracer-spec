@@ -1,0 +1,32 @@
+[#DEC-036, item, role=decision, kind=business, status=proposed, recorded_by=CHG-074, leads_to=REQ-256, title="Check the direction of a refinement link, not the existence of a parent"]
+--
+Context:: A requirement may stand on its own. 60 of this repository's 231 component and software requirements carry no `refines` link at all — 41 of 79 component requirements and 19 of 152 software requirements — and they include obligations introduced with a new element rather than derived from a broader one: REQ-055 states that the workflow CLI is invokable, REQ-010 to REQ-012 state what archive does, REQ-025 and REQ-026 state what a skill evaluation run produces.
+A better statement of an obligation is therefore available and often correct: the broadest level is not the only level an obligation may enter the graph at.
+What a linter can decide is narrower: whether the link a requirement does carry points the right way up the ladder the project declares.
+Among the 173 `refines` links this repository holds, 132 point at a broader requirement, 41 point at a requirement at the same level, and none points at a narrower one.
+
+Options::
+* Report every requirement at a level other than the broadest that carries no `refines` link.
+** Good: every requirement reaches a broader obligation, so the refinement tree is complete at every level.
+** Bad: 60 of 231 obligations in this repository would be reported, and the report cannot distinguish an obligation that stands on its own from one whose parent is genuinely missing — a new element's requirement is not a missing link but a new leaf.
+* Report every `refines` link whose target is not strictly broader.
+** Good: it also catches a same-level link that is better expressed as a split.
+** Bad: 41 links in this repository would be reported, and the convention for splitting an obligation at the same level is guidance rather than a rule a linter can enforce.
+* Report only a `refines` link whose target is at a narrower declared level.
+** Good: decidable from the ladder alone, no false positive in this repository (0 of 173 links), and it catches the error a human is least likely to see: a link typed the wrong way, where the broader requirement claims to be the refinement.
+** Bad: it does not tell a reader whether a parentless obligation should have had one.
+* Require an explicit marker on a requirement that deliberately has no parent.
+** Good: the absence becomes reviewable at the point the requirement is written.
+** Bad: it records a judgement the linter cannot make anyway, and adds metadata to every leaf obligation in a graph where a third of them are legitimate leaves.
+
+Decision:: `tspec check --all` reports a `refines` link whose target's declared level is narrower than the declaring requirement's own level. It reports nothing for a requirement that carries no `refines` link, and nothing for a link to a requirement at the same declared level.
+
+Rationale:: The ladder makes one question decidable — does this link point up or down — and that is the question the rule asks. Whether an obligation should have refined a broader one is a judgement about meaning, which the workflow's own division of labour leaves to review rather than to a linter, and a rule that guesses it would report a third of this repository's obligations as defects.
+
+Consequences:: A requirement introduced with a new element, or stated at a component level for the first time, passes the check with no parent.
+A link typed the wrong way is reported with the declaring requirement, the relation, and the target.
+The refinement tree's completeness stays a review question, answered by the trace disposition REQ-149 requires and by the change that introduces the requirement.
+The refinement coverage matrix keeps showing parentless rows, so the gap is visible to a reader without being an error.
+
+tracer:links[]
+--
