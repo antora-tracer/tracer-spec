@@ -1,7 +1,7 @@
 [#CHG-057, item, role=change, status=closed, addresses=REQ-211, records=DSN-043, title="Read the design specifications the change links, not only its design's"]
 --
 Rationale:: The conformance review of `CHG-056` reported that the shipped reviewer definitions and the `tspec-archive` step 6 brief name "the design specifications the change's design links with `updates:`", while `REQ-211` obliges the review to cover each design specification the change updates.
-`traceability.yml` declares `updates` to a design specification from the change as well as from its design, and `CHG-053` exercised the change-side path with `updates=DSP-008`, so a specification a change links on its own item reaches the review unnamed.
+`traceability.yml` declares `updates` to a design specification from the change as well as from its design, and `CHG-053` exercised the change-side path with `updates=DSP-010`, so a specification a change links on its own item reaches the review unnamed.
 The review reported the outcome as holding only because the change item is itself in the read set and the two paths happen to co-occur in this graph.
 
 Outcome:: The three shipped `tspec-conformance-reviewer` definitions read each design specification the change and its design link with `updates:`, and `tspec-archive` step 6 names them the same way.

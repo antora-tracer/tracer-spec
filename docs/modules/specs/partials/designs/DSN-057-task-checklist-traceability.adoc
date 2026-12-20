@@ -9,7 +9,7 @@ It scans every task line for `REQ-` and `DSN-` identifiers and reports each one 
 Both findings carry the change and the requirement or identifier, and the command exits nonzero, matching the design-before-tasks result beside them.
 The refine-change guidance states the convention the first check enforces: a task line names the requirement or the design it serves.
 
-Architecture impact:: None. The change extends one reader in the check engine; no architecture element, its prose, or its relations change. `DSP-008` describes this module and is updated.
+Architecture impact:: None. The change extends one reader in the check engine; no architecture element, its prose, or its relations change. `DSP-010` describes this module and is updated.
 
 Alternatives and trade-offs:: Requiring a structured field per task would make coverage exact rather than textual, but the checklist is free Markdown and a structured field is a different artifact with its own authoring surface.
 Warning instead of failing keeps a partially refined checklist usable, but the gap this closes is silent omission, which a warning reproduces: the design-before-tasks check beside it fails, and the two are one gate.

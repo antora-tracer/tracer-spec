@@ -7,7 +7,7 @@ The third — a harvest that resolves to a commit and yields no items — report
 Approach:: The harvested files each carry their `sourceRoot`, and `assertSourcesAreCommitted` already collects that set to check each worktree.
 When the extension yields no items, the error names every distinct source root it read and states that no item was found in them, so the report reuses the set the commit check already builds.
 
-Architecture impact:: None. The change reuses the source set the harvest already holds and changes one error message. The design specification `DSP-008` describes this module and is updated.
+Architecture impact:: None. The change reuses the source set the harvest already holds and changes one error message. The design specification `DSP-010` describes this module and is updated.
 
 Alternatives and trade-offs:: Naming only the playbook is the current hedge and leaves the operator to guess among the sources.
 Naming the first source read is cheap but misleading when the harvest reads several, because the empty result comes from all of them together.

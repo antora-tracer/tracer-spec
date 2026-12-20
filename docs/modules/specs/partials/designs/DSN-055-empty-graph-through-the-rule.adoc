@@ -6,7 +6,7 @@ The throw is not only a report: `readChangeStatus`, `readChangeOverview`, and `r
 Approach:: `loadGraph` and `loadGraphFromPlaybook` take an `allowEmpty` option. `checkGraphRules` and `checkDesignSpecDrift` — the two readers `tspec check --all` runs together — pass it, so the empty graph reaches the rule and the rule summary is printed with the other violations. Every other reader keeps the throw, so a command that has no rule to report through still fails loudly.
 The graph source the rule names carries the content sources a playbook harvest read, so the report keeps the detail the throw supplied.
 
-Architecture impact:: None. The change moves one report from an exception to a rule inside the check engine; no architecture element, its prose, or its relations change. `DSP-008` describes this module and is updated.
+Architecture impact:: None. The change moves one report from an exception to a rule inside the check engine; no architecture element, its prose, or its relations change. `DSP-010` describes this module and is updated.
 
 Alternatives and trade-offs:: Reporting the empty graph only from the harvest and dropping the rule keeps one code path, but the reference documents the rule, and a rule that fires only when the graph was read one way is a rule a reader cannot rely on.
 Having every reader tolerate the empty graph and report it silently would let `tspec status --all` and `tspec coverage` succeed over a project that declares nothing, which reads as a clean result.

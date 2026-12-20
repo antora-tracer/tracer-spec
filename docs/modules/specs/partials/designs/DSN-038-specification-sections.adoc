@@ -8,7 +8,7 @@ Move the `src/docs-root.js` note under `== Modules with no specification` and th
 Set `:toc:` on the page, as `requirements.adoc` does.
 No partial moves, no field changes, and the `[#DSP-NNN]` item anchors and the page anchor stay as they are, so the xref from `architecture.adoc` keeps resolving and the inline references to the page in `reference/roles.adoc` and `guidance/design-spec.adoc` still name a page that exists.
 
-Architecture impact:: None. One page partial changes; no ARC item, component boundary, or module design specification is affected, and DSP-002, DSP-003, and DSP-007 keep their bodies.
+Architecture impact:: None. One page partial changes; no ARC item, component boundary, or module design specification is affected, and DSP-002, DSP-009, and DSP-010 keep their bodies.
 
 Alternatives and trade-offs:: `== Current` and `== Superseded` alone is two headings with no per-specification section, which leaves REQ-196's wording false and a specification unreachable by heading.
 Nesting a module level under `== Current` adds a third level for three items, and no sibling page nests that way.

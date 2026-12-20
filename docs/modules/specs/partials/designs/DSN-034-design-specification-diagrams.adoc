@@ -13,7 +13,7 @@ include::example$diagrams/DSN-034-dsn-to-dsp.puml[]
 Architecture impact:: None. The change edits two guidance pages and two specification bodies, and adds diagram sources; no module, command, rule, or graph relation changes.
 Alternatives and trade-offs:: A specification is edited in place rather than superseded. A diagram restates the `Description` and alters no obligation, so the module is not materially replaced; superseding would mint two identifiers and force every design's `updates` edge to be repointed under `DEC-024` for an unchanged contract.
 The structure is drawn in the specification rather than in the ARC element. The architecture view answers what the system's elements are and how they relate; a specification answers how one module works, changes at a different rate, and is baselined separately.
-`DSP-003` stays prose: its description is a list of five delegations, and a diagram would restate the list rather than show a relation the prose hides.
+`DSP-009` stays prose: its description is a list of delegations, and a diagram would restate the list rather than show a relation the prose hides.
 
 tracer:links[]
 --

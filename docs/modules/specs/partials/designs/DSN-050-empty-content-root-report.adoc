@@ -9,7 +9,7 @@ The first reads the size of the loaded graph and the content root it was read fr
 The second scans each parsed file for a block that declares an item through `id` and `role` attributes and reports each with its file, so an adopted corpus written in the earlier form is pointed at rather than reported as merely empty.
 Both are graph rules, so they run under `tspec check --all` and under the validation entrypoint a scaffolded project receives, without a core release.
 
-Architecture impact:: None. The change adds rules to the check engine; no architecture element, its prose, or its relations change. The design specification `DSP-008` describes this module and is updated.
+Architecture impact:: None. The change adds rules to the check engine; no architecture element, its prose, or its relations change. The design specification `DSP-010` describes this module and is updated.
 
 Alternatives and trade-offs:: A lint rule in the pinned core puts the rule where the other twelve structural rules live, but it needs a core release, and the validation entrypoint of a scaffolded project would not run it until the pinned version moves; the workflow's own gate is what that entrypoint already calls.
 Reporting the empty root without naming the declarations leaves a project owner unable to tell a prose-only root from a corpus written in the earlier form, which is the case the report exists for.

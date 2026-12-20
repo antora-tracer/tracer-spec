@@ -9,7 +9,7 @@ Approach:: The `init` action resolves the playbook of the project before scaffol
 `scaffold` returns the paths it skipped rather than only their count, and the action names each as a file the project owner must merge.
 Both live in the `init` action because it holds the CLI options, while `scaffold` stays a function of its arguments.
 
-Architecture impact:: `ARC-004` gains the derived content root and the merge report; its Description states that `tspec init` takes the content root from the playbook of the project and reports the files it left in place. No other element changes. `DSP-002` and `DSP-003` describe the two modules and are updated.
+Architecture impact:: `ARC-004` gains the derived content root and the merge report; its Description states that `tspec init` takes the content root from the playbook of the project and reports the files it left in place. No other element changes. `DSP-002` and `DSP-009` describe the two modules and are updated.
 
 Alternatives and trade-offs:: Requiring `--docs-root` leaves the divergence to the operator and keeps the failure mode the change removes.
 Deriving the content root inside `scaffold` would put the playbook read in a function that holds no project state today, and would make the scaffold depend on the resolution order the commands own.
