@@ -6,6 +6,10 @@ roles:
   - decision
   - design
 
+roleMetadata:
+  requirement:
+    levels: [capability, component, unit]
+
 roleGuidance:
   change:
     page: docs/modules/specs/pages/guidance/change.adoc

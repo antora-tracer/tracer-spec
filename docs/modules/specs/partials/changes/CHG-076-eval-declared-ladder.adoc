@@ -1,0 +1,7 @@
+[#CHG-076, item, role=change, status=closed, addresses=REQ-030 REQ-034, records=DSN-062 DEC-039, title="Measure the skills' level resolution against a declared ladder"]
+--
+Rationale:: The evals hand the skill the level it should write. `tspec-refine-change`'s first prompt asks for "testable level=software requirements" and two expectations grep `level=software`, and both fixtures declare no `roleMetadata`, so the default ladder's names are what the prompt and the checks carry. Nothing in the suite measures that a skill resolves a level from the project's declaration: a skill that ignored the declaration and hardcoded `software` would pass every check. `REQ-254`, still `reviewed`, states stage ownership, and the suite reports on it nowhere.
+Outcome:: The refinement fixture declares a ladder whose names are not the defaults, the prompts name the refinement stage rather than the level, and the expectations assert the declared name in what a run wrote. A run then reports the skill's level resolution, and the eval report is the evidence.
+The run that produces it did not execute: the `claude` CLI returned `Credit balance is too low`, and `TST-001` records the gap.
+Out-of-scope:: Changing the runner's mechanics (`scripts/evaluate-skills.js`), its expectation types, or the paired-workspace design. Measuring model quality — the checks stay deterministic greps. The `tspec-explore` and `tspec-validate` suites, which write no requirement and assert no level of a written item. Re-pinning core.
+--

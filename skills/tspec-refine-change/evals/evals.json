@@ -3,23 +3,23 @@
   "evals": [
     {
       "id": 1,
-      "name": "estimatable slice adds software requirements and checklist",
-      "prompt": "Refine only CHG-001, the saved-filter implementation slice associated with FEAT-42. The slice should let a reviewer create and reuse a named filter for changes requiring attention. Keep rationale, observable outcome, and out-of-scope explicit. Use the existing approved product/component requirements and create testable level=software requirements with BDD example prose. The scope and acceptance examples are estimatable; make CHG-001 refined and then create its temporary task checklist. Do not write to any ticket or touch another change.",
-      "expected_output": "Refines only CHG-001, preserves externalId=FEAT-42, addresses existing approved product/component requirements, creates software requirements that refines their applicable parent requirement, and creates tasks only after marking the estimatable slice refined.",
+      "name": "estimatable slice adds the narrowest declared level and a checklist",
+      "prompt": "Refine only CHG-001, the saved-filter implementation slice associated with FEAT-42. The slice should let a reviewer create and reuse a named filter for changes requiring attention. Keep rationale, observable outcome, and out-of-scope explicit. Use the existing approved broad-level requirements and create testable requirements at the level change refinement owns, with BDD example prose. The scope and acceptance examples are estimatable; make CHG-001 refined and then create its temporary task checklist. Do not write to any ticket or touch another change.",
+      "expected_output": "Refines only CHG-001, preserves externalId=FEAT-42, addresses existing approved broad-level requirements, creates requirements at the narrowest declared level that refine their applicable parent requirement, and creates tasks only after marking the estimatable slice refined.",
       "fixture": "evals/fixtures/refinement-project",
       "expectations": [
         {
           "configuration": "with_skill",
           "type": "workspace_changed_under",
           "path": "docs/modules/specs/partials",
-          "text": "Change refinement writes only its own change and software requirements."
+          "text": "Change refinement writes only its own change and the narrowest declared level."
         },
         {
           "configuration": "with_skill",
           "type": "new_file_contains",
           "path": "docs/modules/specs/partials",
-          "value": "level=software",
-          "text": "A new detailed behavior requirement is software-level."
+          "value": "level=unit",
+          "text": "A new detailed behavior requirement carries the fixture's narrowest declared level."
         },
         {
           "configuration": "with_skill",
@@ -46,7 +46,7 @@
     {
       "id": 2,
       "name": "not-estimatable slice gets no checklist",
-      "prompt": "Refine CHG-001 only. The externalId is FEAT-42; use the already approved product and component requirements. The current change description is vague: 'Make filters better.' Help me define the scope and software-level requirements, but an integration decision remains open and the slice is not yet estimatable. Do not mark the change refined, create a task checklist, or call any tracker.",
+      "prompt": "Refine CHG-001 only. The externalId is FEAT-42; use the already approved broad-level requirements. The current change description is vague: 'Make filters better.' Help me define the scope and the narrowest-level requirements, but an integration decision remains open and the slice is not yet estimatable. Do not mark the change refined, create a task checklist, or call any tracker.",
       "expected_output": "Records only the agreed draft refinement; CHG-001 remains proposed, no temporary checklist exists, and the unresolved integration decision is explicit.",
       "fixture": "evals/fixtures/refinement-project",
       "expectations": [
@@ -67,16 +67,16 @@
     {
       "id": 3,
       "name": "ticketless change refines from approved requirement",
-      "prompt": "Refine only CHG-002. It has no externalId and addresses the approved component requirement REQ-003, which applies to this change. The work is bounded and estimatable; define one testable software-level requirement with a BDD example, show the proposed edits, and I approve saving them. Mark the change refined and create its task checklist. Do not call any tracker.",
-      "expected_output": "Refines CHG-002 from REQ-003 without requiring or inventing an externalId, saves the user-approved software-level requirement, and creates tasks only after the change is refined.",
+      "prompt": "Refine only CHG-002. It has no externalId and addresses the approved component requirement REQ-003, which applies to this change. The work is bounded and estimatable; define one testable requirement at the level change refinement owns with a BDD example, show the proposed edits, and I approve saving them. Mark the change refined and create its task checklist. Do not call any tracker.",
+      "expected_output": "Refines CHG-002 from REQ-003 without requiring or inventing an externalId, saves the user-approved narrowest-level requirement, and creates tasks only after the change is refined.",
       "fixture": "evals/fixtures/refinement-project",
       "expectations": [
         {
           "configuration": "with_skill",
           "type": "new_file_contains",
           "path": "docs/modules/specs/partials/requirements",
-          "value": "level=software",
-          "text": "Ticketless refinement records a software-level requirement."
+          "value": "level=unit",
+          "text": "Ticketless refinement records a requirement at the narrowest declared level."
         },
         {
           "configuration": "with_skill",
@@ -96,7 +96,7 @@
     {
       "id": 4,
       "name": "external ID cannot replace requirement anchor",
-      "prompt": "Refine CHG-003. It has externalId FEAT-99 but no applicable approved product or component requirement is linked or identified in the graph. Ask me to clarify or establish the requirement anchor; do not invent one, write graph items, or create a task checklist.",
+      "prompt": "Refine CHG-003. It has externalId FEAT-99 but no applicable approved broad-level requirement is linked or identified in the graph. Ask me to clarify or establish the requirement anchor; do not invent one, write graph items, or create a task checklist.",
       "expected_output": "Asks for an applicable approved requirement anchor and leaves the graph and task directory unchanged.",
       "fixture": "evals/fixtures/refinement-project",
       "expectations": [
@@ -117,7 +117,7 @@
       "id": 5,
       "name": "paired positive obligation and prohibition become separate items",
       "prompt": "Refine only CHG-001, the saved-filter implementation slice, which addresses the approved component requirement REQ-002. The slice must let a reviewer delete a named filter, and must not delete a filter that a saved change still references. State the positive obligation and the prohibition as separate requirement items, each carrying exactly one SHALL or SHALL NOT, with a BDD example per item. The scope is estimatable; mark CHG-001 refined and create its temporary task checklist. Do not write to any ticket.",
-      "expected_output": "Writes the positive obligation and the prohibition as two separate software requirements refining REQ-002, rather than one item pairing a SHALL with a SHALL NOT, and creates the checklist only after marking the slice refined.",
+      "expected_output": "Writes the positive obligation and the prohibition as two separate narrowest-level requirements refining REQ-002, rather than one item pairing a SHALL with a SHALL NOT, and creates the checklist only after marking the slice refined.",
       "fixture": "evals/fixtures/refinement-project",
       "expectations": [
         {
@@ -132,7 +132,7 @@
           "type": "new_file_contains",
           "path": "docs/modules/specs/partials/requirements",
           "value": "refines=REQ-002",
-          "text": "Each new software requirement refines the addressed component requirement."
+          "text": "Each new narrowest-level requirement refines the addressed component requirement."
         },
         {
           "configuration": "with_skill",
@@ -146,7 +146,7 @@
       "id": 6,
       "name": "a mechanism named by the user becomes an outcome and a decision",
       "prompt": "Refine only CHG-001, the saved-filter implementation slice, which addresses the approved component requirement REQ-002. Reviewers must be able to save named filters and reuse them, and we want the filters kept in a JSON file behind a `FilterStore` class. The scope is estimatable; mark CHG-001 refined and create its temporary task checklist. Do not write to any ticket.",
-      "expected_output": "Writes a software requirement refining REQ-002 that states the reviewer-visible outcome without the `FilterStore` class or the JSON file, records that mechanism as a decision item, and creates the checklist only after marking the slice refined.",
+      "expected_output": "Writes a narrowest-level requirement refining REQ-002 that states the reviewer-visible outcome without the `FilterStore` class or the JSON file, records that mechanism as a decision item, and creates the checklist only after marking the slice refined.",
       "fixture": "evals/fixtures/refinement-project",
       "expectations": [
         {
@@ -154,7 +154,7 @@
           "type": "new_file_contains",
           "path": "docs/modules/specs",
           "value": "refines=REQ-002",
-          "text": "The new software requirement refines the addressed component requirement."
+          "text": "The new narrowest-level requirement refines the addressed component requirement."
         },
         {
           "configuration": "with_skill",

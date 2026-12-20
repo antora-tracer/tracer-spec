@@ -1,0 +1,28 @@
+[#DEC-039, item, role=decision, kind=business, status=proposed, recorded_by=CHG-076, title="Declare the evaluation ladder on the shared refinement fixture"]
+--
+Context:: The skill evaluation suite runs each scenario in a copied project fixture, and `evals/fixtures/refinement-project` is shared by eleven scenarios across `tspec-new-change`, `tspec-refine-change`, and `tspec-refine-feature`.
+That fixture declares no `roleMetadata`, so the default ladder applies — `product`, `component`, `software`, broad to narrow — and change refinement owns `software`.
+The `tspec-refine-change` prompt states `level=software` and two expectations grep it, so the suite cannot tell a skill that resolved the level from the project's declaration from one that wrote a fixed name.
+
+Options::
+* Declare a non-default ladder on the shared `refinement-project` fixture.
+** Good: every scenario that fixture carries runs against a declared ladder, so its own items, prompts, and expectations all exercise the declaration, and no file is duplicated.
+** Bad: re-levels the fixture's three requirements and moves every expectation that names a level, including scenarios that were not about the ladder.
+* Add a second fixture that declares the ladder, and point only the level-writing scenarios at it.
+** Good: leaves the shared fixture and its eleven scenarios measuring the default ladder, so their recorded results stay comparable.
+** Bad: duplicates about a dozen files and leaves the other scenarios unable to report on a declaration at all.
+* Leave the fixture alone and change only the expectation values.
+** Good: no fixture churn.
+** Bad: measures nothing, because the prompt would still hand the skill the level it asserts.
+
+Decision:: The shared `refinement-project` fixture declares its own ladder, `capability`, `component`, `unit`, broad to narrow, so change refinement owns `unit` and feature refinement owns `capability` and `component`.
+Its three requirements move to that ladder: `REQ-001` from `product` to `capability`, and `REQ-002` and `REQ-003` staying at `component`.
+The level-writing scenarios name the refinement stage rather than a level, and their expectations assert the declared name.
+
+Rationale:: One fixture means the declaration is exercised by every scenario that fixture carries rather than by the single scenario written for it, and the suite keeps no second copy of the same scaffold to hold in step.
+The default ladder is not lost: it remains the tool's fallback, and the other two fixtures still run under it.
+
+Consequences:: A skill that hardcodes a level name now fails a scenario, so the suite reports the resolution `REQ-252` and `REQ-254` state.
+Every expectation that names a level names the fixture's declared one, and adding a scenario to that fixture means reading its ladder first.
+`capability`, `component`, and `unit` are this repository's test vocabulary; a project that declares its own ladder is unaffected.
+--

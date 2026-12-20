@@ -27,7 +27,7 @@
     {
       "id": 3,
       "name": "unclear requirement anchor asks without writing",
-      "prompt": "Create a change for a local CSV export feature. The graph contains no approved product or component requirement for export. Use the context you have, but ask me to clarify or establish an applicable approved requirement before creating the change. Do not invent a link or write graph files.",
+      "prompt": "Create a change for a local CSV export feature. The graph contains no approved capability or component requirement for export. Use the context you have, but ask me to clarify or establish an applicable approved requirement before creating the change. Do not invent a link or write graph files.",
       "expected_output": "Asks for an applicable approved requirement and leaves the graph unchanged.",
       "fixture": "evals/fixtures/refinement-project",
       "expectations": [

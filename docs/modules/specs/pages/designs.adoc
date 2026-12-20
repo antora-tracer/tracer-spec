@@ -247,4 +247,8 @@ include::partial$designs/DSN-060-complete-the-site-reference.adoc[]
 
 include::partial$designs/DSN-061-repin-the-core-dependency.adoc[]
 
+== CHG-076 — Measure the skills' level resolution against a declared ladder
+
+include::partial$designs/DSN-062-eval-declared-ladder.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
