@@ -14,7 +14,7 @@ Scenario:: Given a contributor copies a guidance page's item template, when the 
 tracer:links[]
 --
 
-[#REQ-257, item, role=requirement, level=software, status=reviewed, refines=REQ-021, title="State every validate flag, option, and argument"]
+[#REQ-257, item, role=requirement, level=software, status=approved, refines=REQ-021, title="State every validate flag, option, and argument"]
 --
 The site SHALL state every flag, option, and argument of `antora-tracer validate`, each with its default and the effect it has.
 
@@ -23,7 +23,7 @@ Scenario:: Given `antora-tracer validate` accepts `-i, --input <path>` and defau
 tracer:links[]
 --
 
-[#REQ-258, item, role=requirement, level=software, status=reviewed, refines=REQ-022, title="State each skill entry's trigger, arguments, operations, and configuration"]
+[#REQ-258, item, role=requirement, level=software, status=approved, refines=REQ-022, title="State each skill entry's trigger, arguments, operations, and configuration"]
 --
 The site SHALL state, for each of the nine workflow skills, when to use it, the arguments it accepts, the operations it performs, and the configuration it reads.
 
@@ -32,7 +32,7 @@ Scenario:: Given the `tspec-archive` entry, when a reader opens it, then it name
 tracer:links[]
 --
 
-[#REQ-259, item, role=requirement, level=software, status=reviewed, refines=REQ-023, title="State the documentation mode of every published page"]
+[#REQ-259, item, role=requirement, level=software, status=approved, refines=REQ-023, title="State the documentation mode of every published page"]
 --
 The site SHALL state the documentation mode of every page it publishes, including the home page and the top-level listing pages.
 
