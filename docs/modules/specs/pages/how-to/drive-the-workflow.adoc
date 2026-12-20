@@ -71,6 +71,17 @@ tspec-validate
 
 Validation checks roles, relations, and dangling links; `tspec check --all` adds the declared `workflow` and `validation` rules and the drift between `traceability.yml` and the reference and guidance pages that restate it. Both run at any time and never change state.
 
+== Commit as you go
+
+include::partial$documentation/DOC-020-commit-while-driving-the-workflow.adoc[]
+
+Each transition edits the graph, so commit each one as you make it and name the transition in the message.
+An item's header carries its current `status` and its relations and nothing else, so the message is where the record of an approval, a conformance review, or a rejected change lives.
+
+A project that wants a shorter history can fold a change's commits into one when the change lands, but the fold has to happen before the module moves on.
+`tspec check --all` reports a design specification its module has moved past by comparing the newest commit touching the specification or an item declaring `updates:` to it with the newest commit touching the path the specification `describes`, so a fold that lands after that path changed raises the specification's commit date and hides the drift.
+Folding a change's own commits when it lands is safe, because both sides of that comparison then share one commit date.
+
 == Read or update the feature ticket
 
 `tspec-track` reads an existing ticket or, only with approval of the exact preview, updates its unique `TSPEC refinement` section:

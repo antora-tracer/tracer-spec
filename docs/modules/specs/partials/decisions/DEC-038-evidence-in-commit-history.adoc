@@ -1,0 +1,27 @@
+[#DEC-038, item, role=decision, kind=business, status=accepted, title="Keep transition evidence in commit history rather than in the items"]
+--
+Context:: A change advances through six transitions — `proposed` → `refined` → `accepted` → `implemented` → `verified` → `closed` — and each one edits the graph.
+An item's header carries its current `status` and its relations and nothing else, so the record of who approved a change, which conformance review closed it, and that a proposed change was rejected lives in the commit that made the transition and nowhere in the item.
+The graph itself needs no history: `antora-tracer validate` and `tspec check --all` build the graph from the working tree, and the one rule that reads git compares commit dates rather than revisions (REQ-180).
+
+Options::
+* Carry the evidence in the items, as an `Evidence::` or `Approved-by::` field on a change.
+** Good: the record survives any history rewrite, and a rule could require it.
+** Bad: adds tooling state to the item format, which every project then carries whether or not it wants it, and which a project on another version-control system or commit policy cannot fill.
+* Leave the evidence in commit messages and let each project decide how much history to keep.
+** Good: the item format stays the graph's own, and a project that needs the granular trail keeps its commits while one that wants a short history folds them per change.
+** Bad: the evidence is only as durable as the project's commit policy, so a fold destroys it.
+* Say nothing about commits and leave the practice to the author.
+** Good: no guidance to maintain.
+** Bad: the log's granularity becomes accidental, and the constraint the drift rule places on folding is discovered by losing a report rather than by reading one.
+
+Decision:: Transition evidence lives in commit messages, not in the items.
+The workflow states the practice and leaves the history's shape to the project: folding a change's commits into one when the change lands is allowed, and a project that needs the transitions preserved keeps them.
+
+Rationale:: The graph is the source of truth for the specification and reads no revision, so an item field carrying provenance would serve the history alone while taxing every project's item format.
+A commit message already carries the evidence at the moment the transition happens, and how much of it to keep is a decision about a repository rather than about the specification, so it belongs to the project.
+
+Consequences:: A squash-merge loses the approval and conformance provenance of the change it folds, and a project that needs that record keeps its commits.
+Because `tspec check --all` reports `design-spec-drift` by comparing the newest commit touching a specification or an item declaring `updates:` to it with the newest commit touching the path the specification `describes`, a fold must happen before the module moves on: folding a specification's commits after its module changed raises the specification's commit date and hides the drift.
+Folding a change's own commits when it lands is safe, since both sides of that comparison then share one commit date.
+--

@@ -76,18 +76,20 @@ include::partial$decisions/DEC-031-updated-by-accumulation.adoc[]
 
 include::partial$decisions/DEC-032-canonical-playbook-configured.adoc[]
 
+include::partial$decisions/DEC-033-identifier-allocation-strategy.adoc[]
+
+include::partial$decisions/DEC-037-home-and-listing-pages-are-self-traceability-mode.adoc[]
+
+include::partial$decisions/DEC-038-evidence-in-commit-history.adoc[]
+
 == Proposed
 
 include::partial$decisions/DEC-023-report-unclosed-change-queue-before-recording.adoc[]
-
-include::partial$decisions/DEC-033-identifier-allocation-strategy.adoc[]
 
 include::partial$decisions/DEC-034-levels-declared-in-project-config.adoc[]
 
 include::partial$decisions/DEC-035-one-stage-owns-each-level.adoc[]
 
 include::partial$decisions/DEC-036-refinement-link-direction.adoc[]
-
-include::partial$decisions/DEC-037-home-and-listing-pages-are-self-traceability-mode.adoc[]
 
 include::partial$decisions/superseded.adoc[opts=optional]
