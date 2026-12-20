@@ -20,9 +20,10 @@ An area with a use case leading to it carries a `*Goals served:*` line above its
 [#REQ-NNN, item, role=requirement, level=component, status=draft, refines=REQ-PARENT, title="<observable obligation>"]
 --
 The system SHALL <observable behavior>.
-
-tracer:links[]
 --
 ----
+
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
 
 include::partial$requirements/superseded.adoc[opts=optional]

@@ -58,6 +58,8 @@ tracer:links[]
 --
 ----
 
+The body holds `tracer:links[]` alone: an item block with no content line is dropped at parse time, so the macro is what keeps the item in the graph.
+
 The item carries no `status`: the page it stamps is edited in place, and the recheck is driven by the requirements it links, not by a lifecycle of its own.
 
 Do not invent relations or target IDs.

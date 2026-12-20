@@ -30,10 +30,11 @@ The proposal is chat text rather than a file, so it carries an ASCII sketch; a r
 Rationale:: Why this independently deliverable change is needed.
 Outcome:: What observable result it produces.
 Out-of-scope:: What it excludes.
-
-tracer:links[]
 --
 ```
+
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
 
 Add `externalId=<existing-id>` to the header only when applicable.
 

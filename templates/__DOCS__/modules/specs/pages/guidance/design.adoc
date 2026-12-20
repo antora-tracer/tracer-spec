@@ -33,10 +33,11 @@ Context:: Requirements and architectural context.
 Approach:: How the change realizes the requirements.
 Architecture impact:: Affected ARC items and proposed updates, or none.
 Alternatives and trade-offs:: Material choices and consequences.
-
-tracer:links[]
 --
 ----
+
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
 
 A design declares its architecture impact in exactly one of two forms: `affects=ARC-NNN` links to the architecture items it changes, or the `architecture=none` attribute on its item header when it changes none.
 

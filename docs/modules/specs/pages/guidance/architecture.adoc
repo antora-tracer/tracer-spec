@@ -63,9 +63,10 @@ The rule exists because a silently repurposed element breaks every link and deci
 --
 Summary:: What the element is and its architectural purpose.
 Description:: The relevant structure, responsibilities, or constraints.
-
-tracer:links[]
 --
 ----
+
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
 
 Use only the relations relevant to the item.

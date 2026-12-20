@@ -26,8 +26,6 @@ Add use cases below, following the guidance in xref:guidance/use-case.adoc[Writi
 | Frequency | <how often>
 | Notes | <open questions or references>
 |===
-
-tracer:links[]
 --
 ----
 

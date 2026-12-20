@@ -10,8 +10,6 @@ Add implementation changes using `tspec-new-change`.
 Rationale:: Why this change is needed.
 Outcome:: What it produces.
 Out-of-scope:: What it excludes.
-
-tracer:links[]
 --
 ----
 

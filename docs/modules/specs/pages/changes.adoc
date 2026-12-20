@@ -10,8 +10,6 @@ Add your changes here using the `tspec-new-change` skill.
 Rationale:: Why this change is needed.
 Outcome:: What the change produces.
 Out-of-scope:: What the change excludes.
-
-tracer:links[]
 --
 ----
 

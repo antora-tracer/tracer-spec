@@ -71,10 +71,11 @@ Use only relations enabled by the project's `traceability.yml`; configured rever
 [#<ID>, item, role=<role>, status=<state>, <relation>=<ID>, title="..."]
 --
 <body>
-
-tracer:links[]
 --
 ```
+
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
 
 ## Guidelines
 

@@ -12,7 +12,8 @@ A requirement that no use case flow can reach is traced through the architecture
 A requirement may refine a more general requirement with `refines=REQ-NNN`; the reverse relation is `refined_by`.
 Use cases do not refine other use cases: a use case's obligations are decomposed into the requirements it leads to, and those requirements carry the refinement relation.
 Use only configured relations and real target IDs; omit a link when no relevant target exists yet.
-Put `tracer:links[]` in the item body when its links should be displayed.
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
 
 == Placement
 
@@ -63,8 +64,6 @@ Record realistic priority, frequency, and any open assumptions or references.
 | Frequency | <how often>
 | Notes | <open questions, assumptions, or references>
 |===
-
-tracer:links[]
 --
 ----
 

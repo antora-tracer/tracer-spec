@@ -16,6 +16,14 @@ const relationInBody = (line) => RELATION_ATTRIBUTE.test(line) || RELATION_MACRO
 const ITEM_HEADER = /^\[#[^,\]]+,\s*item,/;
 const REPO = join(import.meta.dirname, "..");
 
+// The documentation item's body is the macro alone, because a block with no
+// content line is dropped at parse time -- `antora-tracer validate` reports
+// "has no content block (missing delimiter)" and the item leaves the graph.
+// Every other template relies on the component attribute appending the list,
+// so teaching the macro there would show a writer a line that renders nothing.
+const LINKS_MARKER = /^tracer:links\[\]$/;
+const DOCUMENTATION_TEMPLATE = "docs/modules/specs/pages/guidance/documentation.adoc";
+
 function blocks(text) {
   const lines = text.split("\n");
   const found = [];
@@ -38,6 +46,9 @@ function templateFiles() {
     ...pages("docs/modules/specs/pages/guidance"),
     ...pages("templates/__DOCS__/modules/specs/pages/guidance"),
     ...pages("templates/__DOCS__/modules/specs/pages"),
+    // The skills' item-format blocks are templates a writer copies too.
+    join("skills", "tspec-new-change", "SKILL.md"),
+    join("skills", "tspec-write-item", "SKILL.md"),
   ];
 }
 
@@ -51,6 +62,15 @@ test("no item template states a relation inside the block body", () => {
     }
   }
   assert.deepEqual(offenders, []);
+});
+
+test("only the documentation template carries the links macro", () => {
+  const carrying = templateFiles().filter((file) =>
+    blocks(readFileSync(join(REPO, file), "utf8")).some((block) =>
+      block.body.some((line) => LINKS_MARKER.test(line.trim())),
+    ),
+  );
+  assert.deepEqual(carrying, [DOCUMENTATION_TEMPLATE]);
 });
 
 test("the templates pin relations on the header line", () => {

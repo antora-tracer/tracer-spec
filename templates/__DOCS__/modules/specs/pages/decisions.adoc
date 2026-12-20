@@ -12,8 +12,6 @@ Options:: Alternatives with advantages and disadvantages.
 Decision:: What was decided.
 Rationale:: Why this option was selected.
 Consequences:: What follows.
-
-tracer:links[]
 --
 ----
 

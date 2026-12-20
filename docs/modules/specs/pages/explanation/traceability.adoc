@@ -12,12 +12,46 @@ An item is an AsciiDoc block with an ID, a role, and a status:
 ----
 [#CHG-010, item, role=change, status=proposed, addresses=REQ-021, records=DEC-013, title="..."]
 --
-tracer:links[]
+Rationale:: Why the change is needed.
+Outcome:: What it produces.
 --
 ----
 
 The relations (`addresses`, `records`, `verifies`, `supersedes`) are written as attributes on the item's header, beside its role and status.
 The reverse name is derived for queries, so `addresses` from a change is `addressed_by` from a requirement's perspective.
+
+== Where an item's link list appears
+
+The relations are declared on the item's header; the list that displays them is generated at build time and appended at the end of the item's body, grouped by relation and linked to the page that renders the item.
+Rendering is switched on once per component, in the component descriptor:
+
+[source,yaml]
+----
+asciidoc:
+  attributes:
+    traceability-links: true
+----
+
+Nothing in an item body turns it on: with the attribute unset, `tracer:links[]` is replaced by nothing, so a marker cannot opt an item into links.
+The macro is placement rather than a switch.
+Write `tracer:links[]` only to put the list somewhere other than the end of the body, and `tracer:outgoing[]` or `tracer:incoming[]` when one direction should render; no attribute selects a direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
+
+The expansion runs per file, before Antora resolves the includes, so an item in a partial takes the component's value: a `traceability-links` written in a page header reaches the items written in that page and no others.
+`traceability-link-policy` is the exception among these attributes — an item in a partial takes it from the page that includes the item.
+
+[cols="25a,75a"]
+|===
+| Attribute | Effect
+
+| `traceability-links` | `true`, `yes`, or `1` renders the lists; anything else leaves them out.
+| `traceability-style` | `list` (the default), `table`, or `inline`.
+| `traceability-order` | `target-id` (the default), `target-title`, or `relation-type`.
+| `traceability-collapsible` | `true`, `yes`, or `1` wraps the list in a collapsible block.
+| `traceability-empty` | `none` (the default), `italic`, or `admonition`: what an item with no relation in that direction shows.
+| `traceability-link-policy` | The name of a policy in `linkDisplayPolicies`, filtering the relations the list shows; an unknown name fails the build.
+
+|===
 
 == The graph is parsed, not stored separately
 
