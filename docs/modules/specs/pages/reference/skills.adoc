@@ -11,9 +11,9 @@ The `SKILL.md` files are the source of truth — this page mirrors their frontma
 | Skill | Purpose | Argument | Tools
 
 | `tspec-explore` | Explore a feature idea and shape its change sketch. | `<topic>` | unrestricted (read-only)
-| `tspec-refine-feature` | Refine an existing feature ticket into product-level graph items. | `<feature-ticket-id>` | `antora-tracer`, tracker CLI/API
+| `tspec-refine-feature` | Refine an existing feature ticket into use cases and requirements at the levels feature refinement owns. | `<feature-ticket-id>` | `antora-tracer`, tracker CLI/API
 | `tspec-new-change` | Record a context-first implementation change against approved requirements. | `<change idea>` | `antora-tracer`
-| `tspec-refine-change` | Refine a change into software requirements, a durable design item, and temporary tasks. | `<change-id>` | `antora-tracer`
+| `tspec-refine-change` | Refine a change into requirements at the level change refinement owns, a durable design item, and temporary tasks. | `<change-id>` | `antora-tracer`
 | `tspec-apply-change` | Implement tasks using the accepted design and architecture context. | `<change-id>` | `antora-tracer`
 | `tspec-archive` | Verify requirements and design, reconcile architecture, and close a change. | `<change-id>` | `antora-tracer`, `git`
 | `tspec-validate` | Validate the traceability graph. | — | `antora-tracer`
@@ -60,9 +60,9 @@ Configuration:: No configuration reads are specified.
 
 == tspec-refine-feature
 
-Refine an existing feature ticket into product-level behavior, use cases, and requirements. Related canonical graph items may carry shared scalar metadata `externalId=<id>`; one ticket may be associated with many independent changes. The ticket remains authoritative for backlog position, status, and estimate.
+Refine an existing feature ticket into use cases and requirements at the levels feature refinement owns. Related canonical graph items may carry shared scalar metadata `externalId=<id>`; one ticket may be associated with many independent changes. The ticket remains authoritative for backlog position, status, and estimate.
 
-Trigger:: Use when an existing feature ticket needs scope, use cases, product/component requirements, readiness, or a TSPEC refinement summary.
+Trigger:: Use when an existing feature ticket needs scope, use cases, requirements, readiness, or a TSPEC refinement summary.
 Arguments:: `<feature-ticket-id>`
 Operations:: Read the graph, ticket, and role guidance; interactively shape use cases and requirements; plan and review the proposed graph; request approval before writing; assess readiness; prepare a ticket refinement section and request separate approval before updating the ticket (or return it for manual use when tracking is disabled).
 Configuration:: Read `tspec.yml` (`docsRoot`, optional playbook, and `tracker.provider`) and `traceability.yml` (role guidance and workflow). Do not contact a provider when `tracker.provider: none`.
@@ -83,9 +83,9 @@ The temporary task checklist is created only after the user confirms the change'
 
 == tspec-refine-change
 
-Refine one proposed change into software requirements and a durable DSN design item linked to those requirements, affected ARC items, and decisions. Create temporary tasks only after the design is approved and the change is marked `refined`.
+Refine one proposed change into requirements at the level change refinement owns and a durable DSN design item linked to those requirements, affected ARC items, and decisions. Create temporary tasks only after the design is approved and the change is marked `refined`.
 
-Trigger:: Use when one independently deliverable implementation change needs bounded scope, detailed software requirements, test examples, or an estimatability decision.
+Trigger:: Use when one independently deliverable implementation change needs bounded scope, detailed requirements, test examples, or an estimatability decision.
 Arguments:: `<change-id>`
 Operations:: Define scope and exclusions; plan testable requirements, design, architecture impacts, decisions, and specification updates; request review and approval before saving; confirm estimatability before marking refined and creating the temporary task list. Run a candidate-set review before proposing items.
 Configuration:: Read `tspec.yml` for `docsRoot` and playbook selection; read `traceability.yml` and role guidance for relations, workflow states, and requirement writing constraints.

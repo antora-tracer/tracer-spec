@@ -178,7 +178,7 @@ test('the shipped skills resolve the ladder instead of asserting level names', (
   }
 
   const scaffold = readFileSync(join(root, 'templates/traceability.yml'), 'utf8')
-  assert.match(scaffold, /roleMetadata:/, 'the scaffold does not carry the ladder declaration')
+  assert.match(scaffold, /roleMetadata:/, 'the scaffold does not document the ladder declaration')
   const page = readFileSync(
     join(root, 'templates/__DOCS__/modules/specs/pages/requirements.adoc'),
     'utf8'

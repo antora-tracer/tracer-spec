@@ -24,9 +24,9 @@ writes scaffold files. The skills:
 | Skill | Purpose |
 |-------|---------|
 | `tspec-explore` | Explore a feature idea and shape its change sketch |
-| `tspec-refine-feature` | Refine an existing feature ticket into product-level graph items |
+| `tspec-refine-feature` | Refine an existing feature ticket into use cases and requirements at the levels feature refinement owns |
 | `tspec-new-change` | Record a context-first implementation change against approved requirements |
-| `tspec-refine-change` | Refine a change into software requirements, durable design, and tasks |
+| `tspec-refine-change` | Refine a change into requirements at the level change refinement owns, durable design, and tasks |
 | `tspec-track` | Read an existing ticket or update its user-approved refinement section |
 | `tspec-apply-change` | Implement the change's refined tasks and advance state |
 | `tspec-archive` | Validate and close a verified change |
@@ -39,8 +39,8 @@ writes scaffold files. The skills:
 tspec-explore → tspec-refine-feature → tspec-new-change → tspec-refine-change → tspec-apply-change → tspec-archive
 ```
 
-One existing feature ticket may be associated with many independent changes through shared optional `externalId=<id>` metadata. `tspec-new-change` requires applicable approved requirements but does not author detailed software requirements or design items.
-Run `tspec-refine-change` to create software requirements and a durable design item before its temporary checklist.
+One existing feature ticket may be associated with many independent changes through shared optional `externalId=<id>` metadata. `tspec-new-change` requires applicable approved requirements but does not author detailed requirements or design items.
+Run `tspec-refine-change` to create detailed requirements and a durable design item before its temporary checklist.
 - The graph is the source of truth for specifications. It includes architecture items, change designs, requirements, and decisions; the external feature ticket remains authoritative for ticket status, backlog position, and estimate.
   Durable items are partials under `{{docsRoot}}/modules/specs/partials/<role>/`; temporary tasks go in `tspec/<change-id>/`.
 - `tspec-track --read <feature-ticket-id>` reads an existing ticket.

@@ -19,6 +19,6 @@ This project stores durable requirements, changes, architecture items, per-chang
 == Next steps
 
 * Use `tspec-explore`, then `tspec-refine-feature` for existing feature tickets
-* Use `tspec-new-change`, then `tspec-refine-change` to create software requirements, durable design, and temporary tasks
+* Use `tspec-new-change`, then `tspec-refine-change` to create the detailed requirements, durable design, and temporary tasks
 * Validate with `npm run validate`
 * Build with `npm run build`

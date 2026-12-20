@@ -2,7 +2,7 @@
 
 include::partial$documentation/DOC-017-refine-a-feature.adoc[]
 
-This guide turns an existing feature ticket into traceable product-level graph items: use cases, and the requirements they imply.
+This guide turns an existing feature ticket into traceable graph items: use cases, and the requirements they imply.
 
 == 1. Start from the ticket
 
@@ -11,11 +11,11 @@ This guide turns an existing feature ticket into traceable product-level graph i
 tspec-refine-feature <feature-ticket-id>
 ----
 
-`tspec-refine-feature` reads an existing feature ticket and records its product intent as use cases and testable product/component requirements.
+`tspec-refine-feature` reads an existing feature ticket and records its intent as use cases and testable requirements.
 Every item it creates is associated with the ticket through the shared optional `externalId=<id>` metadata, so one ticket may be associated with many independent changes.
 
-Requirements are written at product or component level.
-Software-level requirements belong to a change, not to a feature; they appear later, in `tspec-refine-change`.
+Requirements are written at the levels feature refinement owns.
+The narrowest level belongs to a change, not to a feature; those requirements appear later, in `tspec-refine-change`.
 
 == 2. Refine what is settled, and only that
 
@@ -58,7 +58,7 @@ The `tspec-refine-feature` skill runs the same review before it proposes the gra
 
 == 5. Confirm and approve
 
-When the open questions are answered and the user confirms the feature is estimatable, advance the product/component requirements the user confirmed through `reviewed` to `approved`.
+When the open questions are answered and the user confirms the feature is estimatable, advance the requirements the user confirmed through `reviewed` to `approved`.
 This is the user's decision, recorded in the graph; the workflow does not make it.
 
 == Next

@@ -1,6 +1,6 @@
 = Change Design
 
-A design item records the technical approach for one refined implementation change. Create it after refining software requirements and before creating temporary execution tasks. Keep the design after the change closes; tasks remain under `tspec/<change-id>/` and are removed by archive.
+A design item records the technical approach for one refined implementation change. Create it after refining the requirements at the level change refinement owns and before creating temporary execution tasks. Keep the design after the change closes; tasks remain under `tspec/<change-id>/` and are removed by archive.
 
 Link the design to its change, relevant requirements, affected architecture items, and related decisions. Record material alternatives and trade-offs or state explicitly that the change has no architecture impact.
 
