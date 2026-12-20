@@ -243,4 +243,8 @@ include::partial$designs/DSN-059-configurable-level-ladder.adoc[]
 
 include::partial$designs/DSN-060-complete-the-site-reference.adoc[]
 
+== CHG-075 — Re-pin the core dependency to ^0.43.0
+
+include::partial$designs/DSN-061-repin-the-core-dependency.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

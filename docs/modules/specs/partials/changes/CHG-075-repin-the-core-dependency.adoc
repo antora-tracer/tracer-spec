@@ -1,0 +1,8 @@
+[#CHG-075, item, role=change, status=refined, addresses=REQ-158, title="Re-pin the core dependency to ^0.43.0"]
+--
+Rationale:: The repository pins `@antora-tracer/core` `^0.42.0`, and six documented surfaces plus the `tspec-validate` skill name that version and what it enforces. Core `0.43.0` is published, so the pin moves and every surface that names the pinned version names the new one. At `0.43.0` the behaviour those surfaces describe still holds — `antora-tracer validate` enforces `validation.<role>.<status>.requiresRoles` for the declared state, and `antora-tracer lint` reports a `status` outside `workflow.<role>.states` — so the version literal is the only stale part of each statement. REQ-158 requires the documented surfaces to name the version the project runs.
+Outcome:: `package.json` and `templates/package.json` declare `^0.43.0`, and `package-lock.json` resolves it. Every documented surface that names the pinned core names `^0.43.0`: the architecture page's §11 risk note, the `cli`, `config`, `roles`, and `validation` references, the workflow explanation, and the `tspec-validate` skill's notes. `plans/refinement-lint-rules.md` records its R1 verification against `0.43` rather than `0.42`, which holds because `LintRules.ts` is unchanged between `v0.42.4` and `v0.43.0`.
+Out-of-scope:: Consuming the surfaces `0.43.0` adds (`roleMetadata`, attribute row filters, `requiresRelations`); that is the follow-up CHG-074 defers to. Changing what any page claims about enforcement, rather than the version it names. Re-verifying each of the twelve lint rules individually. The scaffold's own drift from this repository's configuration.
+
+tracer:links[]
+--
