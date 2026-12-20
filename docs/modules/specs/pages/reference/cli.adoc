@@ -252,7 +252,7 @@ With `--all`, the command reads `traceability.yml`'s declarations, the graph's o
 | `Error: <record> <message> [<rule>]` | One line per violation, followed by a `graph rules=<n> violation(s)` summary. Exits nonzero. `<record>` is the item ID the rule reports on, or the relation or role a rule over prose names instead; no rule reports an item ID where the violation is a relation or a role.
 |===
 
-The pinned `@antora-tracer/core` `^0.42.0` reads both declarations: `antora-tracer validate` enforces `validation.<role>.<status>.requiresRoles` for the declared state, and `antora-tracer lint` reports an item whose `status` is outside `workflow.<role>.states`. This check covers what they leave uncovered, including `accepted-requires-role` for every state reachable from `accepted`. `npm run validate` runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
+The pinned `@antora-tracer/core` `^0.43.0` reads both declarations: `antora-tracer validate` enforces `validation.<role>.<status>.requiresRoles` for the declared state, and `antora-tracer lint` reports an item whose `status` is outside `workflow.<role>.states`. This check covers what they leave uncovered, including `accepted-requires-role` for every state reachable from `accepted`. `npm run validate` runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`.
 
 === coverage
 

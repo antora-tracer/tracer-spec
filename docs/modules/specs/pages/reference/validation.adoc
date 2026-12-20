@@ -102,7 +102,7 @@ The acceptance gate is structural only.
 Validation does not judge whether the requirements themselves are sound,
 complete, or correct — that is a human review.
 
-The pinned `@antora-tracer/core` `^0.42.0` enforces the declared blocks, and this
+The pinned `@antora-tracer/core` `^0.43.0` enforces the declared blocks, and this
 repository adds the rules that reach further:
 
 [cols="45a,55a"]
