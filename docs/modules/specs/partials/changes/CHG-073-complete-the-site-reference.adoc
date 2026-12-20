@@ -2,13 +2,13 @@
 --
 Rationale:: CHG-010 declared the site's CLI, skills, roles, and configuration references exhaustive, and put the full `antora-tracer` CLI out of scope beyond `validate`.
 `validate` was therefore in scope and is not documented to that depth: `reference/validation.adoc` names the declared rules and the command that enforces each, and shows one invocation, but never documents `validate`'s own flags, options, or arguments.
-`reference/skills.adoc` is deeper than its summary table suggests — it carries purpose, argument, and tools for all nine skills, and a full operations table with configuration for `tspec-track` — but the other eight skills state no trigger, no operations, and no configuration, and REQ-022 asks each entry to name all four.
-The site never names a documentation mode: `reference/roles.adoc` records that the authoring-guidance pages are reference mode and `nav.adoc` groups every page, but no page states the mode of the top-level listing pages or of `index.adoc`, so the mode vocabulary appears only in REQ-023 and DEC-022.
+`reference/skills.adoc` is deeper than its summary table suggests — it carries purpose, argument, and tools for all nine skills, and a full operations table with configuration for `tspec-track` — but the other eight carry only a purpose paragraph, with no trigger, no operation entry, and no configuration, and REQ-022 asks each entry to name all four.
+The mode list, and the mapping for the pages that state none, appear only in REQ-023 and DEC-022: `reference/roles.adoc` records the authoring-guidance pages' reference mode and `nav.adoc` groups every page, but no page states the mode of the top-level listing pages or of `index.adoc`.
 REQ-021, REQ-022, and REQ-023 each describe part of this one reference layer.
 
 Outcome:: `reference/validation.adoc` documents `antora-tracer validate`: every flag, option, and argument with its default and its effect, keeping the rule-to-command attribution the page already carries.
 `reference/skills.adoc` gives each of the nine workflow skills an entry naming its trigger, its arguments, the operations it performs, and the configuration it reads, matching the depth the `tspec-track` entry already has, and keeps the summary table.
-The site states the documentation mode of the pages that no page currently states — the top-level listing pages and `index.adoc` — beside the reference mode `reference/roles.adoc` already records for the authoring-guidance pages, so every page's mode is stated rather than inferred from the directory tree.
+The site states the documentation mode of the pages that state none — the top-level listing pages and `index.adoc` — beside the reference mode `reference/roles.adoc` already records for the authoring-guidance pages, so every page's mode is stated rather than inferred from the directory tree; the page that carries that statement is selected during refinement.
 
 Out-of-scope:: Documenting the `antora-tracer` CLI beyond `validate`, which CHG-010 linked out to its own reference.
 Splitting the workflow how-to into per-skill pages, which DEC-013 rejected.
