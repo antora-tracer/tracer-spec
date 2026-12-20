@@ -21,7 +21,7 @@ citation rule they enforce.
   targets a requirement whose status is `approved`.
 
 Home: `lib/src/LintRules.js`, a graph-scope rule at `warning` severity, beside the
-twelve rules the engine ships. Verified unimplemented against core 0.42:
+twelve rules the engine ships. Verified unimplemented against core 0.43:
 `LintRules.js` names twelve rules and never mentions `refines`.
 
 Decidable: role, level, and status are graph attributes.
