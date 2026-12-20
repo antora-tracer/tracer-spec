@@ -19,21 +19,21 @@ The decision guidance page SHALL declare an `Item template` whose labeled-list f
 tracer:links[]
 --
 
-[#REQ-021, item, role=requirement, level=component, status=draft, title="Document the workflow CLI in the site"]
+[#REQ-021, item, role=requirement, level=component, status=reviewed, title="Document the workflow CLI in the site"]
 --
 The system SHALL document the `tspec init` command and the `antora-tracer validate` invocation in the Antora site, covering every flag, option, and argument.
 
 tracer:links[]
 --
 
-[#REQ-022, item, role=requirement, level=component, status=draft, title="Document all nine workflow skills in the site"]
+[#REQ-022, item, role=requirement, level=component, status=reviewed, title="Document all nine workflow skills in the site"]
 --
 The system SHALL document every workflow skill — `tspec-explore`, `tspec-refine-feature`, `tspec-new-change`, `tspec-refine-change`, `tspec-apply-change`, `tspec-archive`, `tspec-validate`, `tspec-write-item`, and `tspec-track` — in the site, with a task-oriented how-to and exhaustive reference entry naming each skill's trigger, arguments, operations, and configuration.
 
 tracer:links[]
 --
 
-[#REQ-023, item, role=requirement, level=component, status=draft, title="Assign each site page to exactly one Diátaxis mode"]
+[#REQ-023, item, role=requirement, level=component, status=reviewed, title="Assign each site page to exactly one Diátaxis mode"]
 --
 The system SHALL organise every site page into exactly one Diátaxis mode — tutorial, how-to, reference, explanation, or self-traceability — with the tutorial linking out to no other mode.
 

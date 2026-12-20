@@ -5,9 +5,11 @@ The system SHALL preserve existing user-owned provider configuration when access
 tracer:links[]
 --
 
-[#REQ-016, item, role=requirement, level=component, status=draft, title="Read the existing feature ticket"]
+[#REQ-016, item, role=requirement, level=component, status=reviewed, title="Read the named existing ticket through the configured provider"]
 --
-WHEN an item has an `externalId` that identifies an existing supported ticket, the system SHALL read that ticket when tracker information is requested.
+WHEN tracker information is requested for an existing supported ticket, the system SHALL read that ticket through the configured provider, identifying it by the ticket ID the user supplies. The item's `externalId` SHALL NOT be required, and SHALL NOT be resolved to a ticket automatically.
+
+Example: Given a change carries `externalId=FEAT-42`, when the user asks to read `FEAT-42`, `tspec-track --read` reads it through the configured provider without consulting the item's metadata.
 
 tracer:links[]
 --
