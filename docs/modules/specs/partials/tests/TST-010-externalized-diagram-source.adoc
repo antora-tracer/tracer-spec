@@ -5,6 +5,4 @@ Test method: Run `npx antora antora-playbook.yml` in the repository and confirm 
 Expected evidence: The build exits 0 and embeds one asset per view; each page carries no runtime reference to the rendering service; the discovery command lists the six diagram sources under `docs/` plus the five template placeholders under `templates/`, so a file-oriented reviewer can find them.
 
 Automated test path: manual build verification (documentation site).
-
-tracer:links[]
 --

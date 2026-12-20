@@ -13,6 +13,4 @@ Out-of-scope:: Creating a graph item for every arc42 heading or explanatory para
 Duplicating requirements or decisions in architecture items.
 Reclassifying domain or business decisions as ADRs.
 Automatically extracting architecture items from source code.
-
-tracer:links[]
 --

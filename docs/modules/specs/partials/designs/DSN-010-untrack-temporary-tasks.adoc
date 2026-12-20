@@ -7,6 +7,4 @@ Approach:: Add `tspec/` to both `.gitignore` files beside the existing `.tspec-b
 Architecture impact:: None. No ARC item is added, replaced, or superseded, and no component boundary changes. The change edits two ignore files and untracks two files.
 
 Alternatives and trade-offs:: Ignoring the directory matches how `.tspec-baseline/`, `build/`, and `public/` already treat disposable output, so no new convention is introduced. Committing the checklists would preserve an audit trail of what each change did, but the durable graph already records the change, its design, and its requirements, so the checklist adds no information a later reader cannot get from the graph; keeping it tracked contradicts ARC-003. Deleting the historical commits is unnecessary — untracking stops the recurrence without rewriting history.
-
-tracer:links[]
 --

@@ -5,6 +5,4 @@
 `pages/guidance/design-spec.adoc` states the trigger and the `DSP-<id>-<slug>` convention, and `pages/guidance/architecture.adoc` names that axis beside the existing three.
 
 `DSP-003` stays prose, because its description is a list of five delegations rather than a relation the prose hides.
-
-tracer:links[]
 --

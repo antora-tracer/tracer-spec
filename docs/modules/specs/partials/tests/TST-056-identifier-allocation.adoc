@@ -5,6 +5,4 @@ Test method: Run `node --test test/id-allocation.test.js`. Configure an `idAlloc
 Expected evidence: With the endpoint unreachable the command exits nonzero, reports `allocator unreachable`, and prints no identifier; with `--local` it prints the next unused number from the working tree; with no allocator configured it prints that number too.
 
 Automated test path: `test/id-allocation.test.js`.
-
-tracer:links[]
 --

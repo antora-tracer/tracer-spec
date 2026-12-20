@@ -16,6 +16,4 @@ Leaving the edge and reading `REQ-201` as a rule for future edits was rejected: 
 Deriving updater edges from commit history was rejected: a change records what it did through its own item, and a history scan would re-derive four items that are already right.
 
 Out-of-scope:: `ARC-002`, `ARC-003`, and `ARC-005`, which each name the changes that updated them.
-
-tracer:links[]
 --

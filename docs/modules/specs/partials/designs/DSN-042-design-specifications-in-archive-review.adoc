@@ -24,6 +24,4 @@ Editing or superseding a stale specification automatically.
 Judging a specification without reading the module's source.
 
 Evidence: Reading the three agent definitions and `skills/tspec-archive/SKILL.md` shows the design specifications in the read set and the stale-specification stop; `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes `reference/skills.adoc` with the widened coverage.
-
-tracer:links[]
 --

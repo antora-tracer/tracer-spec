@@ -12,6 +12,4 @@ Out-of-scope:: Editing or superseding the stale specification automatically.
 Inferring the described module from prose.
 Reconciling the specifications the first run reports; they are named, not rewritten.
 Judging whether the specification is still accurate; the signal is that the module changed.
-
-tracer:links[]
 --

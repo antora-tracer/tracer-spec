@@ -21,6 +21,4 @@
 | Frequency | Once per workflow revision
 | Notes | An installed skill is a copy by default, so drift is invisible today
 |===
-
-tracer:links[]
 --

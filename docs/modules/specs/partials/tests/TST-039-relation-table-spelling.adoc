@@ -5,6 +5,4 @@ Test file: `test/change-status.test.js`. Reference page: `docs/modules/specs/pag
 `tspec check --all` reports no undocumented relation for this repository's relation table, which states every relation as a header attribute.
 The case `check --all reads a relation table written in the item header-attribute form` writes the preset rows in the attribute form and reports exactly the one role pair those rows never carried, so a row the rule reads as nothing would add a finding.
 The link-macro spelling keeps working: the other cases in the file write their rows that way and still report their own findings.
-
-tracer:links[]
 --

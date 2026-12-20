@@ -19,6 +19,4 @@ Superseding `ARC-004` was rejected: the element is unchanged and the rest of its
 
 Out-of-scope:: `TOOLS.codex`'s command convention.
 The other architecture items' prose and links.
-
-tracer:links[]
 --

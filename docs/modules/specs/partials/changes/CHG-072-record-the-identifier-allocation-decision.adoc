@@ -8,6 +8,4 @@ Outcome:: A decision item records the strategy, with the options that were weigh
 The decision leads to the two requirements that state the obligations it creates, and the configuration reference that states the behaviour links them.
 
 Out-of-scope:: The allocator's implementation, which the pinned engine provides. The alternatives the decision records as options, which are reasoning rather than work.
-
-tracer:links[]
 --

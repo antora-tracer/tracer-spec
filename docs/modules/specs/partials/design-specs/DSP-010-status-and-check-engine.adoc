@@ -7,6 +7,4 @@ Description:: `loadGraph` harvests the graph from the project's Antora playbook 
 ----
 include::example$diagrams/DSP-010-graph-load-and-rules.puml[]
 ----
-
-tracer:links[]
 --

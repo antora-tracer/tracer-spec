@@ -10,6 +10,4 @@ Architecture impact:: `ARC-004` gains the sentence; no element is added, replace
 Alternatives and trade-offs:: Naming the configuration was chosen over enumerating the six roles. An enumeration answers the question in one line and goes stale the first time the scaffold's role list changes, with nothing to report it: no rule compares architecture prose with the packaged configuration.
 Extending `DEC-028` instead of the item was rejected: a decision records why the set is what it is, and §7 is where a reader asks what the deployed system contains.
 Superseding `ARC-004` was rejected: the element is unchanged and its description stays accurate, so this is the reconcile-in-place path the archive gate describes for an item whose description still holds; the `updates` edge records the review.
-
-tracer:links[]
 --

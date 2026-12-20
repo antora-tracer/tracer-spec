@@ -5,6 +5,4 @@ Rationale:: The requirement guidance already said "one SHALL per block", but eve
 Outcome:: The rule is one obligation per item: same-level obligations split into separate items, different-level obligations become a parent and a refining child. Core requirement guidance, this repo's write/refine skills, and the shipped conformance reviewer state it. REQ-057, REQ-058, REQ-059, and REQ-060 are superseded by atomic successors that keep their trace links.
 
 Out-of-scope:: Adding a validation or lint rule for SHALL counts; changing the approved REQ-028, REQ-029, REQ-066, REQ-067, or REQ-068 bodies; changing the supersession or archive lifecycle.
-
-tracer:links[]
 --

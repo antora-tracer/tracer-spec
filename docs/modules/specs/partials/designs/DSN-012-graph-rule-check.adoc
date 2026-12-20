@@ -7,6 +7,4 @@ Approach:: Declare `workflow.change` with its seven states and transitions. Add 
 Architecture impact:: None. No ARC item is added, replaced, or superseded, and no component boundary changes. One `tspec` subcommand mode, one configuration block, and one npm script line change.
 
 Alternatives and trade-offs:: Patching core, or vendoring it, would put the rule where `antora-tracer validate` already runs, but core is an external dependency and this repository does not carry patches; forking it for two checks would take on its whole maintenance. A separate `tspec rules` command keeps the new surface clean but splits the graph-wide rule from `tspec check`, which already owns rules that span files and items. Reachability through `transitions` rather than a fixed state list means a project that reorders its lifecycle still gets the rule, and it catches a change that slipped past `accepted` into `verified`; the cost is that a declared transition cycle would over-approximate, which the acyclicity of a sane lifecycle rules out. Transition legality itself is left unchecked: a static graph has no previous status to compare against, so only the resulting state can be judged.
-
-tracer:links[]
 --

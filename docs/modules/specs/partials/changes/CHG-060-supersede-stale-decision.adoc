@@ -11,6 +11,4 @@ The three functional links to `DEC-029` are repointed to its successor — `CHG-
 Out-of-scope:: Editing `DEC-029` in place.
 Re-deciding accumulation or replacement; the choice stands as it is.
 The other decision items' contexts, about which no rule or review has reported anything.
-
-tracer:links[]
 --

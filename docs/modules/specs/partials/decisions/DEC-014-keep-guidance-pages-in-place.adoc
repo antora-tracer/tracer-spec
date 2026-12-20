@@ -16,6 +16,4 @@ Decision:: Keep the guidance pages in place; fold the duplicated template conten
 Rationale:: The pages are config-coupled, not ordinary docs; moving them buys layout purity at the cost of a `traceability.yml` edit with no functional gain.
 
 Consequences:: `roleGuidance` paths stay stable; `workflow/authoring.adoc` is removed and its content lands once in `reference/roles.adoc`.
-
-tracer:links[]
 --

@@ -10,6 +10,4 @@ No other architecture item changes and no installer changes.
 
 Out-of-scope:: Giving `TOOLS.codex` a command convention so codex receives slash commands; that is an installer change needing its own evidence, while this change corrects the description to the as-built system.
 The §7 framing prose and the deployment diagram, which already match the installers.
-
-tracer:links[]
 --

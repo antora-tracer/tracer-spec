@@ -9,6 +9,4 @@ Its automated path names the command that lists an item's edges, so the check ru
 
 Out-of-scope:: Re-reading every other test item; the conformance reviews reported no such divergence in them.
 `REQ-201`, the relation's storage, and the items it names.
-
-tracer:links[]
 --

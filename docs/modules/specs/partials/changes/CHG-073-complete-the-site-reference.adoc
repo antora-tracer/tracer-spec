@@ -15,6 +15,4 @@ Splitting the workflow how-to into per-skill pages, which DEC-013 rejected.
 Moving the authoring-guidance pages into `reference/`, which DEC-014 rejected.
 Stating the authoring-guidance pages' mode anywhere but the mode map, which supersedes the sentence `reference/roles.adoc` carries.
 Changing any CLI or skill behaviour.
-
-tracer:links[]
 --

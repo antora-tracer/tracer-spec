@@ -24,6 +24,4 @@ Diátaxis's five modes are exhaustive for the kinds of documentation this site h
 Consequences:: `pages/guidance/` holds reference-mode pages, so a reader listing the site's modes reads the tree as five directories plus one that supplies reference content.
 The nav presents the guidance pages within the Reference section, since that is the mode they belong to.
 A future move of those files remains possible but would still require the `traceability.yml` edit DEC-014 rejected.
-
-tracer:links[]
 --

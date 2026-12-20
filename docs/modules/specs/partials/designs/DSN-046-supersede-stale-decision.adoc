@@ -18,6 +18,4 @@ Stating the shape instead of the counts in the successor was chosen over restati
 
 Out-of-scope:: Re-deciding accumulation or replacement.
 The other decision items' contexts.
-
-tracer:links[]
 --

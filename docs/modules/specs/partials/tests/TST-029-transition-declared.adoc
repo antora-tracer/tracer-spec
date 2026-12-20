@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js`, whose `transition-dec
 Expected evidence: A declared pair exits 0. An undeclared pair exits 1 naming the requirement, the pair, and `[transition-declared]`. The ASCII arrow is read as the typographic one. A lone backticked state, a `draft` requirement, and a superseded requirement produce no such report, so the rule reads only a baselined claim. This repository exits 0 with `graph rules=ok`, because its only arrow-joined pair sits in the superseded `REQ-168` and no approved requirement names a transition the configuration does not declare.
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
-
-tracer:links[]
 --

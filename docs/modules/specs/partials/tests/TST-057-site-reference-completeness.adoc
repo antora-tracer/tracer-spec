@@ -5,6 +5,4 @@ Test method: Compare `docs/modules/specs/pages/reference/validation.adoc`'s opti
 Expected evidence: The validation page lists the positional playbook, `-i`/`--input` (accepting a file or a directory), `--json` (with its envelope and exit code), and `-h`/`--help`, plus the root `--config`, `--preset`, `--dry-run`, `-h`/`--help`, and `-V`/`--version` with their defaults, and states that neither source has a default; `antora-tracer validate` with neither source exits nonzero with `Error: Provide -i <dir> or a playbook path`. The skills page renders eight `Trigger`, eight `Arguments`, eight `Operations`, and eight `Configuration` definition lists beside the `tspec-track` entry. The modes page lists all 33 published pages, ten of them self-traceability, and `nav.adoc` lists it in the Reference group. `npm run validate` reports `graph rules=ok` and the build exits 0.
 
 Automated test path: `npm run validate`; `npm run build`; `grep -c '<dt class="hdlist1">Trigger' build/site/tracer-spec/specs/reference/skills.html` must print 8, as must the same count for `Arguments`, `Operations`, and `Configuration`; `grep -c 'Provide -i' build/site/tracer-spec/specs/reference/validation.html` must print 1; `find docs/modules/specs/pages -name '*.adoc' | wc -l` must equal the row count of the modes table.
-
-tracer:links[]
 --

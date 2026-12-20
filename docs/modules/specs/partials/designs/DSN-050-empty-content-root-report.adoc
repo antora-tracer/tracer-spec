@@ -15,6 +15,4 @@ Alternatives and trade-offs:: A lint rule in the pinned core puts the rule where
 Reporting the empty root without naming the declarations leaves a project owner unable to tell a prose-only root from a corpus written in the earlier form, which is the case the report exists for.
 
 Out-of-scope:: Reading or migrating the earlier declaration form. Recognizing declaration forms the workflow has never shipped.
-
-tracer:links[]
 --

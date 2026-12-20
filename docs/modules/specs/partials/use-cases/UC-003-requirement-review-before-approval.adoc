@@ -24,6 +24,4 @@
 | Frequency | Once per requirement before its approval
 | Notes | Source is this repository's session request; no external ticket was supplied, so no `externalId` is recorded. Assumptions: a recorded review is the lifecycle state `reviewed`; reviewer and author differ wherever the git identities allow.
 |===
-
-tracer:links[]
 --

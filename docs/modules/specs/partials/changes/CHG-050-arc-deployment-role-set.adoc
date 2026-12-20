@@ -10,6 +10,4 @@ The roles are not enumerated in the item, so the baseline cannot go stale when a
 Out-of-scope:: Listing the roles in the architecture baseline.
 A check comparing the item's prose with the configuration, which has nothing to compare once the item names the source instead of copying it.
 The arc42 §7 framing prose and `ARC-005`.
-
-tracer:links[]
 --

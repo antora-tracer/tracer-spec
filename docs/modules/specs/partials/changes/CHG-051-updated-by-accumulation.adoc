@@ -10,6 +10,4 @@ No item loses an edge and no baselined item is edited.
 Out-of-scope:: Rewriting `ARC-002` down to its latest edge.
 A check counting `updated_by` edges, which has nothing to decide: an edge exists or it does not.
 Making `CHG-012` and `CHG-018` author the forward `updates` edge; core flips a reverse-authored relation, so both spellings produce the same edge.
-
-tracer:links[]
 --

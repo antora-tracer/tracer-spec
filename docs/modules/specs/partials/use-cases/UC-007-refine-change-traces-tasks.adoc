@@ -23,6 +23,4 @@
 | Frequency | Once per change
 | Notes | The check reads two things the graph alone cannot join: the temporary checklist and the requirements it serves
 |===
-
-tracer:links[]
 --

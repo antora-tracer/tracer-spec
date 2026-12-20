@@ -16,6 +16,4 @@ Options::
 Decision:: Configured. `tspec.yml` names the playbook, and the default playbook at the project root applies when the key is absent.
 Rationale:: Discovery is the only option that removes the configuration, and it is the only one that cannot answer when the answer matters. Building every candidate costs more than reading one key, and a repository with two playbooks that declare the tracer extension has no discoverable answer at all. The default name keeps the key optional, so a project with one playbook at the default path configures nothing.
 Consequences:: `tspec.yml` gains a second key beside `docsRoot`. The two skills that name the default playbook read the configuration instead, and `REQ-225` states the precedence.
-
-tracer:links[]
 --

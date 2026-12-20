@@ -5,6 +5,4 @@
 The sentence names `templates/traceability.yml` as where the scaffolded role set is defined and `DEC-028` as the choice that keeps it smaller than this repository's; it does not enumerate the roles, so the item stays true when the configuration changes.
 
 `templates/traceability.yml` declares `change`, `decision`, `use_case`, `architecture`, `design`, and `adr`, which is the set the item points at rather than copies.
-
-tracer:links[]
 --

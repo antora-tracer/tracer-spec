@@ -18,6 +18,4 @@ Decision:: The architecture authoring guidance documents C4 as the default notat
 Rationale:: The fit between notation and product is project-specific, so the default should be the one that maps cleanly onto arc42 while leaving the choice explicit rather than implicit.
 
 Consequences:: Each project states its notation in its guidance; reviewers check diagrams against the stated choice. The graph carries no notation field.
-
-tracer:links[]
 --

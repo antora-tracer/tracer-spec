@@ -16,6 +16,4 @@ Decision:: Use `tspec-refine-feature` to refine an existing ticket into use case
 Rationale:: Feature definition and implementation planning have different scope and readiness criteria. Separating them preserves one-to-many feature-to-change traceability without making any one change own the ticket's lifecycle.
 
 Consequences:: Related graph items may share optional `externalId` metadata when linked to the same external item; a change without an external identifier still needs approved requirement anchors. BDD examples remain prose in requirement items, and epics/stories remain optional.
-
-tracer:links[]
 --

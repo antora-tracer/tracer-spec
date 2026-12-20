@@ -7,6 +7,4 @@ Description:: Each stage consumes the durable graph and adds its own approved re
 ----
 include::example$diagrams/ARC-002-stage-flow.puml[]
 ----
-
-tracer:links[]
 --

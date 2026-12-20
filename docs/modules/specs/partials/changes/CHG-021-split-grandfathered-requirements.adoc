@@ -5,6 +5,4 @@ Rationale:: CHG-020 enforced one obligation per requirement but left twelve earl
 Outcome:: Every approved requirement in the graph states one obligation; the two draft items that still state two each, `REQ-127` and `REQ-128`, are named in `TST-011` rather than silently left. The twelve grandfathered approved items are superseded by twenty-four atomic successors that keep their trace links, and the successors are wired into the changes, designs, tests, use cases, and architecture items that referenced the originals. The eleven draft multi-obligation items are split in place into fifteen atomic siblings, and the changes and use cases that addressed them address the siblings.
 
 Out-of-scope:: Changing the meaning of any requirement; adding a validation rule for SHALL counts; editing approved bodies in place.
-
-tracer:links[]
 --

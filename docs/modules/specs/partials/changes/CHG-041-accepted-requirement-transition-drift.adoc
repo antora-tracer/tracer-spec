@@ -12,6 +12,4 @@ State names that are not transitions.
 Retro-fixing items the rule would have reported before it existed.
 Reading git history or a baseline.
 A new severity or exit-code policy beyond what the rule check already applies.
-
-tracer:links[]
 --

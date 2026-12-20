@@ -16,6 +16,4 @@ New states or transitions.
 The `verified` to `closed` transition stays as it is; archive adds the gate without changing the state machine.
 `tspec-validate` remains structural-only.
 `tspec-apply-change` (formerly `tspec-apply`) still advances the change to `verified` itself.
-
-tracer:links[]
 --

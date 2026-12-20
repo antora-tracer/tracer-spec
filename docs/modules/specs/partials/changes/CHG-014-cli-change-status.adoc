@@ -5,6 +5,4 @@ Rationale:: Change owners need to know whether an implementation change is ready
 Outcome:: A read-only `tracer-spec status <change-id>` command reports the target change's lifecycle status, actionable state, and finished state. Leaf changes are actionable when refined or accepted; a change is finished when closed. An unclosed upper-level change is actionable when all child changes linked through `refines` are actionable.
 
 Out-of-scope:: Changing lifecycle status, reading or updating tracker state, showing requirement or task details, and listing all changes.
-
-tracer:links[]
 --

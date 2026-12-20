@@ -9,6 +9,4 @@ The evidence is recorded so the next author does not re-run the same suspicion.
 
 Out-of-scope:: A guard that reports a relation name the configuration does not declare for the roles that author it.
 Core already rejects an undeclared relation during validation, so the guard would duplicate it and could not fire on this graph.
-
-tracer:links[]
 --

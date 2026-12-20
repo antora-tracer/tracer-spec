@@ -23,6 +23,4 @@ Naming the modes in the listing pages themselves would state each page's own mod
 Documenting the full `antora-tracer` CLI rather than `validate` alone would exceed REQ-021 and the boundary CHG-010 drew.
 
 Out-of-scope:: The `antora-tracer` CLI beyond `validate`. Splitting the workflow how-to into per-skill pages, which DEC-013 rejected. Moving the authoring-guidance pages, which DEC-014 rejected. The scaffolded copies of the site pages, which the scaffold ships separately. Any CLI or skill behaviour.
-
-tracer:links[]
 --

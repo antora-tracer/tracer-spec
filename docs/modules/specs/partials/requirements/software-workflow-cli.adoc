@@ -3,8 +3,6 @@
 WHEN the workflow CLI package is installed, the system SHALL expose a `tspec` executable that provides the existing `init` and `status` subcommands.
 
 Example: Given the package is installed from the project repository, when the user runs `tspec --help`, the command exits successfully and lists `init` and `status`.
-
-tracer:links[]
 --
 
 [#REQ-071, item, role=requirement, level=software, status=approved, supersedes=REQ-058, refines=REQ-070, title="Install workflow files for the selected harnesses"]
@@ -12,8 +10,6 @@ tracer:links[]
 WHEN the user runs `tspec install`, the system SHALL install the workflow skills, slash commands, and agent definitions for the selected harnesses.
 
 Example: Given a project initialized with `--tools oh-my-pi`, when `tspec install --tools oh-my-pi` runs, the skills, slash commands, and agent definition are refreshed in that harness's directories.
-
-tracer:links[]
 --
 
 [#REQ-072, item, role=requirement, level=software, status=approved, supersedes=REQ-058, refines=REQ-070, title="Install writes no scaffold file, even with force"]
@@ -21,22 +17,16 @@ tracer:links[]
 IF `tspec install` runs, THEN the system SHALL NOT write or overwrite any scaffold file, including when `--force` is set.
 
 Example: Given an initialized project whose `traceability.yml` and `docs/` were edited, when `tspec install --tools oh-my-pi --force` runs, `traceability.yml` and `docs/` are byte-identical afterwards.
-
-tracer:links[]
 --
 
 [#REQ-073, item, role=requirement, level=software, status=approved, supersedes=REQ-058, refines=REQ-070, title="Reject install with no harness selected"]
 --
 IF no harness is selected, THEN the command SHALL exit nonzero with an error and write nothing.
-
-tracer:links[]
 --
 
 [#REQ-074, item, role=requirement, level=software, status=approved, supersedes=REQ-059, refines=REQ-070, title="Ship agent definitions with the workflow"]
 --
 The system SHALL ship agent definitions alongside the workflow skills.
-
-tracer:links[]
 --
 
 [#REQ-075, item, role=requirement, level=software, status=approved, supersedes=REQ-059, refines=REQ-070, title="Install agent definitions in each harness's own format and directory"]
@@ -44,43 +34,31 @@ tracer:links[]
 The system SHALL install each shipped agent definition in each selected harness's own agent format and directory, with the same harness selection, installation scope, linking, overwrite, and preview options it applies to skills.
 
 Example: Given `--tools oh-my-pi,claude,codex --link`, when `tspec install` runs, the shipped agent appears under `.omp/agents/`, `.claude/agents/`, and `.codex/agents/` in that harness's format.
-
-tracer:links[]
 --
 
 [#REQ-076, item, role=requirement, level=software, status=approved, supersedes=REQ-059, refines=REQ-070, title="Support the agent directories of Oh My Pi, Claude Code, and Codex"]
 --
 The system SHALL support the agent directories of Oh My Pi, Claude Code, and Codex.
-
-tracer:links[]
 --
 
 [#REQ-080, item, role=requirement, level=software, status=approved, supersedes=REQ-059, refines=REQ-070, title="Install agent definitions only for harnesses that declare an agent convention"]
 --
 IF a selected harness declares no agent convention, THEN the system SHALL NOT install an agent definition for it.
-
-tracer:links[]
 --
 
 [#REQ-077, item, role=requirement, level=software, status=approved, supersedes=REQ-059, refines=REQ-070, title="Name shipped agents so they replace no bundled agent"]
 --
 The system SHALL name every shipped agent so that installing it never replaces a harness's own or bundled agent.
-
-tracer:links[]
 --
 
 [#REQ-230, item, role=requirement, level=software, status=approved, refines=REQ-070, supersedes=REQ-078, title="Classify each destination against the shipped source"]
 --
 WHEN `tspec install` runs with `--dry-run`, the system SHALL classify each destination it considers as one it would create, one that already matches the shipped source, or one whose installed content differs from it.
-
-tracer:links[]
 --
 
 [#REQ-079, item, role=requirement, level=software, status=approved, supersedes=REQ-060, refines=REQ-070, title="Write nothing on a dry run"]
 --
 IF `tspec install` runs with `--dry-run`, THEN the system SHALL write nothing.
-
-tracer:links[]
 --
 
 [#REQ-123, item, role=requirement, level=software, status=approved, refines=REQ-070, title="Write nothing outside the selected harness directories, even with force"]
@@ -88,34 +66,24 @@ tracer:links[]
 The system SHALL write only inside the selected harness directories, so that no `--force` run reaches a project file through a symlinked destination.
 
 Example: Given a harness destination is a symlink to a project file, when `tspec install --force` runs, then the linked file is unchanged and the harness file is written in its place.
-
-tracer:links[]
 --
 
 [#REQ-233, item, role=requirement, level=software, status=approved, refines=REQ-221, title="Take the initializer content root from the project playbook"]
 --
 WHEN `tspec init` runs in a project that already holds an Antora playbook and the command names no content root, the system SHALL place the workflow content under the content root that playbook declares.
-
-tracer:links[]
 --
 
 [#REQ-234, item, role=requirement, level=software, status=approved, refines=REQ-221, title="Record the content root the playbook declares"]
 --
 WHEN `tspec init` takes the content root from the playbook, the system SHALL record that root as the content root of the project.
-
-tracer:links[]
 --
 
 [#REQ-235, item, role=requirement, level=software, status=approved, refines=REQ-220, title="Name each file the initializer left in place"]
 --
 WHEN `tspec init` leaves a file unwritten because the project already holds it, the system SHALL name each such file as one the project owner must merge.
-
-tracer:links[]
 --
 
 [#REQ-255, item, role=requirement, level=software, status=reviewed, refines=REQ-055, title="Report the levels a project declares for a role"]
 --
 The workflow CLI SHALL report the levels declared for a role in declared order, and SHALL report `product`, `component`, `software` when the project declares none.
-
-tracer:links[]
 --

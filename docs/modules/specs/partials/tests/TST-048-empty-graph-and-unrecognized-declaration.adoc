@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js`. Build a project whose
 Expected evidence: The prose-only root reports `empty-graph`, naming the graph source it read, and exits nonzero. The legacy root reports `empty-graph` and one `unrecognized-declaration` per such block, naming the source file and the declaration line, and exits nonzero. A root that declares an item reports neither rule and exits zero.
 
 Automated test path: `test/change-status.test.js`.
-
-tracer:links[]
 --

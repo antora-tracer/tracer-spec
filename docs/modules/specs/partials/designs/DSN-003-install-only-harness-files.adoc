@@ -20,6 +20,4 @@ The guards and their order are the design.
 ----
 include::example$diagrams/DSN-003-install-write-path.puml[]
 ----
-
-tracer:links[]
 --

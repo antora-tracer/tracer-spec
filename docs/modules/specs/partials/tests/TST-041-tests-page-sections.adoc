@@ -6,5 +6,4 @@ Expected evidence: the page presents 41 includes, one per test item file, with n
 `npm run build` renders `tests.html` and exits 0.
 
 Automated test path: `npm run build`; `npm run validate`.
-tracer:links[]
 --

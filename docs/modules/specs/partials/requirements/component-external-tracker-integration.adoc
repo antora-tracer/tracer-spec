@@ -1,8 +1,6 @@
 [#REQ-014, item, role=requirement, level=component, status=approved, title="Preserve existing tracker provider configuration"]
 --
 The system SHALL preserve existing user-owned provider configuration when accessing feature tickets.
-
-tracer:links[]
 --
 
 [#REQ-016, item, role=requirement, level=component, status=approved, title="Read the named existing ticket through the configured provider"]
@@ -10,43 +8,31 @@ tracer:links[]
 WHEN tracker information is requested for an existing supported ticket, the system SHALL read that ticket through the configured provider, identifying it by the ticket ID the user supplies. The item's `externalId` SHALL NOT be required, and SHALL NOT be resolved to a ticket automatically.
 
 Example: Given a change carries `externalId=FEAT-42`, when the user asks to read `FEAT-42`, `tspec-track --read` reads it through the configured provider without consulting the item's metadata.
-
-tracer:links[]
 --
 
 [#REQ-018, item, role=requirement, level=component, status=approved, title="Keep ticket-owned state outside the graph"]
 --
 The system SHALL treat the external ticket as authoritative for its backlog placement, status, and estimate.
-
-tracer:links[]
 --
 
 [#REQ-019, item, role=requirement, level=component, status=approved, title="Do not write or pull ticket state and estimates"]
 --
 The system SHALL NOT change a feature ticket's status, backlog placement, or estimate, or pull those values into graph state. Tracker interaction is limited to reading the existing ticket and, after user approval, updating its unique `TSPEC refinement` description section.
-
-tracer:links[]
 --
 
 [#REQ-105, item, role=requirement, level=component, status=approved, title="Never create or rewrite provider configuration"]
 --
 The system SHALL NOT create, import, or rewrite provider configuration as part of feature-ticket refinement.
-
-tracer:links[]
 --
 
 [#REQ-108, item, role=requirement, level=component, status=approved, title="Never create or import tracker tickets"]
 --
 The system SHALL NOT create tracker tickets or import tickets into the graph.
-
-tracer:links[]
 --
 
 [#REQ-111, item, role=requirement, level=component, status=approved, title="Do not synchronize ticket state into the graph"]
 --
 The system SHALL NOT synchronize the ticket's backlog placement, status, or estimate into graph state.
-
-tracer:links[]
 --
 
 [#REQ-121, item, role=requirement, level=component, status=approved, title="Keep tracker credentials out of the repository and command text"]
@@ -54,13 +40,9 @@ tracer:links[]
 The system SHALL read tracker credentials only from the process environment or the user's existing credential store, never from project files, command arguments, or generated output.
 
 Example: Given `FORGEJO_TOKEN` is set, when `tspec-track` reads a ticket, then the token appears in no project file, no command line, and no printed output.
-
-tracer:links[]
 --
 
 [#REQ-122, item, role=requirement, level=component, status=approved, title="Reject a tracker URL that carries credentials or is not HTTPS"]
 --
 IF a tracker URL contains embedded credentials, a query, or a fragment, or uses a scheme other than HTTPS on a non-loopback host, THEN the system SHALL reject it with a nonzero exit and a diagnostic naming the offending part.
-
-tracer:links[]
 --

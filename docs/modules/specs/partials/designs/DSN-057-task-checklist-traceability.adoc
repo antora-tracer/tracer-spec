@@ -15,6 +15,4 @@ Alternatives and trade-offs:: Requiring a structured field per task would make c
 Warning instead of failing keeps a partially refined checklist usable, but the gap this closes is silent omission, which a warning reproduces: the design-before-tasks check beside it fails, and the two are one gate.
 
 Out-of-scope:: The design-before-tasks check. The rule about `refines` targets, which belongs to the pinned engine. A structured task-to-requirement field.
-
-tracer:links[]
 --

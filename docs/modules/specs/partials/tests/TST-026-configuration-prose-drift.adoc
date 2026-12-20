@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js`, whose `check --all` c
 Expected evidence: A drift exits 1 naming the relation or the role with `[relations-documented]` or `[guidance-page]`; a reference that matches the configuration exits 0 with `graph rules=ok`; this repository exits 0 after the relation table gains the `refines:CHG-NNN[]` row and the decision `leads_to` row, the requirement `refines` row drops `change`, and every page under `docs/modules/specs/pages/guidance/` declares its `== Item template` heading.
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
-
-tracer:links[]
 --

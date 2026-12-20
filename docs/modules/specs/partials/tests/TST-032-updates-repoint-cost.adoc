@@ -7,6 +7,4 @@ Expected evidence: The row's On-supersession cell states that a supersession re-
 Limit: the rule that enforces the duty is `stale-link`, whose behaviour is covered by the `check --all` cases in `test/change-status.test.js`. This item verifies that the duty and its accepted cost are recorded, not that the rule fires.
 
 Automated test path: `npm run validate`; `npm run build`.
-
-tracer:links[]
 --

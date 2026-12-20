@@ -13,6 +13,4 @@ Architecture impact:: None. One page partial changes; no ARC item, component bou
 Alternatives and trade-offs:: `== Current` and `== Superseded` alone is two headings with no per-specification section, which leaves REQ-196's wording false and a specification unreachable by heading.
 Nesting a module level under `== Current` adds a third level for three items, and no sibling page nests that way.
 A table of contents over flat includes lists nothing, since a section is what a table of contents names.
-
-tracer:links[]
 --

@@ -5,6 +5,4 @@ Test method: Read the `DSP` items under `docs/modules/specs/partials/design-spec
 Expected evidence: DSP-001, DSP-002, and DSP-003 are `role=design_spec` and `status=accepted`, each carrying `realizes` links to approved requirements and included from `pages/design-specs.adoc`; `traceability.yml` declares the role with `baselined: [accepted]` and the `updates` relation from both `design` and `change`; `src/docs-root.js` has no item because it is a 26-line resolver; `npm run validate` exits 0 with `graph rules=ok`; and `antora-tracer diff --from <baseline> --to docs` lists a `DSP` item whose body changed without a superseding successor under "Baselined items edited in place".
 
 Automated test path: `npm run validate`; `npx antora-tracer diff --from <committed-baseline>/docs --to docs` in the repository root.
-
-tracer:links[]
 --

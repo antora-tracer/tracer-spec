@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js`, which covers a design
 Expected evidence: The undeclared and the contradictory design each exit 1 with `[design-architecture-impact]` naming the design; the `affects` and the `architecture=none` design exit 0 with `graph rules=ok`; this repository exits 0 with every design declaring exactly one form.
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
-
-tracer:links[]
 --

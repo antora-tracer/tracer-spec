@@ -14,6 +14,4 @@ Out-of-scope:: Bidirectional synchronization.
 Webhooks.
 Comment mirroring.
 Providers beyond GitHub, Jira, and Forgejo, which shipped later as a provider rather than in this change.
-
-tracer:links[]
 --

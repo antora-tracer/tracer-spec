@@ -15,5 +15,4 @@ Decision:: Keep one workflow how-to; split a skill into its own page only when i
 Rationale:: The workflow sequence remains the main user task; the skills reference carries per-skill details.
 
 Consequences:: The how-to documents the nine-skill sequence; the reference catalog lists each skill's arguments and operations.
-tracer:links[]
 --

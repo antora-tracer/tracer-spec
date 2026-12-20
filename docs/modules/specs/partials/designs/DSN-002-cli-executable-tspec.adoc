@@ -7,6 +7,4 @@ Approach:: Rename the entry file from `bin/tracer-spec.js` to `bin/tspec.js`, se
 Alternatives and trade-offs:: A display-label-only change does not install a command. A compatibility alias preserves old invocations but leaves two executables. Public npm publication requires changing the package release policy and is outside this change; GitHub installation preserves the private package.
 
 Architecture impact:: No component boundary or architecture-item change. Update deployment-view prose and current CLI guidance to match the executable name; no ARC or ADR item is affected.
-
-tracer:links[]
 --

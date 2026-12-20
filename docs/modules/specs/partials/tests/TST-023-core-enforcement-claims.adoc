@@ -5,6 +5,4 @@ Test method: Measure the pinned core directly rather than trusting the prose. On
 Expected evidence: Both commands behave as the surfaces now state, and no surface claims the pinned core reads neither declaration or cites a version the project does not run. `templates/traceability.yml` declares `realizes`, `constrained_by`, `governed_by`, and `relies_on` under `use_case: requirement`, and the scaffolded use-case guidance documents them, so a scaffolded project can author an association and the `use-case-association` rule fires there. Re-verified at the `^0.43.0` pin (CHG-075): every live surface that names the pinned core names `^0.43.0`, and none names `^0.42.0`. No automated test judges prose; this record is the review evidence.
 
 Automated test path: none for the prose. The measured commands: `node node_modules/@antora-tracer/core/lib/src/cli.js validate <playbook|--config>` and the same CLI's `lint`, on a scratch project.
-
-tracer:links[]
 --

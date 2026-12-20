@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js` on a fixture with a pl
 Expected evidence: With a playbook present, `tspec status` and `tspec coverage` read the playbook and report the graph it scopes; `--docs <dir>` forces the local walk and reports only that directory; a project with no playbook falls back to the local walk over `docsRoot`; a harvest yielding no items exits nonzero naming the playbook; two same-ID items in different components are both present in the graph, and a bare ID matching both is rejected as ambiguous rather than silently resolving to one. `tspec check` shares the same `loadGraph` source selection, so its playbook path is covered by the shared code rather than by its own test.
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js status CHG-026` and `node bin/tspec.js coverage` in the repository root.
-
-tracer:links[]
 --

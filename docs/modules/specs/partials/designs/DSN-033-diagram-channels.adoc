@@ -14,6 +14,4 @@ Architecture impact:: None. The change edits two skill files and one guidance pa
 Alternatives and trade-offs:: ASCII in the proposal and PlantUML in the design, chosen over one notation everywhere: one notation would mean either shipping a `.puml` file for a proposal that is not a file, or drawing the recorded design in ASCII, abandoning the notation the architecture views use.
 Mermaid was rejected for consistency with the existing PlantUML sources, which `REQ-064` leaves as the default with a project alternative stated in the architecture guidance.
 A mandatory diagram for every design was rejected: a design that is three mechanical steps gains a picture that restates its prose.
-
-tracer:links[]
 --

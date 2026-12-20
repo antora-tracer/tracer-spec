@@ -8,6 +8,4 @@ Outcome:: `tspec check <change-id>` reports each requirement the design of the c
 The refine-change guidance states that a task names the requirement or the design it serves.
 
 Out-of-scope:: The design-before-tasks check it sits beside. The rule about `refines` targets, which belongs to the pinned engine. A structured task-to-requirement field, which the checklist does not carry.
-
-tracer:links[]
 --

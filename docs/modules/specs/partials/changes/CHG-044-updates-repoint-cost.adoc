@@ -12,6 +12,4 @@ Out-of-scope:: Changing `stale-link`.
 Removing the `updates` relation or its `updated_by` reverse.
 A lineage identifier on items.
 Rewriting the repoints `CHG-041` and `CHG-042` already made.
-
-tracer:links[]
 --

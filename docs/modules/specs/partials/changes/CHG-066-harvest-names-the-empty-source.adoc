@@ -8,6 +8,4 @@ Outcome:: When a playbook harvest yields no items, the workflow names the conten
 
 Out-of-scope:: The conditions that already name their source and condition.
 Diagnosing a content source the playbook does not declare.
-
-tracer:links[]
 --

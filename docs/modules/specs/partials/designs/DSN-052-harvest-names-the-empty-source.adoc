@@ -13,6 +13,4 @@ Alternatives and trade-offs:: Naming only the playbook is the current hedge and 
 Naming the first source read is cheap but misleading when the harvest reads several, because the empty result comes from all of them together.
 
 Out-of-scope:: The conditions that already name their source and condition. Diagnosing a content source the playbook does not declare.
-
-tracer:links[]
 --

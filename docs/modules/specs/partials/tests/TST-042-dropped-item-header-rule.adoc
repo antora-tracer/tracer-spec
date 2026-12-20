@@ -6,5 +6,4 @@ Expected evidence: every dropped header is reported as `item-header-dropped`, wi
 The `----` fence reports nothing, since it is example text, while the `////` comment fence exempts nothing, since that fence is not verbatim; a blank-line body and a `tracer:links[]` body are reported by nothing, because the parser keeps those items.
 
 Automated test path: `node --test test/change-status.test.js`.
-tracer:links[]
 --

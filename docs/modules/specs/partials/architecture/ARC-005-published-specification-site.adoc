@@ -2,6 +2,4 @@
 --
 Summary:: The published site is generated from the project's AsciiDoc sources by Antora, with each diagram rendered at build time.
 Description:: The build reads `antora-playbook.yml`, harvests the traceability graph through the `@antora-tracer/core` extension registered there, renders every diagram block through `asciidoctor-kroki`, and writes the site and the graph snapshots under the build output. An unreachable rendering service degrades the diagram to its source text and the build still succeeds.
-
-tracer:links[]
 --

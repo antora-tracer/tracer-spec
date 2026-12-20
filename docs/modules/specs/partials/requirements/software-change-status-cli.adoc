@@ -3,8 +3,6 @@
 WHEN a user runs `tspec status <change-id>` from a project root and the ID resolves to a change, the system SHALL emit one status line containing only the change ID, persisted lifecycle status, actionable result, and finished result.
 
 Example: Given `CHG-014` has status `proposed`, when the user runs `tspec status CHG-014`, the output is `CHG-014 status=proposed actionable=false finished=false`.
-
-tracer:links[]
 --
 
 [#REQ-042, item, role=requirement, level=software, status=approved, refines=REQ-035 REQ-039, title="Reject IDs that do not identify changes"]
@@ -12,8 +10,6 @@ tracer:links[]
 IF the supplied ID does not resolve to exactly one item with role `change`, THEN the command SHALL exit with a nonzero status and write an error to standard error without writing a status line to standard output.
 
 Example: Given `REQ-035` exists but no change has that ID, when the user runs `tspec status REQ-035`, the command exits nonzero and standard output contains no status line.
-
-tracer:links[]
 --
 
 [#REQ-043, item, role=requirement, level=software, status=approved, refines=REQ-036, title="Classify leaf change actionability"]
@@ -21,8 +17,6 @@ tracer:links[]
 WHEN a change has no child changes linked to it by `refines`, the system SHALL report it as actionable exactly when its persisted lifecycle status is `refined` or `accepted`.
 
 Example: A leaf change with status `accepted` is reported with `actionable=true`; a leaf change with status `implemented` is reported with `actionable=false`.
-
-tracer:links[]
 --
 
 [#REQ-044, item, role=requirement, level=software, status=approved, refines=REQ-037, title="Classify finished change state"]
@@ -30,8 +24,6 @@ tracer:links[]
 The system SHALL report a change as finished exactly when its persisted lifecycle status is `closed`.
 
 Example: A change with status `verified` is reported with `finished=false`; a change with status `closed` is reported with `finished=true`.
-
-tracer:links[]
 --
 
 [#REQ-045, item, role=requirement, level=software, status=approved, refines=REQ-085, title="Aggregate parent change actionability"]
@@ -39,8 +31,6 @@ tracer:links[]
 WHEN an unclosed, unrejected change has one or more child changes linked to it by `refines` and the hierarchy is acyclic, the system SHALL report it as actionable exactly when every linked child change is actionable, applying the same rule recursively. A cycle produces a nonzero error without a status line.
 
 Example: An unclosed parent whose children are all `refined` or `accepted` is reported with `actionable=true`; if any child is `proposed`, it is reported with `actionable=false`.
-
-tracer:links[]
 --
 
 [#REQ-046, item, role=requirement, level=software, status=approved, refines=REQ-040, title="Keep status command read-only"]
@@ -48,8 +38,6 @@ tracer:links[]
 The status query SHALL NOT write to traceability graph files, temporary task files, or external tracker state.
 
 Example: Running the status command leaves the project's graph and task files unchanged and performs no tracker operation.
-
-tracer:links[]
 --
 
 [#REQ-047, item, role=requirement, level=software, status=approved, refines=REQ-039, title="Reject status results from duplicate item IDs"]
@@ -57,8 +45,6 @@ tracer:links[]
 IF the project graph contains more than one definition for any item ID, THEN the status command SHALL exit nonzero and emit no status line.
 
 Example: Given a child change is defined twice in one document and the second definition contains a parent link, when the parent status is queried, the command exits nonzero without a status line.
-
-tracer:links[]
 --
 
 [#REQ-048, item, role=requirement, level=software, status=approved, refines=REQ-039, title="Resolve status graph paths from explicit options, the playbook, or the configured root"]
@@ -66,8 +52,6 @@ tracer:links[]
 WHEN a user invokes `tspec status`, the system SHALL resolve `--config` or `-c`, `--docs`, and `--playbook` independently relative to the invocation's working directory. An explicit `--docs` SHALL select the local walk over that directory in place of the playbook. Otherwise the system SHALL harvest the playbook that resolves — the explicit `--playbook`, else `tspec.yml`'s `playbook`, else `antora-playbook.yml` when it exists — and SHALL fall back to the local walk over `tspec.yml`'s `docsRoot`, else `docs`, when no playbook resolves. The configuration path SHALL be the explicit `--config` when given, otherwise the path the resolved playbook declares, otherwise `traceability.yml`.
 
 Example: From outside the project, when the user runs `tspec status CHG-004 --config project/traceability.yml --docs project/docs`, the result matches running the command from the project root with defaults.
-
-tracer:links[]
 --
 
 [#REQ-049, item, role=requirement, level=software, status=approved, refines=REQ-039, title="Reject unreadable status input paths"]
@@ -75,27 +59,19 @@ tracer:links[]
 IF the selected configuration or docs path cannot be read, THEN the command SHALL exit nonzero without printing a status line.
 
 Example: Given an explicit docs path that does not exist, when the user requests a change status, the command exits nonzero and standard output contains no status line.
-
-tracer:links[]
 --
 
 [#REQ-148, item, role=requirement, level=software, status=approved, refines=REQ-142, title="List every unclosed change with its next action"]
 --
 WHEN `tspec status --all` runs, the system SHALL print one line per change that is neither closed nor rejected, naming its lifecycle status, whether it is actionable, and its next workflow action.
-
-tracer:links[]
 --
 
 [#REQ-248, item, role=requirement, level=software, status=approved, refines=REQ-246, title="Report a requirement the change realizes that no task names"]
 --
 WHEN `tspec check <change-id>` runs over a change whose design realizes a requirement that no task line names, the system SHALL name the change and the requirement, and exit nonzero.
-
-tracer:links[]
 --
 
 [#REQ-249, item, role=requirement, level=software, status=approved, refines=REQ-247, title="Report an identifier a task names that the graph does not hold"]
 --
 WHEN `tspec check <change-id>` reads a task checklist, the system SHALL report each `REQ` or `DSN` identifier a task line names that the graph does not hold, and exit nonzero.
-
-tracer:links[]
 --

@@ -12,6 +12,4 @@ Alternatives and trade-offs:: Adding the gate without the pin ships an entrypoin
 Comparing the template's range against the workflow's at build time catches drift, but it adds a check for a value a reader can see; the template is one file and one line.
 
 Out-of-scope:: What the hygiene checks are. The role set a scaffolded project receives, which `DEC-028` keeps smaller than this repository's. Further additions a project makes to its own entrypoint.
-
-tracer:links[]
 --

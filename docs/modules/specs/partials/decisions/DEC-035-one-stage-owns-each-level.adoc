@@ -21,6 +21,4 @@ Rationale:: The stages already divide this way — REQ-034 places testable softw
 Consequences:: A stage resolves which levels it writes from the declared order, and a project declaring two tiers gets the division without configuring it.
 A project needing two change-owned tiers must ask for an ownership declaration, which this decision does not provide.
 The refinement check compares a child's level with its parent's position in the ladder rather than with a table.
-
-tracer:links[]
 --

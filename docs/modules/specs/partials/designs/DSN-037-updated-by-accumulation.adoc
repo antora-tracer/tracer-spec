@@ -11,6 +11,4 @@ Architecture impact:: None. Three prose edits in reference and guidance pages; n
 Alternatives and trade-offs:: Replacing the edges was rejected: it would edit `ARC-002` down to `CHG-018`, discarding a pointer that no longer exists anywhere else in the graph, in exchange for keeping a singular sentence. Accumulation costs the same one line per update.
 A check was rejected: whether an edge is present is already visible in the graph, and whether the *right* changes are listed is a review judgement, not a decidable rule.
 Leaving the prose as it is was rejected: it states a rule that `ARC-002` already breaks, which is what a conformance review reads as drift.
-
-tracer:links[]
 --

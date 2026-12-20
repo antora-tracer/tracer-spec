@@ -10,6 +10,4 @@ The page sets `:toc:`, as `requirements.adoc` does, so the inventory is visible 
 The `[#DSP-NNN]` item anchors and the page anchor are unchanged, so the xref from `architecture.adoc` keeps resolving and the inline references to the page in `reference/roles.adoc` and `guidance/design-spec.adoc` still name a page that exists; `npm run build` renders the page and `npm run validate` stays green.
 
 Out-of-scope:: The specification bodies and their field vocabulary, including replacing `Description::` with named sections; the same flat shape on `pages/tests.adoc` and `pages/adrs.adoc`; the `Placement` and `Item template` prose of `guidance/design-spec.adoc`; any rule that reports a page structure.
-
-tracer:links[]
 --

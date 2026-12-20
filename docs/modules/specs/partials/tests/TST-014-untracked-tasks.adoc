@@ -5,6 +5,4 @@ Test method: Read `.gitignore` and `templates/gitignore`; run `git check-ignore 
 Expected evidence: Both ignore files list `tspec/`; `git check-ignore -v --no-index` names the `tspec/` rule for a path under it; `git ls-files tspec/` returns nothing, so no task checklist is tracked.
 
 Automated test path: `git check-ignore -v --no-index tspec/CHG-001/tasks.md`; `git ls-files tspec/`.
-
-tracer:links[]
 --

@@ -4,6 +4,4 @@ The graph declares one decision role, reports no validation error, and passes `t
 
 `antora-tracer validate` reports no error for the retired ADR, `npm run validate` reports `graph rules=ok`, and `npm run build` succeeds with the retired guidance page and the superseded ADR page.
 `DEC-026` carries the content of `ADR-001` and supersedes it, and `ADR-001` is reported as an item the graph still holds rather than an unknown role.
-
-tracer:links[]
 --

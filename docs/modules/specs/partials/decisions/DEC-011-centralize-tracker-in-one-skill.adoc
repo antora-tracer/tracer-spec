@@ -15,6 +15,4 @@ Decision:: Keep feature and change refinement separate, and centralize tracker a
 Rationale:: The workflow keeps product behavior, proposed change scope, detailed software requirements, and provider-specific interaction at their correct boundaries.
 
 Consequences:: `tspec-track` reads an existing ticket when explicitly requested; related graph items may carry optional shared `externalId` metadata. It only updates the approved `TSPEC refinement` section and never creates/imports tickets or manages status, backlog placement, or estimates.
-
-tracer:links[]
 --

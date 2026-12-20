@@ -11,6 +11,4 @@ Outcome:: `skills/tspec-refine-change/SKILL.md` asks the design item to carry a 
 Out-of-scope:: Changing the rendering toolchain or the Kroki configuration.
 Retrofitting diagrams into designs already recorded.
 The artifact taxonomy explored separately, which may restate how designs are read.
-
-tracer:links[]
 --

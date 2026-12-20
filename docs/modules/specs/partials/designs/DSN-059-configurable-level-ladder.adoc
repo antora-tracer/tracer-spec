@@ -27,6 +27,4 @@ Requiring every requirement below the broadest level to carry a `refines` link w
 Out-of-scope:: Level-driven coverage reporting and per-document site matrices. Core `0.43.0`'s attribute row filter makes `level == 'platform'` expressible, so this is a scope choice rather than a missing capability: the matrix work is a separate deliverable, not this change.
 Renaming the levels the workflow already assumes, and migrating any existing project's items.
 Any change to core.
-
-tracer:links[]
 --

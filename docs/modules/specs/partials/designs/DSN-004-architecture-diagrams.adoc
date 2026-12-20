@@ -7,6 +7,4 @@ Approach:: Register `asciidoctor-kroki` in the playbook under `asciidoc.extensio
 Architecture impact:: No ARC item is added or replaced. The deployment view (§7) gains the build-time diagram rendering step and the published-site asset directory; ARC-002 gains a diagram and its `updated_by` link.
 
 Alternatives and trade-offs:: DEC-019 records the rendering choice and its alternatives; DEC-018 records the notation default. One diagram per view rather than a single overview keeps each diagram beside the structure it explains, at the cost of more source blocks to maintain. Section-level diagrams cover every view; per-element diagrams are limited to ARC-002 because ARC-001 and ARC-003 have no internal structure that a diagram would show better than their prose. The build already fetches the UI bundle from a URL, so a build-time rendering service adds no new class of network dependency; a local rendering service configured through `kroki-server-url` covers an air-gapped build, and an unreachable service degrades to showing the diagram source with a warning rather than failing the build.
-
-tracer:links[]
 --

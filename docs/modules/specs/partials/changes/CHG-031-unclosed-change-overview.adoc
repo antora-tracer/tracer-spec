@@ -3,6 +3,4 @@
 Rationale:: `tspec status` takes one change ID, so a change owner must already know which changes exist to ask about any of them. `antora-tracer query by-role change` lists every change, closed ones included, and carries no actionability, and the classification that exists (`actionable`, `finished`, and the parent roll-up) is reported only per requested ID.
 Outcome:: `tspec status --all` prints one line per change that is neither closed nor rejected, naming its lifecycle status, whether it is actionable, and its next workflow action, and exits zero. The CLI reference documents the mode, the fields, and the mapping from status to next action.
 Out-of-scope:: Failing or gating on any change state, since this is a listing rather than a check; inferring whether a proposed change came from a feature ticket; changing the single-change output; the graph rules.
-
-tracer:links[]
 --

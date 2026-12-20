@@ -15,6 +15,4 @@ Options::
 Decision:: Leave the role set opt-in. The scaffold declares the roles a project needs, and the shipped material tells a reader how to tell the two configurations apart.
 Rationale:: `tspec-write-item` opens by telling the writer to confirm the role is declared, and `pages/reference/roles.adoc` names the growth roles as declared on demand, so an undeclared `design_spec` is the documented case rather than a gap. Scaffolding it would make every new project carry a role, a listing page, and a guidance page for a module design format that a small project has no modules worth specifying for.
 Consequences:: A scaffolded project does not carry the `DSP-<id>-<slug>` diagram axis, because it has no design specifications to draw; its `architecture.adoc` names three axes, which is correct for that project. A comparison between `templates/` and this repository's own content will differ by design, and a change that finds such a difference states which configuration it is judging before calling it drift.
-
-tracer:links[]
 --

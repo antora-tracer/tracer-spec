@@ -7,6 +7,4 @@ A bare directory scan reads configuration only from the working directory, so a 
 Outcome:: The agent instructions a scaffolded project receives allocate identifiers by passing the playbook the project configuration resolves, and name the hazard a directory scan carries.
 
 Out-of-scope:: The other instructions those files carry. The allocator itself, which the pinned core provides.
-
-tracer:links[]
 --

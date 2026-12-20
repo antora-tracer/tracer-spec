@@ -22,6 +22,4 @@
 | Frequency | Once per identifier while the project configures an allocator
 | Notes | Identifiers stay monotonic with holes: a proposal that never lands leaves its identifier unused, because git rather than the allocator owns the items
 |===
-
-tracer:links[]
 --

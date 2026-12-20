@@ -16,6 +16,4 @@ Deriving the content root inside `scaffold` would put the playbook read in a fun
 Merging the skipped files for the project owner is a guided merge, which the change excludes.
 
 Out-of-scope:: Merging those files for the project owner. Changing what the initializer writes when the project holds none of the files.
-
-tracer:links[]
 --

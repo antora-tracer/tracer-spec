@@ -19,6 +19,4 @@ Alternatives and trade-offs:: Leaving `macrosIn` on the macro spelling and keepi
 Matching a bare relation name in the cell, whatever its spelling, was rejected because the target's prefix is what pairs a row with the role that authors the relation, so a row without a prefix would document a relation for no role.
 Superseding `DSP-007` with a successor was rejected because no rule is added or removed and no module is replaced; a reader comparing the two specifications would find one sentence.
 Migrating the items alone, leaving the templates and the skills on the macro form, was rejected because the templates are what authors copy, so the corpus would drift back to the old spelling item by item.
-
-tracer:links[]
 --

@@ -4,6 +4,4 @@ Context:: The core `spec-driven-development` preset's `change.adoc` now carries 
 Decision:: tracer-spec's change role keeps the established three fields (Rationale, Outcome, Out-of-scope), matching CHG-004 and the current skill fallback.
 Consequences:: tracer-spec and the core preset diverge on the change field set.
 The skill follows whatever the guidance declares, so divergence is tolerated, and Open Questions and Notes can be added later as growth.
-
-tracer:links[]
 --

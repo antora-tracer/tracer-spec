@@ -45,6 +45,4 @@ Write-item creates one item of any declared role and wires its relations.
 Out-of-scope:: Resetting the example content to the new grammar.
 Field-level enforcement and matrix presentation details.
 The `skip-specs` escape for requirement-free changes remains unenforced.
-
-tracer:links[]
 --

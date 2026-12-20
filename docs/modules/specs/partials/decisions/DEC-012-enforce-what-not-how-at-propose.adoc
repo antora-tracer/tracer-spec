@@ -19,6 +19,4 @@ Decision:: Strengthen the Rules of the skills that write requirements — `tspec
 Rationale:: Semantic leakage cannot be linted; the cheapest effective lever is a self-check at authoring time, reusing the flag list the guidance already defines.
 
 Consequences:: Reduces but does not eliminate leakage; the human accept gate and the archive cold reviewer remain the backstops.
-
-tracer:links[]
 --

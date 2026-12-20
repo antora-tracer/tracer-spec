@@ -24,6 +24,4 @@ Counting them as reference mode would collapse the distinction the fifth mode ex
 Consequences:: The site's mode map records ten pages as self-traceability, and `self-traceability` gains the scope it previously lacked.
 A reader can place every published page from one statement, rather than from four group labels plus a sentence in `reference/roles.adoc`.
 Adding a listing page adds a self-traceability page, so the map is the page a new listing has to be recorded in.
-
-tracer:links[]
 --

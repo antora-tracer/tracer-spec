@@ -5,6 +5,4 @@ Test method: Run `node --test test/tspec-install.test.js`. Initialize a project,
 Expected evidence: The dry run reports the destinations that already match the shipped source and the one that differs, naming it, and writes nothing. The forced run replaces every workflow skill file the project holds, and the project holds no skill copy outside its harness directories.
 
 Automated test path: `test/tspec-install.test.js`.
-
-tracer:links[]
 --

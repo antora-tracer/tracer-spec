@@ -23,6 +23,4 @@ Out-of-scope:: A project whose spec-bearing content is split across several play
 ----
 include::example$diagrams/DSN-048-playbook-resolution.puml[]
 ----
-
-tracer:links[]
 --

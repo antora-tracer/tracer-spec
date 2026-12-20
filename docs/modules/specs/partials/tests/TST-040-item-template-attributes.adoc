@@ -8,5 +8,4 @@ The scaffold payload serves the same pages, so a project scaffolded from this re
 `npm run validate` exits 0 with `graph rules=ok`.
 
 Automated test path: `node --test test/item-templates.test.js`; `npm run validate`.
-tracer:links[]
 --

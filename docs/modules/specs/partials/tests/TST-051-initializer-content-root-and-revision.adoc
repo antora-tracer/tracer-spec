@@ -5,6 +5,4 @@ Test method: Run `node --test test/tspec-install.test.js`. Initialize a project 
 Expected evidence: The workflow content lands under the root the playbook declares, no default root is created, and `tspec.yml` records that root. The files the project already held are named, one per line, as files to merge. `tspec.yml` records the workflow revision the scaffold came from, and no skills tree is written into the project.
 
 Automated test path: `test/tspec-install.test.js`.
-
-tracer:links[]
 --

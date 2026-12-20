@@ -6,8 +6,6 @@
 Context:: Most choices are domain or specification clarifications, not architecture.
 Decision:: Record design as the decision role. Drop the ADR and design-concept distinction; add a design-concept role later if stable abstractions are needed.
 Consequences:: One decision role; no forced decision-to-concept link.
-
-tracer:links[]
 --
 [#DEC-016, item, role=decision, status=superseded, kind=business, supersedes=DEC-003, title="Model architecture elements, change designs, and ADRs"]
 --
@@ -31,8 +29,6 @@ Consequences:: The traceability model and templates need architecture, design, a
 Each change's design remains after closure, and archive updates the architecture baseline to reflect the implemented system.
 The accepted DEC-003 policy that design is recorded only as `decision` must be superseded when this change is implemented.
 
-
-tracer:links[]
 --
 
 [#DEC-029, item, role=decision, status=superseded, kind=business, title="Accumulate updated_by across every change that updated an item"]
@@ -50,6 +46,4 @@ Options::
 Decision:: Accumulate. `updated_by` records each change that has updated the item, newest last.
 Rationale:: Appending one line costs what replacing one line costs, so the choice is between keeping the history and discarding it. The repository's purpose is a trustworthy record of what changed and why, and an architecture element that lists only its latest writer makes a reader reconstruct the rest from change items. Nothing reads the relation today, and the one reader that might — the design-specification drift check, which walks items that name a specification — only widens its candidate set with older commits.
 Consequences:: An architecture item and a design specification grow one line per update. `ARC-002` is correct as it stands. The documentation states the accumulation instead of the singular rule.
-
-tracer:links[]
 --

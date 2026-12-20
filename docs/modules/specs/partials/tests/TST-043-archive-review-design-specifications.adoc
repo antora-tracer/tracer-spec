@@ -5,6 +5,4 @@ Test method: Read the three shipped definitions — `agents/oh-my-pi/tspec-confo
 Expected evidence: Each definition lists the design specifications the change and its design link with `updates:` among the records the review reads and asks for a per-specification `CURRENT|STALE` verdict beside the per-requirement verdicts; `tspec-archive` names those specifications in the brief it hands the reviewer at step 6 and lists a stale one among the stop conditions at step 7; the skills reference and the how-to summary state the same coverage. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes the archive entry and `designs.html`.
 
 Automated test path: `npm run validate`; `npm run build`. The three definitions, the skill, and the page are prose; no test judges prose.
-
-tracer:links[]
 --

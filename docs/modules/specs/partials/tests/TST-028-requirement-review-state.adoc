@@ -7,6 +7,4 @@ Expected evidence: Both configuration files declare `states: [draft, reviewed, a
 Limit: no rule reads an item's history, so the tests verify the declarations and the prose, not that any particular item passed through `reviewed`. That is the change's stated boundary: attribution is the git commit, not the graph.
 
 Automated test path: `jq empty skills/tspec-refine-feature/evals/evals.json`; `npm run validate`; `npm run build`.
-
-tracer:links[]
 --

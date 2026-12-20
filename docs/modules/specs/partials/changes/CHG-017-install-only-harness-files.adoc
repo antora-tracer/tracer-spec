@@ -5,6 +5,4 @@ Rationale:: `tspec init` always scaffolds the project and installs harness files
 Outcome:: A `tspec install` command installs the workflow skills and agent definitions into the selected harnesses without writing any scaffold file, so an existing project refreshes its harness files without touching project content. The package also ships agent definitions and installs them alongside skills, with the same `--tools`, `--scope`, `--link`, `--force`, and `--dry-run` semantics. `init` behavior is unchanged.
 
 Out-of-scope:: Changing the behavior of `init`; renaming or replacing `init`; an uninstall, list, or prune operation; scaffolding an `agents/` directory into new projects; adding agent conventions for harnesses that have none.
-
-tracer:links[]
 --

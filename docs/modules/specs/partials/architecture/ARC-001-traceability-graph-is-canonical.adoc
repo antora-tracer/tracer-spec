@@ -2,6 +2,4 @@
 --
 Summary:: The traceability graph is the durable source of record for requirements, changes, decisions, architecture items, and change designs.
 Description:: Antora pages publish the items; `traceability.yml` declares their roles and typed relations. External tickets may be associated as metadata but do not replace the graph.
-
-tracer:links[]
 --

@@ -23,6 +23,4 @@ Consequences:: The devbox shell must be entered, or `devbox run` must wrap a com
 `devbox.lock` must be committed for the pin to be reproducible; the repository's `*.lock` ignore rule would otherwise exclude it, so `.gitignore` carries a `!devbox.lock` exception.
 The declaration is not part of the scaffold templates, so it reaches no project created by `tspec init`.
 No requirement is recorded for this choice: a requirement needs one pass/fail verdict, and nothing yet asserts that the declared environment resolves, so a maintainability requirement should wait for a check that decides it.
-
-tracer:links[]
 --

@@ -14,6 +14,4 @@ The main use-case workflow guidance stays at `guidance/use-case.adoc`.
 Out-of-scope:: Splitting the workflow how-to into per-skill pages.
 Documenting the full `antora-tracer` CLI beyond `validate` (linked out to its own reference).
 Rewriting unrelated historical item content.
-
-tracer:links[]
 --

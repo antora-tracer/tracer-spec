@@ -2,6 +2,4 @@
 --
 Summary:: Requirements, decisions, architecture items, and change designs are durable; only the actionable task checklist is temporary.
 Description:: Archive removes `tspec/<change-id>/` after verification while durable graph items remain available for future changes and system understanding.
-
-tracer:links[]
 --

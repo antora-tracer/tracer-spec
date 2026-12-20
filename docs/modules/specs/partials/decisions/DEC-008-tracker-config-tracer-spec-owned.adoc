@@ -15,6 +15,4 @@ Decision:: Keep `tspec.yml` as a thin selector for `none`, GitHub, Jira, or Forg
 Rationale:: The workflow needs provider-specific ticket access, while credentials and ticket state remain user/provider-owned. A selector supports the existing providers without storing secrets or taking over tracker lifecycle.
 
 Consequences:: Scaffold `provider: none` by default. Use authenticated `gh` for GitHub, Jira Cloud REST with the user's existing `~/.netrc` host entry, and Forgejo's scoped issue API with `FORGEJO_TOKEN` from the process environment. Never place credentials in project config or command arguments. If authentication or safe body preservation fails, return a manual draft and do not write.
-
-tracer:links[]
 --

@@ -23,6 +23,4 @@
 | Notes | The tracker remains authoritative for estimate, backlog position, and ticket status
 |===
 
-
-tracer:links[]
 --

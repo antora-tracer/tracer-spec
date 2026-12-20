@@ -10,6 +10,4 @@ The extended report supersedes `REQ-078`'s "list only the harness files that wou
 Out-of-scope:: Choosing which side is authoritative.
 Rewriting installed files without `--force`.
 Stamping a scaffold revision.
-
-tracer:links[]
 --

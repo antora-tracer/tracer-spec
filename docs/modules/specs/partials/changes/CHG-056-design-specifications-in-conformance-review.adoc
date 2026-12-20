@@ -11,6 +11,4 @@ The three shipped agent definitions and `reference/skills.adoc` state the same c
 Out-of-scope:: A new `tspec check` rule for specification accuracy.
 Editing or superseding a specification the review finds stale.
 Judging a specification without reading the module's source.
-
-tracer:links[]
 --

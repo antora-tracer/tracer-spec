@@ -7,6 +7,4 @@ Expected evidence: The unreached association exits 1 naming the use case, the re
 The skill-side obligations (`REQ-156`, `REQ-157`) are checked by reading `skills/tspec-new-change/SKILL.md` and `skills/tspec-refine-change/SKILL.md`, not by an automated test, so they carry no verification here.
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
-
-tracer:links[]
 --

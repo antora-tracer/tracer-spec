@@ -12,6 +12,4 @@ Out-of-scope:: Automatic enforcement through validation or linting.
 The distinction is semantic and cannot be linted.
 A new review skill.
 Changes to the human acceptance gate or the archive cold reviewer.
-
-tracer:links[]
 --

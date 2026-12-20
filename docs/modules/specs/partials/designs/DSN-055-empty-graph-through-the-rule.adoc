@@ -12,6 +12,4 @@ Alternatives and trade-offs:: Reporting the empty graph only from the harvest an
 Having every reader tolerate the empty graph and report it silently would let `tspec status --all` and `tspec coverage` succeed over a project that declares nothing, which reads as a clean result.
 
 Out-of-scope:: What the other rules report. The conditions a content source that cannot be read produces, which the harvest already names.
-
-tracer:links[]
 --

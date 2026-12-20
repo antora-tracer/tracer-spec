@@ -5,6 +5,4 @@ Test method: Read the architecture row of the relation table in `docs/modules/sp
 Expected evidence: Each surface states that every change which has updated the item records itself with `updated_by`, rather than that the latest change replaces the edge; none keeps "the change that brought it to its current state". `ARC-002` carries `updated_by=CHG-012 CHG-018 CHG-056`, so the accumulated shape the prose now describes is the one the graph holds, and `DEC-029` records the choice. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes the reference and guidance pages.
 
 Automated test path: `npm run validate`; `npm run build`. The relation table and the two paragraphs are prose; no test judges prose.
-
-tracer:links[]
 --

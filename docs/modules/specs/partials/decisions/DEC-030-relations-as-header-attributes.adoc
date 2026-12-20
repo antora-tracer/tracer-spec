@@ -22,6 +22,4 @@ Consequences:: The widest headers become long lines: Asciidoctor accepts a block
 The role guidance `Item template` blocks, the relation table, the skills that quote the macro form, and the scaffolded pages state the attribute form, and `macrosIn` reads it, so `relations-documented` keeps reporting a relation the configuration and the reference do not both declare.
 An edit that retargets a relation on a baselined item remains visible in `diff` as a removed and an added relationship and is named by no immutability section; nothing in this repository gates on that section, so the exposure is a missing report rather than a failing check.
 A project scaffolded after this change starts in the attribute form, and a project on macros keeps working, since both forms parse, and migrates when it chooses.
-
-tracer:links[]
 --

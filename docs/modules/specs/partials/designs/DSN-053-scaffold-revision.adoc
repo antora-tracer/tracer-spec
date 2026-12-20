@@ -15,6 +15,4 @@ Depending on the workflow from `package.json` lets the package manager track the
 Keeping the `skills/` tree and teaching `install` to refresh it preserves the reference copy but leaves two destinations that can disagree, which is the state the change removes.
 
 Out-of-scope:: Reporting drift between an installed file and the shipped source, which `CHG-063` covers. Removing a `skills/` tree an existing project already holds. A version check that refuses to run.
-
-tracer:links[]
 --

@@ -5,6 +5,4 @@ Test method: Run `tspec init "Demo"` in an empty directory, then `npm install` a
 Expected evidence: The playbook registers `asciidoctor-kroki` with `kroki-fetch-diagram: true`, `package.json` lists `asciidoctor-kroki`, and each of the five architecture views carries an authoring slot; after adding a diagram to a slot the project builds and embeds it.
 
 Automated test path: manual scaffold verification.
-
-tracer:links[]
 --

@@ -25,6 +25,4 @@ Consequences:: Evaluations require the Claude Code CLI and its configured model 
 Runner executions must use disposable project copies and keep each configuration's workspace separate so skill-driven edits cannot contaminate the baseline.
 The initial report is a file-based review surface rather than a browser application.
 Expectation results measure declared checks, not overall reasoning quality, so transcripts remain available for human review.
-
-tracer:links[]
 --

@@ -21,6 +21,4 @@ Decision:: Add `asciidoctor-kroki` to the playbook's `asciidoc.extensions` with 
 Rationale:: Text source stays reviewable in pull requests, and fetching at build embeds the diagram so the published site is self-contained. Pinning the major version avoids the incompatible 2.x line.
 
 Consequences:: The documentation build depends on a rendering service at build time, configurable through `kroki-server-url`, which also lets an air-gapped build use a local service. The build already fetches the UI bundle from a URL, so this adds no new class of network dependency. An unreachable service degrades to showing the diagram source with a warning rather than failing the build.
-
-tracer:links[]
 --

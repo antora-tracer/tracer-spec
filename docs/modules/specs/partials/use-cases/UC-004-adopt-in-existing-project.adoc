@@ -23,6 +23,4 @@
 | Frequency | Once per project
 | Notes | The adoption path is currently undocumented; `tspec install` covers only harness files
 |===
-
-tracer:links[]
 --

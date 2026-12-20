@@ -14,6 +14,4 @@ The skills that name `antora-playbook.yml` literally read the configured playboo
 Out-of-scope:: Discovering the canonical playbook from the repository.
 A project whose spec-bearing content is split across several playbooks.
 Per-playbook configurations.
-
-tracer:links[]
 --

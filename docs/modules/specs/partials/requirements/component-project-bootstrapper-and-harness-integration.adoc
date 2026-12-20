@@ -1,13 +1,9 @@
 [#REQ-239, item, role=requirement, level=component, status=approved, title="Run the workflow's hygiene checks from the scaffolded validation entrypoint"]
 --
 The validation entrypoint a scaffolded project receives SHALL run the workflow's hygiene checks and fail on a finding.
-
-tracer:links[]
 --
 
 [#REQ-240, item, role=requirement, level=component, status=approved, title="Depend on the engine line the workflow ships with"]
 --
 The dependency line a scaffolded project receives for the traceability engine SHALL name the version range the workflow itself depends on.
-
-tracer:links[]
 --

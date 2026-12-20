@@ -9,6 +9,4 @@ When it reports one, it names each declaration in that root the workflow did not
 
 Out-of-scope:: Reading or migrating the earlier declaration form.
 Recognizing declaration forms the workflow has never shipped.
-
-tracer:links[]
 --

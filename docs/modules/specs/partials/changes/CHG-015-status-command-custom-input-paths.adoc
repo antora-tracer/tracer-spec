@@ -5,6 +5,4 @@ Rationale:: The status command currently assumes it is invoked from the project 
 Outcome:: `tracer-spec status <change-id>` accepts `-c, --config <path>` and `--docs <path>` independently. Without either option, it uses `traceability.yml` and `docs/` relative to the current working directory. Explicit relative paths also resolve from the current working directory. Status output and read-only behavior remain unchanged.
 
 Out-of-scope:: Automatic project-root discovery, changing path behavior for other commands, or tracker access.
-
-tracer:links[]
 --

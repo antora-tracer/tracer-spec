@@ -5,6 +5,4 @@ Test method: Run `node --test test/tracker-scaffold.test.js`. Initialize a proje
 Expected evidence: The instructions allocate every identifier with `antora-tracer next-id --prefix <PREFIX> <playbook>` and carry no bare `-i <docsRoot>` scan, so a project that configures an allocator cannot silently allocate a local identifier.
 
 Automated test path: `test/tracker-scaffold.test.js`.
-
-tracer:links[]
 --

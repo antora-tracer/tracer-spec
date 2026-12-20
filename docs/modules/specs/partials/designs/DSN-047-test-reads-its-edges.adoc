@@ -18,6 +18,4 @@ Adding a check rule was rejected: whether an item names the right updaters needs
 
 Out-of-scope:: `REQ-201`, the relation's storage, and the items it names.
 The other test items' prose.
-
-tracer:links[]
 --

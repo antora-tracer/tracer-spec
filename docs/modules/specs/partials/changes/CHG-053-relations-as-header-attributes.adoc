@@ -15,6 +15,4 @@ The relation table in `reference/roles.adoc` and the `tspec-write-item`, `tspec-
 The sweep lands as one commit, so `tspec-archive`'s baseline at `HEAD` presents no swept item as edited in place.
 
 Out-of-scope:: Widening `@antora-tracer/core`'s immutability check to relation attributes, and the archive skill's sentence for a permitted non-semantic edit; retargeting, adding, merging, or dropping any relation; any change to an item's status, title, or prose; `tracer:links[]` and the `Item template` field vocabulary; renumbering identifiers.
-
-tracer:links[]
 --

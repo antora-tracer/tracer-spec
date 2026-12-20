@@ -11,6 +11,4 @@ Outcome:: A design specification whose description turns on relations between pa
 Out-of-scope:: `DSP-003`, whose description is a list of five delegations a diagram would restate.
 Changing the renderer or the Kroki configuration.
 Giving an ARC element a diagram of its own, which `pages/guidance/architecture.adoc` already allows.
-
-tracer:links[]
 --

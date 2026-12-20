@@ -7,6 +7,4 @@ Approach:: Rewrite the skill's note to name what validation checks (roles, relat
 Architecture impact:: None. No ARC item is added, replaced, or superseded, and no component boundary changes. One skill file's prose changes.
 
 Alternatives and trade-offs:: Correcting the text is the only option available here: making the claim true would require the core to enforce the key, which is an upstream change tracked by REQ-084. Deleting the note entirely would leave the reader with no statement about the gate, and the gate is real workflow policy even though validation does not enforce it. Restating it as discipline preserves the rule while removing the false guarantee.
-
-tracer:links[]
 --

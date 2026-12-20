@@ -5,6 +5,4 @@ Rationale:: The arc42 baseline describes the architecture in prose only. Section
 Outcome:: Each architecture view carries a diagram where one aids understanding, authored as text and rendered at build time into the published site so a built page needs no runtime network. Authoring guidance documents a default notation and a project alternative, and the scaffold template carries the same diagram slots so new projects inherit them.
 
 Out-of-scope:: Changing the traceability model's roles or relations; adding a second preset; diagrams on non-architecture pages (requirements, changes, designs); a committed-image authoring workflow; localizing the rendering service.
-
-tracer:links[]
 --

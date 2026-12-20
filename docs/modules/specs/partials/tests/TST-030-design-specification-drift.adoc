@@ -7,6 +7,4 @@ Expected evidence: The module commit after the specification's own is reported w
 Limit: the check reads git, so uncommitted work is not a review; a specification and its module committed together share one timestamp and are never reported as drifted. The cases build a project without a playbook, so the playbook graph source is not exercised.
 
 Automated test path: `node --test test/design-spec-drift.test.js`; `node bin/tspec.js check --all` in the repository root.
-
-tracer:links[]
 --

@@ -7,6 +7,4 @@ Description:: `scaffold` resolves the packaged `templates/` tree, substitutes th
 ----
 include::example$diagrams/DSP-002-install-write-path.puml[]
 ----
-
-tracer:links[]
 --

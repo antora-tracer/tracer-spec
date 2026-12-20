@@ -12,6 +12,4 @@ Alternatives and trade-offs:: Leaving the note in `plans/` keeps the reasoning n
 Restating the strategy in the configuration reference duplicates it where the graph already holds decisions, and a page is not where a choice is recorded.
 
 Out-of-scope:: The allocator's implementation. The alternatives the decision records as options.
-
-tracer:links[]
 --

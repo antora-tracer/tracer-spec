@@ -5,6 +5,4 @@ Test method: Run `node --test test/tspec-install.test.js`. Install with `--tools
 Expected evidence: The agent appears under `.omp/agents/` and `.claude/agents/` as Markdown and under `.codex/agents/` as TOML defining `name` and `developer_instructions`; symlinks resolve to the package sources; Pi and the shared `.agents` directory write no agent file; user scope writes agents under `HOME` while slash commands stay project-local; shipped agent names collide with no bundled agent; `--force` replaces an existing or dangling symlink instead of writing through it, creating no file outside the harness directories.
 
 Automated test path: `test/tspec-install.test.js`.
-
-tracer:links[]
 --

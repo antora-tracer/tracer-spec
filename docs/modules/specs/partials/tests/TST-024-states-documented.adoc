@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js`, which covers six case
 Expected evidence: Each mismatch exits 1 naming the role and the state with `[states-documented]`; a row listing two roles is compared for both; a configured role absent from the table reports each of its declared states; a backticked relation name in a state row is ignored; the matching reference exits 0 with `graph rules=ok`. This repository exits 0 with `graph rules=ok`.
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
-
-tracer:links[]
 --

@@ -18,6 +18,4 @@ Decision:: Restate the rule per item in the requirement guidance, reference it f
 Rationale:: Atomicity is semantic at the edges, so the structural check would trade precision for automation. The conformance reviewer already reads each addressed requirement and needs one verdict per item, so a multi-obligation item is a defect there for free. Authoring-time guidance prevents the next occurrence; the cold review catches what slips through.
 
 Consequences:: The four superseded offenders are replaced by atomic successors. Earlier approved items that carried several SHALLs — REQ-005, REQ-006, REQ-028, REQ-029, REQ-038, REQ-050, REQ-052, REQ-053, REQ-054, and the REQ-066/067/068 diagram trio — were grandfathered at the time of this decision; CHG-021 has since superseded all twelve with atomic successors. Reviewers flag multi-obligation items as ambiguous verdicts and must exempt single-outcome "and" joins. If approved offenders keep appearing, revisit a validation warning.
-
-tracer:links[]
 --

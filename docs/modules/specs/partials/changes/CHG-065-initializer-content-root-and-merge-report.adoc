@@ -9,6 +9,4 @@ When it skips a file because the project already holds it, it reports that file 
 
 Out-of-scope:: Merging those files for the project owner.
 Changing what the initializer writes when the project holds none of the files.
-
-tracer:links[]
 --

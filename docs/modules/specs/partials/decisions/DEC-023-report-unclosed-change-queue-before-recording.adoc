@@ -26,6 +26,4 @@ A `proposed` change already is the parking lot — no design, no task checklist 
 
 Consequences:: `tspec-new-change` and `tspec-explore` carry the queue report; the create gate is prose plus one eval case, and the repository states that ceiling rather than implying enforcement.
 Implementing the guidance requires an approved requirement anchor and REQ-033 is `draft`, so its approval precedes the skill edit, and this decision stays `proposed` until that change lands.
-
-tracer:links[]
 --

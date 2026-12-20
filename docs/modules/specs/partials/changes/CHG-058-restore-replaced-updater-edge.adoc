@@ -9,6 +9,4 @@ Outcome:: `ARC-004` carries `updated_by=CHG-032 CHG-050`, newest last, so the it
 
 Out-of-scope:: Re-deriving each architecture item's updater list from commit history; the other four items each name the changes that updated them.
 Restating `CHG-032`'s claim that its edge dates from closure; its Outcome records what it did.
-
-tracer:links[]
 --

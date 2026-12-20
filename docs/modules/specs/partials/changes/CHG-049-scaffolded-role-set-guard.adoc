@@ -9,6 +9,4 @@ The comparison pairs `use_case` with `use-case.adoc`, so the file naming convent
 
 Out-of-scope:: Comparing `templates/` against this repository's own content, which `DEC-028` establishes as a difference by design.
 A graph rule in `tspec check --all`, since the scaffold is repository content rather than part of any project's graph.
-
-tracer:links[]
 --

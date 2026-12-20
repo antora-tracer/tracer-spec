@@ -5,6 +5,4 @@ Test method: Read `DEC-031`'s Context and Decision in `docs/modules/specs/partia
 Expected evidence: `DEC-031` supersedes `DEC-029`, restates the accumulation choice — one `updated_by` edge per change that has updated the item, newest last — and states its Context as the shape of the drift rather than the edge counts that moved, so no later `updated_by` edge makes it stale. `DEC-029` sits in the superseded collection with `status=superseded` and keeps its Context, Options, Decision, Rationale, and Consequences as written when it was accepted. The three dependants — `CHG-051`'s `records` and `DSN-037`'s and `DSN-044`'s `references` — name `DEC-031`, so `REQ-140`'s rule reports nothing. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes both decisions.
 
 Automated test path: `npm run validate`; `npm run build`. The two decision items and the three relation headers are read; no test judges prose.
-
-tracer:links[]
 --

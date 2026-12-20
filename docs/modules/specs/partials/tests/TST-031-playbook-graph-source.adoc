@@ -7,6 +7,4 @@ Expected evidence: The harvested run exits 1 naming `[design-spec-drift]` for `D
 Limit: the fixture playbook is minimal — a UI bundle URL, the tracer extension named by string, and no site theme or diagram service — so it exercises the harvest's aggregation, not Antora's rendering. Each case commits its fixture, because the harvest refuses a source that resolves to no commit.
 
 Automated test path: `node --test test/playbook-graph-source.test.js`.
-
-tracer:links[]
 --

@@ -7,6 +7,4 @@ Approach:: Correct the architecture page's §2 to name `partials/` for the item 
 Architecture impact:: None. No ARC item is added, replaced, or superseded, and no component boundary changes. The change edits prose on the architecture, CLI reference, roles, workflow how-to, and workflow explanation pages plus one diagram source; the stage lifecycle the ARC items describe is unchanged.
 
 Alternatives and trade-offs:: Editing the baseline prose and its diagram source in place is the only way to make the page describe the system that exists; superseding is for ARC items, not for arc42 prose. Adding a software requirement for each sentence would inflate the graph without adding an obligation the anchors lack.
-
-tracer:links[]
 --

@@ -8,6 +8,4 @@ Architecture impact:: None. One test file gains a case; no module, command, rule
 Alternatives and trade-offs:: A graph rule in `tspec check --all` was rejected: the scaffold is this repository's content on disk, not items in a project's graph, so a rule would read files outside the graph a project configures.
 A test that scaffolds into a temporary directory and inspects the result was rejected as the primary check, because it proves the same sets through the filesystem after `init` and hides which side disagreed. It stays covered by the existing scaffold tests.
 Comparing the scaffolded role set against this repository's configuration was rejected: the smaller set is the choice `DEC-028` records.
-
-tracer:links[]
 --

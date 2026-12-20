@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js`, which covers four cas
 Expected evidence: The listing prints `<id> status=<state> actionable=<bool> next=<token>` for each unclosed change, in `workflow.change.states` order then by ID, with `next` naming the advancing action; closed and rejected changes are absent; a parent with an unactionable child reports `actionable=false`; both misuse cases exit 1 with `Pass one change ID, or --all to report every unclosed change`; and this repository exits 0 listing its own queue.
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js status --all` in the repository root.
-
-tracer:links[]
 --

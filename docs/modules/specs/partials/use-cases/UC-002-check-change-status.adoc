@@ -23,6 +23,4 @@
 | Notes | The initial user request is the local feature source. No external ticket or externalId was supplied. Assumptions: accepted changes are actionable; closed changes are finished; a child change links to its parent through `refines`; the next action is a hint derived from the lifecycle state, not a separate record.
 |===
 
-
-tracer:links[]
 --

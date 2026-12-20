@@ -16,6 +16,4 @@ Out-of-scope:: Supporting other agent harnesses or model-provider APIs.
 Building a hosted evaluation service, custom web review UI, automatic prompt optimizer, or general-purpose grading platform.
 Treating automated text matches as a substitute for human review of nuanced reasoning.
 Changing the durable traceability model to represent evaluation cases as graph items.
-
-tracer:links[]
 --

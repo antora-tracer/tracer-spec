@@ -5,6 +5,4 @@
 A guidance page added for no declared role fails naming `orphanPage`, and a declared role whose page is removed fails naming `missingPage`; both were exercised by adding `zzz-orphan.adoc` to the guidance directory and by moving `use-case.adoc` aside, then restoring the tree.
 
 The comparison substitutes `{{docsRoot}}` before parsing the configuration, because the template is not valid YAML until the scaffolder does.
-
-tracer:links[]
 --

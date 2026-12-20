@@ -7,6 +7,4 @@ Approach:: Give `loadGraph` an ordered choice of graph sources. When `--docs` is
 Architecture impact:: None. No ARC item is added, replaced, or superseded. `ARC-001` (the graph is canonical) is unchanged: the change alters which content the graph is built from, not that it is the source of truth.
 
 Alternatives and trade-offs:: Keeping the local walk as the default and adding a `--playbook` flag inverts the priority, so a multi-source project must remember the flag and its default behavior stays wrong. Reading a `site-graph` snapshot adds a build step and a stale-file failure mode for no gain. Listing content roots in `traceability.yml` duplicates the playbook's `content.sources`, which is the very duplication the change removes, and Antora already resolves those sources. Requiring the playbook unconditionally would break a project with no playbook, so the local walk stays as the fallback; the cost is two code paths, chosen by one `existsSync` and one explicit-flag check. `harvestIntoGraph` needs a git worktree with at least one commit; a Tracer Spec project is a git repository (archive already uses `git worktree`), and a zero-commit repository yields an empty graph, which `loadGraph` reports as an error rather than an empty success.
-
-tracer:links[]
 --

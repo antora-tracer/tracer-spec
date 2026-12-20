@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js`, which covers six case
 Expected evidence: The status case exits 1 and names the item with `[status-state]`, and so does the no-status case; the requirement case exits 1 with `[accepted-requires-role]`, including for a status reachable from `accepted` rather than only `accepted` itself; the rule honours the role named by `requiresRoles` rather than assuming `requirement`; the clean graph prints `graph rules=ok` and exits 0; the missing-argument case exits 1 with a usage error; this repository prints `graph rules=ok`.
 
 Automated test path: `node --test test/change-status.test.js`; `node bin/tspec.js check --all` in the repository root.
-
-tracer:links[]
 --

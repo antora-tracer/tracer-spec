@@ -27,6 +27,4 @@ A requirement at a level the project does not declare is reported rather than ac
 The workflow's own default names stay in force for this repository.
 A project that wants a tier the workflow cannot express can declare it, and no core release is needed to name a tier.
 A preset may later ship the default ladder, because `roleMetadata` merges rather than being replaced.
-
-tracer:links[]
 --

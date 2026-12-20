@@ -8,6 +8,4 @@ Outcome:: The three shipped `tspec-conformance-reviewer` definitions read each d
 
 Out-of-scope:: A check rule comparing a specification's body with its module.
 Renaming `DSN-042` to the canonical "conformance review" wording: no configured relation records a later change's edit to another change's design item, and no design in the graph carries two `recorded_by` changes, so the edit would surface only as a `modified` row in that change's archive delta rather than as a link from the item it edited.
-
-tracer:links[]
 --

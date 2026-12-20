@@ -13,6 +13,4 @@ The change design settles the state in which a software requirement written whil
 `npm run validate` and `tspec check --all` stay green.
 
 Out-of-scope:: A rule that reads git history or a baseline to reject an illegal transition; distinct git identities per session or agent; a pull-request workflow or branch protection; a review role, review record items, or reviewer and timestamp fields on an item; retro-reviewing the 53 draft and 89 approved requirements; adding any other state to any other role.
-
-tracer:links[]
 --

@@ -1,55 +1,39 @@
 [#REQ-036, item, role=requirement, level=component, status=approved, refines=REQ-035, title="Classify actionable change states"]
 --
 The system SHALL report a leaf change as actionable exactly when its lifecycle status is `refined` or `accepted`.
-
-tracer:links[]
 --
 
 [#REQ-037, item, role=requirement, level=component, status=approved, refines=REQ-035, title="Classify finished changes"]
 --
 The system SHALL report a change as finished exactly when its lifecycle status is `closed`.
-
-tracer:links[]
 --
 
 [#REQ-085, item, role=requirement, level=component, status=approved, supersedes=REQ-038, refines=REQ-035, title="Roll up parent change actionability"]
 --
 WHEN an upper-level change is not closed or rejected and has one or more child changes linked by `refines`, the system SHALL report it as actionable exactly when every linked child change is actionable, applying the same rule recursively.
-
-tracer:links[]
 --
 
 [#REQ-039, item, role=requirement, level=component, status=approved, refines=REQ-035, title="Limit change status output fields"]
 --
 WHEN a user requests a change's status, the CLI SHALL report only the change ID, stored lifecycle status, actionable result, and finished result.
-
-tracer:links[]
 --
 
 [#REQ-040, item, role=requirement, level=component, status=approved, refines=REQ-035, title="Keep change status queries read-only"]
 --
 The change status query SHALL NOT modify traceability graph items or external tracker state.
-
-tracer:links[]
 --
 
 [#REQ-142, item, role=requirement, level=component, status=approved, refines=REQ-035, title="Report every unclosed change with its next action"]
 --
 WHEN a change owner asks for the status of the project's changes rather than of one change, the system SHALL report every change that is neither closed nor rejected with its lifecycle status, whether it is actionable, and the next workflow action for it.
-
-tracer:links[]
 --
 
 [#REQ-246, item, role=requirement, level=component, status=approved, title="Check that a change's tasks name the requirements its design realizes"]
 --
 WHEN the workflow checks a change that has a task checklist, the system SHALL report each requirement the design of that change realizes that no task names, and exit nonzero.
-
-tracer:links[]
 --
 
 [#REQ-247, item, role=requirement, level=component, status=approved, title="Check the identifiers a change's tasks name"]
 --
 WHEN the workflow checks a change that has a task checklist, the system SHALL report each identifier a task names that the graph does not hold, and exit nonzero.
-
-tracer:links[]
 --

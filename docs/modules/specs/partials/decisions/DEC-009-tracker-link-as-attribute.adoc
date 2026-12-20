@@ -15,6 +15,4 @@ Decision:: Use optional shared `externalId` scalar metadata on canonical graph i
 Rationale:: One external ticket can cover multiple graph items and independent changes. Local changes can omit the identifier without weakening traceability, which remains in graph relations.
 
 Consequences:: Related items MAY share an `externalId`. The reference remains outside graph validation and traceability matrices. Preserve unknown legacy `trackerId` metadata; do not auto-convert it.
-
-tracer:links[]
 --

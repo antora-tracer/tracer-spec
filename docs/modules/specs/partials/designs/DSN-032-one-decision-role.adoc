@@ -18,6 +18,4 @@ Alternatives and trade-offs:: Keeping both roles and adding the missing edge was
 Renaming the existing decisions to `ADR` preserves the acronym and renumbers 24 baselined items.
 Deleting `ADR-001` closes the role cleanly and destroys a decision record; the legacy declaration is the smaller cost, and it is visible in the configuration rather than implied.
 `kind` is a judgment at authoring time. The two documented values are `architecture` and `business`, and a wrong choice costs a reclassification, not a broken edge.
-
-tracer:links[]
 --

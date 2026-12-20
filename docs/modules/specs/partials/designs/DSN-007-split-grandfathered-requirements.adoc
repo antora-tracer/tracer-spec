@@ -7,6 +7,4 @@ Approach:: Split each offender into atomic successors at the level its obligatio
 Architecture impact:: No ARC item or component boundary changes. The architecture page's quality-requirements reference repoints from REQ-006 to REQ-083.
 
 Alternatives and trade-offs:: Keeping the design obligation at both levels would have produced two successors stating the same requirement, which is the duplication this change removes; the cost is that REQ-091 now supersedes two items and both successors' lineage is one level up. Retargeting historical edges to active successors rewrites history's targets rather than leaving them dangling; the alternative — leaving them pointed at superseded items — produces eight advisory warnings and leaves the reader following a dead end. Splitting the diagram trio into four items inflates the graph by two items over the minimum, but each maps to a separate verifiable outcome.
-
-tracer:links[]
 --

@@ -7,6 +7,4 @@ Expected evidence: Each of the three skills names the guidance's `Solution presc
 Limit: the case's behaviour is not executed automatically. `scripts/evaluate-skills.js` requires a `claude` executable and no stub is committed, so this item records the suite's shape and the surfaces' wording, not a model run. The runner has no negative file-content expectation, so the requirement's freedom from the mechanism rests on the case's `expected_output` and review.
 
 Automated test path: `jq empty skills/tspec-refine-change/evals/evals.json`; `npm run validate` in the repository root.
-
-tracer:links[]
 --

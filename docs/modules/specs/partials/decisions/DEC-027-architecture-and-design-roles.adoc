@@ -19,6 +19,4 @@ Rationale:: A system architecture model explains how the system is structured; p
 Consequences:: The traceability model and templates need `architecture`, `design`, and `decision` roles, guidance, relations, and collection pages.
 Each change's design remains after closure, and archive updates the architecture baseline to reflect the implemented system.
 The retired `adr` role is named only as the target of `decision → adr: supersedes`.
-
-tracer:links[]
 --

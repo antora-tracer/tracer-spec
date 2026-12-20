@@ -22,6 +22,4 @@
 | Frequency | Once per project
 | Notes | The dependency line decides which engine reports the findings
 |===
-
-tracer:links[]
 --

@@ -5,6 +5,4 @@ Test method: Run `node --test test/change-status.test.js` from the repository ro
 Expected evidence: Path overrides resolve independently from the caller's working directory, omitted options retain the `traceability.yml` and `docs/` defaults, and unreadable paths exit nonzero without a status line.
 
 Automated test path: `test/change-status.test.js`.
-
-tracer:links[]
 --

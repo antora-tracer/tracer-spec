@@ -24,6 +24,4 @@ Options::
 Decision:: Local by default, with a shared allocator a project opts into by naming an endpoint. Graph identity stays internal and the tracker association stays an item attribute, so neither depends on the other.
 Rationale:: The two options that fuse tracker identity with graph identity were dropped because a project may move between trackers, which is the case they cannot survive. The allocator is the only option that removes collisions between authors, and making it opt-in keeps the zero-infrastructure default for a project that does not need it. An unreachable allocator fails the command rather than falling back, because a silent fallback reintroduces exactly the collision the allocator was configured to prevent.
 Consequences:: Identifiers are monotonic with holes: an abandoned branch leaves its identifier unused, which is the price of git owning the items. The configuration carries an optional `idAllocation` block, the shipped instructions pass the playbook so that configuration loads, and `--local` remains available to a project that wants the scan.
-
-tracer:links[]
 --

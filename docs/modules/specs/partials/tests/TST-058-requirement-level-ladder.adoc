@@ -6,6 +6,4 @@ Then run `tspec levels requirement` and `tspec check --all` on this repository's
 Expected evidence: `tspec levels requirement` prints `role=requirement levels=product,component,software change-refinement=software feature-refinement=product,component` when the project declares no ladder, and the declared ladder in declared order when it declares one; an unknown role exits nonzero naming the declared roles. `tspec check --all` reports `[undeclared-level]` for a level outside the ladder and `[refines-narrower]` for a link whose target sits at a narrower declared level than the declaring requirement, whichever side authored the link; it accepts a link pointing up the ladder, a requirement carrying no link, and a requirement carrying no `level`. Both shipped refinement skills name `tspec levels requirement` and no longer assert fixed level names.
 
 Automated test path: `node --test test/level-ladder.test.js`; `node bin/tspec.js levels requirement` and `node bin/tspec.js check --all` in the repository root.
-
-tracer:links[]
 --

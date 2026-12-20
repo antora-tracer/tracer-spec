@@ -22,6 +22,4 @@ Out-of-scope:: A check rule comparing a specification's body with its module.
 Renaming `DSN-042` to the canonical "conformance review" wording: no configured relation records a later change's edit to another change's design item, so the edit would surface only as a `modified` row in that change's archive delta.
 
 Evidence: Reading the three definitions shows the widened read-set bullet with the `description` and check bullet unchanged; `npm run validate` reports no errors with `graph rules=ok`; `npm run build` publishes the same pages; `node --test test/tspec-install.test.js` passes 18 tests.
-
-tracer:links[]
 --

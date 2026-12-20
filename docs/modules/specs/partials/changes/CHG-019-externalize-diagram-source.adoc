@@ -5,6 +5,4 @@ Rationale:: CHG-018 embedded each architecture diagram inline in `architecture.a
 Outcome:: Each architecture diagram's source lives in `docs/modules/specs/examples/diagrams/` as a `.puml` file, included from its section or ARC partial with a diagram block whose body is `include::example$diagrams/<file>.puml[]`. Naming follows two axes: `view-<section>.puml` for a section diagram and `<ARC-id>-<slug>.puml` for an element diagram. The scaffold template carries the same directory, include form, and naming convention.
 
 Out-of-scope:: Installing or invoking a diagram reviewer; moving diagrams in other projects; changing the rendering stack or the diagram service; diagram content or layout.
-
-tracer:links[]
 --

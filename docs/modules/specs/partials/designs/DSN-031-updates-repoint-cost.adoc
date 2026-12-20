@@ -4,6 +4,4 @@ Context:: `updates` names the specification a change or a design altered, and `s
 Approach:: Two edits and one record. The `updates:DSP-NNN[]` row of the relation table in `pages/reference/roles.adoc` gains its On-supersession entry — re-point the edge to the successor, with the cost accepted in `DEC-024` — so the obligation is read where the relation is documented. `DEC-024` records the choice, the rejected alternative, and the signal it would have given up. `REQ-184` states the re-pointing duty the table documents. No code, no rule, and no baseline statement changes: `stale-link` already enforces the obligation, and its own row already says a successor must carry the link.
 Architecture impact:: None. No ARC item, `DSP`, or arc42 statement describes the relation table's supersession column, and the change touches a reference row, a decision, and a requirement.
 Alternatives and trade-offs:: Exempting `updates` beside `supersedes` is `DEC-024`'s rejected option: it would end the churn and also the report. A lineage identifier on items would keep the edge stable, but the configuration cannot express one and every relation would then need it. Re-pointing automatically was rejected because the graph is AsciiDoc edited by hand and no command writes items.
-
-tracer:links[]
 --

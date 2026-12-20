@@ -11,6 +11,4 @@ Architecture impact:: None. The change edits one instruction in a packaged templ
 Alternatives and trade-offs:: Passing `--config traceability.yml -i {{docsRoot}}` also loads the configuration and is shorter, but the playbook is what resolves the configuration in a project that keeps one, and the form a reader copies should be the form the other shipped files use.
 
 Out-of-scope:: The other instructions those files carry. The allocator itself, which the pinned core provides.
-
-tracer:links[]
 --

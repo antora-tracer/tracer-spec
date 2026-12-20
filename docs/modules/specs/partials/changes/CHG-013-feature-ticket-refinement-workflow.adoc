@@ -12,6 +12,4 @@ Mandatory epic or story items.
 Rewriting verified historical change records.
 
 Rejected:: Its outcome is already delivered: the feature-refinement requirements it was recorded to add are present as `REQ-030` to `REQ-034`, `REQ-112` to `REQ-119`, and `DEC-017`, and the shipped skills implement them.
-
-tracer:links[]
 --

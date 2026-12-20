@@ -11,6 +11,4 @@ The fixture also asserts component scoping, so two items sharing an ID in differ
 Out-of-scope:: Testing `antora-tracer`'s own harvest or Antora's render output.
 A fixture committed to the repository.
 Changing which graph source a command prefers.
-
-tracer:links[]
 --

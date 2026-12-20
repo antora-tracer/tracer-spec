@@ -27,6 +27,4 @@ Consequences:: A requirement introduced with a new element, or stated at a compo
 A link typed the wrong way is reported with the declaring requirement, the relation, and the target.
 The refinement tree's completeness stays a review question, answered by the trace disposition REQ-149 requires and by the change that introduces the requirement.
 The refinement coverage matrix keeps showing parentless rows, so the gap is visible to a reader without being an error.
-
-tracer:links[]
 --

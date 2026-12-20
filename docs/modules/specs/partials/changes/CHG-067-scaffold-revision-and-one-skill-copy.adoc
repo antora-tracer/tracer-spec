@@ -9,6 +9,4 @@ The scaffold places each workflow skill only in the harness directories the proj
 Out-of-scope:: Reporting drift between an installed file and the shipped source, which `CHG-063` covers.
 Removing a `./skills/` tree an existing project already holds.
 A version check that refuses to run.
-
-tracer:links[]
 --

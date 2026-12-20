@@ -5,6 +5,4 @@ Test method: Run `node --test test/playbook-graph-source.test.js`. Build a proje
 Expected evidence: The configured playbook is harvested, so the graph holds the item the default playbook's source does not. The model outside the root is read. The guidance page under the playbook's root is reported, which the stored root would not reach. The empty harvest names the content source it read and states that the sources resolved to a commit, and exits nonzero.
 
 Automated test path: `test/playbook-graph-source.test.js`.
-
-tracer:links[]
 --

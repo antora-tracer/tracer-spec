@@ -10,6 +10,4 @@ Outcome:: The `antora-tracer role-guidance change --config traceability.yml --co
 Out-of-scope:: The skill update that uses these templates belongs in a later change.
 Core-repo preset consistency needs a separate change in the core repository.
 The roles, relations, workflow, and validation stay unchanged.
-
-tracer:links[]
 --

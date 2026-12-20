@@ -5,6 +5,4 @@ Test method: Read `skills/tspec-refine-feature/SKILL.md` step 5 and `skills/tspe
 Expected evidence: The skill and the eval case name the transitions `workflow.requirement.transitions` declares. `CHG-039` verified the single `draft` → `approved` transition the configuration then declared, and no role listed a `reviewed` state; `CHG-040` added that state, so the configuration now declares `draft` → `reviewed` → `approved` and the skill, the eval case, and the how-to page name it. The eval file parses, `npm run validate` reports no errors with `graph rules=ok`, and the site build passes.
 
 Automated test path: `python3 -c "import json; json.load(open('skills/tspec-refine-feature/evals/evals.json'))"` for the eval file; `npm run validate`; `npm run build`. The skill and page prose is checked by reading it; no test judges prose.
-
-tracer:links[]
 --

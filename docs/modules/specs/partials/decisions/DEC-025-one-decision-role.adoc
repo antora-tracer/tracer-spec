@@ -24,6 +24,4 @@ Consequences:: `traceability.yml` and the scaffold template lose the `adr` role'
 `ADR-001` is superseded by a decision item carrying its body, and every decision gains a `kind`.
 Five shipped skills stop naming ADRs, and `guidance/adr.adoc` retires in favour of the decision guidance.
 The reciprocity rule reported separately is what catches the join edges this collapse rewires.
-
-tracer:links[]
 --

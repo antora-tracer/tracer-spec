@@ -7,6 +7,4 @@ Approach:: Move each diagram's source to `docs/modules/specs/examples/diagrams/<
 Architecture impact:: No ARC item is added or changed. The architecture page and the ARC-002 partial change only in how they reference diagram source.
 
 Alternatives and trade-offs:: Naming by section alone cannot express a second diagram in the same section, which the Building Block and Runtime views are expected to need; the two-axis scheme keeps the section role in the name and gives element diagrams the same identity as their ARC item. Naming by purpose alone reads better in a listing but loses the explicit link to the section or element a diagram belongs to. Keeping source inline is the smallest change and renders identically, but leaves every diagram undiscoverable to the reviewer and to any file-oriented tooling, which is the problem this change exists to solve. The include form inside a delimited block is preferred over the block macro because it keeps the notation and the source visibly adjacent in the page.
-
-tracer:links[]
 --

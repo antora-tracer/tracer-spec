@@ -5,6 +5,4 @@ Test method: Read each role guidance page the project provides under `docs/modul
 Expected evidence: All seven guidance pages (`adr`, `architecture`, `change`, `decision`, `design`, `documentation`, `use-case`) carry one `== Item template` heading; the scaffold's `templates/__DOCS__/modules/specs/pages/guidance/use-case.adoc` carries it too; validation and the site build exit 0 and both pages render an `Item template` section.
 
 Automated test path: `npx antora-tracer validate -i docs --config traceability.yml`; `npx antora antora-playbook.yml`; a heading count over `docs/modules/specs/pages/guidance/*.adoc` and the scaffold guidance page.
-
-tracer:links[]
 --

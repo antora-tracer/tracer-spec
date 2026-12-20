@@ -14,6 +14,4 @@ An item block whose body holds no line is not reported, since the parser keeps t
 A test in `test/change-status.test.js` covers a header with no content block, an empty body, a `tracer:links[]` body, and a header inside a verbatim block.
 
 Out-of-scope:: Changing `@antora-tracer/core`'s warning severity or its exit status; the pre-existing `superseded.adoc` relation-review notices, which are notices rather than defects and would block `validate --max-warnings 0`; a scan for the parser's other warning classes — a duplicate ID, an unresolved include — which would need one rule per class.
-
-tracer:links[]
 --

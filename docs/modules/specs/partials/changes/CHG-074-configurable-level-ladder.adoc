@@ -18,6 +18,4 @@ Filtering core's site matrices by level, and reporting coverage by the levels a 
 Renaming the workflow's default levels, or migrating any existing project's items to other level names.
 Changing the roles, the lifecycle states, or the change/design/tasks pipeline.
 Deciding a project's ladder for it: the declaration is authored per project, and no default is written into a project's configuration without the project declaring one.
-
-tracer:links[]
 --

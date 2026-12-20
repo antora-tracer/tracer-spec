@@ -5,6 +5,4 @@ Test method: Run `node --test test/tspec-install.test.js`. Initialize a project 
 Expected evidence: The scaffolded `validate` script equals the workflow's own script, so it chains `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and `tspec check --all`. The scaffolded `@antora-tracer/core` range equals the range the workflow's own `dependencies` declares.
 
 Automated test path: `test/tspec-install.test.js`.
-
-tracer:links[]
 --

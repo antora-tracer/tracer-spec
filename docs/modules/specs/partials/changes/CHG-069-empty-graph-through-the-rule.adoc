@@ -9,6 +9,4 @@ Outcome:: A graph that holds no items is reported as a graph-rule violation for 
 The report still names each content source a playbook harvest read.
 
 Out-of-scope:: What the other rules report. The harvest's report of the conditions it already names, which a content source that cannot be read still produces.
-
-tracer:links[]
 --

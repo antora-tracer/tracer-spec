@@ -5,6 +5,4 @@ Rationale:: The CLI currently uses `tracer-spec`, while workflow command names u
 Outcome:: The package exposes `tspec` as its executable; the install guide uses the existing GitHub repository source, and `init` and `status` behavior stays unchanged.
 
 Out-of-scope:: Renaming product, repository, or npm package identity; enabling public npm publication; retaining a `tracer-spec` alias; changing subcommand behavior.
-
-tracer:links[]
 --
