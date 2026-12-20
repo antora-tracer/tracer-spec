@@ -1,0 +1,19 @@
+[#CHG-073, item, role=change, status=proposed, addresses=REQ-021 REQ-022 REQ-023, title="Complete the site reference for the validate invocation, the nine skills, and the page modes"]
+--
+Rationale:: CHG-010 declared the site's CLI, skills, roles, and configuration references exhaustive, and put the full `antora-tracer` CLI out of scope beyond `validate`.
+`validate` was therefore in scope and is not documented to that depth: `reference/validation.adoc` shows one invocation and no flag, option, or argument reference.
+`reference/skills.adoc` is a four-column summary table, so no skill's trigger, arguments, operations, or configuration is stated, though REQ-022 asks for an exhaustive entry beside the task-oriented how-to.
+DEC-022 counts the authoring-guidance pages as reference mode and records its own cost: the directory tree does not show that mapping, so it has to be stated where a reader can find it.
+REQ-021, REQ-022, and REQ-023 all describe this one reference layer, and one pass over the same pages serves all three.
+
+Outcome:: `reference/validation.adoc` enumerates every `antora-tracer validate` flag, option, and argument with its default and its effect, and keeps the `tspec init` coverage already present.
+`reference/skills.adoc` gives each of the nine workflow skills an entry naming its trigger, its argument hint, the tools it may use, and the configuration keys it reads.
+The site states the page-to-mode mapping DEC-022 requires, so the reference mode of the authoring-guidance pages is visible to a reader rather than inferred from DEC-014.
+
+Out-of-scope:: Documenting the `antora-tracer` CLI beyond `validate`, which CHG-010 linked out to its own reference.
+Splitting the workflow how-to into per-skill pages, which DEC-013 rejected.
+Moving the authoring-guidance pages into `reference/`, which DEC-014 rejected.
+Changing any CLI or skill behaviour.
+
+tracer:links[]
+--
