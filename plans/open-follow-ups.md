@@ -5,6 +5,24 @@ Not durable traceability items — handoff notes.
 
 Recorded while closing `CHG-074` (the requirement level ladder).
 
+## Core: both role-* gaps are closed in `0.44.0`
+
+Core's `role-guidance-merge-and-metadata-report` is implemented (`584a8d3`) and
+released as `0.44.0`:
+
+- `roleGuidance` merges through `extends` per role and per key, so a project that
+  points one role at its own guidance page keeps the preset's `idPrefix`, and
+  `idPrefix: ""` clears an inherited one. Clearing is also what silences core's
+  `id-prefix-mismatch` lint rule for that role.
+- `antora-tracer role-metadata <role> [--json]` reports a role's declared
+  vocabulary for any declared role, whether or not it has a guidance page, and
+  reads the same resolver as `role-guidance --json`, so the two cannot disagree.
+
+Follow-up here, in a normal tracer-spec change once the pin moves past `0.44.0`:
+`resolveLevels` (`src/change-status.js`) parses `traceability.yml` itself, and can
+read the resolved ladder from `antora-tracer role-metadata requirement --json`
+instead, so a value a preset carries is read the same way by both tools.
+
 ## Core: the level ladder's counterpart is discharged
 
 `CHG-074` deferred two things to "the core counterpart change": filtering core's
