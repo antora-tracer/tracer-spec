@@ -7,9 +7,11 @@ Recorded while closing `CHG-074` (the requirement level ladder).
 
 ## Core: both role-* gaps are closed in `0.44.0`
 
-Core's `role-guidance-merge-and-metadata-report` is implemented (`584a8d3`),
-released as `0.44.0`, and archived (`8e4288f`, example site refreshed in
-`19d0b80`):
+Core's `role-guidance-merge-and-metadata-report` is implemented (`584a8d3`)
+and archived (`8e4288f`, example site refreshed in `19d0b80`). It is **not
+released**: `../core` carries `0.44.0` with a clean tree, but its commits are
+unpushed (`origin/main..HEAD` is three commits) and npm's `latest` is
+`0.43.0`.
 
 - `roleGuidance` merges through `extends` per role and per key, so a project that
   points one role at its own guidance page keeps the preset's `idPrefix`, and
@@ -19,10 +21,23 @@ released as `0.44.0`, and archived (`8e4288f`, example site refreshed in
   vocabulary for any declared role, whether or not it has a guidance page, and
   reads the same resolver as `role-guidance --json`, so the two cannot disagree.
 
-Follow-up here, in a normal tracer-spec change once the pin moves past `0.44.0`:
-`resolveLevels` (`src/change-status.js`) parses `traceability.yml` itself, and can
-read the resolved ladder from `antora-tracer role-metadata requirement --json`
-instead, so a value a preset carries is read the same way by both tools.
+**Corrected 2026-12-20: the follow-up this section used to record does not
+exist.** `resolveLevels` (`src/change-status.js:43`) reads
+`config.roleMetadata[role].levels`, and that `config` comes from core's
+`ConfigLoader.getConfig()` through `loadGraph` (`src/change-status.js:258-270`)
+— not from tracer-spec parsing `traceability.yml`, which it does only for
+`docsRoot` (`src/docs-root.js`). Core's `mergeConfig` merges `roleMetadata` per
+role and per key through `extends`, and that block is byte-identical in `0.43.0`
+and `0.44.0`; `0.44.0` adds the same treatment for `roleGuidance`. A
+preset-carried ladder is therefore already read, on the installed `0.43.0`, and
+no re-pin is involved.
+
+Measured on `0.43.0`, ladder carried by a preset and none in the project
+config: `tspec levels requirement` reports `levels=platform,component`; with the
+project declaring `[platform, component, software]` it reports all three; with
+the project overriding only a different vocabulary key it keeps the preset's
+`levels`. `role-metadata` reports the same `config.roleMetadata`, so the two
+cannot disagree.
 
 ## Core: the level ladder's counterpart is discharged
 
