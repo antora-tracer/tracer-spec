@@ -35,19 +35,37 @@ archive.
   (`src/change-status.js`). A *tracer-spec* preset could ship it — this project
   declares none, extending `minimal` only — but nothing requires it.
 
-## This repository: two scaffold defects found during `CHG-074`, not fixed
+## This repository: two scaffold defects found during `CHG-074`, both fixed
 
-Pre-existing, outside `CHG-074`'s scope, and each one breaks a fresh scaffold.
+Pre-existing and outside `CHG-074`'s scope; each one broke a fresh scaffold.
+Measured in a scaffolded project before and after the fix.
 
-- **`templates/antora-playbook.yml` ships a dead UI bundle URL.**
-  `opendevise/antora-ui-default` v2.1.2 `ui-bundle-2.1.2.zip` returns **404**,
-  while this project's own bundle returns 200. A scaffolded project cannot build
-  until the URL is corrected.
-- **A fresh scaffold fails its own `npm run validate`.** `empty-graph` fires on a
-  project that declares no items yet, and `guidance-page` fires on
-  `guidance/adr.adoc` — the retirement notice for the retired `adr` role, which
-  declares no `== Item template` heading. Both rules come from `ec2d709`, and the
-  scaffold's `validate` chains `tspec check --all`.
+- **`templates/antora-playbook.yml` shipped a dead UI bundle URL.**
+  `opendevise/antora-ui-default` v2.1.2 `ui-bundle-2.1.2.zip` returns **404**, so
+  `antora` stopped with `Failed to download UI bundle`. The template now names the
+  bundle this project builds with, `antora-ui-conemso` v1.2.1, which returns 200.
+- **The scaffolded `adr` guidance page declared no item template.**
+  `templates/__DOCS__/…/guidance/adr.adoc` carried the retirement notice alone,
+  so the `guidance-page` rule reported it; `REQ-129` requires every role guidance
+  page to declare its template under an `== Item template` heading. The template
+  page is now the project's own page, which retires the role to a decision
+  template. `tspec check --all` in a scaffold went from two violations to one.
+
+## This repository: a fresh scaffold's `npm run validate` is red by design
+
+The remaining violation is not a defect and cannot be fixed in a template. In a
+scaffolded project `tspec check --all` reports `empty-graph`, and
+`antora-tracer lint --max-warnings 0` fails on core's six
+`matrix-row-role-empty` warnings, because the project declares no items yet.
+Approved requirements ask for exactly that: `REQ-218` reports a content root that
+declares no items and exits nonzero, with the example "a project whose content
+root holds prose but no items"; `REQ-231` and `REQ-243` report the empty graph
+from `tspec check --all` whatever the graph source, naming the content source;
+and `REQ-241` pins the scaffolded `validate` chain, `--max-warnings 0` included.
+`test/tracker-scaffold.test.js` pins the scaffold at zero items, so the first
+`npm run validate` is red until the project records its first item.
+
+A green bootstrap is a change against those requirements, not a scaffold edit.
 
 ## This repository: documentation still names the fixed levels
 
