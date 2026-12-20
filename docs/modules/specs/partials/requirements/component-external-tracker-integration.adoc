@@ -5,7 +5,7 @@ The system SHALL preserve existing user-owned provider configuration when access
 tracer:links[]
 --
 
-[#REQ-016, item, role=requirement, level=component, status=reviewed, title="Read the named existing ticket through the configured provider"]
+[#REQ-016, item, role=requirement, level=component, status=approved, title="Read the named existing ticket through the configured provider"]
 --
 WHEN tracker information is requested for an existing supported ticket, the system SHALL read that ticket through the configured provider, identifying it by the ticket ID the user supplies. The item's `externalId` SHALL NOT be required, and SHALL NOT be resolved to a ticket automatically.
 
