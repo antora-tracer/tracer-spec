@@ -82,4 +82,6 @@ include::partial$decisions/DEC-023-report-unclosed-change-queue-before-recording
 
 include::partial$decisions/DEC-033-identifier-allocation-strategy.adoc[]
 
+include::partial$decisions/DEC-037-home-and-listing-pages-are-self-traceability-mode.adoc[]
+
 include::partial$decisions/superseded.adoc[opts=optional]

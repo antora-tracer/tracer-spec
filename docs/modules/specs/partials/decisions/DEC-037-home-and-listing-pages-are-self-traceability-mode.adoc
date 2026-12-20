@@ -1,0 +1,29 @@
+[#DEC-037, item, role=decision, kind=business, status=accepted, recorded_by=CHG-073, leads_to=REQ-023, title="The home page and the nine listing pages are self-traceability mode"]
+--
+Context:: REQ-023 fixes the modes as tutorial, how-to, reference, explanation, and self-traceability, and requires every site page to belong to exactly one.
+Four of `nav.adoc`'s groups name their mode — Tutorial, How-to guides, Reference, Explanation — so the pages beneath them are placed by their group label, and DEC-022 records reference mode for the authoring-guidance pages, which `reference/roles.adoc` states.
+The home page sits above every group in `nav.adoc` and the nine listing pages share one group named Project items, so ten published pages belong to a mode no page states; `self-traceability` is named in REQ-023 and DEC-022 and defined nowhere, so its scope is settled here or not at all.
+
+Options::
+* Count the ten pages as self-traceability mode.
+** Good: the mode exists for the pages that present the project's own traceable items, which is what the nine listing pages render and what the home page links into; no mode is invented and no page moves.
+** Bad: the home page teaches, guides, describes, and explains nothing, so the name fits it less well than it fits the listings, and this decision defines the mode's scope rather than citing an existing definition.
+* Count the ten pages as reference mode.
+** Good: the listing pages do state the graph's items, which is what reference material does, and it keeps the site's mode count to four in practice.
+** Bad: the four reference pages describe the tooling while the listings present this project's own items, and that is the distinction the fifth mode was added for; the home page describes no machinery at all.
+* Count the home page as explanation and the nine listing pages as self-traceability.
+** Good: the home page orients a reader rather than presenting items, which is closer to explanation than to the listings' job.
+** Bad: splits into two modes what `nav.adoc` presents as one landing surface feeding one group of listings, and the home page explains no topic.
+
+Decision:: The home page and the nine listing pages are self-traceability mode.
+The pages under the four mode-named navigation groups take the mode their group names, and the authoring-guidance pages remain reference mode per DEC-022.
+
+Rationale:: The listings render the project's own items and the home page links into them, so both present the project's traceable material rather than teaching it, guiding a reader through a goal, describing the tooling's machinery, or explaining a topic.
+Counting them as reference mode would collapse the distinction the fifth mode exists for, and splitting the landing surface from the listings it feeds would place two pages of one navigation group in different modes.
+
+Consequences:: The site's mode map records ten pages as self-traceability, and `self-traceability` gains the scope it previously lacked.
+A reader can place every published page from one statement, rather than from four group labels plus a sentence in `reference/roles.adoc`.
+Adding a listing page adds a self-traceability page, so the map is the page a new listing has to be recorded in.
+
+tracer:links[]
+--

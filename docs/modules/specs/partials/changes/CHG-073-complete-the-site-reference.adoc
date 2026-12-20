@@ -1,4 +1,4 @@
-[#CHG-073, item, role=change, status=refined, addresses=REQ-021 REQ-022 REQ-023, records=DSN-060, title="Complete the site reference for the validate invocation, the skill entries, and the page modes"]
+[#CHG-073, item, role=change, status=accepted, addresses=REQ-021 REQ-022 REQ-023, records=DSN-060 DEC-037, title="Complete the site reference for the validate invocation, the skill entries, and the page modes"]
 --
 Rationale:: CHG-010 declared the site's CLI, skills, roles, and configuration references exhaustive, and put the full `antora-tracer` CLI out of scope beyond `validate`.
 `validate` was therefore in scope and is not documented to that depth: `reference/validation.adoc` names the declared rules and the command that enforces each, and shows one invocation, but never documents `validate`'s own flags, options, or arguments.
