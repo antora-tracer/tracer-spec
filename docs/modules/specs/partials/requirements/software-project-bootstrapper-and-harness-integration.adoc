@@ -1,11 +1,11 @@
-[#REQ-007, item, role=requirement, level=software, status=reviewed, title="Resolve role guidance pages to existing files"]
+[#REQ-007, item, role=requirement, level=software, status=approved, title="Resolve role guidance pages to existing files"]
 --
 The system SHALL resolve each `roleGuidance.<role>.page` value to the guidance file that exists under `docs/modules/specs/pages/`.
 
 tracer:links[]
 --
 
-[#REQ-131, item, role=requirement, level=software, status=reviewed, refines=REQ-129, title="Scaffold the use-case guidance with its item template heading"]
+[#REQ-131, item, role=requirement, level=software, status=approved, refines=REQ-129, title="Scaffold the use-case guidance with its item template heading"]
 --
 The scaffold's `use-case` guidance page SHALL declare its item template block under an `== Item template` heading.
 
