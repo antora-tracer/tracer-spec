@@ -1,4 +1,4 @@
-[#REQ-041, item, role=requirement, level=software, status=draft, refines=REQ-035 REQ-039, title="Report one change status record"]
+[#REQ-041, item, role=requirement, level=software, status=reviewed, refines=REQ-035 REQ-039, title="Report one change status record"]
 --
 WHEN a user runs `tspec status <change-id>` from a project root and the ID resolves to a change, the system SHALL emit one status line containing only the change ID, persisted lifecycle status, actionable result, and finished result.
 
@@ -7,7 +7,7 @@ Example: Given `CHG-014` has status `proposed`, when the user runs `tspec status
 tracer:links[]
 --
 
-[#REQ-042, item, role=requirement, level=software, status=draft, refines=REQ-035 REQ-039, title="Reject IDs that do not identify changes"]
+[#REQ-042, item, role=requirement, level=software, status=reviewed, refines=REQ-035 REQ-039, title="Reject IDs that do not identify changes"]
 --
 IF the supplied ID does not resolve to exactly one item with role `change`, THEN the command SHALL exit with a nonzero status and write an error to standard error without writing a status line to standard output.
 
@@ -16,7 +16,7 @@ Example: Given `REQ-035` exists but no change has that ID, when the user runs `t
 tracer:links[]
 --
 
-[#REQ-043, item, role=requirement, level=software, status=draft, refines=REQ-036, title="Classify leaf change actionability"]
+[#REQ-043, item, role=requirement, level=software, status=reviewed, refines=REQ-036, title="Classify leaf change actionability"]
 --
 WHEN a change has no child changes linked to it by `refines`, the system SHALL report it as actionable exactly when its persisted lifecycle status is `refined` or `accepted`.
 
@@ -25,7 +25,7 @@ Example: A leaf change with status `accepted` is reported with `actionable=true`
 tracer:links[]
 --
 
-[#REQ-044, item, role=requirement, level=software, status=draft, refines=REQ-037, title="Classify finished change state"]
+[#REQ-044, item, role=requirement, level=software, status=reviewed, refines=REQ-037, title="Classify finished change state"]
 --
 The system SHALL report a change as finished exactly when its persisted lifecycle status is `closed`.
 
@@ -34,7 +34,7 @@ Example: A change with status `verified` is reported with `finished=false`; a ch
 tracer:links[]
 --
 
-[#REQ-045, item, role=requirement, level=software, status=draft, refines=REQ-085, title="Aggregate parent change actionability"]
+[#REQ-045, item, role=requirement, level=software, status=reviewed, refines=REQ-085, title="Aggregate parent change actionability"]
 --
 WHEN an unclosed, unrejected change has one or more child changes linked to it by `refines` and the hierarchy is acyclic, the system SHALL report it as actionable exactly when every linked child change is actionable, applying the same rule recursively. A cycle produces a nonzero error without a status line.
 
@@ -43,7 +43,7 @@ Example: An unclosed parent whose children are all `refined` or `accepted` is re
 tracer:links[]
 --
 
-[#REQ-046, item, role=requirement, level=software, status=draft, refines=REQ-040, title="Keep status command read-only"]
+[#REQ-046, item, role=requirement, level=software, status=reviewed, refines=REQ-040, title="Keep status command read-only"]
 --
 The status query SHALL NOT write to traceability graph files, temporary task files, or external tracker state.
 
@@ -52,7 +52,7 @@ Example: Running the status command leaves the project's graph and task files un
 tracer:links[]
 --
 
-[#REQ-047, item, role=requirement, level=software, status=draft, refines=REQ-039, title="Reject status results from duplicate item IDs"]
+[#REQ-047, item, role=requirement, level=software, status=reviewed, refines=REQ-039, title="Reject status results from duplicate item IDs"]
 --
 IF the project graph contains more than one definition for any item ID, THEN the status command SHALL exit nonzero and emit no status line.
 
@@ -70,7 +70,7 @@ Example: From outside the project, when the user runs `tspec status CHG-004 --co
 tracer:links[]
 --
 
-[#REQ-049, item, role=requirement, level=software, status=draft, refines=REQ-039, title="Reject unreadable status input paths"]
+[#REQ-049, item, role=requirement, level=software, status=reviewed, refines=REQ-039, title="Reject unreadable status input paths"]
 --
 IF the selected configuration or docs path cannot be read, THEN the command SHALL exit nonzero without printing a status line.
 

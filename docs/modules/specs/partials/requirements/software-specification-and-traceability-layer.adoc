@@ -73,7 +73,7 @@ Example: Given a graph of 1000 items, when `antora-tracer validate` runs, then i
 tracer:links[]
 --
 
-[#REQ-127, item, role=requirement, level=software, status=draft, refines=REQ-091, title="Check that a change with tasks records a design"]
+[#REQ-127, item, role=requirement, level=software, status=reviewed, refines=REQ-091, title="Check that a change with tasks records a design"]
 --
 WHEN a change has a temporary task checklist, the system SHALL verify that the graph records a durable design item for it, and SHALL report a nonzero result naming the change when it does not.
 
@@ -82,7 +82,7 @@ Example: Given `tspec/CHG-001/tasks.md` exists and no design item carries `recor
 tracer:links[]
 --
 
-[#REQ-128, item, role=requirement, level=software, status=draft, title="Report requirement test coverage from the graph"]
+[#REQ-128, item, role=requirement, level=software, status=reviewed, title="Report requirement test coverage from the graph"]
 --
 WHEN coverage is requested, the system SHALL report the number of current requirements that no test item verifies, alongside the total, and SHALL account for a superseded requirement separately from a current one.
 
