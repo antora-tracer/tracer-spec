@@ -1,9 +1,9 @@
 [#DSN-077, item, role=design, status=accepted, recorded_by=CHG-090, realizes=REQ-297 REQ-298, architecture=none, title="Design for CHG-090: exclude the installed copies in every destination and name each one"]
 --
 Context:: `REQ-297` requires the repository and the scaffold to exclude an installed copy of a shipped skill in every project-scope destination. `REQ-298` requires the how-to page to name each of those destinations.
-`src/scaffold.js:180` to `src/scaffold.js:182` declare the destinations: `.omp/skills` for oh-my-pi, `.claude/skills` for claude, `.agents/skills` for codex and for agents, and `.pi/skills` for pi. `reference/cli.adoc:67` documents all four.
+The harness table `src/scaffold.js:157` to `src/scaffold.js:183` declares the destinations: `.omp/skills` for oh-my-pi at `src/scaffold.js:160`, `.claude/skills` for claude at `src/scaffold.js:168`, `.agents/skills` for codex at `src/scaffold.js:176` and for agents at `src/scaffold.js:182`, and `.pi/skills` for pi at `src/scaffold.js:181`. The rows `reference/cli.adoc:64` to `reference/cli.adoc:68` document all four.
 The rules `CHG-088` added cover `.agents`, `.claude`, and `.omp`, which are the three tools the scaffold defaults install. `.pi/skills` carries no rule, so `--tools pi` and `--tools all` leave nine untracked directories.
-`templates/gitignore` carries no rule at all, and `src/scaffold.js:90` writes that file as the scaffolded project's `.gitignore`. A project that follows the README step and the how-to can therefore commit the copies.
+`templates/gitignore` carries no rule at all, and `src/scaffold.js:93` writes that file as the scaffolded project's `.gitignore`. A project that follows the README step and the how-to can therefore commit the copies.
 `REQ-132` is the sibling duty for `tspec/`, and it names the repository and the scaffold. `TST-014` already reads both ignore files, so the verification has a home.
 The how-to page names three destinations at `how-to/attach-a-technique-skill.adoc:11`, so a Pi project cannot follow `REQ-293` from the page.
 
@@ -17,7 +17,7 @@ Verification runs `git check-ignore -v --no-index` for all four destinations in 
 Architecture impact:: None. The change writes one packaged template and this repository's ignore file, and it adds no CLI surface. So `ARC-004` stays as written: `tspec init` still scaffolds a project from the packaged templates. `DSP-002` describes `src/scaffold.js`, which this change does not edit, and its account of the packaged tree stays true.
 
 Alternatives and trade-offs:: Ignoring every skill a project harness directory holds was rejected. A technique skill is a project file, and this repository commits `asd-ste100`. A broad rule would hide it from `git status`.
-Covering the repository alone was rejected. `src/scaffold.js:90` writes a scaffolded project's `.gitignore` from `templates/gitignore`, so a repository rule protects this checkout only.
+Covering the repository alone was rejected. `src/scaffold.js:93` writes a scaffolded project's `.gitignore` from `templates/gitignore`, so a repository rule protects this checkout only.
 Warning the reader in the how-to was rejected. A warning leaves the accidental commit reachable, and the ignore rule states the exclusion once for every project.
 Ignoring the copies a user-scope install writes was left out. Those directories sit outside a project tree, where no project ignore file reaches.
 Deriving the rules from the destination map at scaffold time was left out. It moves an ignore file's contents into code, and the template stays the file a reader can inspect.
