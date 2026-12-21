@@ -41,7 +41,7 @@ echo ""
 # `tspec check --all` reports a stage key no project harness directory holds.
 # Install the workflow skills at project scope so the mapping resolves.
 echo "Installing workflow skills at project scope..."
-npx --no-install tspec install --scope project --tools agents
+node bin/tspec.js install --scope project --tools agents
 echo "✅ Workflow skills installed"
 echo ""
 

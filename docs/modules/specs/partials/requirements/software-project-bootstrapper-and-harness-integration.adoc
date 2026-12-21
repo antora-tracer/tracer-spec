@@ -61,7 +61,7 @@ WHEN `tspec check --all` reads a project that attaches skill names to a workflow
 Example: Given `tspec.yml` attaches `tdd-workflow` to `tspec-apply-changes` while the project holds `tspec-apply-change`, when `tspec check --all` runs, it names `tspec-apply-changes` and exits nonzero.
 --
 
-[#REQ-293, item, role=requirement, level=software, status=draft, refines=REQ-260, title="Leave every attached stage key resolvable in a project harness directory"]
+[#REQ-293, item, role=requirement, level=software, status=approved, refines=REQ-260, title="Leave every attached stage key resolvable in a project harness directory"]
 --
 WHEN a project attaches a technique skill under `stageSkills`, its setup SHALL leave every stage key resolvable in a project harness directory.
 
