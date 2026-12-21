@@ -8,8 +8,11 @@ This guide turns an empty directory into a Tracer Spec Workflow project with a s
 
 [source,bash]
 ----
-npm install -g git+https://github.com/antora-tracer/tracer-spec.git
+npm install -g @antora-tracer/tspec
 ----
+
+The package carries the CLI, the scaffold templates, and the workflow skills, so the registry install is all a project needs.
+To follow working-tree edits instead, install from the repository: `npm install -g git+https://github.com/antora-tracer/tracer-spec.git`.
 
 The CLI needs Node.js 20+.
 
