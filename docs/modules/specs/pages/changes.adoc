@@ -184,4 +184,6 @@ include::partial$changes/CHG-088-attach-a-technique-skill.adoc[]
 
 include::partial$changes/CHG-089-stage-key-reads-mapping.adoc[]
 
+include::partial$changes/CHG-090-installed-copies-out-of-version-control.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

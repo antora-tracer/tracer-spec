@@ -447,3 +447,10 @@ WHEN a design specification is superseded, an `updates` edge naming it SHALL rem
 
 Example: Given an accepted specification that two changes have updated, when a third change supersedes it with a successor, then the two edges still name the superseded item and the third names the successor, and no edge is re-pointed.
 --
+
+[#REQ-297, item, role=requirement, level=software, status=approved, refines=REQ-132, title="Exclude the installed copies of the shipped skills in every project harness destination"]
+--
+The repository and the scaffold SHALL exclude an installed copy of a shipped workflow skill from version control in every directory the CLI declares as a project-scope skill destination.
+
+Example: Given the CLI declares `.omp/skills`, `.claude/skills`, `.agents/skills`, and `.pi/skills` as project-scope skill destinations, when a reader runs `tspec install --scope project --tools all` in the repository and in a freshly scaffolded project, then `git status` names no installed copy.
+--

@@ -74,3 +74,10 @@ WHEN a project attaches a skill to a stage key, the system SHALL report each key
 
 Example: Given `tspec.yml` attaches `tdd-workflow` to `tspec-write-item`, a shipped skill that declares no load obligation, when `tspec check --all` runs, it names the key and exits nonzero.
 --
+
+[#REQ-298, item, role=requirement, level=software, status=approved, refines=REQ-293, title="Name every project-scope skill destination in the technique-skill how-to"]
+--
+WHEN the how-to page states where a project puts a technique skill, the page SHALL name every directory the CLI declares as a project-scope skill destination.
+
+Example: Given the CLI reference lists four project-scope skill destinations, when a reader opens the how-to page, then the page names the same four.
+--

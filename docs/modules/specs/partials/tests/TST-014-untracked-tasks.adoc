@@ -1,8 +1,8 @@
-[#TST-014, item, role=test, verifies=REQ-132, title="The temporary task directory is excluded from version control"]
+[#TST-014, item, role=test, verifies=REQ-132 REQ-297, title="The temporary task directory and the installed workflow skills are excluded from version control"]
 --
-Test method: Read `.gitignore` and `templates/gitignore`; run `git check-ignore -v --no-index tspec/CHG-001/tasks.md` in the repository and in a freshly scaffolded project.
+Test method: Read `.gitignore` and `templates/gitignore`. Run `git check-ignore -v --no-index tspec/CHG-001/tasks.md`, and run the same check for one skill copy under each project-scope destination: `.omp/skills/tspec-archive/SKILL.md`, `.claude/skills/tspec-archive/SKILL.md`, `.agents/skills/tspec-archive/SKILL.md`, and `.pi/skills/tspec-archive/SKILL.md`. Run each check in the repository and in a freshly scaffolded project. Run it as well for `.agents/skills/asd-ste100/SKILL.md`, which is a technique skill this repository holds.
 
-Expected evidence: Both ignore files list `tspec/`; `git check-ignore -v --no-index` names the `tspec/` rule for a path under it; `git ls-files tspec/` returns nothing, so no task checklist is tracked.
+Expected evidence: Both ignore files list `tspec/` and all four destinations. `git check-ignore -v --no-index` names the rule for the task path and for each of the four skill copies in both places, and it names no rule for the technique skill, so `asd-ste100` stays trackable. `git ls-files tspec/` returns nothing, so no task checklist is tracked, and `git ls-files .agents/skills/asd-ste100/` names the vendored files.
 
-Automated test path: `git check-ignore -v --no-index tspec/CHG-001/tasks.md`; `git ls-files tspec/`.
+Automated test path: `git check-ignore -v --no-index tspec/CHG-001/tasks.md`; `git check-ignore -v --no-index` for each of the four skill copies; `git check-ignore -v --no-index .agents/skills/asd-ste100/SKILL.md`; `git ls-files tspec/`.
 --

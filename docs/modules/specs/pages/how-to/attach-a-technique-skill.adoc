@@ -8,7 +8,7 @@ This guide attaches the Simplified Technical English skill to four stages, and t
 == Install the skill in the project
 
 The workflow ships no technique skill, so the project installs the one it attaches.
-Put it in a project harness directory: `.agents/skills/<name>/SKILL.md`, `.claude/skills/<name>/SKILL.md`, or `.omp/skills/<name>/SKILL.md`.
+Put it in a project harness directory: `.agents/skills/<name>/SKILL.md`, `.claude/skills/<name>/SKILL.md`, `.omp/skills/<name>/SKILL.md`, or `.pi/skills/<name>/SKILL.md`.
 This repository holds `asd-ste100` at `.agents/skills/asd-ste100/` and pins its source, commit, and hash in `skills-lock.json`.
 
 Keep technique skills at project scope.
