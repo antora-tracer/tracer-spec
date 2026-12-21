@@ -37,6 +37,7 @@ stageSkills:
   tspec-archive: [asd-ste100]
 ----
 
+Each key names one of the six shipped stage skills, which declare `loads: stageSkills` in their frontmatter.
 Each value is one skill name or a list of them.
 The stage skill loads every attached skill the project holds before it does the stage's work.
 
@@ -54,7 +55,7 @@ Attach per stage, not per role: a stage loads its attached skills for every role
 | test | `TST` | `tspec-apply-change`, `tspec-archive`
 |===
 
-The example above therefore governs the change, design, decision, and test text of those stages.
+The example above therefore governs the change, design, decision, architecture, and test text of those stages.
 It also reaches the requirement text that `tspec-refine-change` writes.
 Attach the skill to the stages whose roles need it, and accept the extra reach.
 
@@ -73,11 +74,12 @@ Run the graph checks:
 npx tspec check --all
 ----
 
-The check reports three defects and exits nonzero:
+The check reports four defects and exits nonzero:
 
+* a stage key no shipped stage skill reads
+* a stage skill the project does not hold
 * an attached name no project harness directory holds
 * an attached skill whose frontmatter declares a different stage
-* a stage key that names no workflow skill the package ships
 
 A mapping that resolves prints `graph rules=ok` and exits 0.
 

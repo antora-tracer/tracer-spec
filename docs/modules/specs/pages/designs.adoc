@@ -297,4 +297,8 @@ include::partial$designs/DSN-074-close-inline-literals.adoc[]
 
 include::partial$designs/DSN-075-attach-a-technique-skill.adoc[]
 
+== CHG-089 — Report a stage key that no shipped stage skill reads
+
+include::partial$designs/DSN-076-stage-key-reads-mapping.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

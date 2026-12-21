@@ -67,3 +67,10 @@ WHEN a project attaches a technique skill under `stageSkills`, its setup SHALL l
 
 Example: Given `tspec.yml` attaches `asd-ste100` to `tspec-refine-change` and the checkout holds no workflow skill, when the setup script runs, it installs the nine workflow skills. `tspec check --all` then reports `graph rules=ok`.
 --
+
+[#REQ-296, item, role=requirement, level=software, status=approved, refines=REQ-263, title="Report a stage key that no shipped stage skill reads"]
+--
+WHEN a project attaches a skill to a stage key, the system SHALL report each key that no shipped stage skill reads, and exit nonzero.
+
+Example: Given `tspec.yml` attaches `tdd-workflow` to `tspec-write-item`, a shipped skill that declares no load obligation, when `tspec check --all` runs, it names the key and exits nonzero.
+--
