@@ -1,4 +1,4 @@
-[#DSN-076, item, role=design, status=accepted, recorded_by=CHG-089, realizes=REQ-296, architecture=none, references=DEC-040, updates=DSP-011, title="Design for CHG-089: make the stage key set the skills that load the mapping"]
+[#DSN-076, item, role=design, status=accepted, recorded_by=CHG-089, realizes=REQ-296, architecture=none, references=DEC-040, title="Design for CHG-089: make the stage key set the skills that load the mapping"]
 --
 Context:: REQ-263 makes the check report a stage key the project does not hold. The rule read the packaged skills directory for the other half, so every shipped skill name passed as a key. `tspec-validate`, `tspec-track`, and `tspec-write-item` ship as commands and read no mapping, so a key naming one of them loaded nothing and reported nothing.
 
@@ -8,7 +8,7 @@ A key outside that set is reported on its own. A stage skill the project does no
 `skillFrontmatter` is the one reader of a skill's leading YAML block. A technique skill's `stage` stamp and a stage skill's `loads` declaration therefore parse the same way.
 The shipped roster is unchanged. The three command skills say what they are by leaving the declaration out.
 
-Architecture impact:: None. The change edits no architecture item's description. `ARC-004` still describes the install surface, and `ARC-005` still describes the published site. `ARC-006` already states that a stage loads the technique skills a project attaches. The design specification `DSP-011` records the rule, so this change updates it.
+Architecture impact:: None. The change edits no architecture item's description. `ARC-004` still describes the install surface, and `ARC-005` still describes the published site. `ARC-006` already states that a stage loads the technique skills a project attaches. The design specification `DSP-011` records the rule, and a specification is frozen in `accepted`, so this change writes its successor `DSP-012` and retires `DSP-011` unchanged.
 
 Alternatives and trade-offs:: Detecting a reader from the load sentence in the skill's body was rejected. A machine contract that lives in a sentence is prose, and this module reads contracts from frontmatter, as `skillStageAttribute` states.
 Restating the six stage names as a list in the checker was rejected. The list would drift from the skills it describes, which is why the shipped set is read from the packaged directory at check time.

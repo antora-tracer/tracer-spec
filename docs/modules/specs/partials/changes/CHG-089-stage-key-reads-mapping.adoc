@@ -1,4 +1,4 @@
-[#CHG-089, item, role=change, status=implemented, addresses=REQ-261 REQ-263 REQ-296, records=DSN-076, title="Report a stage key that no shipped stage skill reads"]
+[#CHG-089, item, role=change, status=implemented, addresses=REQ-261 REQ-263 REQ-296, records=DSN-076, updates=DSP-012, title="Report a stage key that no shipped stage skill reads"]
 --
 Rationale:: The `stage-skill` rule read the packaged skills directory for the shipped half. Every one of the nine skill names therefore passed as a stage key. Three of the nine skills are commands rather than stages: `tspec-validate`, `tspec-track`, and `tspec-write-item` load no mapping. A project that keyed the mapping to one of them loaded nothing. The check reported nothing, which is the silence REQ-261 and REQ-263 exist to remove.
 Outcome:: A stage skill declares the load obligation in its frontmatter: `loads: stageSkills`. The rule keeps the packaged skills that declare it, so the six stage skills are the keys it accepts. `tspec check --all` now reports a key naming `tspec-write-item`, `tspec-track`, or `tspec-validate`, and `test/stage-skills.test.js` asserts the reported message.
