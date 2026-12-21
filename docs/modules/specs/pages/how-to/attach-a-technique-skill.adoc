@@ -54,7 +54,7 @@ Attach per stage, not per role: a stage loads its attached skills for every role
 | test | `TST` | `tspec-apply-change`, `tspec-archive`
 |===
 
-The example above therefore governs the change, design, decision, and test text of those stages.
+The example above therefore governs the change, design, decision, architecture, and test text of those stages.
 It also reaches the requirement text that `tspec-refine-change` writes.
 Attach the skill to the stages whose roles need it, and accept the extra reach.
 
@@ -77,7 +77,7 @@ The check reports three defects and exits nonzero:
 
 * an attached name no project harness directory holds
 * an attached skill whose frontmatter declares a different stage
-* a stage key that names no workflow skill the package ships
+* a stage key that names no workflow skill the project holds, or one the package does not ship
 
 A mapping that resolves prints `graph rules=ok` and exits 0.
 

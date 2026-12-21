@@ -21,7 +21,7 @@ docsRoot: {{docsRoot}}
 # each attached skill the project holds before it does the stage's work. Install
 # the skills yourself in a project harness directory; `tspec install --force`
 # never replaces them, and `tspec check --all` reports a key or a name that
-# resolves to nothing. See how-to/attach-a-technique-skill.adoc.
+# resolves to nothing.
 # stageSkills:
 #   tspec-refine-change: [asd-ste100]
 
