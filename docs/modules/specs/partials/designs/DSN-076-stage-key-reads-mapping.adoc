@@ -7,6 +7,7 @@ The rule reads the packaged skills directory and keeps the names that declare it
 A key outside that set is reported on its own. A stage skill the project does not hold is reported with the probed harness directories, so one defect yields one finding.
 `skillFrontmatter` is the one reader of a skill's leading YAML block. A technique skill's `stage` stamp and a stage skill's `loads` declaration therefore parse the same way.
 The shipped roster is unchanged. The three command skills say what they are by leaving the declaration out.
+The test record `TST-059` names the eight cases the test file runs and verifies `REQ-296` beside the three obligations `REQ-261` to `REQ-263` state.
 
 Architecture impact:: None. The change edits no architecture item's description. `ARC-004` still describes the install surface, and `ARC-005` still describes the published site. `ARC-006` already states that a stage loads the technique skills a project attaches. The design specification `DSP-011` records the rule, and a specification is frozen in `accepted`, so this change writes its successor `DSP-012` and retires `DSP-011` unchanged.
 
