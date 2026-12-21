@@ -1,9 +1,10 @@
-[#TST-067, item, role=test, verifies=REQ-292 REQ-294 REQ-295, title="A release is guarded by the tag, the version, and the maintenance branch, and the branch derives its component version"]
+[#TST-067, item, role=test, verifies=REQ-294 REQ-295, title="A release is guarded by the tag, the version, and the maintenance branch, and the branch derives its component version"]
 --
 Test method: Run `node --test test/release-check.test.js`, which covers six cases: a consistent release, a missing git tag, a missing maintenance branch, a branch descriptor that pins a literal version, an unversioned branch descriptor, and an unreadable branch descriptor.
 Then run `node scripts/release-check.js` in the repository root, which reads the live state of this repository.
 
-Expected evidence: `node --test test/release-check.test.js` passes all six cases. `node scripts/release-check.js` prints `✓ release consistent` and exits 0 while the `v` tag for the released version, the `package.json` version, and the `v<major>.<minor>.x` branch whose descriptor projects the version from the refname all agree; any disagreement prints one `✖` line per finding and exits 1, and the release workflow runs the script between the suite and the staging step.
+Expected evidence: `node --test test/release-check.test.js` passes all six cases. `node scripts/release-check.js` prints `✓ release consistent` and exits 0 while the `v` tag for the released version, the `package.json` version, and the `v<major>.<minor>.x` branch whose descriptor projects the version from the refname all agree; any disagreement prints one `✖` line per finding and exits 1.
+This item covers the guard only. `REQ-292`'s suite gate, provenance, and skip step live in `.github/workflows/release.yml` and no test runs them.
 
 Automated test path: `node --test test/release-check.test.js`; `node scripts/release-check.js` in the repository root.
 --

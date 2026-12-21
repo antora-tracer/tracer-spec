@@ -1,4 +1,4 @@
-[#DEC-045, item, role=decision, kind=business, status=proposed, recorded_by=CHG-091, leads_to=REQ-294, title="Fail a release before staging when the tag, the version, and the maintenance branch disagree"]
+[#DEC-045, item, role=decision, kind=business, status=accepted, recorded_by=CHG-091, leads_to=REQ-294, title="Fail a release before staging when the tag, the version, and the maintenance branch disagree"]
 --
 Context:: One released version appears in three records: the git tag, the `package.json` version, and the `v<major>.<minor>.x` branch that carries the version's documentation. The release workflow read the tag alone. A tag that names a version the manifest does not hold, or a missing maintenance branch, therefore reached the registry or the site as a wrong version.
 

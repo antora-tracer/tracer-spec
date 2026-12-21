@@ -35,9 +35,9 @@ jobs:
 
       # Guards the publish: the tag must agree with package.json, and the
       # maintenance branch that carries the versioned docs must exist and
-      # derive its component version from its refname.
+      # derive its component version from its refname. No tag guard: a manual
+      # dispatch reaches the same staging step, so it reads the same check.
       - name: Release consistency check
-        if: startsWith(github.ref, 'refs/tags/')
         run: node scripts/release-check.js
 
       # Stage rather than publish: npm holds the version for maintainer
