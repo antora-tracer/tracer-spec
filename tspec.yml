@@ -10,6 +10,19 @@ docsRoot: docs
 # repository keeps one playbook at the default path.
 # playbook: antora-playbook.yml
 
+# Technique skills this project attaches to a workflow stage, keyed by the
+# shipped skill that owns the stage. The stage skill loads each attached skill
+# the project holds before it does the stage's work; the technique allocates no
+# identifier, writes no item, and changes no status. `tspec check --all` reports
+# a key or a name that resolves to nothing. The skills are project-installed:
+# this repository holds `asd-ste100` at `.agents/skills/asd-ste100/` and pins it
+# in `skills-lock.json`, so a fresh checkout resolves the attachment.
+stageSkills:
+  tspec-new-change: [asd-ste100]
+  tspec-refine-change: [asd-ste100]
+  tspec-apply-change: [asd-ste100]
+  tspec-archive: [asd-ste100]
+
 tracker:
   # none | github | jira | forgejo
   provider: none

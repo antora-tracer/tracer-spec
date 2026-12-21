@@ -15,6 +15,16 @@ docsRoot: {{docsRoot}}
 # than one and one of them is canonical for the graph.
 # playbook: antora-playbook.yml
 
+# Technique skills to attach to a workflow stage, keyed by the shipped skill
+# that owns the stage (tspec-new-change, tspec-refine-change, tspec-apply-change,
+# tspec-archive, tspec-explore, tspec-refine-feature). The stage skill loads
+# each attached skill the project holds before it does the stage's work. Install
+# the skills yourself in a project harness directory; `tspec install --force`
+# never replaces them, and `tspec check --all` reports a key or a name that
+# resolves to nothing. See how-to/attach-a-technique-skill.adoc.
+# stageSkills:
+#   tspec-refine-change: [asd-ste100]
+
 tracker:
   # none | github | jira | forgejo
   provider: none

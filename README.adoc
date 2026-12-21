@@ -34,6 +34,7 @@ skill directory (see `AGENTS.md`), then drive the workflow:
 
 [source,bash]
 ----
+tspec install --scope project --tools omp,claude,agents   # workflow skills into the project's harness directories
 tspec-explore "your feature"                  # shape the feature intent
 tspec-refine-feature <feature-ticket-id>       # refine existing ticket into use cases and requirements at the levels feature refinement owns
 tspec-new-change "Your first change"           # record one requirement-anchored change
@@ -45,6 +46,7 @@ tspec-validate                                 # check the graph
 tspec-write-item decision DEC-001              # author one item of any role
 ----
 
+Install the workflow skills at project scope when the project attaches a technique skill under `stageSkills` in `tspec.yml`: `tspec check --all` resolves each stage key in the project's harness directories, so the mapping needs the shipped skills beside the project. See xref:how-to/attach-a-technique-skill.adoc[Attach a Technique Skill].
 Related graph items may share optional `externalId=<id>` metadata when associated with the same external item. `tspec-new-change` requires applicable approved requirement anchors, but not an external ID.
 The durable graph includes requirements, changes, arc42-organized architecture items, per-change designs, domain/business decisions, and ADRs. Change refinement creates a design before temporary tasks; archive retains it and reconciles the architecture baseline to the implemented system.
 `tspec-track --read <feature-ticket-id>` reads the ticket. Its `--update-refinement` operation writes only the user-approved `TSPEC refinement` section; the ticket remains authoritative for backlog position, status, and estimate.

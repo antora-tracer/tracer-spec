@@ -37,6 +37,14 @@ echo ""
 # ./skills/ for reference.
 echo ""
 
+# The example attaches a technique skill to four stages in tspec.yml, and
+# `tspec check --all` reports a stage key no project harness directory holds.
+# Install the workflow skills at project scope so the mapping resolves.
+echo "Installing workflow skills at project scope..."
+npx --no-install tspec install --scope project --tools agents
+echo "✅ Workflow skills installed"
+echo ""
+
 # Validate the example
 echo "Validating the example graph..."
 node "$ANTORA_TRACER_PATH/lib/src/cli.js" validate -i docs --config traceability.yml >/dev/null 2>&1
