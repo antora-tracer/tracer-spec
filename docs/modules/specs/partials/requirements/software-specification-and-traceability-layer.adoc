@@ -360,3 +360,71 @@ WHEN a requirement carries a `refines` link to a requirement whose declared leve
 
 Scenario:: Given a software requirement whose `refines` target is a component requirement, when `tspec check --all` runs, then it reports the link. Given a component requirement whose `refines` target is a product requirement, a link to a requirement at the same declared level, or a requirement carrying no `refines` link, when the check runs, then it reports nothing.
 --
+
+
+[#REQ-270, item, role=requirement, level=software, status=approved, refines=REQ-002, title="Count an addressing change or a realizing design as a delivered claim"]
+--
+WHEN the workflow reads the claims the graph holds for a requirement, the system SHALL count a change in a delivering state as a claim when that change addresses the requirement or records a design that realizes it.
+
+Example: Given a closed change that records a design realizing `REQ-002` and names it in no addressed list, when the claims for `REQ-002` are read, then that change is a delivered claim.
+--
+
+
+[#REQ-271, item, role=requirement, level=software, status=approved, refines=REQ-002, title="Take the delivering change states from the project's configuration"]
+--
+WHEN the workflow decides whether a change delivers a requirement, the system SHALL take the change states that count as delivery from the project's configuration rather than from a fixed set.
+
+Example: Given a project whose configuration declares `closed` alone as delivering, when a change that addresses the requirement carries `implemented`, then the requirement is not reported as delivered.
+--
+
+
+[#REQ-273, item, role=requirement, level=software, status=approved, refines=REQ-002, title="Reject an identifier that resolves to no approved requirement"]
+--
+IF the requested identifier resolves to no approved requirement, THEN the command SHALL exit nonzero and print no delivery line.
+--
+
+
+[#REQ-276, item, role=requirement, level=software, status=approved, refines=REQ-222, title="Report a project that declares no delivering change state"]
+--
+IF the project's configuration declares no change state as delivering, THEN the command SHALL name the missing declaration and exit nonzero.
+--
+
+
+[#REQ-277, item, role=requirement, level=software, status=approved, refines=REQ-021, title="State the delivery command in the CLI reference"]
+--
+The CLI reference page SHALL state the delivery command's argument, options, and output fields.
+--
+
+
+[#REQ-281, item, role=requirement, level=software, status=approved, refines=REQ-002, supersedes=REQ-272, title="Report one requirement's delivery verdict"]
+--
+WHEN a user asks for the delivery of one approved requirement, the system SHALL report that requirement's identifier and whether a delivering change claims it, whether a change that neither delivers nor is terminal reaches it, whether a delivered broader requirement it refines covers it, or whether none holds.
+
+Example: Given `REQ-041` refines `REQ-035` and only `REQ-035` carries a delivered claim, when the delivery of `REQ-041` is requested, then it is reported as inherited.
+Example: Given a change in `accepted` that addresses `REQ-041` and no delivering claim for it, when the delivery of `REQ-041` is requested, then it is reported as in-progress.
+--
+
+
+[#REQ-282, item, role=requirement, level=software, status=approved, refines=REQ-002, title="Report a requirement an undelivered change reaches as in-progress"]
+--
+WHEN an approved requirement holds no delivered claim, no delivered broader requirement it refines covers it, and a change that neither delivers nor is terminal addresses it or records a design that realizes it, the system SHALL report it as in-progress rather than unclaimed.
+
+Example: Given a `rejected` change addressing `REQ-041` and no other change reaching it, when the delivery of `REQ-041` is requested, then it is reported as unclaimed.
+Example: Given a delivered broader requirement `REQ-035` that `REQ-041` refines and an `accepted` change addressing `REQ-041`, when the delivery of `REQ-041` is requested, then it is reported as inherited.
+--
+
+
+[#REQ-283, item, role=requirement, level=software, status=approved, refines=REQ-002, supersedes=REQ-275, title="Summarize the graph's delivery verdicts and name the unclaimed requirements"]
+--
+WHEN a user asks for the project's requirement delivery without naming one identifier, the system SHALL report the number of approved requirements holding a delivered claim, the number covered only by inheritance, the number a change that neither delivers nor is terminal reaches, and the number holding none, and SHALL name each requirement holding none.
+
+Example: Given one approved requirement a closed change addresses, one only an `accepted` change addresses, and one only a `rejected` change addresses, when `tspec delivery` runs, then it counts the first as delivered, the second as in-progress, the third among the requirements holding none, and names the third alone.
+--
+
+
+[#REQ-286, item, role=requirement, level=software, status=approved, refines=REQ-002, supersedes=REQ-274, title="Inherit a delivered claim only from an approved broader requirement"]
+--
+WHEN an approved requirement holds no delivered claim of its own and an approved requirement it refines holds one, the system SHALL report it as inherited rather than unclaimed.
+
+Example: Given `REQ-041` refines `REQ-035`, `REQ-035` is a `draft` requirement that a closed change addresses, and no change claims `REQ-041`, when the delivery of `REQ-041` is requested, then it is reported as unclaimed.
+--

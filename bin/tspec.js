@@ -21,6 +21,7 @@ import {
   checkDesignSpecDrift,
   checkGraphRules,
   readCoverage,
+  readDelivery,
   readLevels,
 } from "../src/change-status.js";
 
@@ -361,6 +362,26 @@ program
     );
     if (options.list && result.uncovered.length > 0) {
       console.log(result.uncovered.join("\n"));
+    }
+  });
+
+program
+  .command("delivery [requirementId]")
+  .description("Report whether the graph holds a delivered claim for each approved requirement")
+  .option("-c, --config <path>", "Traceability config path (default: traceability.yml)")
+  .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
+  .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
+  .action(async (requirementId, options) => {
+    const result = await readDelivery(process.cwd(), requirementId, options);
+    if (result.id !== undefined) {
+      console.log(`${result.id} ${result.verdict}`);
+      return;
+    }
+    console.log(
+      `requirements=${result.total} delivered=${result.delivered} inherited=${result.inherited} in-progress=${result.inProgress} unclaimed=${result.unclaimed.length}`,
+    );
+    if (result.unclaimed.length > 0) {
+      console.log(result.unclaimed.join("\n"));
     }
   });
 

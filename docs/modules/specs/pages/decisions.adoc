@@ -96,4 +96,10 @@ include::partial$decisions/DEC-036-refinement-link-direction.adoc[]
 
 include::partial$decisions/DEC-039-shared-refinement-fixture-ladder.adoc[]
 
+include::partial$decisions/DEC-041-delivered-states-declared.adoc[]
+
+include::partial$decisions/DEC-042-in-progress-verdict.adoc[]
+
+include::partial$decisions/DEC-044-parent-status-qualifier.adoc[]
+
 include::partial$decisions/superseded.adoc[opts=optional]

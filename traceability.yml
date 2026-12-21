@@ -171,6 +171,10 @@ workflow:
       verified: [closed, implemented]
       closed: []
       rejected: []
+    # The change states that deliver a requirement they are connected to. The
+    # `tspec delivery` report reads this set rather than a fixed one, so a
+    # project that names its lifecycle differently reads its own vocabulary.
+    delivered: [implemented, verified, closed]
   architecture:
     states: [accepted, superseded]
     transitions:

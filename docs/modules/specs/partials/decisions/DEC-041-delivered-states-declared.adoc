@@ -1,0 +1,19 @@
+[#DEC-041, item, role=decision, kind=business, status=proposed, recorded_by=CHG-083, title="Declare the change states that deliver a requirement"]
+--
+Context:: Delivering a requirement needs a set of change states that count as delivery.
+The lifecycle lists `proposed` through `closed` plus `rejected`, and both `closed` and `rejected` are terminal, so neither declaration order nor reachability separates a delivered requirement from an abandoned one.
+Options::
+* Hardcode `implemented`, `verified`, and `closed` in the tool.
+** Good: no declaration to read, and the report works unconfigured.
+** Bad: puts this project's vocabulary in the tool, and a project that names its lifecycle differently reads a verdict it never declared.
+* Derive the set from the transition graph.
+** Good: no new key.
+** Bad: ambiguous — reachability does not separate delivery: `rejected` is reachable from `implemented` through `accepted`, and the reachability helper includes its start state, so a set derived from the transitions counts a rejected change as delivering.
+* Declare the set under `workflow.change.delivered`.
+** Good: `workflow.requirement.baselined` already declares which requirement states are baselined, so the report reads a project's own vocabulary rather than a fixed one.
+** Bad: one more declaration a project must carry, and absent it the report cannot answer.
+Decision:: Declare the delivering states under `workflow.change.delivered`, scaffolded into new projects, and read them rather than any hardcoded state name.
+Rationale:: The workflow already resolves a project's vocabulary from configuration for the level ladder and for the baselined requirement states, so a project with a renamed lifecycle reads the report unmodified.
+Consequences:: The scaffold template carries the key.
+A project that declares none gets an error naming the missing declaration rather than a verdict derived from a guess, so an unconfigured project cannot read as fully delivered or fully undelivered.
+--

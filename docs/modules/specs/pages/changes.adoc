@@ -164,4 +164,10 @@ include::partial$changes/CHG-081-recheck-documented-pages.adoc[]
 
 include::partial$changes/CHG-082-check-rule-enumeration.adoc[]
 
+include::partial$changes/CHG-083-requirement-delivery-report.adoc[]
+
+include::partial$changes/CHG-084-in-progress-verdict.adoc[]
+
+include::partial$changes/CHG-086-parent-status-qualifier.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

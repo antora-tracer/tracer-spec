@@ -1,0 +1,27 @@
+[#DSN-067, item, role=design, status=proposed, architecture=none, recorded_by=CHG-083, realizes=REQ-270 REQ-271 REQ-273 REQ-276 REQ-277 REQ-281 REQ-283 REQ-286, references=DEC-041, updates=DSP-009 DSP-010, title="Design for CHG-083: report each requirement's delivery from the graph"]
+--
+Context:: The graph records delivery through three link paths — a change's addressed requirement, a design the change records that realizes it, and the broader requirement a requirement refines — and no command reads them.
+`tspec status` reports one change's lifecycle, and `tspec coverage` (`REQ-128`) counts tests, so a reader asking about a requirement builds the answer by hand.
+Measured on this project's graph at record time: 88 of 225 approved requirements were named by no addressing change of any state, the recorded-design edge took that to 20, and inheritance left seven that no item claims — where the report counts a claim only from a change in a declared delivering state, so it also names each requirement whose changes were rejected or have not delivered.
+
+Approach:: A new `tspec delivery [REQ-ID]` command in `bin/tspec.js` delegates to `readDelivery` in `src/change-status.js`, which reuses `loadGraph` exactly as the other readers do.
+The delivering states come from `workflow.change.delivered` in the loaded configuration, declared in `traceability.yml` and scaffolded into new projects by `templates/traceability.yml`.
+A claim is read from both directions of the change-to-requirement traffic: the change's `addresses` edges, and the `records` edges from a change to each design whose `realizes` names the requirement — the traversal `checkChangeReadiness` already performs.
+Without an identifier the command prints one summary line counting delivered, inherited, and unclaimed approved requirements and lists the unclaimed identifiers; with one it prints a single verdict line. A missing declaration or an identifier resolving to no approved requirement exits nonzero naming the condition.
+`DOC-004` documents `REQ-021`, which this change addresses, so the CLI reference page it stamps is rechecked and states the command, its argument, options, and output fields (`REQ-277`).
+
+[plantuml]
+----
+include::example$diagrams/DSN-067-delivery-verdict.puml[]
+----
+
+Architecture impact:: None. The change adds a report command and a declared vocabulary to an existing engine; no element is added, replaced, or superseded, which the `architecture=none` attribute records. `bin/tspec.js` and `src/change-status.js` are described respectively by `DSP-009` and `DSP-010`, so both specifications are updated by this change; the scaffold template edit reaches no `describes=` path.
+
+Alternatives and trade-offs:: A `--delivery` option on `tspec coverage` was rejected: coverage counts tests and delivery counts claims, so one command would carry two subjects, two summaries, and two `--list` meanings, and `REQ-128`'s obligation stays with the command that answers it.
+Reading only the addressed edge was rejected on the measurement: it reports 88 unclaimed where the full read reports 7, which is the difference between a report a reader trusts and one they recheck by hand.
+Hardcoding the delivering states was rejected by `DEC-041`, whose declaration also gives a project that renames its lifecycle a report it can read.
+Inheritance is read one level, from the `refines` targets a requirement names, and not transitively: a transitive read needs a rule for a chain whose middle link is unclaimed, and the two-level case is what the seven unclaimed identifiers turn on. The ceiling is a project that refines three deep, whose middle requirement would report unclaimed; extend it there if a graph shows one.
+The report fails closed on an absent declaration rather than treating no declared state as no claim, so an unconfigured project cannot read as fully unclaimed.
+
+Out-of-scope:: Repairing an unclaimed requirement by adding the missing link, which is a change of its own; a `tspec check --all` rule that fails on an unclaimed requirement; reporting any other role's state.
+--

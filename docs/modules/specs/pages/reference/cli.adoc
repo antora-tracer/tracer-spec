@@ -8,7 +8,7 @@ The traceability model itself is the `antora-tracer` CLI, covered for the comman
 == tspec
 
 `tspec` scaffolds a project, installs the workflow skills, and reports on the graph.
-It ships five commands: `init`, `install`, `status`, `check`, and `coverage`.
+It ships seven commands: `init`, `install`, `status`, `check`, `coverage`, `delivery`, and `levels`.
 
 === init
 
@@ -283,6 +283,39 @@ requirements=<total> covered=<with a verifying test> uncovered=<without one> cov
 A test declares `verifies=REQ-NNN`, which the graph stores with the requirement as source, so coverage counts requirements whose own relationships carry a test link. Superseded requirements are excluded from `requirements` and from `uncovered`: a requirement kept only for audit is not expected to have a test. The figure matches the site's `requirements-tests` matrix.
 
 Use it before proposing a change, to see which requirements already have verification and which are open, and to decide whether a new requirement needs a test alongside it.
+
+=== delivery
+
+Report whether the graph holds a delivered claim for each approved requirement. Run from a Tracer Spec project root.
+
+[source,bash]
+----
+tspec delivery [requirementId] [options]
+----
+
+[cols="25a,75a"]
+|===
+| Option | Description
+
+| `-c, --config <path>` | Traceability configuration file. Defaults to `traceability.yml`.
+| `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to the playbook `tspec.yml` names, then `antora-playbook.yml` at the project root.
+| `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
+|===
+
+[source,text]
+----
+requirements=<approved> delivered=<claimed> inherited=<covered by a broader requirement> in-progress=<reached by a change that has not delivered> unclaimed=<neither>
+<each unclaimed requirement ID>
+REQ-NNN <delivered|inherited|in-progress|unclaimed>
+----
+
+A change claims a requirement while its status is one the project declares under `workflow.change.delivered` in `traceability.yml`, either because the change addresses the requirement or because it records a design that realizes it. A requirement no delivering change claims is `inherited` when a broader approved requirement it refines is delivered, `in-progress` when a change that neither delivers nor is terminal reaches it, and `unclaimed` otherwise. A change is terminal while its status has no outgoing transition in `workflow.change.transitions`, so a rejected attempt claims nothing and leaves its requirement unclaimed.
+
+Only approved requirements are counted, and superseded ones are left out: an obligation that is not yet baselined, or already replaced, is not expected to have a delivering change. A change still in progress claims nothing yet, so a requirement such a change is building reads `in-progress` rather than `unclaimed`, which leaves the named list to the requirements no change names and to those whose attempts were rejected.
+
+With no identifier the command prints the counts and one line per unclaimed requirement ID. With one it prints a single verdict line. It exits nonzero, printing no verdict, when the project declares no `workflow.change.delivered` or when the identifier resolves to no approved requirement.
+
+Use it before proposing a change, to see whether the requirement already has a delivering change, and while reviewing a graph, to find the requirements no change is building.
 
 === levels
 

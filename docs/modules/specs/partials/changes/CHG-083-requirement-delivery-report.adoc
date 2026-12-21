@@ -1,0 +1,9 @@
+[#CHG-083, item, role=change, status=closed, addresses=REQ-001 REQ-002 REQ-021 REQ-051 REQ-181 REQ-222, records=DEC-041 DSN-067, title="Report each requirement's implementation status from the graph"]
+--
+Rationale:: The graph already holds the evidence of whether a requirement is implemented: the change that addresses it, the design that change records where that design realizes it, and the broader requirement it refines.
+Nothing reads those paths, so the question is answered by hand and answered wrong: on this project's graph at the time this change was recorded, 88 of 225 approved requirements were named by no addressing change of any state, and adding the recorded-design path and the refinement inheritance left seven that no item claimed (`REQ-031`, `REQ-032`, `REQ-121`, `REQ-122`, `REQ-125`, `REQ-126`, `REQ-128`).
+The report reads link presence and change state together, so it names those seven beside every requirement whose only changes were rejected or have not delivered yet.
+A reader asking whether one requirement is implemented cannot reach a verdict the graph supports, and a review pass over the same question costs a harvest, a script, and a hand tally each time.
+Outcome:: One command reports, for one requirement or for the whole graph, the approved requirements no item claims as delivered, and separates a claim inherited from a delivered parent requirement or from a design the recorded change carries.
+Out-of-scope:: Adding a missing link to repair a requirement the command reports; changing any item's status; test coverage, which `tspec coverage` already reports; external tracker state.
+--

@@ -1,0 +1,21 @@
+[#DEC-042, item, role=decision, kind=business, status=proposed, recorded_by=CHG-084, title="Report a requirement an undelivered change addresses as in progress"]
+--
+Context:: The delivery report carries three verdicts, and `REQ-272` and `REQ-275` state them.
+`DEC-041` makes a change in a declared delivering state the only claim, so a requirement a change is building holds no delivered claim and reads `unclaimed`.
+At the time this decision was recorded, the report's unclaimed list held requirements in that position beside requirements no change names.
+Options::
+* Leave the three verdicts.
+** Good: no new vocabulary, and neither requirement is superseded.
+** Bad: the report's actionable list is diluted, so the reader looks up each in-flight identifier by hand.
+* Add `in-progress` for a requirement a change neither delivering nor rejected addresses, and keep a rejected change claiming nothing.
+** Good: the unclaimed list becomes exactly the requirements no change names or only a rejected attempt reached, which is the list the reader acts on.
+** Bad: supersedes `REQ-272` and `REQ-275`, and adds one count to the summary line.
+* Derive progress from the addressing change's position in the declared state ladder instead of naming a verdict.
+** Good: no new verdict name.
+** Bad: the ladder is an ordered list rather than a notion of progress, `DEC-041` already declares which states deliver, and the reader still needs a label for the derived state, so a second declaration buys nothing.
+Decision:: Add the `in-progress` verdict and report it for an approved requirement that no delivering change claims and that a change neither delivering nor rejected addresses or reaches through a design it records.
+Rationale:: The report exists to name the obligations nobody is building; a requirement in flight is not one of them, and the change lifecycle already separates a moving change from a rejected one.
+Consequences:: The change refinement supersedes `REQ-272` and `REQ-275`, and `REQ-274`'s inheritance rule stands unchanged because precedence stays delivered, then inherited, then in-progress, then unclaimed.
+No approved requirement on the graph measured for this decision is both inherited and in progress, so that precedence decides only a future one.
+The summary line gains an `in-progress` count, and a project that declares no delivering state still fails closed (`REQ-276`), so the new verdict cannot swallow the graph.
+--

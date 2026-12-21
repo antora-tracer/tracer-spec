@@ -1,0 +1,25 @@
+@startuml
+title Requirement delivery — three claim paths, three verdicts
+skinparam defaultTextAlignment center
+
+rectangle "traceability.yml\nworkflow.change.delivered:\n[implemented, verified, closed]" as CONFIG
+rectangle "approved requirement" as REQ
+rectangle "change in a declared\ndelivering state" as CHANGE
+rectangle "design the change records" as DESIGN
+rectangle "broader requirement" as BROADER
+rectangle "verdict\ndelivered | inherited | unclaimed\nsummary line, or one line for one identifier" as VERDICT
+
+CONFIG --> CHANGE : declares the delivering states
+CHANGE --> REQ : addresses
+CHANGE --> DESIGN : records
+DESIGN --> REQ : realizes
+REQ --> BROADER : refines
+CHANGE --> VERDICT : a delivered claim
+DESIGN --> VERDICT : a delivered claim
+BROADER --> VERDICT : an inherited claim
+note bottom of VERDICT
+  no declaration -> name workflow.change.delivered, exit nonzero
+  identifier resolving to no approved requirement -> exit nonzero
+end note
+
+@enduml

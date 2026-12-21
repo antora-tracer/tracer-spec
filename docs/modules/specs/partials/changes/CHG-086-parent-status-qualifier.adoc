@@ -1,0 +1,8 @@
+[#CHG-086, item, role=change, status=closed, addresses=REQ-002, records=DEC-044 DSN-071, title="State the parent-status qualifier in the delivery inheritance requirement"]
+--
+Rationale:: `REQ-274` reports a requirement as `inherited` when "a requirement it refines holds a delivered claim", but the engine reads that claim only from a broader requirement whose status is `approved`, and the CLI reference page already states the qualifier ("a broader approved requirement it refines is delivered").
+An approved requirement refining a draft or reviewed parent that a closed change addresses therefore reads `unclaimed` where `REQ-274` requires `inherited`, which a cold conformance review of `CHG-084` held as a `NOT` verdict against that requirement.
+`REQ-274` is `approved` (`workflow.requirement.baselined`), so the qualifier reaches it through a successor rather than an edit in place, and the engine needs no change: the requirement's text omits what the code and the page already say.
+Outcome:: A successor requirement to `REQ-274` states that the broader requirement a requirement refines must be approved, the engine's read and the page's sentence both match it, and a test pins the draft-parent read as `unclaimed` so the qualifier cannot silently change.
+Out-of-scope:: Which change states deliver, which `DEC-041` declares; the fourth verdict and its counts, which `REQ-281`, `REQ-282`, and `REQ-283` state; the engine, which already filters on the parent's status; reading the `refines` closure transitively.
+--

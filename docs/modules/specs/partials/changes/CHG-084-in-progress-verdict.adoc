@@ -1,0 +1,8 @@
+[#CHG-084, item, role=change, status=closed, addresses=REQ-001 REQ-002 REQ-021 REQ-051 REQ-181, records=DEC-042, title="Report a requirement its undelivered changes address as in progress"]
+--
+Rationale:: The delivery report answers whether a requirement is implemented with three verdicts, so a requirement a change is actively building reads `unclaimed` beside one no change names at all.
+A reader who runs the report on this project's graph to find the obligations nobody is building must then look each in-flight identifier up, which is the recheck the report exists to remove.
+`REQ-272` states the three outcomes and `REQ-275` counts three of them, so both are superseded rather than edited in place.
+Outcome:: `tspec delivery` reports `in-progress` for an approved requirement that no delivering change claims and that a change neither delivering nor rejected addresses or reaches through a design it records, and the summary line counts it beside the other verdicts, so the unclaimed list holds only the requirements no change names and those whose attempts were rejected.
+Out-of-scope:: Changing which change states deliver, which `DEC-041` declares; the verdict a rejected change leaves, which claims nothing; the identifier-rejection and absent-declaration failures; the inheritance rule `REQ-274` states.
+--

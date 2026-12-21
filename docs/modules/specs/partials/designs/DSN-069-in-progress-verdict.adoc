@@ -1,0 +1,29 @@
+[#DSN-069, item, role=design, status=proposed, architecture=none, recorded_by=CHG-084, realizes=REQ-281 REQ-282 REQ-283 REQ-286, references=DEC-041 DEC-042, updates=DSP-009 DSP-010, title="Design for CHG-084: report a requirement an undelivered change reaches as in-progress"]
+--
+Context:: The delivery report derives one of three verdicts for every approved requirement, and a claim is read only from a change in a declared delivering state (`REQ-270`, `REQ-271`, `DEC-041`).
+A requirement a change is actively building therefore holds no claim and reads `unclaimed`, beside the obligations no change names at all, so the one list the report exists to hand a reader holds both.
+`DEC-042` records the fourth verdict and the precedence it takes; `REQ-272` enumerates three outcomes and `REQ-275` counts three, so both are superseded by successors rather than edited, and `REQ-274`'s inheritance rule stands.
+
+Approach:: `readDelivery` (`DSP-010`) gains the fourth verdict, selected by the guard ladder the diagram states: a delivered claim (`REQ-270`), then a delivered broader requirement (`REQ-274`), then a change that neither delivers nor is terminal reaching the requirement, then `unclaimed` (`REQ-282`).
+The traversal generalizes: `claims` already walks a requirement's `addresses` reverse edges and the `records` edges of each design whose `realizes` names it, so it becomes `reachingChanges`, the delivering test moves to the one place that asks for a claim, and the in-progress test asks the same list for a change that is neither delivering nor terminal.
+"Terminal" is read from `workflow.change.transitions` — a declared state with no outgoing transition — which is how `readChangeOverview` already leaves `closed` and `rejected` changes out of the queue; those three lines move into one `terminalStates` helper both readers call, so the report needs no new configuration and a project that renames `rejected` still reads its own lifecycle.
+`bin/tspec.js` (`DSP-009`) prints `in-progress=<n>` between `inherited=` and `unclaimed=`, and the identifiers the summary line names stay the `unclaimed` ones alone (`REQ-283`), because `DEC-042` adds a count and the report keeps one actionable list.
+`DOC-004` documents `REQ-021`, which this change addresses, so the CLI reference page it stamps is rechecked: it states the fourth verdict, its guard, and the new field (`REQ-277`).
+The four live items that name `REQ-272` or `REQ-275` — `DSP-009`, `DSP-010`, `TST-061`, and `DSN-067` — carry the link to the successor instead, which is what `stale-link` asks a reader to do.
+`TST-061`, the evidence for this report's requirements, is extended in place: it drops the two superseded identifiers, verifies their successors, and its body states the new cases.
+
+[plantuml]
+----
+include::example$diagrams/DSN-069-delivery-verdict-ladder.puml[]
+----
+
+Architecture impact:: None. The change adds one verdict and one printed field to a reader and a command that both exist; no element is added, replaced, or superseded, which the `architecture=none` attribute records. `bin/tspec.js` and `src/change-status.js` are described respectively by `DSP-009` and `DSP-010`, so both specifications are updated by this change, and the helper stays inside `src/change-status.js`, which `DSP-010` already describes.
+
+Alternatives and trade-offs:: Reading `rejected` by name was rejected: `REQ-271` puts the delivering states in the project's configuration so a project reads its own lifecycle, `DEC-041` records that `closed` and `rejected` are both terminal, and the declared transitions already state which states cannot move. The ceiling is a project that declares a terminal state which still intends to deliver; its requirement reads `unclaimed` rather than `in-progress`, and the remedy is to declare that state as delivering or give it an outgoing transition.
+Declaring a second set, `workflow.change.abandoned`, was rejected: a configuration key, a scaffold template line, a CLI reference row, and a third failure path for a project that declares no delivering state, in exchange for a fact the transitions already carry. `delivered` needed declaring because no other declaration answers which states deliver; which states cannot move is answered by the transitions.
+Naming the in-progress identifiers in the summary was rejected (`DEC-042`): the no-identifier form prints one list, and the per-identifier form answers for one requirement.
+Reading the reaching changes transitively, through designs that supersede one another, was rejected: `REQ-270` reads one `realizes` edge per design, and a superseded design is not the current one.
+Editing `REQ-272` and `REQ-275` in place was rejected: both are `approved` (`workflow.requirement.baselined`), so the refinement supersedes them, and every live item that names a superseded one carries the link to its successor instead: `DSP-009`, `DSP-010`, `TST-061`, and `DSN-067`, the design of the change that recorded the two. The `stale-link` rule reports a relation into a superseded item whose successor carries no such link, so retargeting is the read it asks for, and the allowance for history is the one it makes where the declaring item is itself superseded.
+
+Out-of-scope:: Which change states deliver (`REQ-271`, `DEC-041`); the verdict a rejected change leaves and the two failure paths (`REQ-273`, `REQ-276`); repairing an unclaimed requirement by adding the missing link, which is a change of its own; a `tspec check --all` rule that fails on an in-progress or unclaimed requirement.
+--

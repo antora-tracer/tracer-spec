@@ -1,0 +1,23 @@
+[#DSN-071, item, role=design, status=proposed, architecture=none, recorded_by=CHG-086, realizes=REQ-286, references=DEC-044, updates=DSP-010, title="Design for CHG-086: state the parent-status qualifier in the delivery inheritance requirement"]
+--
+Context:: `REQ-274` reports a requirement as `inherited` when a requirement it refines holds a delivered claim, and `readDelivery` in `src/change-status.js` reads that claim only from a broader requirement whose stored status is `approved`.
+An approved requirement refining a `draft` parent that a closed change addresses therefore reads `unclaimed` where `REQ-274` requires `inherited`, which a cold conformance review of `CHG-084` held as a `NOT` verdict against that requirement.
+`REQ-274` is `approved` (`workflow.requirement.baselined`), so its meaning changes only through a successor, and `DEC-044` chooses that over relaxing the engine.
+
+Approach:: One requirement, `REQ-286`, states the obligation with the parent's status named: a delivered claim is inherited from a broader requirement that is itself approved.
+It carries `REQ-274`'s obligation narrowed, so it refines `REQ-002` as `REQ-274` does and supersedes `REQ-274`, which moves to `requirements/superseded.adoc` with the reason it was replaced.
+No module changes: `src/change-status.js` already filters on the parent's status, `bin/tspec.js` prints the same four verdicts, and `reference/cli.adoc` already states the qualifier ("a broader approved requirement it refines is delivered"), so `DSP-009` is untouched and `DSP-010` changes only by a relation retarget.
+No page is affected: no documentation item `documents=` `REQ-002`, and the CLI reference page that states the verdicts already carries the qualifier.
+The four live items that name `REQ-274` — `DSP-010`, `DSN-067`, `DSN-069`, and `TST-061` — carry the link to `REQ-286` instead, which is what `stale-link` asks a reader to do.
+`TST-061`, the evidence for the delivery report, is extended in place: it drops `REQ-274`, verifies `REQ-286`, and its method and expected evidence state the new case.
+`test/delivery-report.test.js` gains the fixture the case needs, and its counts move with the extra requirement.
+
+Architecture impact:: None. The change narrows one requirement's text, retires it to the superseded collection, and retargets four relations; no element is added, replaced, or superseded, which the `architecture=none` attribute records.
+`DSP-010` is updated by the relation retarget alone and its description of `src/change-status.js` stays current.
+
+Alternatives and trade-offs:: Relaxing `readDelivery` to inherit from any parent that holds a delivered claim was rejected by `DEC-044`: a `draft` or superseded parent's claim would flow down to an approved requirement, which no requirement asks for, and inheritance exists so a narrowed requirement whose baselined parent shipped is not reported unclaimed.
+Editing `REQ-274` in place was rejected: it is `approved` (`workflow.requirement.baselined`), so the refinement supersedes it and every live item that names it carries the link to its successor instead. The `stale-link` rule reports a relation into a superseded item that no successor carries, so retargeting is the read it asks for.
+No diagram: the approach is one text qualifier, one supersession, and four relation retargets, with no ordered pipeline, branch, or state transition to draw.
+
+Out-of-scope:: The engine's filter on the parent's status (`DEC-044`); which change states deliver (`REQ-271`, `DEC-041`); the four verdicts and their counts (`REQ-281`, `REQ-282`, `REQ-283`); reading the `refines` closure transitively; repairing a requirement the report names unclaimed.
+--

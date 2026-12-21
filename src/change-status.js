@@ -428,6 +428,21 @@ function reachableStates(start, transitions = {}) {
 }
 
 /**
+ * The change states a project's declared lifecycle cannot leave.
+ *
+ * A state with no outgoing transition cannot move, which is how the change
+ * overview leaves the archive out of its queue and how the delivery report
+ * reads the abandoned states without naming `rejected`.
+ */
+function terminalStates(config) {
+  const states = config.workflow?.change?.states ?? [];
+  const transitions = config.workflow?.change?.transitions ?? {};
+  return new Set(
+    states.filter((state) => Array.isArray(transitions[state]) && transitions[state].length === 0),
+  );
+}
+
+/**
  * Check the rules `antora-tracer validate` does not enforce.
  *
  * Core parses and validates the graph's roles, relations, and dangling
@@ -1140,10 +1155,7 @@ export async function readChangeOverview(projectDirectory, options = {}) {
   assertAcyclicChangeRefinements(graph);
 
   const states = config.workflow?.change?.states ?? [];
-  const transitions = config.workflow?.change?.transitions ?? {};
-  const terminal = new Set(
-    states.filter((state) => Array.isArray(transitions[state]) && transitions[state].length === 0),
-  );
+  const terminal = terminalStates(config);
   const order = new Map(states.map((state, index) => [state, index]));
 
   return graph
@@ -1248,6 +1260,104 @@ export async function readCoverage(projectDirectory, options = {}) {
     total: current.length,
     covered: covered.length,
     uncovered: current.filter((requirement) => !coveredIds.has(requirement.id)).map((r) => r.id),
+  };
+}
+
+/**
+ * Report the delivery verdict of each approved requirement.
+ *
+ * Delivery is a graph fact read from both directions of the change-to-requirement
+ * traffic: the change's own `addresses` edge, and the `records` edge from a
+ * change to each design whose `realizes` names the requirement. A change claims
+ * the requirement only while its status is one the project declares under
+ * `workflow.change.delivered` (`DEC-041`).
+ *
+ * One of four verdicts is selected in guard order: `delivered` for a claim,
+ * `inherited` when a broader approved requirement it refines is delivered, so a
+ * narrowed requirement whose parent shipped is not reported unclaimed,
+ * `in-progress` while a change that neither delivers nor is terminal reaches it
+ * (`DEC-042`), and `unclaimed` otherwise: the graph holds no change that claims
+ * delivery or is building it, which is what the report exists to name, and the
+ * reader decides whether the claim or the requirement is the thing missing.
+ *
+ * A change is terminal while its status has no outgoing transition in the
+ * project's `workflow.change.transitions`, which reads the lifecycle the project
+ * declares rather than a state name, so a rejected attempt claims nothing and
+ * leaves its requirement unclaimed.
+ */
+export async function readDelivery(projectDirectory, requirementId, options = {}) {
+  const { graph, config } = await loadGraph(projectDirectory, options);
+  const declared = config.workflow?.change?.delivered;
+  const delivering = new Set(
+    (Array.isArray(declared) ? declared : declared === undefined ? [] : [declared]).map((state) => String(state)),
+  );
+  if (delivering.size === 0) {
+    throw new Error(
+      "The project declares no delivering change state: add workflow.change.delivered to its traceability configuration.",
+    );
+  }
+  const terminal = terminalStates(config);
+
+  // A change reaches a requirement either directly or through a design it
+  // records. The design edge is read from the requirement's own reverse
+  // relations, and the change that records the design from the design's, which
+  // is the direction the configuration stores both in.
+  const reachingChanges = (requirement) => {
+    const changes = [];
+    for (const relation of graph.getReverseRelationships(requirement.id, "addresses")) {
+      const change = graph.getItem(relation.fromId);
+      if (change?.role === "change") changes.push(change);
+    }
+    for (const relation of graph.getReverseRelationships(requirement.id, "realizes")) {
+      const design = graph.getItem(relation.fromId);
+      if (design?.role !== "design") continue;
+      for (const edge of graph.getReverseRelationships(design.id, "records")) {
+        const change = graph.getItem(edge.fromId);
+        if (change?.role === "change") changes.push(change);
+      }
+    }
+    return changes;
+  };
+
+  const delivered = (requirement) =>
+    reachingChanges(requirement).some((change) => delivering.has(String(change.status)));
+  // A change that can still move is building the requirement; one whose
+  // lifecycle has ended without delivering claims nothing (`DEC-042`).
+  const building = (requirement) =>
+    reachingChanges(requirement).some(
+      (change) => !delivering.has(String(change.status)) && !terminal.has(String(change.status)),
+    );
+
+  const verdict = (requirement) => {
+    if (delivered(requirement)) return "delivered";
+    const broader = graph
+      .getRelationships(requirement.id, "refines")
+      .map((relation) => graph.getItem(relation.targetId))
+      .filter((parent) => parent?.role === "requirement" && parent.status === "approved");
+    if (broader.some(delivered)) return "inherited";
+    if (building(requirement)) return "in-progress";
+    return "unclaimed";
+  };
+
+  if (requirementId !== undefined) {
+    const item = resolveOne(graph, requirementId);
+    if (item?.role !== "requirement" || item.status !== "approved") {
+      throw new Error(`${requirementId} resolves to no approved requirement`);
+    }
+    return { id: item.id, verdict: verdict(item) };
+  }
+
+  const approved = graph
+    .getCurrentItemsByRole("requirement")
+    .filter((requirement) => requirement.status === "approved");
+  const byVerdict = { delivered: [], inherited: [], "in-progress": [], unclaimed: [] };
+  for (const requirement of approved) byVerdict[verdict(requirement)].push(requirement.id);
+  return {
+    total: approved.length,
+    delivered: byVerdict.delivered.length,
+    inherited: byVerdict.inherited.length,
+    inProgress: byVerdict["in-progress"].length,
+    unclaimed: byVerdict.unclaimed.sort(),
   };
 }
 

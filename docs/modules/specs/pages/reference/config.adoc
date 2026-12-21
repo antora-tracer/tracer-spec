@@ -200,6 +200,7 @@ validation:
 | `workflow.<role>.states` | The ordered, declarative states a role may occupy; they do not enforce state transitions.
 | `workflow.<role>.transitions` | Configured state-to-state moves, available to consumers as metadata.
 | `workflow.<role>.baselined` | States whose items are frozen: a body change requires a new superseding item, never an in-place edit. `antora-tracer diff` reports a baselined item whose `content` or `title` changed without a successor; `tspec archive` shows the report before it closes a change.
+| `workflow.<role>.delivered` | The change states that deliver the requirement a change is connected to, read by `tspec delivery` from `workflow.change.delivered`. Absent, the report fails rather than guessing the project's vocabulary.
 | `validation` | Structural validation settings. The pinned `@antora-tracer/core` `^0.43.0` enforces `requiresRoles` for the declared state; `tspec check --all` extends it to the states reachable from it.
 | `idAllocation` | Optional remote ID allocation. With an `endpoint` set, `antora-tracer next-id` requests the next identifier from an allocator service instead of scanning local files, so concurrent authors cannot claim the same ID. `--local` forces a local scan anyway.
 |===

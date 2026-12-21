@@ -1,0 +1,24 @@
+@startuml
+title Requirement delivery — the guard ladder that selects one of four verdicts
+skinparam defaultTextAlignment center
+
+start
+:read every change reaching the approved requirement;
+if (a change in a declared delivering state claims it?) then (yes)
+:delivered;
+elseif (a delivered broader requirement it refines covers it?) then (yes)
+:inherited;
+elseif (a change that neither delivers nor is in a terminal state reaches it?) then (yes)
+:in-progress;
+else (no)
+:unclaimed;
+endif
+stop
+
+floating note right
+  a change reaches a requirement through its own addresses edge,
+  or through a design whose realizes names it that the change records
+  delivering: workflow.change.delivered
+  terminal: workflow.change.transitions, a state with no outgoing transition
+end note
+@enduml

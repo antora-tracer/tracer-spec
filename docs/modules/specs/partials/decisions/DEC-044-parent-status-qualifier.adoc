@@ -1,0 +1,19 @@
+[#DEC-044, item, role=decision, kind=business, status=proposed, recorded_by=CHG-086, title="Qualify the inheritance rule by the parent requirement's status"]
+--
+Context:: `REQ-274` reports a requirement as `inherited` when "a requirement it refines holds a delivered claim", with no status on the parent.
+The engine reads that claim only from a broader requirement whose status is `approved`, so an approved requirement refining a draft parent that a closed change delivers reads `unclaimed`.
+The CLI reference page already states the qualifier, and `REQ-270` and `REQ-271` are what make a change's status, not the requirement's, the test for a claim.
+Options::
+* State the qualifier in a successor to `REQ-274`, leaving the engine as it is.
+** Good: the text, the code, and the page agree, and only a requirement is superseded.
+** Bad: the qualifier is stated in a second place rather than removed.
+* Relax the engine to inherit from any parent that holds a delivered claim, whatever its status.
+** Good: `REQ-274`'s text holds as written.
+** Bad: a draft parent's claim, or a superseded parent's, flows down to an approved requirement, and no requirement asks for that.
+* Leave both as they are and carry the divergence.
+** Good: no item changes.
+** Bad: a requirement the graph reports as satisfied is not, and the next conformance review reports it again.
+Decision:: State the qualifier in a successor to `REQ-274` and leave the engine unchanged.
+Rationale:: Inheritance exists so a narrowed requirement whose parent shipped is not reported unclaimed, and a parent that is not approved has not been baselined: its claim is not the coverage the read is for.
+Consequences:: `REQ-274` is superseded, and the live items that name it — `DSP-010`, `DSN-067`, `DSN-069`, `TST-061` — carry the link to the successor, which the `stale-link` rule requires; a test pins the draft-parent read as `unclaimed`.
+--

@@ -221,3 +221,34 @@ WHEN `tspec install` runs with `--dry-run`, the system SHALL list only the harne
 Superseded because a report that names a file it would not create contradicts the "only the files that would be created" the requirement states, and the extended report covers every destination the installer considers.
 `REQ-230` replaces it with the classification of each destination against the shipped source.
 --
+
+
+[#REQ-272, item, role=requirement, level=software, status=superseded, refines=REQ-002, title="Report one requirement's delivery verdict"]
+--
+WHEN a user asks for the delivery of one approved requirement, the system SHALL report that requirement's identifier and whether a delivering change claims it, whether a delivered broader requirement it refines covers it, or whether neither holds.
+
+Example: Given `REQ-041` refines `REQ-035` and only `REQ-035` carries a delivered claim, when the delivery of `REQ-041` is requested, then it is reported as inherited.
+
+Superseded because three outcomes no longer cover the report: a requirement a change is building reads `unclaimed` beside one no change names at all, so the list the report exists to hand a reader holds both.
+`REQ-281` replaces it with the four outcomes the report selects.
+--
+
+
+[#REQ-275, item, role=requirement, level=software, status=superseded, refines=REQ-002, title="Summarize the graph's delivery verdicts and name the unclaimed requirements"]
+--
+WHEN a user asks for the project's requirement delivery without naming one identifier, the system SHALL report the number of approved requirements holding a delivered claim, the number covered only by inheritance, and the number holding neither, and SHALL name each requirement holding neither.
+
+Example: Given one approved requirement a closed change addresses and another only a proposed change addresses, when `tspec delivery` runs, then it counts the first as delivered and lists the second among the requirements holding neither.
+
+Superseded because it counts three verdicts and names a requirement a change is building among the requirements holding none.
+`REQ-283` replaces it with the four counts, which leave the named list to the requirements no change names.
+--
+
+[#REQ-274, item, role=requirement, level=software, status=superseded, refines=REQ-002, title="Inherit a delivered claim from the broader requirement a requirement refines"]
+--
+WHEN an approved requirement holds no delivered claim of its own and a requirement it refines holds one, the system SHALL report it as inherited rather than unclaimed.
+
+Superseded because it states no status for the broader requirement whose claim it inherits, and the report reads a claim only from a broader requirement whose status is `approved`, which the CLI reference page already says.
+`REQ-286` replaces it with the qualifier the code and the page hold.
+--
+
