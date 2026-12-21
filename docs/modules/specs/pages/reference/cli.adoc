@@ -156,8 +156,8 @@ Pass one change ID, or `--all`; passing neither, or both, is an error.
 The graph source is chosen so the graph is the one the site publishes:
 
 . `--docs <path>` reads that one directory, exactly as before.
-. Otherwise, the playbook that resolves is harvested — `--playbook`, then `tspec.yml`'s `playbook`, then `antora-playbook.yml` at the project root — so the graph spans every content source and each item is scoped by component and version. The traceability model comes from that playbook's `configPath` when `--config` is absent, and the content root from its `content.sources[].start_path`.
-. Otherwise, the local walk over `tspec.yml`'s `docsRoot` (default `docs`) runs, so a project with no playbook still works.
+. Otherwise, the playbook that resolves is harvested — `--playbook`, then `tspec.yml`&#8217;s `playbook`, then `antora-playbook.yml` at the project root — so the graph spans every content source and each item is scoped by component and version. The traceability model comes from that playbook's `configPath` when `--config` is absent, and the content root from its `content.sources[].start_path`.
+. Otherwise, the local walk over `tspec.yml`&#8217;s `docsRoot` (default `docs`) runs, so a project with no playbook still works.
 
 `--config` and `--docs` resolve independently relative to the command's current working directory. When running outside the project root, pass both paths.
 
@@ -223,7 +223,7 @@ With a change id, the command answers whether a change that has a temporary task
 
 A design is recorded through `records=DSN-NNN` on the change, or through the derived `recorded_by=CHG-NNN` on the design itself; both produce one stored `records` edge, and the command reads that edge. The command is read-only: it reports a missing design rather than creating one.
 
-With `--all`, the command reads `traceability.yml`'s declarations, the graph's own supersession links, and the reference and guidance pages that restate the configuration, and reports what breaks them:
+With `--all`, the command reads `traceability.yml`&#8217;s declarations, the graph's own supersession links, and the reference and guidance pages that restate the configuration, and reports what breaks them:
 
 [cols="30a,70a"]
 |===

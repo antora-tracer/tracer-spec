@@ -1,13 +1,13 @@
 [#DSN-062, item, role=design, status=proposed, architecture=none, recorded_by=CHG-076, realizes=REQ-030 REQ-034, references=DEC-039, title="Design for CHG-076: measure the skills' level resolution against a declared ladder"]
 --
-Context:: The suite hands each skill the level it should write. `tspec-refine-change`'s first prompt asks for "testable level=software requirements" and two expectations grep `level=software`, and both fixtures declare no `roleMetadata`, so the default ladder's names are what the prompt and the checks carry.
+Context:: The suite hands each skill the level it should write. `tspec-refine-change`&#8217;s first prompt asks for "testable level=software requirements" and two expectations grep `level=software`, and both fixtures declare no `roleMetadata`, so the default ladder's names are what the prompt and the checks carry.
 A skill that ignored the project's declaration and wrote a fixed `software` would pass every check, and nothing in the suite reports whether the stage ownership `REQ-254` states holds.
 
 Approach:: The shared `refinement-project` fixture declares a ladder of its own — `capability`, `component`, `unit`, broad to narrow (DEC-039) — so change refinement owns `unit` and feature refinement owns the other two.
 `REQ-001` moves from `product` to `capability`, and `REQ-002` and `REQ-003` stay `component`; no item keeps an undeclared level, because `tspec check --all` reports one.
 The level-writing scenarios then name the refinement stage instead of the level: the prompt asks for the level change refinement owns, and the expectation asserts the fixture's declared name, `level=unit`, in the file the run wrote.
 A skill that resolves nothing fails that expectation, and the prompt no longer carries the answer it is meant to resolve.
-`tspec-refine-feature`'s expectation for the broader level moves to `capability` the same way.
+`tspec-refine-feature`&#8217;s expectation for the broader level moves to `capability` the same way.
 The runner is unchanged: it still copies the fixture once per configuration, snapshots the workspace, and greps each expectation's literal value.
 
 Architecture impact:: None. No ARC item is added, replaced, or superseded. The evaluation suite is not a building block: `ARC-002` describes the stage pipeline the skills implement and `ARC-004` the deploy surface, and neither states the fixtures, the scenarios, or their expectations.

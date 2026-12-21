@@ -4,7 +4,7 @@ Context:: `REQ-184` required an `updates` edge naming a superseded design specif
 Retiring `DSP-010` as `DSP-011` showed the duty's cost at this size: the retirement left 24 `updates` edges to re-point — six changes and eighteen designs — and each repoint would make a design name a specification written after it.
 `DEC-043` classifies `updates` as a relation that records a past change, which leaves the edge where the change wrote it and reverses `DEC-024`.
 
-Approach:: `REQ-289` carries the duty in `REQ-184`'s place: an `updates` edge stays on the retired record, and the change that alters the successor names the successor.
+Approach:: `REQ-289` carries the duty in `REQ-184`&#8217;s place: an `updates` edge stays on the retired record, and the change that alters the successor names the successor.
 The 24 edges on `DSP-010` stay where they are, `DSP-011` takes the retirement's own edge from `DSN-072`, the relation table's on-supersession cell states the duty, and the design-specification guidance says no edge is re-pointed.
 `TST-032` verifies the duty where it is recorded, and this design supersedes `DSN-031`, whose approach accepted the repointing cost.
 No diagram: the classification the rule turns on is the guard sequence `DSN-072` already draws, and its application to a specification is one decision per retirement.

@@ -37,7 +37,7 @@ The `package.json` a scaffolded project receives SHALL name, for `@antora-tracer
 --
 WHEN a project attaches a technique skill to a workflow stage, the shipped skill for that stage SHALL load each attached skill the project holds before performing the stage's work.
 
-Example: Given `tspec.yml` attaches `tdd-workflow` to `apply-change` and the project holds `.omp/skills/tdd-workflow/SKILL.md`, when `tspec-apply-change CHG-001` runs, the run follows `tdd-workflow`'s instructions and the stage still records its own approvals and graph writes.
+Example: Given `tspec.yml` attaches `tdd-workflow` to `apply-change` and the project holds `.omp/skills/tdd-workflow/SKILL.md`, when `tspec-apply-change CHG-001` runs, the run follows `tdd-workflow`&#8217;s instructions and the stage still records its own approvals and graph writes.
 --
 
 [#REQ-261, item, role=requirement, level=software, status=approved, refines=REQ-239, title="Report an attached skill name no harness directory holds"]

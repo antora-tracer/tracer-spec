@@ -1,7 +1,7 @@
 [#DEC-037, item, role=decision, kind=business, status=accepted, recorded_by=CHG-073, leads_to=REQ-023, title="The home page and the nine listing pages are self-traceability mode"]
 --
 Context:: REQ-023 fixes the modes as tutorial, how-to, reference, explanation, and self-traceability, and requires every site page to belong to exactly one.
-Four of `nav.adoc`'s groups name their mode — Tutorial, How-to guides, Reference, Explanation — so the pages beneath them are placed by their group label, and DEC-022 records reference mode for the authoring-guidance pages, which `reference/roles.adoc` states.
+Four of `nav.adoc`&#8217;s groups name their mode — Tutorial, How-to guides, Reference, Explanation — so the pages beneath them are placed by their group label, and DEC-022 records reference mode for the authoring-guidance pages, which `reference/roles.adoc` states.
 The home page sits above every group in `nav.adoc` and the nine listing pages share one group named Project items, so ten published pages belong to a mode no page states; `self-traceability` is named in REQ-023 and DEC-022 and defined nowhere, so its scope is settled here or not at all.
 
 Options::

@@ -1,22 +1,22 @@
 [#DSN-045, item, role=design, status=proposed, recorded_by=CHG-059, realizes=REQ-096 REQ-216, affects=ARC-004, title="Design for CHG-059: describe each harness's receipts and link the role-set requirements"]
 --
 Context:: `REQ-087` obliges the arc42-aligned baseline to describe the architecture items as implemented, and `REQ-096` puts the same duty on a change that alters architecture.
-`ARC-004`'s Description claims every harness with an agent convention receives slash commands, while `installCommands` gates them on a `commands` entry `TOOLS.codex` does not declare, so the sentence claims one artifact class more than that harness receives.
-The element also states `REQ-199`'s and `REQ-200`'s obligation without linking either, so the traceability stops at `DSN-036`, the design that realizes `REQ-200` and affects `ARC-004`.
+`ARC-004`&#8217;s Description claims every harness with an agent convention receives slash commands, while `installCommands` gates them on a `commands` entry `TOOLS.codex` does not declare, so the sentence claims one artifact class more than that harness receives.
+The element also states `REQ-199`&#8217;s and `REQ-200`&#8217;s obligation without linking either, so the traceability stops at `DSN-036`, the design that realizes `REQ-200` and affects `ARC-004`.
 The conformance review of `CHG-058` reported both gaps.
 
 Approach:: Two edits to `ARC-004`, both to the item and neither to an installer.
 The Description's harness sentence states what each harness receives per artifact class: skills in every selected harness, slash commands where the harness declares a command convention, and agent definitions where it declares an agent convention, each in that harness's own directory and format. `TOOLS` in `src/scaffold.js` is the reference for the three gates.
 The header adds `realizes:REQ-199[]` and `realizes:REQ-200[]` to the existing list, so the requirements the Description satisfies are reachable from the item.
-The change declares `updates:ARC-004[]` and the design `affects:ARC-004[]`, so the edit to a baselined item is recorded as this change's doing, and `ARC-004`'s `updated_by` gains `CHG-059` newest last.
+The change declares `updates:ARC-004[]` and the design `affects:ARC-004[]`, so the edit to a baselined item is recorded as this change's doing, and `ARC-004`&#8217;s `updated_by` gains `CHG-059` newest last.
 
 Architecture impact:: `ARC-004` gains a corrected sentence, two `realizes` edges, and one `updated_by` edge. No element is added, replaced, or superseded, and §7's framing prose and deployment diagram already match the installers.
 
 Alternatives and trade-offs:: Correcting the Description was chosen over wiring `TOOLS.codex` a command convention: whether that harness takes slash-command files is a fact about it, and nothing here says it does; an installer change would need its own requirement and evidence.
 Naming each harness in the sentence was rejected: the gates live in `TOOLS`, so a list of harnesses goes stale on the next entry while naming the conventions does not.
-Leaving the missing links was rejected: the element would keep stating `REQ-199`'s and `REQ-200`'s obligation while only the design that realizes them records it.
+Leaving the missing links was rejected: the element would keep stating `REQ-199`&#8217;s and `REQ-200`&#8217;s obligation while only the design that realizes them records it.
 Superseding `ARC-004` was rejected: the element is unchanged and the rest of its description still holds, so this is the reconcile-in-place path.
 
-Out-of-scope:: `TOOLS.codex`'s command convention.
+Out-of-scope:: `TOOLS.codex`&#8217;s command convention.
 The other architecture items' prose and links.
 --

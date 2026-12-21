@@ -1,14 +1,14 @@
 [#DEC-030, item, role=decision, status=accepted, kind=business, title="State relations as item header attributes, not body link macros"]
 --
 Context:: Every item in this graph states its relations as AsciiDoc link macros in the body, while every other structured fact about an item sits in its header: `level=`, `describes=`, `architecture=`, `kind=`, `externalId=`.
-`@antora-tracer/core`'s `DocumentParser` accepts a configured relation name as a header attribute and builds the same relationship as the macro, splitting the value on commas and whitespace, so the two forms hold the same graph and differ only in where a relation sits.
-They are not equivalent in the delta: `GraphDiff`'s `BODY_FIELDS` is `content` and `title`, so moving a relation between the two forms edits the body and is reported as a change of meaning, while retargeting a relation in a header attribute is metadata that no immutability section names.
+`@antora-tracer/core`&#8217;s `DocumentParser` accepts a configured relation name as a header attribute and builds the same relationship as the macro, splitting the value on commas and whitespace, so the two forms hold the same graph and differ only in where a relation sits.
+They are not equivalent in the delta: `GraphDiff`&#8217;s `BODY_FIELDS` is `content` and `title`, so moving a relation between the two forms edits the body and is reported as a change of meaning, while retargeting a relation in a header attribute is metadata that no immutability section names.
 The relation table in `reference/roles.adoc` is read by the `relations-documented` rule through `macrosIn` (`src/change-status.js:231`), which matches the macro spelling alone, so the table cannot state the attribute form while the rule reads only the macro one.
 
 Options::
 * State relations as header attributes, beside the other item facts.
 ** Good: the header states every fact about an item but its prose, the graph's structure stops living inside the body, and the form matches the convention the repository already uses for `level`, `describes`, `architecture`, `kind`, and `externalId`.
-** Bad: retargeting a relation on a baselined item no longer appears in `diff`'s `Baselined items edited in place` section, and closing that gap means changing `@antora-tracer/core`.
+** Bad: retargeting a relation on a baselined item no longer appears in `diff`&#8217;s `Baselined items edited in place` section, and closing that gap means changing `@antora-tracer/core`.
 * Keep relations as body macros.
 ** Good: a relation edit stays a body edit, so the immutability report already covers relations and no upstream change is needed.
 ** Bad: the graph's structure sits in the body while its metadata sits in the header, so an author cannot predict how an edit will be reported, and a body reflow that touches no target is reported as a change of meaning.

@@ -3,15 +3,15 @@
 Context:: `REQ-213` obliges the shipped agent definitions and the archive skill to direct the review to report, for each design specification the change updates, whether it still records its module's current design.
 `CHG-056` shipped that wording in the definitions' `description` and check bullet and in the `tspec-archive` step 6 brief, while each definition's read-set bullet — the line the reviewer acts on — narrows it to "the design specifications the change's design links with `updates:`".
 `traceability.yml` declares `updates` to a design specification from the change as well as from its design, and `CHG-053` exercised the change-side path with `updates=DSP-010`.
-`DSN-042`'s Approach already states the wider read set, as "the change's `updates:` links", so the bullet contradicts the durable design that records it.
+`DSN-042`&#8217;s Approach already states the wider read set, as "the change's `updates:` links", so the bullet contradicts the durable design that records it.
 The review's report is what `tspec-archive` step 7 gates the close on, so a specification the change links on its own item is the one case that reaches the close unnamed.
 
 Approach:: One bullet per definition — `agents/oh-my-pi/tspec-conformance-reviewer.md`, `agents/claude/tspec-conformance-reviewer.md`, and `agents/codex/tspec-conformance-reviewer.toml` — reads "the design specifications the change and its design link with `updates:`".
-`TST-043`'s expected evidence quotes that bullet, so its wording follows; the test's read set and its `npm run validate` / `npm run build` path are unchanged.
+`TST-043`&#8217;s expected evidence quotes that bullet, so its wording follows; the test's read set and its `npm run validate` / `npm run build` path are unchanged.
 The definitions' `description` and check bullet and the archive skill's step 6 brief already carry the wider wording, so they need no edit.
 `test/tspec-install.test.js` reads the source definition and asserts the installed copy's name rather than its bullets, so the payload change needs no edit there.
 
-Architecture impact:: None. The change edits shipped reviewer payload and one test item's wording; no architecture element, its prose, or its relations change, and `ARC-002`'s description of the stage skills stays accurate. The change declares no `updates:ARC-NNN[]` and the design no `affects:ARC-NNN[]`.
+Architecture impact:: None. The change edits shipped reviewer payload and one test item's wording; no architecture element, its prose, or its relations change, and `ARC-002`&#8217;s description of the stage skills stays accurate. The change declares no `updates:ARC-NNN[]` and the design no `affects:ARC-NNN[]`.
 
 Alternatives and trade-offs:: Superseding `REQ-213` with a reworded successor was rejected: the requirement already states the wider obligation, so the defect is the implementation's and a successor would restate it.
 A graph rule requiring a change and its design to declare the same `updates` edges was rejected: the configuration offers the two paths as alternatives rather than a redundancy to enforce, and the defect is which paths the reviewer's instruction names, not the graph.

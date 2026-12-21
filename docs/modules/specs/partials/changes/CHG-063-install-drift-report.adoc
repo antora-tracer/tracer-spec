@@ -5,7 +5,7 @@ Installed workflow files are copies by default, so a project cannot tell that it
 
 Outcome:: `tspec install` reports three buckets — created, unchanged, and differ — and names every installed file whose content differs from the shipped source.
 `--force` continues to overwrite.
-The extended report supersedes `REQ-078`'s "list only the harness files that would be created", which forbids naming a file it would not create; refinement records that requirement's successor.
+The extended report supersedes `REQ-078`&#8217;s "list only the harness files that would be created", which forbids naming a file it would not create; refinement records that requirement's successor.
 
 Out-of-scope:: Choosing which side is authoritative.
 Rewriting installed files without `--force`.

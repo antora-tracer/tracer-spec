@@ -4,10 +4,10 @@ Context:: `REQ-201` obliges every architecture item to carry one `updated_by` ed
 `ARC-004` carries one edge, `CHG-050`, while `CHG-032` recorded itself on it when it created the item and on `ARC-005`, which still shows `updated_by=CHG-032`.
 Commit `feeb663` replaced the edge under the prose then in force, which `CHG-051` retired, and the conformance review of `CHG-051` named this item as the requirement's remaining violation.
 
-Approach:: Add `CHG-032` to `ARC-004`'s `updated_by`, before `CHG-050`, so the item lists both changes newest last: `updated_by=CHG-032 CHG-050`.
+Approach:: Add `CHG-032` to `ARC-004`&#8217;s `updated_by`, before `CHG-050`, so the item lists both changes newest last: `updated_by=CHG-032 CHG-050`.
 The change declares `updates:ARC-004[]` and the design `affects:ARC-004[]`, so the edit to a baselined item is recorded as this change's doing.
-`ARC-004`'s Summary and Description are unchanged: the element still describes the CLI deploy surface, so this is a relation-only reconcile rather than a supersession.
-`CHG-032`'s and `CHG-050`'s own records are left as they are; each says what its change did.
+`ARC-004`&#8217;s Summary and Description are unchanged: the element still describes the CLI deploy surface, so this is a relation-only reconcile rather than a supersession.
+`CHG-032`&#8217;s and `CHG-050`&#8217;s own records are left as they are; each says what its change did.
 
 Architecture impact:: `ARC-004` gains one `updated_by` edge, naming `CHG-032` and `CHG-050`, and the reverse `updated_by:CHG-058[]`; no element is added, replaced, or superseded, and its prose still describes the as-built deployment surface. §7's framing prose and `ARC-005` are untouched.
 

@@ -24,7 +24,7 @@ Keeping the ladder under the plain `metadata` key was rejected: `mergeConfig` ta
 Duplicating each level into a `tags` value makes a matrix filter possible today, but authors one fact twice and still leaves a misspelled level unchecked.
 Requiring every requirement below the broadest level to carry a `refines` link was considered and rejected: 60 of this repository's 231 component and software requirements carry none, and a linter cannot tell an obligation that stands on its own from one whose parent is missing (DEC-036).
 
-Out-of-scope:: Level-driven coverage reporting and per-document site matrices. Core `0.43.0`'s attribute row filter makes `level == 'platform'` expressible, so this is a scope choice rather than a missing capability: the matrix work is a separate deliverable, not this change.
+Out-of-scope:: Level-driven coverage reporting and per-document site matrices. Core `0.43.0`&#8217;s attribute row filter makes `level == 'platform'` expressible, so this is a scope choice rather than a missing capability: the matrix work is a separate deliverable, not this change.
 Renaming the levels the workflow already assumes, and migrating any existing project's items.
 Any change to core.
 --

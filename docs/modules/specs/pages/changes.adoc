@@ -178,4 +178,6 @@ include::partial$changes/CHG-085-supersede-baselined-items.adoc[]
 
 include::partial$changes/CHG-086-parent-status-qualifier.adoc[]
 
+include::partial$changes/CHG-087-close-inline-literals.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

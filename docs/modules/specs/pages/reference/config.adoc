@@ -233,7 +233,7 @@ asciidoc:
 | `kroki-http-method` | `adaptive` (default), `get`, or `post`. Large diagram source is sent as a `POST` in adaptive mode.
 |===
 
-`content.sources[].start_path` is the AsciiDoc content root, which `tspec init --docs-root` sets from the same value as `tspec.yml`'s `docsRoot`.
+`content.sources[].start_path` is the AsciiDoc content root, which `tspec init --docs-root` sets from the same value as `tspec.yml`&#8217;s `docsRoot`.
 The playbook is what Antora reads and the first source `tspec status`, `tspec check`, and `tspec coverage` harvest; `docsRoot` is the fallback the workflow uses when a project has no playbook, and the root `--docs` selects explicitly.
 A project with a playbook therefore keeps one value: the playbook's `content.sources[].start_path`. `tspec init` reads it, and the commands read it, so the two cannot disagree.
 

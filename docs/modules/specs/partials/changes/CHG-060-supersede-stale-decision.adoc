@@ -1,12 +1,12 @@
 [#CHG-060, item, role=change, status=closed, addresses=REQ-140, records=DSN-046 DEC-031, title="Supersede DEC-029 with a record of the accumulation that stays true"]
 --
-Rationale:: The conformance review of `CHG-058` reported `DEC-029`'s Context as stale: it says `ARC-002` carries `updated_by:CHG-012[]` and `updated_by:CHG-018[]` and that every other live item carries one, while that item carries three edges after `CHG-056` and `ARC-004` carries two after `CHG-058`.
+Rationale:: The conformance review of `CHG-058` reported `DEC-029`&#8217;s Context as stale: it says `ARC-002` carries `updated_by:CHG-012[]` and `updated_by:CHG-018[]` and that every other live item carries one, while that item carries three edges after `CHG-056` and `ARC-004` carries two after `CHG-058`.
 The choice it records still governs: `REQ-201` states the accumulation, both guidance surfaces define it, and every architecture item follows it, so nothing about the decision is in question.
 `DEC-029` is `accepted`, so its body is baselined and is reworked into a supersession rather than edited in place; as a retained record it then states the state at the decision rather than a claim about today, which is why its counts were accurate when written and misleading to every reader since.
 
 Outcome:: A successor decision supersedes `DEC-029` and restates the same choice — one `updated_by` edge per change that has updated the item, newest last — with a Context that states the accumulation without counts, so no later edge makes it stale again.
 `DEC-029` moves to the superseded collection with its body unchanged.
-The three functional links to `DEC-029` are repointed to its successor — `CHG-051`'s `records`, `DSN-037`'s and `DSN-044`'s `references` — so `REQ-140`'s rule reports nothing and `npm run validate` stays green.
+The three functional links to `DEC-029` are repointed to its successor — `CHG-051`&#8217;s `records`, `DSN-037`&#8217;s and `DSN-044`&#8217;s `references` — so `REQ-140`&#8217;s rule reports nothing and `npm run validate` stays green.
 
 Out-of-scope:: Editing `DEC-029` in place.
 Re-deciding accumulation or replacement; the choice stands as it is.

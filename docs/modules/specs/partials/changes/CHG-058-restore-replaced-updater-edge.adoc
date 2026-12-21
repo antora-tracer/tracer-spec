@@ -1,6 +1,6 @@
 [#CHG-058, item, role=change, status=closed, addresses=REQ-201, records=DSN-044, updates=ARC-004, title="Restore the updater edge CHG-050 replaced on the deployment element"]
 --
-Rationale:: The conformance review of `CHG-051` returned `REQ-201: NOT`, naming `ARC-004`: the item carries `updated_by=CHG-050` alone, while `CHG-032`'s own Outcome records that it recorded itself on `ARC-004` and `ARC-005` when it created them, and commit `feeb663` shows `-updated_by:CHG-032[] +updated_by:CHG-050[]`.
+Rationale:: The conformance review of `CHG-051` returned `REQ-201: NOT`, naming `ARC-004`: the item carries `updated_by=CHG-050` alone, while `CHG-032`&#8217;s own Outcome records that it recorded itself on `ARC-004` and `ARC-005` when it created them, and commit `feeb663` shows `-updated_by:CHG-032[] +updated_by:CHG-050[]`.
 `CHG-050` replaced the edge while the prose then said the change that brought the item to its current state records itself; `DEC-029` and `CHG-051` make the prose say every change that has updated the item records itself, which leaves this item as the one that follows the retired rule.
 `ARC-005`, created by the same change, kept `updated_by=CHG-032`, so the graph names `CHG-032` as an updater of the sibling element and not of this one.
 
@@ -8,5 +8,5 @@ Outcome:: `ARC-004` carries `updated_by=CHG-032 CHG-050`, newest last, so the it
 `ARC-002`, `ARC-003`, and `ARC-005` are unchanged.
 
 Out-of-scope:: Re-deriving each architecture item's updater list from commit history; the other four items each name the changes that updated them.
-Restating `CHG-032`'s claim that its edge dates from closure; its Outcome records what it did.
+Restating `CHG-032`&#8217;s claim that its edge dates from closure; its Outcome records what it did.
 --

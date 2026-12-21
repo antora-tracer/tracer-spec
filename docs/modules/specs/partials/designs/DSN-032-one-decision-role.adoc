@@ -11,7 +11,7 @@ Correct the vocabulary on every surface the reference exposes: the roles, decisi
 Backfill `kind=business` on the 24 existing decisions, since every one is a domain or workflow choice; `DEC-026` carries `kind=architecture`.
 Retire `guidance/adr.adoc` to a notice, retitle its navigation entry, and point `pages/adrs.adoc` at the superseded record.
 
-Architecture impact:: No ARC item is added, replaced, or superseded, so the design declares `architecture=none`. `ARC-004`'s `decided_by` edge is retargeted from `ADR-001` to `DEC-026`, the element's description unchanged, so the edit follows the supersession rather than altering its meaning.
+Architecture impact:: No ARC item is added, replaced, or superseded, so the design declares `architecture=none`. `ARC-004`&#8217;s `decided_by` edge is retargeted from `ADR-001` to `DEC-026`, the element's description unchanged, so the edit follows the supersession rather than altering its meaning.
 The arc42 baseline changes as prose only: §9 states one decision role with `kind`, and the identifier table merges the `ADR` row into `DEC`.
 
 Alternatives and trade-offs:: Keeping both roles and adding the missing edge was rejected in `DEC-025`: the corpus is 24 to 1, so the classification is not in use, and it is what blocks a design from reaching a decision.

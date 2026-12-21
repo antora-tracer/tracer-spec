@@ -8,7 +8,7 @@ Options::
 ** Good: the text, the code, and the page agree, and only a requirement is superseded.
 ** Bad: the qualifier is stated in a second place rather than removed.
 * Relax the engine to inherit from any parent that holds a delivered claim, whatever its status.
-** Good: `REQ-274`'s text holds as written.
+** Good: `REQ-274`&#8217;s text holds as written.
 ** Bad: a draft parent's claim, or a superseded parent's, flows down to an approved requirement, and no requirement asks for that.
 * Leave both as they are and carry the divergence.
 ** Good: no item changes.

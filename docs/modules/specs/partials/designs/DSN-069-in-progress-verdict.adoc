@@ -2,7 +2,7 @@
 --
 Context:: The delivery report derives one of three verdicts for every approved requirement, and a claim is read only from a change in a declared delivering state (`REQ-270`, `REQ-271`, `DEC-041`).
 A requirement a change is actively building therefore holds no claim and reads `unclaimed`, beside the obligations no change names at all, so the one list the report exists to hand a reader holds both.
-`DEC-042` records the fourth verdict and the precedence it takes; `REQ-272` enumerates three outcomes and `REQ-275` counts three, so both are superseded by successors rather than edited, and `REQ-274`'s inheritance rule stands.
+`DEC-042` records the fourth verdict and the precedence it takes; `REQ-272` enumerates three outcomes and `REQ-275` counts three, so both are superseded by successors rather than edited, and `REQ-274`&#8217;s inheritance rule stands.
 
 Approach:: `readDelivery` (`DSP-010`) gains the fourth verdict, selected by the guard ladder the diagram states: a delivered claim (`REQ-270`), then a delivered broader requirement (`REQ-274`), then a change that neither delivers nor is terminal reaching the requirement, then `unclaimed` (`REQ-282`).
 The traversal generalizes: `claims` already walks a requirement's `addresses` reverse edges and the `records` edges of each design whose `realizes` names it, so it becomes `reachingChanges`, the delivering test moves to the one place that asks for a claim, and the in-progress test asks the same list for a change that is neither delivering nor terminal.

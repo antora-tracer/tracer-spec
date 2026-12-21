@@ -15,7 +15,7 @@ At a retirement, each incoming functional link is then classified once:
 include::example$diagrams/DSN-072-supersession-link-classes.puml[]
 ----
 
-`ARC-002` is retired as `ARC-006`, which carries the predecessor's four `realizes` links; the six `updates` and six `affects` links stay on the retired record, and the four links that still claim current state move to their successor items — `CHG-012`'s `addresses`, `DOC-008`'s `documents`, `DSN-001`'s `realizes`, and `TST-004`'s `verifies` now name `REQ-284` where they named `REQ-088`.
+`ARC-002` is retired as `ARC-006`, which carries the predecessor's four `realizes` links; the six `updates` and six `affects` links stay on the retired record, and the four links that still claim current state move to their successor items — `CHG-012`&#8217;s `addresses`, `DOC-008`&#8217;s `documents`, `DSN-001`&#8217;s `realizes`, and `TST-004`&#8217;s `verifies` now name `REQ-284` where they named `REQ-088`.
 The engine's recorded design changes meaning with the read, so `DSP-011` supersedes `DSP-010`, carrying the predecessor's `realizes` links and keeping the predecessor's record as the history the read arrived in.
 `docs/modules/specs/pages/guidance/architecture.adoc`, `docs/modules/specs/pages/guidance/design-spec.adoc`, and `docs/modules/specs/pages/guidance/decision.adoc` state the rule for a baselined role, and `docs/modules/specs/pages/reference/config.adoc` documents the key.
 The pinned `@antora-tracer/core` `^0.43.0` does not read the key, so `tspec check --all` reads it here and the shipped `supersession check --inherited` still lists the history links as `action`; the repin change deletes that read, and the declaration keeps working unchanged for the release that carries it.
@@ -27,6 +27,6 @@ Alternatives and trade-offs:: Reconciling `ARC-002` in place, as `DSN-064` did, 
 Superseding and repointing every declarer buys that enumeration at the price of twelve decisions for links that say nothing untrue, six of which would edit an accepted design to declare an impact it never had.
 Declaring the history types in the tool's defaults was rejected: which relations record history is a statement about this project's model, and a workflow that never supersedes is unaffected by a key it does not declare.
 Re-pointing the `updates` edges of a superseded specification, which `DEC-024` chose and the pinned `REQ-184` required, was rejected for the same reason the classification exists: the edge records what a change wrote to the specification as it then stood, so re-pointing it would name a specification written after the change.
-`DEC-043` therefore supersedes `DEC-024`, and `REQ-289` carries the duty in `REQ-184`'s place, which the two items that realized and verified the old duty now name.
+`DEC-043` therefore supersedes `DEC-024`, and `REQ-289` carries the duty in `REQ-184`&#8217;s place, which the two items that realized and verified the old duty now name.
 Keeping the pinned core's read and the local one in parallel was rejected as well, since two readers of one key disagree the moment either moves; the local read is deleted by the repin change instead.
 --

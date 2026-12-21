@@ -2,7 +2,7 @@
 --
 Context:: `ARC-004` names the deploy surface and not its configuration output. `DEC-028` records that the scaffolded role set stays opt-in and smaller than this repository's; `templates/traceability.yml` defines it. Neither is reachable from §7 of the architecture baseline.
 `REQ-199` asks the deployment element to state the set and the opt-in rule.
-Approach:: One sentence in `ARC-004`'s `Description`, after the installers' symlink guard: a scaffolded project receives the workflow's default role set, which `templates/traceability.yml` defines, and a project declares any further role it uses, which `DEC-028` keeps smaller than this repository's.
+Approach:: One sentence in `ARC-004`&#8217;s `Description`, after the installers' symlink guard: a scaffolded project receives the workflow's default role set, which `templates/traceability.yml` defines, and a project declares any further role it uses, which `DEC-028` keeps smaller than this repository's.
 The item names the configuration rather than copying the roles, so adding or retiring a role changes the configuration and leaves the baseline true.
 The change declares `updates:ARC-004[]` and the design declares `affects:ARC-004[]`, so the edit to a baselined item is recorded as this change's doing.
 

@@ -1,6 +1,6 @@
 [#TST-046, item, role=test, verifies=REQ-216 REQ-087, title="The deployment element describes what each harness receives and links the requirements it states"]
 --
-Test method: Read `ARC-004`'s Description and `realizes` attribute in `docs/modules/specs/partials/architecture/ARC-004-tspec-cli-install-surface.adoc` against the `TOOLS` table in `src/scaffold.js` and against `REQ-199` and `REQ-200`. Then run `npm run validate` and `npm run build`.
+Test method: Read `ARC-004`&#8217;s Description and `realizes` attribute in `docs/modules/specs/partials/architecture/ARC-004-tspec-cli-install-surface.adoc` against the `TOOLS` table in `src/scaffold.js` and against `REQ-199` and `REQ-200`. Then run `npm run validate` and `npm run build`.
 
 Expected evidence: The harness sentence states what each harness receives per artifact class — skills in every selected harness, slash commands where the harness declares a command convention, agent definitions where it declares an agent convention — matching `installSkills`, `installCommands` (which skips a harness with no `commands` entry) and `installAgents`, whose gates are the `dir`, `commands`, and `agentDir` entries of `TOOLS`. `codex` declares `agentDir` and no `commands`, so the sentence claims no slash command for it. The header links the requirements whose obligation the Description states: `realizes=REQ-055 REQ-070 REQ-123 REQ-199 REQ-200`. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` publishes the architecture page.
 

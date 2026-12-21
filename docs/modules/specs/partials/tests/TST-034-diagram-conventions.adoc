@@ -1,6 +1,6 @@
 [#TST-034, item, role=test, verifies=REQ-193 REQ-194, title="A design carries a rendered diagram and a proposal an ASCII sketch"]
 --
-`npm run build` renders `DSN-033`'s diagram in the designs page, so a design-borne diagram reaches a reader: the built page carries the image whose source is `docs/modules/specs/examples/diagrams/DSN-033-diagram-channels.puml`, included from the design body inside a `[plantuml]` block rather than from the page.
+`npm run build` renders `DSN-033`&#8217;s diagram in the designs page, so a design-borne diagram reaches a reader: the built page carries the image whose source is `docs/modules/specs/examples/diagrams/DSN-033-diagram-channels.puml`, included from the design body inside a `[plantuml]` block rather than from the page.
 
 `skills/tspec-refine-change/SKILL.md` asks for the diagram in its design step and lists it in the review pass, `skills/tspec-new-change/SKILL.md` asks for an ASCII diagram of the proposed structure in the proposal, and `pages/guidance/design.adoc` states the obligation and the block form.
 --

@@ -1,17 +1,17 @@
 [#DSN-047, item, role=design, status=proposed, architecture=none, recorded_by=CHG-061, realizes=REQ-201, title="Design for CHG-061: read both spellings of an updater edge in TST-045"]
 --
 Context:: `REQ-201` obliges each architecture item to carry one `updated_by` edge per change that has updated it, and the graph stores that edge whether the item authors `updated_by` or the change authors `updates`.
-`TST-045`'s method compares each item's `updated_by` attribute with the changes whose own items record that they updated it, and its expected evidence names the attribute's entries, so the two halves disagree wherever a change authors the forward edge: `ARC-004` authors three updaters and the graph holds four.
-`CHG-058`'s conformance review reported the divergence, and the list it expected had already gone stale when this change was refined: `ARC-004` gained `CHG-059`'s authored entry and `CHG-058`'s change-authored edge after that review.
+`TST-045`&#8217;s method compares each item's `updated_by` attribute with the changes whose own items record that they updated it, and its expected evidence names the attribute's entries, so the two halves disagree wherever a change authors the forward edge: `ARC-004` authors three updaters and the graph holds four.
+`CHG-058`&#8217;s conformance review reported the divergence, and the list it expected had already gone stale when this change was refined: `ARC-004` gained `CHG-059`&#8217;s authored entry and `CHG-058`&#8217;s change-authored edge after that review.
 
-Approach:: `TST-045`'s method reads both spellings: the `updated_by` attribute each current architecture item authors, and the `updates` edges each change authors, the graph's edge set for an item being their union.
-Its expected evidence states the rule rather than a per-item list — every current item's edge set names each change that has updated it, newest last, and none replaces an earlier updater — and keeps the one historical fact that stays true: commit `feeb663` replaced `ARC-004`'s `CHG-032` edge with `CHG-050`, and `CHG-058` restored it.
+Approach:: `TST-045`&#8217;s method reads both spellings: the `updated_by` attribute each current architecture item authors, and the `updates` edges each change authors, the graph's edge set for an item being their union.
+Its expected evidence states the rule rather than a per-item list — every current item's edge set names each change that has updated it, newest last, and none replaces an earlier updater — and keeps the one historical fact that stays true: commit `feeb663` replaced `ARC-004`&#8217;s `CHG-032` edge with `CHG-050`, and `CHG-058` restored it.
 Its automated path runs the command that lists an item's edges — `npx antora-tracer query reverse ARC-004 --playbook antora-playbook.yml` — beside `npm run validate` and `npm run build`, so the sets are read from the graph rather than restated in the test.
 No item, relation, command, or rule changes; the change edits one test item's prose.
 
 Architecture impact:: None. The change edits a test item; no architecture element, its prose, or its relations change.
 
-Alternatives and trade-offs:: Enumerating each item's edge set in the expected evidence was rejected: the review's own list was stale by the time this change was refined, `ARC-004` having gained an authored and a change-authored edge since, which is `DEC-031`'s lesson about counts in a record.
+Alternatives and trade-offs:: Enumerating each item's edge set in the expected evidence was rejected: the review's own list was stale by the time this change was refined, `ARC-004` having gained an authored and a change-authored edge since, which is `DEC-031`&#8217;s lesson about counts in a record.
 Reading the attribute alone was rejected: it under-counts the obligation `REQ-201` states, and the under-count passes where the graph is short an updater.
 Reading only the graph's edges was rejected: the attribute is what an author writes and what a reader of the item sees, so a test that ignores it cannot report an item naming too few updaters.
 Adding a check rule was rejected: whether an item names the right updaters needs the change records read against it, a judgement over two spellings rather than a structural rule.

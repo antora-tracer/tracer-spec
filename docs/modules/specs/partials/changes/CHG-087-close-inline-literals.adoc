@@ -1,0 +1,14 @@
+[#CHG-087, item, role=change, status=proposed, addresses=REQ-021, title="Close every inline literal the possessive apostrophe holds open"]
+--
+Rationale:: An inline literal whose closing backtick is immediately followed by an apostrophe and an `s` does not close: Asciidoctor opens a span at that backtick, so everything up to the next backtick renders inside a code element and the literal's own closing backtick shows as text.
+The CLI reference renders the sentence about `tspec.yml` as one code span holding the possessive, the name that follows it, and a stray backtick, where the source carries three separate literals. The same form breaks wherever it appears, and the render is silent: no check reports it.
+The sequence occurs 126 times across 63 files under `docs/`: 119 in item partials (27 designs, 13 changes, 7 decisions, 6 tests, 2 requirements, 2 design specifications, 1 superseded ADR) and 7 on published pages (the architecture page, the documentation guidance, the refine-a-change how-to, and the CLI and configuration references).
+No approved requirement states how published text renders, so this change anchors on `REQ-021`, whose subject is the site's documentation of the workflow, and its refinement records the missing obligation as a requirement refining `REQ-021`.
+
+Outcome:: Every occurrence writes the possessive as the escaped glyph after the literal's closing backtick, so each literal closes where it opened.
+`npm run build` renders the CLI reference's sentence as three separate spans — the literal `tspec.yml`, the possessive glyph, and the literal `playbook` — no published page holds a code span that swallows the prose following a literal, and the glyph a reader sees is the one the site showed before.
+
+Out-of-scope:: The substance of every item, which the sweep leaves as its text stands, and the reading of any relation or status, which it does not touch.
+The occurrences outside `docs/` — the Markdown skill files and `src/docs-root.js` — where the sequence is not an AsciiDoc inline span and renders correctly.
+--
+

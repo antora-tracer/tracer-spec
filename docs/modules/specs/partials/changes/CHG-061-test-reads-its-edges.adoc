@@ -1,10 +1,10 @@
 [#CHG-061, item, role=change, status=closed, addresses=REQ-201, records=DSN-047, title="Make TST-045 read the edges it expects"]
 --
-Rationale:: The conformance review of `CHG-058` reported that `TST-045`'s method and its expected evidence pull apart: the method compares each architecture item's `updated_by` attribute with the changes whose own items record that they updated it, which includes `CHG-058` for `ARC-004`, while the expected evidence names only `CHG-032` and `CHG-050` for that item.
+Rationale:: The conformance review of `CHG-058` reported that `TST-045`&#8217;s method and its expected evidence pull apart: the method compares each architecture item's `updated_by` attribute with the changes whose own items record that they updated it, which includes `CHG-058` for `ARC-004`, while the expected evidence names only `CHG-032` and `CHG-050` for that item.
 The two readings differ where a change authors the forward `updates` edge itself, because the graph canonicalizes that spelling onto the item: `ARC-004` carries two authored `updated_by` entries and three `updates` edges, so a reader applying the method literally reports the item as short one updater.
 `REQ-201` obliges the item to carry one edge per change that has updated it, which makes the test a weaker check than it reads as: the attribute alone under-counts the obligation it verifies.
 
-Outcome:: `TST-045`'s method reads both spellings — the `updated_by` attribute each architecture item authors and the `updates` edges each change authors — and its expected evidence states the rule and the one historical fact rather than a per-item list, so a new updater edge cannot make it stale.
+Outcome:: `TST-045`&#8217;s method reads both spellings — the `updated_by` attribute each architecture item authors and the `updates` edges each change authors — and its expected evidence states the rule and the one historical fact rather than a per-item list, so a new updater edge cannot make it stale.
 Its automated path names the command that lists an item's edges, so the check runs rather than being described.
 
 Out-of-scope:: Re-reading every other test item; the conformance reviews reported no such divergence in them.

@@ -3,7 +3,7 @@
 Context:: `REQ-211` asks the archive conformance review to report each design specification the change updates, and `REQ-212` makes a stale report a stop condition.
 The reviewer's read set is the change, its addressed requirements, its DSN design, recorded decisions, and affected ARC items; `tspec-archive` step 6 spawns it with that brief while step 3 reads the specifications the change links and step 4 reconciles them.
 The gates that exist are not cold: `antora-tracer diff` reports the in-place body edit of a baselined specification and the archiving agent that made the edit approves the delta, and `design-spec-drift` compares the module's newest commit with the specification's, which reports a module that moved but not a body that no longer describes it.
-The archive stage is one of `ARC-002`'s stage skills, and the agent definitions are one source per harness, so the coverage is stated three times with no renderer keeping the copies in step.
+The archive stage is one of `ARC-002`&#8217;s stage skills, and the agent definitions are one source per harness, so the coverage is stated three times with no renderer keeping the copies in step.
 
 Approach:: Extend the reviewer's read set with the design specifications the change's design links with `updates:`, and give it a verdict line per specification — `<DSP-ID>: CURRENT|STALE` — beside the per-requirement verdicts, in `agents/oh-my-pi/tspec-conformance-reviewer.md`, `agents/claude/tspec-conformance-reviewer.md`, and `agents/codex/tspec-conformance-reviewer.toml`.
 Name those specifications in the brief `skills/tspec-archive/SKILL.md` step 6 hands the reviewer, and add a stale specification to step 7's stop conditions, so the report gates the close instead of annotating it.

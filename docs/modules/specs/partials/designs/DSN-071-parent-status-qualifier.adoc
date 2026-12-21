@@ -5,7 +5,7 @@ An approved requirement refining a `draft` parent that a closed change addresses
 `REQ-274` is `approved` (`workflow.requirement.baselined`), so its meaning changes only through a successor, and `DEC-044` chooses that over relaxing the engine.
 
 Approach:: One requirement, `REQ-286`, states the obligation with the parent's status named: a delivered claim is inherited from a broader requirement that is itself approved.
-It carries `REQ-274`'s obligation narrowed, so it refines `REQ-002` as `REQ-274` does and supersedes `REQ-274`, which moves to `requirements/superseded.adoc` with the reason it was replaced.
+It carries `REQ-274`&#8217;s obligation narrowed, so it refines `REQ-002` as `REQ-274` does and supersedes `REQ-274`, which moves to `requirements/superseded.adoc` with the reason it was replaced.
 No module changes: `src/change-status.js` already filters on the parent's status, `bin/tspec.js` prints the same four verdicts, and `reference/cli.adoc` already states the qualifier ("a broader approved requirement it refines is delivered"), so `DSP-009` is untouched and `DSP-010` changes only by a relation retarget.
 No page is affected: no documentation item `documents=` `REQ-002`, and the CLI reference page that states the verdicts already carries the qualifier.
 The four live items that name `REQ-274` — `DSP-010`, `DSN-067`, `DSN-069`, and `TST-061` — carry the link to `REQ-286` instead, which is what `stale-link` asks a reader to do.
