@@ -5,6 +5,7 @@ description: >
 argument-hint: "<topic>"
 license: MIT
 compatibility: antora-tracer
+loads: stageSkills
 ---
 
 Explore a problem before deciding whether to propose a change.

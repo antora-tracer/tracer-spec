@@ -6,6 +6,7 @@ argument-hint: "<feature-ticket-id>"
 license: MIT
 compatibility: antora-tracer
 allowed-tools: Bash(antora-tracer:*, gh:*, curl:*, node:*)
+loads: stageSkills
 ---
 
 Refine one existing feature ticket into durable use cases and requirements at the levels feature refinement owns; keep the graph canonical and the tracker limited to an approved summary section.

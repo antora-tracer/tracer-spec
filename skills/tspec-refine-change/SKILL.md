@@ -6,6 +6,7 @@ argument-hint: "<change-id>"
 license: MIT
 compatibility: antora-tracer
 allowed-tools: Bash(antora-tracer:*)
+loads: stageSkills
 ---
 
 Refine exactly one implementation change into a bounded, estimatable slice and testable requirements at the level change refinement owns.

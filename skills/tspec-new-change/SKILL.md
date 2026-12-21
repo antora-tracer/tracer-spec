@@ -6,6 +6,7 @@ argument-hint: "<change idea>"
 license: MIT
 compatibility: antora-tracer
 allowed-tools: Bash(antora-tracer:*)
+loads: stageSkills
 ---
 
 Record one independently deliverable implementation change.
