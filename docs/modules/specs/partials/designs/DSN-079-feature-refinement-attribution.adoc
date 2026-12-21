@@ -1,0 +1,17 @@
+[#DSN-079, item, role=design, status=accepted, recorded_by=CHG-092, realizes=REQ-112 REQ-114 REQ-115 REQ-116 REQ-117 REQ-119, architecture=none, references=DEC-017, title="Design for CHG-092: attribute the feature-refinement rules to the skills that implement them"]
+--
+Context:: `CHG-013` recorded `REQ-112`, `REQ-114`, `REQ-115`, `REQ-116`, `REQ-117`, and `REQ-119`, and added `DEC-017`. It was then rejected with the note that its outcome was already delivered. A rejected change is not a delivering state, so `tspec delivery` reports the six as unclaimed even though each obligation ships. A reader of the graph cannot tell whether these rules are live or unstarted.
+
+Approach:: Attribute each obligation to the artifact that carries it, and record that mapping here.
+The use cases carry `REQ-112`: every `UC` item links to its derived requirements through `leads_to`.
+`REQ-114`, `REQ-115`, and `REQ-117` are carried by the refinement skills. `tspec-refine-feature` keeps unanswered questions visible and reports `needs refinement` with the specific open questions. It advances a requirement to `approved` only after the user confirms the feature is complete and estimatable. `tspec-refine-change` asks for the same confirmation and creates `tspec/<change-id>/tasks.md` only after the change is `refined`.
+`REQ-116` and `REQ-119` are carried by `tspec-new-change`. Proposing writes no detailed requirement and no task file, and a change with no approved anchor stops and asks for one rather than inventing a link.
+No skill, page, or item changes. The deliverable is the attribution plus the delivering claim that `CHG-092` supplies.
+
+Architecture impact:: None. No architecture item's description becomes untrue. The change writes no code, no page, and no skill, so no design specification is updated: `DSP-002` describes `src/scaffold.js`, `DSP-009` describes `bin/tspec.js`, and `DSP-012` describes `src/change-status.js`.
+
+Alternatives and trade-offs:: Amending `CHG-013` to a delivering state was rejected. `DEC-043` preserves the relations a past change wrote, and `CHG-013`'s own record states that rewriting verified history is out of scope.
+Rejecting the six was rejected. Each states an obligation the shipped skills enforce, so a rejection would be false.
+Merging them into one requirement was rejected. Each states a distinct prohibition or condition, and `DEC-020` keeps one obligation per item.
+Adding a test item was rejected. No automated test drives a skill prompt, so the item would claim evidence that does not exist.
+--
