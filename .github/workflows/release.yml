@@ -33,7 +33,14 @@ jobs:
       # approval (`npm stage approve`), and provenance is generated from this
       # run's OIDC identity. Requires the package to be configured with this
       # repository as a trusted publisher on npmjs.com.
+      #
+      # NPM_TOKEN is a fallback, not the normal path: npm tries OIDC first and
+      # only reads the token when no trusted publisher matches. It exists to
+      # bootstrap the package, because npm accepts a trusted publisher only for
+      # a package that already exists, and staging is what creates it.
       - name: Stage (skip if version already published)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
           if npm view "@antora-tracer/tspec@${VERSION}" version >/dev/null 2>&1; then
