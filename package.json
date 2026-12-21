@@ -9,7 +9,7 @@
   },
   "type": "module",
   "bin": {
-    "tspec": "./bin/tspec.js"
+    "tspec": "bin/tspec.js"
   },
   "files": [
     "bin",
