@@ -98,7 +98,7 @@ Refine one proposed change into requirements at the level change refinement owns
 
 Trigger:: Use when one independently deliverable implementation change needs bounded scope, detailed requirements, test examples, or an estimatability decision.
 Arguments:: `<change-id>`
-Operations:: Define scope and exclusions; plan testable requirements, design, architecture impacts, decisions, and specification updates; request review and approval before saving; confirm estimatability before marking refined and creating the temporary task list. Run a candidate-set review before proposing items.
+Operations:: Define scope and exclusions; plan testable requirements, design, architecture impacts, decisions, and specification updates; request review and approval before saving; confirm estimatability before marking refined and creating the temporary task list. Run a candidate-set review before proposing items, rechecking every page a documentation item documents from an addressed requirement or recording that no page is affected.
 Configuration:: Read `tspec.yml` for `docsRoot` and playbook selection; read `traceability.yml` and role guidance for relations, workflow states, and requirement writing constraints.
 
 == tspec-apply-change

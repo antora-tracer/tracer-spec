@@ -34,6 +34,7 @@ Before showing the proposed items at step 3, run one pass over the whole candida
 - [ ] Every design whose approach turns on relations between parts carries a diagram of them
 - [ ] Each `refines` child is narrower than the addressed requirement it refines, not a restatement of it
 - [ ] Every addressed requirement carries a trace disposition: a use case that realizes, is constrained by, is governed by, or relies on it, or the architecture, decision, or external structure that handles it
+- [ ] Every page a documentation item `documents=` from an addressed requirement is rechecked, or the change states that no page is affected
 - [ ] No `<placeholder>` or literal `REQ-NNN` remains in a new item
 
 The decidable checks live in the tooling, not here: `tspec check <change-id>` reports a missing design, a requirement the design realizes that no task names, and a task naming an identifier the graph does not hold (step 5).

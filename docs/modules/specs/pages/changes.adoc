@@ -160,6 +160,8 @@ include::partial$changes/CHG-076-eval-declared-ladder.adoc[]
 
 include::partial$changes/CHG-078-stage-technique-skills.adoc[]
 
+include::partial$changes/CHG-081-recheck-documented-pages.adoc[]
+
 include::partial$changes/CHG-082-check-rule-enumeration.adoc[]
 
 include::partial$changes/superseded.adoc[opts=optional]

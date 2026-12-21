@@ -1,0 +1,23 @@
+[#DSN-064, item, role=design, status=proposed, recorded_by=CHG-081, realizes=REQ-265 REQ-266, affects=ARC-002, references=DEC-012 DEC-020, title="Design for CHG-081: recheck the pages a change's addressed requirements document"]
+--
+Context:: `traceability.yml` declares `documentation.requirement.documents`, and nineteen documentation items carry it, so the reverse list on a requirement names every page that states its behaviour.
+The rules that read the list are narrow: `stale-link` (`src/change-status.js:713`) reports a documentation item only when a documented requirement is superseded and no successor carries the link, and `checkDesignSpecDrift` (`src/change-status.js:1019`) reads `describes=` on accepted design specifications and skips the `documentation` role, which carries no status and no `describes` attribute.
+The archive review reads the design specifications the change updates, so a page is read by no stage: `skills/tspec-refine-change/SKILL.md` runs the candidate-set review pass, and its lines are the decidable rules that stay outside the tooling.
+
+Approach:: One line in the candidate-set review of `skills/tspec-refine-change/SKILL.md`: every page a documentation item `documents=` from an addressed requirement is rechecked, or the change states that no page is affected.
+The pass reads the graph it already reads, and no relation or attribute is added: the reverse `documented_by` list on each addressed requirement is the page list, and the requirement IDs come from the change the stage already resolved.
+The same check is stated where the stage's documentation lives — the review list of `docs/modules/specs/pages/how-to/refine-a-change.adoc` and the `tspec-refine-change` entry of `docs/modules/specs/pages/reference/skills.adoc` — and `docs/modules/specs/pages/guidance/documentation.adoc` states it as the second trigger of the item's purpose beside supersession.
+`DOC-019` links `REQ-265` and `DOC-007` links `REQ-266`, so the two stamped pages stay tied to the obligation they state.
+
+Architecture impact:: `ARC-002` gains `realizes:REQ-265[]` and `updated_by:CHG-081[]`; no element is added, replaced, or superseded, and its Description still describes the stage skills, so the item is reconciled in place. `CHG-081` declares `updates:ARC-002[]` and this design declares `affects:ARC-002[]`.
+
+Alternatives and trade-offs:: A `tspec check` rule was rejected: whether a page still describes the behaviour it is stamped on is a judgement, which `DEC-012` and `DEC-020` keep out of the structural checks, and the decidable half — a documented requirement that is superseded — is already `stale-link`.
+Extending `checkDesignSpecDrift` to the `documentation` role was rejected: the rule compares a module's commit with the specification's, so a page would need a `describes=<path>` mapping the nineteen items do not carry, and it would report a page whose module moved rather than one whose prose is wrong.
+Reading the implementation of a documented requirement from git was rejected: the graph maps a design specification to its module and maps no requirement to source, so the check would guess.
+A verdict in the archive conformance review was rejected: the refinement pass holds the page open while the behaviour is being specified, and `DEC-020` keeps a prose judgement out of the gate that closes the change.
+Stamping every page rather than the pages the addressed requirements carry was rejected: `documents` is deliberately absent from every coverage matrix, so a target figure would turn a hygiene trace into a compliance number.
+
+Out-of-scope:: A check rule for page accuracy. Extending the drift check to the `documentation` role. Editing or re-stamping a page the recheck finds stale.
+
+Evidence:: The nineteen documentation items, their `documents=` lists, and the changes that address the requirements they name are the measurement the change rests on: `CHG-074` addressed `REQ-034` and `REQ-113`, which `DOC-002`, `DOC-006`, and `DOC-019` document, and no rule reported a page for either. `npm run validate` reports no errors over 549 items and 1328 relationships with `graph rules=ok`, and `npm run build` publishes the recheck in `how-to/refine-a-change.adoc`, `reference/skills.adoc`, and `guidance/documentation.adoc`.
+--

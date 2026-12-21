@@ -35,6 +35,7 @@ Report only failures, one line per check, with the item IDs and the evidence; an
 * No two new requirements state the same obligation at the same level.
 * No new requirement contradicts another requirement, the addressed requirement it refines, or the design.
 * Each `refines` child is narrower than the addressed requirement it refines, not a restatement of it.
+* Every page a documentation item documents from an addressed requirement is rechecked, or the change states that no page is affected.
 * No template placeholder or literal `REQ-NNN` remains in a new item.
 
 Per-item writing rules are in xref:guidance/design.adoc[Writing Change Designs]; this pass covers only cross-item findings.

@@ -65,3 +65,8 @@ WHEN a project declares the levels its requirements use, the workflow skills SHA
 --
 The workflow SHALL assign each declared level to exactly one refinement stage, so change refinement writes only the narrowest declared level.
 --
+
+[#REQ-265, item, role=requirement, level=software, status=approved, refines=REQ-034, title="Recheck the pages a change's addressed requirements document"]
+--
+WHEN a requirement a change addresses is documented by a documentation item, the change refinement SHALL recheck that item's page, or record that the change affects no documented page.
+--

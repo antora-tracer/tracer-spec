@@ -10,8 +10,9 @@ Guides, operating instructions, and reference pages describe behaviour that requ
 A `documentation` item closes that gap with a single relation to each requirement it describes.
 When one of those requirements is superseded, `antora-tracer validate` reports the stale link and names the page that needs a recheck.
 
-This is the only mechanism that finds a stale guide.
-A superseded requirement's own successors and links say nothing about the prose that documents the old behaviour.
+Supersession is the loudest case, not the only one.
+A change that alters the behaviour a page describes while the requirement behind it stays live reports nothing, so the recheck belongs to the change that makes the edit: `tspec-refine-change`'s candidate-set review reads the `documented_by` list of each addressed requirement, rechecks those pages, and records that no page is affected when the list is empty.
+The validator's supersession warning is then the backstop, not the review the author owes.
 
 == Traceability
 

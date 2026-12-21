@@ -259,4 +259,8 @@ include::partial$designs/DSN-063-stage-technique-skills.adoc[]
 
 include::partial$designs/DSN-065-check-rule-enumeration.adoc[]
 
+== CHG-081 — Recheck the pages a change's addressed requirements document
+
+include::partial$designs/DSN-064-recheck-documented-pages.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
