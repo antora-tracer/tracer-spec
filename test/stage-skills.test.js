@@ -93,7 +93,7 @@ test('check reports an attached skill that declares another stage', (t) => {
   )
 })
 
-test('check reports a stage that names no workflow skill the project holds', (t) => {
+test('check reports a stage key that no shipped stage skill reads', (t) => {
   const directory = project(t, {
     stageSkills: '  tspec-apply-changes: [tdd-workflow]',
     skills: { 'tdd-workflow': 'tspec-apply-changes' }
@@ -103,13 +103,44 @@ test('check reports a stage that names no workflow skill the project holds', (t)
   assert.notEqual(result.status, 0)
   assert.match(
     result.stderr,
-    /Error: tspec-apply-changes names no workflow skill the project holds, so the stage loads nothing \(probed \.omp\/skills, \.claude\/skills, \.agents\/skills, \.pi\/skills\) \[stage-skill\]/
+    /Error: tspec-apply-changes names no stage skill: no shipped skill that loads the stageSkills mapping has that name, so the stage loads nothing \[stage-skill\]/
+  )
+})
+
+test('check reports a stage key that names a shipped command skill', (t) => {
+  // The key names a skill the package ships and the project holds, so a probe of
+  // either directory would accept it; the load declaration in the packaged skill
+  // is what says no stage reads this key.
+  const directory = project(t, {
+    stageSkills: '  tspec-write-item: [tdd-workflow]',
+    skills: { 'tspec-write-item': undefined, 'tdd-workflow': 'tspec-write-item' }
+  })
+  const result = check(directory)
+
+  assert.notEqual(result.status, 0)
+  assert.match(
+    result.stderr,
+    /Error: tspec-write-item names no stage skill: no shipped skill that loads the stageSkills mapping has that name, so the stage loads nothing \[stage-skill\]/
+  )
+})
+
+test('check reports a stage skill the project does not hold', (t) => {
+  const directory = project(t, {
+    stageSkills: '  tspec-refine-feature: [tdd-workflow]',
+    skills: { 'tdd-workflow': undefined }
+  })
+  const result = check(directory)
+
+  assert.notEqual(result.status, 0)
+  assert.match(
+    result.stderr,
+    /Error: tspec-refine-feature names no workflow skill the project holds, so the stage loads nothing \(probed \.omp\/skills, \.claude\/skills, \.agents\/skills, \.pi\/skills\) \[stage-skill\]/
   )
 })
 
 test('check reports a stage key that names a technique skill the project holds', (t) => {
   // The skill is held, so the directory probe alone would accept the key; the
-  // packaged skills directory is what says no stage loads it.
+  // packaged stage set is what says no stage loads it.
   const directory = project(t, {
     stageSkills: '  tdd-workflow: [tdd-workflow]',
     skills: { 'tdd-workflow': undefined }
@@ -119,6 +150,6 @@ test('check reports a stage key that names a technique skill the project holds',
   assert.notEqual(result.status, 0)
   assert.match(
     result.stderr,
-    /Error: tdd-workflow names no workflow skill the project holds, so the stage loads nothing \(probed \.omp\/skills, \.claude\/skills, \.agents\/skills, \.pi\/skills\) \[stage-skill\]/
+    /Error: tdd-workflow names no stage skill: no shipped skill that loads the stageSkills mapping has that name, so the stage loads nothing \[stage-skill\]/
   )
 })

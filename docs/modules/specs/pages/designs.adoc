@@ -309,4 +309,8 @@ include::partial$designs/DSN-077-installed-copies-out-of-version-control.adoc[]
 
 include::partial$designs/DSN-078-guarded-release-pipeline.adoc[]
 
+== CHG-092 — Attribute the feature-refinement rules to the skills that implement them
+
+include::partial$designs/DSN-079-feature-refinement-attribution.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

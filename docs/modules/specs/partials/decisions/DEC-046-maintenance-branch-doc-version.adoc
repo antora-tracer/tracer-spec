@@ -1,4 +1,4 @@
-[#DEC-046, item, role=decision, kind=business, status=proposed, recorded_by=CHG-091, leads_to=REQ-295, title="Carry each released minor version on a maintenance branch that derives its component version from the refname"]
+[#DEC-046, item, role=decision, kind=business, status=accepted, recorded_by=CHG-091, leads_to=REQ-295, title="Carry each released minor version on a maintenance branch that derives its component version from the refname"]
 --
 Context:: The published component version comes from `docs/antora.yml`. The development line holds `version: ~`, which resolves to the unversioned component the development documentation claims. A branch cut at a release commit inherits that value, so the released documentation takes the same version segment as the development documentation and collides with it.
 

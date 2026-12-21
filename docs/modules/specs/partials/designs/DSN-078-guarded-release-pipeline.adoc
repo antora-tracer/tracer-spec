@@ -4,7 +4,8 @@ Context:: `REQ-291` distributes the CLI as a package on the public npm registry.
 
 Approach:: A `v*` tag push runs the release workflow. The workflow checks out with full history, because the check reads the maintenance branch that a single-ref tag checkout does not fetch. It installs from the committed lockfile and runs the suite, so a failing test stops the release before anything is staged.
 
-`scripts/release-check.js` then reads the three records and reports every disagreement. It fails on a tag that the manifest does not name, on a maintenance branch that is absent, and on a branch descriptor that is unreadable. It fails on a descriptor whose `version` is not a refname projection, so `~` and a pinned literal both fail. The script exits 1 on any finding, and the workflow stages nothing.
+`scripts/release-check.js` then reads the three records and reports every disagreement. It fails on a tag that the manifest does not name, on a maintenance branch that is absent, and on a branch descriptor that is unreadable. It fails on a descriptor whose `version` is not a non-empty mapping, so `~` and a pinned literal both fail. The predicate does not read the pattern, so a map that names no branch of this component passes the guard. The script exits 1 on any finding, and the workflow stages nothing.
+The guard runs on a tag push and on a manual dispatch, because the staging step is reachable both ways.
 
 The publish step stages rather than publishes, so the maintainer approves the version. A version the registry already holds is skipped rather than re-staged. Provenance comes from the run's OIDC identity: the workflow declares `id-token: write` and reads no registry secret, so a missing trusted publisher fails the release instead of publishing through a stored token.
 

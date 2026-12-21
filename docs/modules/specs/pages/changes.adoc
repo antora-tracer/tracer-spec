@@ -188,4 +188,6 @@ include::partial$changes/CHG-090-installed-copies-out-of-version-control.adoc[]
 
 include::partial$changes/CHG-091-release-the-package-from-a-tag.adoc[]
 
+include::partial$changes/CHG-092-feature-refinement-attribution.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

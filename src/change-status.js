@@ -1011,9 +1011,10 @@ export async function checkGraphRules(projectDirectory, options = {}) {
 
   // A project attaches its own technique skills to a workflow stage, and the
   // stage skills are the only readers of that mapping: a name the project does
-  // not hold, a skill that declares another stage, and a stage key that names no
-  // workflow skill are all silent otherwise. REQ-261, REQ-262, and REQ-263 state
-  // the three obligations (DEC-040).
+  // not hold, a skill that declares another stage, a stage key that names no
+  // stage skill, and a stage skill the project does not hold are all silent
+  // otherwise. REQ-261, REQ-262, and REQ-263 state the first three obligations
+  // (DEC-040), and REQ-296 states which keys can be a stage at all.
   const stageSkills = readTspecConfig(projectDirectory)?.stageSkills;
   if (stageSkills && typeof stageSkills === "object" && !Array.isArray(stageSkills)) {
     // The project-scope harness directories a project's skills live in, taken
@@ -1024,13 +1025,23 @@ export async function checkGraphRules(projectDirectory, options = {}) {
       harnessDirs
         .map((dir) => resolve(projectDirectory, dir, name, "SKILL.md"))
         .find((path) => existsSync(path));
-    // A stage key names the shipped skill that owns the stage, so the packaged
-    // skills directory is half the question and the project's is the other
-    // half: a key naming a technique skill the project holds loads nothing.
-    const shippedSkills = packageSkillNames();
+    // A stage key names a shipped skill that owns the stage, so the packaged
+    // stage set is one question and the project's directories are the other: a
+    // key naming a technique skill the project holds, or a packaged command
+    // skill that loads no mapping, reads nothing (REQ-296). An unreadable
+    // packaged directory drops the first question rather than reporting every
+    // key, so the probe alone decides.
+    const stageSkillNames = packageStageSkillNames();
     for (const [stage, attached] of Object.entries(stageSkills)) {
       const key = typeof stage === "string" ? stage.trim() : "";
-      if (key && (!skillFile(key) || (shippedSkills && !shippedSkills.has(key)))) {
+      if (key && stageSkillNames && !stageSkillNames.has(key)) {
+        violations.push({
+          rule: "stage-skill",
+          id: key,
+          message:
+            "names no stage skill: no shipped skill that loads the stageSkills mapping has that name, so the stage loads nothing",
+        });
+      } else if (key && !skillFile(key)) {
         violations.push({
           rule: "stage-skill",
           id: key,
@@ -1432,16 +1443,46 @@ export async function readLevels(projectDirectory, role = "requirement", options
 }
 
 /**
- * The names of the workflow skills this package ships, or `undefined` when the
- * packaged directory cannot be read.
+ * The names of the shipped skills that load the `stageSkills` mapping, or
+ * `undefined` when the packaged directory cannot be read.
  *
- * `undefined` drops the shipped-name half of the `stage-skill` rule rather than
+ * A stage key names one of these: a stage skill declares the load obligation in
+ * its frontmatter (`loads: stageSkills`), so the key set is the packaged skills
+ * that declare it rather than every skill the package ships — a command skill
+ * such as `tspec-write-item` reads no mapping, so no stage loads it.
+ * `undefined` drops the packaged half of the `stage-skill` rule rather than
  * reporting every stage key, so a package that vendors its executable without
  * its skills directory degrades to the project probe alone.
  */
-function packageSkillNames() {
+function packageStageSkillNames() {
+  const directory = fileURLToPath(new URL("../skills", import.meta.url));
+  let entries;
   try {
-    return new Set(readdirSync(fileURLToPath(new URL("../skills", import.meta.url))));
+    entries = readdirSync(directory);
+  } catch {
+    return undefined;
+  }
+  const stages = new Set();
+  for (const entry of entries) {
+    const path = resolve(directory, entry, "SKILL.md");
+    if (existsSync(path) && skillFrontmatter(path)?.loads === "stageSkills") stages.add(entry);
+  }
+  return stages;
+}
+
+/**
+ * The YAML frontmatter a skill declares, or `undefined`.
+ *
+ * Only the leading block is read: the contract fields live in frontmatter, so a
+ * `stage:` or `loads:` line in a skill's instructions is prose. An unreadable
+ * or absent declaration yields `undefined` rather than a finding.
+ */
+function skillFrontmatter(skillFile) {
+  const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(skillFile, "utf8"))?.[1];
+  if (block === undefined) return undefined;
+  try {
+    const parsed = yamlLoad(block);
+    return parsed && typeof parsed === "object" ? parsed : undefined;
   } catch {
     return undefined;
   }
@@ -1449,18 +1490,8 @@ function packageSkillNames() {
 
 /**
  * The `stage` attribute a skill's frontmatter declares, or `undefined`.
- *
- * Only the leading YAML block is read: the contract fields live in frontmatter,
- * so a `stage:` line in a skill's instructions is prose. An unreadable or
- * absent declaration yields `undefined` rather than a finding.
  */
 function skillStageAttribute(skillFile) {
-  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(skillFile, "utf8"))?.[1];
-  if (frontmatter === undefined) return undefined;
-  try {
-    const stage = yamlLoad(frontmatter)?.stage;
-    return typeof stage === "string" && stage.trim() !== "" ? stage.trim() : undefined;
-  } catch {
-    return undefined;
-  }
+  const stage = skillFrontmatter(skillFile)?.stage;
+  return typeof stage === "string" && stage.trim() !== "" ? stage.trim() : undefined;
 }
