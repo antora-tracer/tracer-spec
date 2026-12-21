@@ -9,9 +9,13 @@ Recorded while closing `CHG-074` (the requirement level ladder).
 
 Core's `role-guidance-merge-and-metadata-report` is implemented (`584a8d3`)
 and archived (`8e4288f`, example site refreshed in `19d0b80`). It is **not
-released**: `../core` carries `0.44.0` with a clean tree, but its commits are
-unpushed (`origin/main..HEAD` is three commits) and npm's `latest` is
-`0.43.0`.
+released**: `../core` carries `0.44.0` with a clean tree, there is no `v0.44.0`
+tag (the newest is `v0.43.0`), and npm's `latest` is `0.43.0`.
+
+**Corrected 2026-12-21: the commits are pushed.** This note earlier recorded
+them as unpushed (`origin/main..HEAD` is three commits); measured again, the
+push had already happened and `origin/main..HEAD` is empty. Only the release
+half of the claim stands.
 
 - `roleGuidance` merges through `extends` per role and per key, so a project that
   points one role at its own guidance page keeps the preset's `idPrefix`, and
