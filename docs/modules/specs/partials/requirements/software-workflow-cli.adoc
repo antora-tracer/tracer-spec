@@ -94,3 +94,17 @@ WHEN a version tag is pushed, the release workflow SHALL run the test suite and 
 
 Example: Given the version in `package.json` is absent from the registry, when a `v` tag is pushed and the suite passes, the version is staged with provenance and a GitHub release is created.
 --
+
+[#REQ-294, item, role=requirement, level=software, status=approved, refines=REQ-292, title="Refuse to stage a release whose version, tag, and maintenance branch disagree"]
+--
+WHEN a version tag is pushed, the release workflow SHALL verify the release invariants before staging and SHALL fail the release when the tag, the `package.json` version, or the maintenance branch that carries the versioned documentation disagree.
+
+Example: Given `package.json` holds `0.2.0` while the pushed tag is `v0.2.1`, when the release workflow runs, then it reports the missing tag and stages nothing.
+--
+
+[#REQ-295, item, role=requirement, level=software, status=approved, refines=REQ-291, title="Carry each release on a maintenance branch that derives its documentation version from the refname"]
+--
+Each release SHALL be carried on a maintenance branch named `v<major>.<minor>.x`, created at the release commit, whose documentation component version descriptor derives its version from the refname instead of pinning one, so the documentation site serves the released minor version alongside the development documentation.
+
+Example: Given `0.2.0` is released, when the maintenance branch `v0.2.x` is pushed, then the documentation site serves its pages under the derived `0.2` version segment rather than colliding with the unversioned development documentation.
+--
