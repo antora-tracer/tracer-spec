@@ -16,7 +16,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      # Full history: the release-consistency check reads the maintenance
+      # branch, which a single-ref tag checkout does not fetch.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -28,6 +32,13 @@ jobs:
 
       - name: Test
         run: npm test
+
+      # Guards the publish: the tag must agree with package.json, and the
+      # maintenance branch that carries the versioned docs must exist and
+      # derive its component version from its refname.
+      - name: Release consistency check
+        if: startsWith(github.ref, 'refs/tags/')
+        run: node scripts/release-check.js
 
       # Stage rather than publish: npm holds the version for maintainer
       # approval (`npm stage approve`), and provenance is generated from this

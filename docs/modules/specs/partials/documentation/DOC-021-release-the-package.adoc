@@ -1,5 +1,5 @@
 ////
-[#DOC-021, item, role=documentation, documents=REQ-291 REQ-292, title="Releasing the Package"]
+[#DOC-021, item, role=documentation, documents=REQ-291 REQ-292 REQ-294 REQ-295, title="Releasing the Package"]
 --
 tracer:links[]
 --

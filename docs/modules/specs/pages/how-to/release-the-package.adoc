@@ -3,7 +3,7 @@
 include::partial$documentation/DOC-021-release-the-package.adoc[]
 
 The workflow ships as the `@antora-tracer/tspec` package on the public npm registry.
-A maintainer moves the version, pushes a version tag, and approves the staged publication; the release workflow does everything between those steps.
+A maintainer moves the version, pushes a version tag with the maintenance branch that carries the version's documentation, and approves the staged publication; the release workflow does everything between those steps.
 
 == 1. Move the version
 
@@ -16,17 +16,37 @@ npm version minor --no-git-tag-version   # or patch, or major
 `--no-git-tag-version` keeps the command from committing and tagging on its own, so the version lands in the commit you choose.
 `tspec --version` reports this version, and a scaffold records it as `scaffoldedWith` in `tspec.yml`.
 
-== 2. Commit and push the tag
+== 2. Commit, tag, and cut the maintenance branch
 
 [source,bash]
 ----
 git commit -am "Release 0.2.0"
 git tag v0.2.0
-git push origin main v0.2.0
+git branch v0.2.x v0.2.0
+git switch v0.2.x
+# docs/antora.yml: replace `version: ~` with the projection below
+git commit -am "Derive the v0.2.x component version from the refname"
+git switch main
+git push origin main v0.2.0 v0.2.x
 ----
 
 The tag name must start with `v`.
 That prefix is what triggers the release workflow; a tag without it pushes and publishes nothing.
+
+The maintenance branch `v<major>.<minor>.x` carries the documentation of that minor version, so a reader can still reach it once the next release moves the site on.
+The branch must derive its component version from its refname instead of pinning one:
+
+[source,yaml]
+----
+version:
+  v(?<v>+({0..9}).+({0..9})).x: $<v>
+----
+
+A branch cut at the release commit inherits `version: ~` from `main`, which resolves to the unversioned component the development documentation already claims.
+The projection resolves `v0.2.x` to `0.2` instead, giving the released documentation its own version segment.
+`node scripts/release-check.js` fails the release when the branch is missing or still pins a version.
+
+The documentation site serves the branches its playbook lists, so a new branch is served once it is listed there.
 
 == 3. Let the workflow stage the version
 
@@ -34,6 +54,7 @@ The tag starts `.github/workflows/release.yml`:
 
 . `npm ci` installs from the committed lockfile.
 . `npm test` runs the suite. A failing test stops the release.
+. `node scripts/release-check.js` checks that the tag, the `package.json` version, and the maintenance branch agree. A mismatch stops the release.
 . `npm stage publish --provenance --access public` stages the tagged version, unless the registry already holds that version.
 . A GitHub release is created with generated release notes.
 
@@ -67,7 +88,7 @@ npx @antora-tracer/tspec --version
 == What a release does not do
 
 The release workflow publishes the package only.
-The documentation site is built by the antora-tracer main builds, so a release here does not deploy a site.
+The documentation site is built by the antora-tracer main builds, so a release here does not deploy a site: it contributes the maintenance branch those builds serve as a versioned documentation set.
 
 == Next
 
