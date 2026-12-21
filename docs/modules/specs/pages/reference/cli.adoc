@@ -374,7 +374,7 @@ Options:
 
 `--skill <name>` is required and names a directory under `skills/` containing `SKILL.md`.
 `--scenario <file>` selects an evaluation suite; the default is `skills/<name>/evals/evals.json`.
-`--output <dir>` selects the report directory; the default is `eval-results/<name>-<timestamp>/`.
+`--output <dir>` selects the report directory; the default is `eval-results/<name>-<timestamp>/`, which `.gitignore` lists.
 `--model <id>` selects the Claude model; the default is the CLI-configured model.
 `--claude <executable>` selects the Claude Code executable; the default is `claude` on `PATH`.
 

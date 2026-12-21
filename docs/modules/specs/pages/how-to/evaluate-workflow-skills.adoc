@@ -35,6 +35,7 @@ The runner deletes those copies after capturing the transcript, stderr, and file
 
 The report directory contains `benchmark.json`, `benchmark.md`, and an `eval-<id>/` directory for each scenario.
 Each configuration directory contains `transcript.jsonl`, `stderr.txt`, `workspace-changes.json`, and `result.json`.
+The default report directory, `eval-results/`, is listed in `.gitignore`, so a run leaves the checkout clean and its reports stay untracked; pass `--output` with a directory the repository tracks when the results belong with it.
 
 == Add an evaluation scenario
 
