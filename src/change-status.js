@@ -1028,11 +1028,13 @@ export async function checkGraphRules(projectDirectory, options = {}) {
     // A stage key names a shipped skill that owns the stage, so the packaged
     // stage set is one question and the project's directories are the other: a
     // key naming a technique skill the project holds, or a packaged command
-    // skill that loads no mapping, reads nothing. REQ-296.
+    // skill that loads no mapping, reads nothing (REQ-296). An unreadable
+    // packaged directory drops the first question rather than reporting every
+    // key, so the probe alone decides.
     const stageSkillNames = packageStageSkillNames();
     for (const [stage, attached] of Object.entries(stageSkills)) {
       const key = typeof stage === "string" ? stage.trim() : "";
-      if (key && (!stageSkillNames || !stageSkillNames.has(key))) {
+      if (key && stageSkillNames && !stageSkillNames.has(key)) {
         violations.push({
           rule: "stage-skill",
           id: key,
