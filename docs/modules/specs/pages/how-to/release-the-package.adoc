@@ -39,6 +39,11 @@ The tag starts `.github/workflows/release.yml`:
 
 The workflow reads no stored npm token.
 It authenticates with the run's own OIDC identity, which is why it grants `id-token: write` and why the package needs this repository registered as its trusted publisher on npmjs.com.
+
+Registering that publisher is the one step a release cannot do for itself: npm accepts a trusted publisher only for a package that already exists, so the first version is published once with an npm token and the publisher is registered afterwards.
+From the second release on, the workflow authenticates with OIDC and no token is involved.
+A failed first release reports `E401 Unable to authenticate`, which means the publisher is not registered yet.
+
 A version the registry already holds is skipped rather than re-published, so re-running a release for a tag whose publish already happened is safe.
 
 == 4. Approve the staged version
