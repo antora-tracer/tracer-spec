@@ -1,0 +1,35 @@
+@startuml
+title Release — the steps a version tag runs, and the guard before the publish
+skinparam defaultTextAlignment center
+
+start
+:push tag v<major>.<minor>.<patch>;
+:checkout with full history\n(the guard reads the maintenance branch);
+:npm ci — install from the committed lockfile;
+:npm test;
+if (the suite passes?) then (no)
+:release stops, nothing staged;
+stop
+else (yes)
+endif
+:read the three version records —\nthe tag, package.json, and the maintenance branch;
+if (the tag, the package.json version, and\nv<major>.<minor>.x agree, and the branch\nderives its component version from the refname?) then (no)
+:report every disagreement, exit 1,\nnothing staged;
+stop
+else (yes)
+endif
+if (the registry already holds this version?) then (yes)
+:skip the publish;
+else (no)
+:stage with provenance\n(OIDC identity, no stored token);
+endif
+:create the GitHub release;
+stop
+
+floating note right
+  v<major>.<minor>.x is cut at the release commit and its
+  docs/antora.yml projects the version from the refname, so
+  the site serves the released minor version beside the
+  unversioned development documentation
+end note
+@enduml

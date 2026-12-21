@@ -1,0 +1,24 @@
+[#DSN-078, item, role=design, status=accepted, recorded_by=CHG-091, realizes=REQ-291 REQ-292 REQ-294 REQ-295, architecture=none, references=DEC-045 DEC-046, title="Design for CHG-091: publish the package through a guarded release pipeline"]
+--
+Context:: `REQ-291` distributes the CLI as a package on the public npm registry. `REQ-292`, `REQ-294`, and `REQ-295` state how a release runs. One released version appears in three records: the git tag, the `package.json` version, and the `v<major>.<minor>.x` branch that carries the version's documentation. Nothing read the three together, so a tag, a manifest, and a branch could disagree without a report.
+
+Approach:: A `v*` tag push runs the release workflow. The workflow checks out with full history, because the check reads the maintenance branch that a single-ref tag checkout does not fetch. It installs from the committed lockfile and runs the suite, so a failing test stops the release before anything is staged.
+
+`scripts/release-check.js` then reads the three records and reports every disagreement. It fails on a tag that the manifest does not name, on a maintenance branch that is absent, and on a branch descriptor that is unreadable. It fails on a descriptor whose `version` is not a refname projection, so `~` and a pinned literal both fail. The script exits 1 on any finding, and the workflow stages nothing.
+
+The publish step stages rather than publishes, so the maintainer approves the version. A version the registry already holds is skipped rather than re-staged. Provenance comes from the run's OIDC identity: the workflow declares `id-token: write` and reads no registry secret, so a missing trusted publisher fails the release instead of publishing through a stored token.
+
+`REQ-295` is carried by a branch in this repository, cut at each release commit. Its `docs/antora.yml` projects the component version from the refname, so the site serves the released minor version beside the unversioned development documentation.
+
+[plantuml]
+----
+include::example$diagrams/DSN-078-release-guard.puml[]
+----
+
+Architecture impact:: None. No architecture item's description becomes untrue. `ARC-004` still describes the CLI install surface, and `ARC-005` still describes the published site, whose build reads the same sources. The change edits `docs/antora.yml` and the release workflow, and no design specification describes either: `DSP-002` describes `src/scaffold.js`, `DSP-009` describes `bin/tspec.js`, and `DSP-012` describes `src/change-status.js`. arc42 §7 modeled no release pipeline when this change was written, and this change records that gap rather than closing it.
+
+Alternatives and trade-offs:: Publishing directly rather than staging was rejected. The registry holds a version number for good, and staging keeps the maintainer's approval step between the run and the version a reader installs.
+A stored registry token was rejected. The workflow authenticates the run by OIDC alone, so a missing or expired trusted publisher fails the release loudly instead of publishing through a credential that outlives the run.
+Pinning the component version in the maintenance branch's descriptor was rejected by `DEC-046`. The pin goes stale at the next patch release, and a branch cut at the release commit inherits `version: ~`, which collides with the development documentation.
+Deleting the release guard and trusting the how-to was rejected by `DEC-045`. The how-to states the three steps, and nothing enforced them.
+--

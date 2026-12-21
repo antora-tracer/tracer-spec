@@ -1,0 +1,20 @@
+[#CHG-090, item, role=change, status=refined, addresses=REQ-132 REQ-293, records=DSN-077, title="Keep the installed workflow skills out of version control in every destination and name each harness directory"]
+--
+Rationale:: `tspec install --scope project` writes the nine shipped skills into a project harness directory. Each copy is a byte-for-byte copy of `skills/`, and the rules `CHG-088` added cover three of the four destinations.
+`.agents/skills` and `.omp/skills` and `.claude/skills` carry a rule. `.pi/skills` carries none, and `src/scaffold.js:181` declares that directory for the `pi` tool. `reference/cli.adoc:67` documents the same destination. So `tspec install --scope project --tools pi`, and `--tools all`, leave nine untracked directories that no rule covers.
+`templates/gitignore` carries none of the rules. `src/scaffold.js:90` writes that file as the scaffolded project's `.gitignore`. So a project that follows the README step and the how-to can commit the copies by accident. That is the hazard the `CHG-088` message names, uncovered in the file the scaffold hands over.
+`REQ-132` states the duty for `tspec/` over the repository and the scaffold, and `TST-014` reads both files. No approved requirement states the same duty for the installed copies, so this change refines the duty `REQ-132` states to cover them.
+`how-to/attach-a-technique-skill.adoc:11` names three harness directories and omits `.pi/skills`. `reference/cli.adoc:67` and the diagram in `DSN-063` both list four. A Pi project that follows the page cannot carry out the duty `REQ-293` states to leave every stage key resolvable.
+`TST-059` verifies `REQ-260` to `REQ-263` and `REQ-296`. Its automated path runs `node bin/tspec.js check --all` in the repository root, after `setup-tracer-spec.sh` installs the nine skills at project scope. That path is the evidence `REQ-293` states, and no test item names the requirement.
+
+Outcome:: The repository `.gitignore` and `templates/gitignore` each ignore `tspec-*` under every directory `src/scaffold.js` declares as a project-scope skill destination: `.omp/skills`, `.claude/skills`, `.agents/skills`, and `.pi/skills`.
+`git check-ignore` reports each of the four as ignored in this repository and in a freshly scaffolded project. A `git status` in a scaffolded project that ran `tspec install --scope project --tools all` names no skill copy.
+The how-to page names all four harness directories.
+`TST-059` names `REQ-293` among the requirements it verifies.
+
+Out-of-scope:: Committing the installed copies or vendoring them into the package, which `DEC-040` and `DSN-075` rejected.
+Comparing a held skill against its `skills-lock.json` pin, which `DSN-075` left out.
+The pin, source, and hash of `asd-ste100`, which nothing reads.
+The directories a user-scope install writes outside a project tree: `~/.omp/agent/skills`, `~/.claude/skills`, and `~/.agents/skills`.
+The content of the technique skill and the writing rules it applies.
+--

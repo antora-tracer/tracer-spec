@@ -102,4 +102,8 @@ include::partial$decisions/DEC-041-delivered-states-declared.adoc[]
 
 include::partial$decisions/DEC-042-in-progress-verdict.adoc[]
 
+include::partial$decisions/DEC-045-release-invariant-gate.adoc[]
+
+include::partial$decisions/DEC-046-maintenance-branch-doc-version.adoc[]
+
 include::partial$decisions/superseded.adoc[opts=optional]
