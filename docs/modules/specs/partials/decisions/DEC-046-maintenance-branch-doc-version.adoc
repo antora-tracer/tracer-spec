@@ -1,0 +1,21 @@
+[#DEC-046, item, role=decision, kind=business, status=proposed, recorded_by=CHG-091, leads_to=REQ-295, title="Carry each released minor version on a maintenance branch that derives its component version from the refname"]
+--
+Context:: The published component version comes from `docs/antora.yml`. The development line holds `version: ~`, which resolves to the unversioned component the development documentation claims. A branch cut at a release commit inherits that value, so the released documentation takes the same version segment as the development documentation and collides with it.
+
+Options::
+* Cut a `v<major>.<minor>.x` branch at each release commit and give its descriptor a refname projection.
+** Good: each minor line keeps its own documentation, the site serves it beside the development documentation, and a patch release on the same line needs no descriptor edit.
+** Bad: every release adds a branch to maintain, and the branch is cut and edited by hand.
+* Pin the component version in the descriptor on the release commit.
+** Good: one edit per release and no branch.
+** Bad: the pin sits on the development line and collides with the next release, and a reader loses the older minor version once the site moves on.
+* Serve one unversioned site.
+** Good: nothing to maintain.
+** Bad: a reader of an older release reads the current documentation, which may state behavior their version does not have.
+
+Decision:: Carry each released minor version on a `v<major>.<minor>.x` branch, cut at the release commit, whose `docs/antora.yml` derives the component version from the refname through the projection `v(?<v>+({0..9}).+({0..9})).x: $<v>`.
+
+Rationale:: The refname already names the minor version, so the descriptor states the relationship rather than a value that goes stale. A patch release on the same line then reaches the same segment without an edit.
+
+Consequences:: `scripts/release-check.js` fails a release whose maintenance branch is absent or whose descriptor pins a literal, which `DEC-045` runs before the staging step. The branch is served once the playbook lists it.
+--

@@ -305,4 +305,8 @@ include::partial$designs/DSN-076-stage-key-reads-mapping.adoc[]
 
 include::partial$designs/DSN-077-installed-copies-out-of-version-control.adoc[]
 
+== CHG-091 — Publish the package from a version tag through a guarded release pipeline
+
+include::partial$designs/DSN-078-guarded-release-pipeline.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
