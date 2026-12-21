@@ -87,3 +87,10 @@ WHEN `tspec init` leaves a file unwritten because the project already holds it, 
 --
 The workflow CLI SHALL report the levels declared for a role in declared order, and SHALL report `product`, `component`, `software` when the project declares none.
 --
+
+[#REQ-292, item, role=requirement, level=software, status=approved, refines=REQ-291, title="Publish the package on a version tag after the tests pass"]
+--
+WHEN a version tag is pushed, the release workflow SHALL run the test suite and then stage the tagged version for publication to the public npm registry with provenance, and SHALL skip a version the registry already holds.
+
+Example: Given the version in `package.json` is absent from the registry, when a `v` tag is pushed and the suite passes, the version is staged with provenance and a GitHub release is created.
+--

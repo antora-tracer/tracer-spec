@@ -9,6 +9,7 @@
 * xref:how-to/refine-a-change.adoc[Refine a Change]
 * xref:how-to/drive-the-workflow.adoc[Drive the Workflow]
 * xref:how-to/evaluate-workflow-skills.adoc[Evaluate Workflow Skills]
+* xref:how-to/release-the-package.adoc[Release the Package]
 
 .Reference
 * xref:reference/cli.adoc[CLI]

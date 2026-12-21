@@ -1,0 +1,69 @@
+= How to Release the Package
+
+include::partial$documentation/DOC-021-release-the-package.adoc[]
+
+The workflow ships as the `@antora-tracer/tspec` package on the public npm registry.
+A maintainer moves the version, pushes a version tag, and approves the staged publication; the release workflow does everything between those steps.
+
+== 1. Move the version
+
+[source,bash]
+----
+npm version minor --no-git-tag-version   # or patch, or major
+----
+
+`npm version` writes the new version into `package.json` and `package-lock.json`.
+`--no-git-tag-version` keeps the command from committing and tagging on its own, so the version lands in the commit you choose.
+`tspec --version` reports this version, and a scaffold records it as `scaffoldedWith` in `tspec.yml`.
+
+== 2. Commit and push the tag
+
+[source,bash]
+----
+git commit -am "Release 0.2.0"
+git tag v0.2.0
+git push origin main v0.2.0
+----
+
+The tag name must start with `v`.
+That prefix is what triggers the release workflow; a tag without it pushes and publishes nothing.
+
+== 3. Let the workflow stage the version
+
+The tag starts `.github/workflows/release.yml`:
+
+. `npm ci` installs from the committed lockfile.
+. `npm test` runs the suite. A failing test stops the release.
+. `npm stage publish --provenance --access public` stages the tagged version, unless the registry already holds that version.
+. A GitHub release is created with generated release notes.
+
+The workflow reads no stored npm token.
+It authenticates with the run's own OIDC identity, which is why it grants `id-token: write` and why the package needs this repository registered as its trusted publisher on npmjs.com.
+A version the registry already holds is skipped rather than re-published, so re-running a release for a tag whose publish already happened is safe.
+
+== 4. Approve the staged version
+
+`npm stage publish` stages rather than publishes: the version waits for a maintainer.
+
+[source,bash]
+----
+npm stage list @antora-tracer/tspec
+npm stage approve <stage-id>
+----
+
+Confirm what the registry holds:
+
+[source,bash]
+----
+npm view @antora-tracer/tspec version
+npx @antora-tracer/tspec --version
+----
+
+== What a release does not do
+
+The release workflow publishes the package only.
+The documentation site is built by the antora-tracer main builds, so a release here does not deploy a site.
+
+== Next
+
+xref:how-to/scaffold-project.adoc[Scaffold a project] with the released version, or xref:how-to/drive-the-workflow.adoc[drive the workflow] in an existing one.

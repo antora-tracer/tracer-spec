@@ -32,3 +32,8 @@ WHEN a project is scaffolded, the system SHALL record the workflow revision the 
 --
 WHEN a project is scaffolded, the system SHALL place each workflow skill only in the harness directories the project selects.
 --
+
+[#REQ-291, item, role=requirement, level=component, status=approved, title="Distribute the workflow CLI as a published package"]
+--
+The workflow CLI SHALL be distributed as a package on the public npm registry, so a project installs it without cloning the repository.
+--
