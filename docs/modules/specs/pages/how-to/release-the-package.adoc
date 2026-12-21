@@ -38,14 +38,11 @@ The tag starts `.github/workflows/release.yml`:
 . A GitHub release is created with generated release notes.
 
 The workflow authenticates with the run's own OIDC identity, which is why it grants `id-token: write` and why the package needs this repository registered as its trusted publisher on npmjs.com.
-It reads a token only as a fallback, from the `NPM_TOKEN` secret.
+It reads no stored npm token, so a missing or expired publisher fails the release with `E401 Unable to authenticate` rather than quietly publishing through a secret.
 
-Registering that publisher is the one step a release cannot do for itself: npm accepts a trusted publisher only for a package that already exists.
-Until the publisher exists the stage step runs on the token, and staging is what brings the package into existence: for a package npm has never seen, the registry publishes a placeholder version `0.0.0-stage` and holds the staged version back until a maintainer approves it.
-
-That token is a granular access token with `Read and write` on the `@antora-tracer` scope, set to stage only, and without Bypass 2FA: staging is exactly what it permits, and the approval carries the 2FA.
-Once the publisher is registered, OIDC is tried first and the token can be revoked.
-A release that fails with `E401 Unable to authenticate` reached the registry with neither a usable token nor a registered publisher.
+Registering that publisher is the one step a release cannot do for itself: npm accepts a trusted publisher only for a package that already exists, so a package npm has never seen is bootstrapped once with a granular access token.
+Staging is what brings such a package into existence: the registry publishes a placeholder version `0.0.0-stage` and holds the staged version back until a maintainer approves it.
+That bootstrap token is granted `Read and write` on the scope, set to stage only, and without Bypass 2FA, and is revoked once the publisher is registered.
 
 A version the registry already holds is skipped rather than re-published, so re-running a release for a tag whose publish already happened is safe.
 
