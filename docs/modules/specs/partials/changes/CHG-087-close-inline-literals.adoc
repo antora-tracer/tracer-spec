@@ -1,14 +1,17 @@
-[#CHG-087, item, role=change, status=proposed, addresses=REQ-021, title="Close every inline literal the possessive apostrophe holds open"]
+[#CHG-087, item, role=change, status=closed, addresses=REQ-021, records=DSN-074, title="Close every inline literal that a possessive, a quote, or a nested literal holds open"]
 --
-Rationale:: An inline literal whose closing backtick is immediately followed by an apostrophe and an `s` does not close: Asciidoctor opens a span at that backtick, so everything up to the next backtick renders inside a code element and the literal's own closing backtick shows as text.
-The CLI reference renders the sentence about `tspec.yml` as one code span holding the possessive, the name that follows it, and a stray backtick, where the source carries three separate literals. The same form breaks wherever it appears, and the render is silent: no check reports it.
-The sequence occurs 126 times across 63 files under `docs/`: 119 in item partials (27 designs, 13 changes, 7 decisions, 6 tests, 2 requirements, 2 design specifications, 1 superseded ADR) and 7 on published pages (the architecture page, the documentation guidance, the refine-a-change how-to, and the CLI and configuration references).
-No approved requirement states how published text renders, so this change anchors on `REQ-021`, whose subject is the site's documentation of the workflow, and its refinement records the missing obligation as a requirement refining `REQ-021`.
+Rationale:: An inline literal does not close when an apostrophe or a quote immediately follows its closing backtick. Asciidoctor opens a span at that backtick. Then everything up to the next backtick renders inside a code element, and the literal's own closing backtick shows as text. A literal that contains a literal breaks the same way, the inner backtick pairing with the outer opener.
+The CLI reference renders the sentence about `tspec.yml` as one code span. That span holds the possessive, the name that follows it, and a stray backtick. The source carries three separate literals. The render is silent. No check reports it, and the site builds.
+The forms occur 131 times in 64 files under `docs/`. In 126 forms, a possessive apostrophe immediately follows a closing backtick: 119 occurrences in 58 item partials and 7 occurrences on five published pages. Those 58 item partials are 27 designs, 13 changes, 7 decisions, 6 tests, 2 requirements, 2 design specifications, and 1 superseded ADR. In 4 forms, the closing backtick meets a closing quote. One form is a literal that contains a literal.
+Eleven of those partials belong to a baselined role: 7 decisions, 2 requirements, and 2 design specifications. Nine of them hold a baselined item: six accepted decisions, two approved requirements, and one accepted design specification. The sweep retypes those nine bodies in place. The change's design states this. The remaining two files hold a proposed decision and superseded design specifications.
+No approved requirement states how published text renders. This change therefore anchors on `REQ-021`, whose subject is the site's documentation of the workflow. Its refinement records the missing obligation as a requirement that refines `REQ-021`.
 
-Outcome:: Every occurrence writes the possessive as the escaped glyph after the literal's closing backtick, so each literal closes where it opened.
-`npm run build` renders the CLI reference's sentence as three separate spans — the literal `tspec.yml`, the possessive glyph, and the literal `playbook` — no published page holds a code span that swallows the prose following a literal, and the glyph a reader sees is the one the site showed before.
+Outcome:: Every occurrence writes the possessive or the closing quote as an escaped glyph after the literal's closing backtick. The nested literal becomes a quoted row. Each literal then closes where it opened.
+`npm run build` renders the CLI reference's sentence as three separate spans: the literal `tspec.yml`, the possessive glyph, and the literal `playbook`. A scan of every built page for a code element that holds a backtick finds none. The same scan named three before the fix.
+For the 126 possessive forms a reader sees the same glyphs as the site showed before. For the 4 closing-quote forms the reader sees `&#8221;` where a straight quote stood. No item's words change.
 
-Out-of-scope:: The substance of every item, which the sweep leaves as its text stands, and the reading of any relation or status, which it does not touch.
-The occurrences outside `docs/` — the Markdown skill files and `src/docs-root.js` — where the sequence is not an AsciiDoc inline span and renders correctly.
+Out-of-scope:: The sweep leaves the substance of every item as its text stands. It does not touch the reading of any relation or status.
+The archive gate's in-place report on the nine baselined records that the sweep retypes. The change's design accounts for that report, not this item.
+The occurrences outside `docs/`: the Markdown skill files and `src/docs-root.js`. There the sequence is not an AsciiDoc inline span, and it renders correctly.
+The two literal-in-literal forms that the architecture guidance page uses on purpose to teach quoting. These render as intended.
 --
-

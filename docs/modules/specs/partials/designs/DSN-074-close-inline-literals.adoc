@@ -1,0 +1,22 @@
+[#DSN-074, item, role=design, status=accepted, recorded_by=CHG-087, realizes=REQ-290, architecture=none, title="Design for CHG-087: close every inline literal the site publishes"]
+--
+Context:: `REQ-290` requires each inline literal the site publishes to end where the literal ends. No approved requirement stated that before `REQ-290`: the site's requirements say what a page carries, not how it renders.
+Asciidoctor leaves a literal open when the backtick that should close it is immediately followed by a possessive apostrophe or a closing quote. It does the same when one literal holds another. Then the span runs on to the next backtick, and the closing backtick reaches the reader as text.
+`docs/` holds 131 such occurrences in 64 files. In 126, a backtick meets a possessive apostrophe. In 4, it meets a closing quote. One is a literal that holds a literal.
+The failure is silent: no rule reports it, and the build succeeds. One occurrence sits in the shipped CLI reference. The sentence that names `tspec.yml` and `playbook` renders as a single code element that holds a possessive, a name, and a stray backtick.
+
+Approach:: Every occurrence closes its literal by writing the following apostrophe or closing quote as the escaped glyph (`&#8217;`, `&#8221;`). The one literal that holds a literal becomes a quoted row.
+For the 126 possessive forms the reader sees the glyph the site already showed. For the 4 closing-quote forms the reader sees `&#8221;` where a straight quote stood. So the sweep rewords no sentence, and no item's words change.
+Nine of the retyped items are baselined: six accepted decisions, two approved requirements, and one accepted design specification, across the eleven files the sweep touches. The sweep retypes those bodies in place. `REQ-082` permits a non-semantic fix that an author edits in place. The supersession duty `REQ-284` triggers on a change of meaning, and a backtick carries none.
+The outcome is read from the built site. A scan of every published page for a code element that holds a backtick names each occurrence. That scan printed nothing once the sweep was complete. It printed three after the possessive pass alone.
+The one page a documentation item names for `REQ-021` is `DOC-004`, the CLI reference. That page is among the pages the sweep edits, and the sweep rechecks it. The item's own body carries nothing but its link list, so the sweep leaves it as it stands.
+
+Architecture impact:: None. The sweep rewrites text inside item partials and pages, so no architecture item's description changes. The account `ARC-005` carries of the build stays true: Antora still renders every diagram and writes the site from the same sources.
+
+Alternatives and trade-offs:: Rewording each affected sentence so that no literal meets an apostrophe was rejected. That option edits 126 sentences of recorded items, and a recorded requirement's words are what its own tests and reviews were written against.
+Superseding the eleven baselined partials instead of retyping them was rejected for the same reason. A successor records a change of meaning, and eleven successors would record history that never happened.
+Closing the literals at build time, through an AsciiDoc attribute or an extension, was rejected. The polluting backtick is in the source, and a build-time rewrite hides the next occurrence from the scan that finds it.
+Editing the two forms that hold a literal in a literal on the architecture guidance page was rejected. Those forms render as intended because they teach quoting.
+Closing only the CLI reference was rejected. That option leaves 130 occurrences on pages a reader reaches, and `REQ-290` speaks of the site rather than one page.
+Adding the scan as a standing check was left out of this change. Such a rule belongs to the validation entrypoint every scaffolded project receives (`REQ-239`). That is a change to the shipped tooling rather than to this repository's text.
+--

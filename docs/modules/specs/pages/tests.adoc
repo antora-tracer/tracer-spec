@@ -92,6 +92,10 @@ include::partial$tests/TST-041-tests-page-sections.adoc[]
 
 include::partial$tests/TST-062-eval-tooling-scope-statements.adoc[]
 
+=== Inline literals
+
+include::partial$tests/TST-066-inline-literal-rendering.adoc[]
+
 == Harness Installation
 
 include::partial$tests/TST-006-install-harness-files.adoc[]

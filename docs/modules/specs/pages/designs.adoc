@@ -289,4 +289,8 @@ include::partial$designs/DSN-073-updates-edge-stays.adoc[]
 
 include::partial$designs/DSN-071-parent-status-qualifier.adoc[]
 
+== CHG-087 — Close every inline literal that a possessive, a quote, or a nested literal holds open
+
+include::partial$designs/DSN-074-close-inline-literals.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

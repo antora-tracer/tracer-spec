@@ -61,3 +61,10 @@ Example: Given a reader who reaches the runner's name through the CLI or skills 
 --
 The skills reference SHALL state the coverage branch and its hand-off in the operations it lists for the explore stage.
 --
+
+[#REQ-290, item, role=requirement, level=software, status=approved, refines=REQ-021, title="Render every inline literal the site publishes as one code element"]
+--
+WHEN a page of the published site is built, the site SHALL render each inline literal in the page's text as one code element that ends where the literal ends, so the text following the literal reaches the reader as prose.
+
+Example: Given the CLI reference's sentence that names `tspec.yml` and then `playbook`, when the page is built, then each name is its own code element, the possessive between them reads as prose, and no code element holds a backtick.
+--

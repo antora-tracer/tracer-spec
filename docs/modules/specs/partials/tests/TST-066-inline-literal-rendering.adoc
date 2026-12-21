@@ -1,0 +1,10 @@
+[#TST-066, item, role=test, verifies=REQ-290, title="Every inline literal the built site carries closes where it opens"]
+--
+Test method:: Run `npm run build`. Then scan the built site for a code element that holds a backtick: `perl -ne 'print "$ARGV:$.\n" if /<code>[^<]*\x60[^<]*<\/code>/' $(find build/site -name '*.html')`. That scan prints nothing when every literal closed. Scan the sources for the two forms that leave a literal open: `perl -ne 'print "$ARGV:$.\n" if /\x60\x27|\x60\x22/' $(find docs -name '*.adoc')`. Read the published CLI reference and the design `DSN-074`.
+
+Expected evidence:: Both scans print nothing. The built-site scan named three offending pages after the possessive pass alone, and the source scan counted 130 occurrences across 64 files before the sweep: 126 possessive and 4 closing-quote. The 131st form is the nested literal, which only the built-site scan catches. The CLI reference renders its sentence as separate code elements, one per name. The possessive between them reaches the reader as prose. No code element on any page holds a backtick or the text that follows the literal.
+
+Limit:: The scans find a code element that holds a backtick. A literal left open across a line break shows the same way. A literal whose closing backtick another construct consumes shows the same way too. In both cases the code element holds the following sentence rather than a stray backtick. Therefore the reader also reads the sentences the design names.
+
+Automated test path:: `npm run build` must report no error-level message. Both scans must print nothing. `npm run validate` must report no validation errors.
+--
