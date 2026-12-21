@@ -1,0 +1,6 @@
+////
+[#DOC-022, item, role=documentation, documents=REQ-260 REQ-261 REQ-262 REQ-263, title="How to Attach a Technique Skill"]
+--
+tracer:links[]
+--
+////

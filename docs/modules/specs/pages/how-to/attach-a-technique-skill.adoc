@@ -1,0 +1,94 @@
+= How to Attach a Technique Skill
+
+include::partial$documentation/DOC-022-attach-a-technique-skill.adoc[]
+
+A technique skill states how one stage does its work: a house prose standard, test-driven development, or a stack practice.
+This guide attaches the Simplified Technical English skill to four stages, and the repository's own attachment is the worked example.
+
+== Install the skill in the project
+
+The workflow ships no technique skill, so the project installs the one it attaches.
+Put it in a project harness directory: `.agents/skills/<name>/SKILL.md`, `.claude/skills/<name>/SKILL.md`, or `.omp/skills/<name>/SKILL.md`.
+This repository holds `asd-ste100` at `.agents/skills/asd-ste100/` and pins its source, commit, and hash in `skills-lock.json`.
+
+Keep technique skills at project scope.
+`tspec check --all` probes the project harness directories, so an attachment a teammate's checkout cannot resolve fails the check.
+
+Install the nine workflow skills at project scope as well, because the check reports a stage key that no project harness directory holds.
+For a project driven through the shared `.agents` directory:
+
+[source,bash]
+----
+npx tspec install --scope project --tools agents
+----
+
+`tspec install` writes the nine workflow skills only, so `--force` never replaces a technique skill.
+
+== Declare the attachment
+
+Attach the skill under `stageSkills` in `tspec.yml`, keyed by the shipped skill that owns the stage:
+
+[source,yaml]
+----
+stageSkills:
+  tspec-new-change: [asd-ste100]
+  tspec-refine-change: [asd-ste100]
+  tspec-apply-change: [asd-ste100]
+  tspec-archive: [asd-ste100]
+----
+
+Each value is one skill name or a list of them.
+The stage skill loads every attached skill the project holds before it does the stage's work.
+
+== Choose the stages
+
+Attach per stage, not per role: a stage loads its attached skills for every role it writes.
+
+|===
+| Role | Prefix | Stage that records it
+
+| change | `CHG` | `tspec-new-change`, `tspec-refine-change`
+| design | `DSN` | `tspec-refine-change`
+| decision | `DEC` | `tspec-refine-change`
+| architecture | `ARC` | `tspec-refine-change`, `tspec-archive`
+| test | `TST` | `tspec-apply-change`, `tspec-archive`
+|===
+
+The example above therefore governs the change, design, decision, and test text of those stages.
+It also reaches the requirement text that `tspec-refine-change` writes.
+Attach the skill to the stages whose roles need it, and accept the extra reach.
+
+== Stamp the stage (optional)
+
+A technique skill may declare `stage:` in its frontmatter to state the one stage it belongs to.
+`tspec check --all` reports an attachment that the stamp disagrees with.
+A skill attached to several stages declares no `stage:`, so the stage skill loads it without a report.
+
+== Check the attachment
+
+Run the graph checks:
+
+[source,bash]
+----
+npx tspec check --all
+----
+
+The check reports three defects and exits nonzero:
+
+* an attached name no project harness directory holds
+* an attached skill whose frontmatter declares a different stage
+* a stage key that names no workflow skill the package ships
+
+A mapping that resolves prints `graph rules=ok` and exits 0.
+
+== Keep the technique in its place
+
+An attached skill states how the stage does its work.
+It allocates no identifier, writes no traceability item, changes no status, and touches no ticket.
+The stage skill keeps its transitions, its approval gates, and its graph writes, and items go through `tspec-write-item`.
+
+== Update the skill
+
+Re-install the skill from its source, and update the pin the project keeps for it.
+`tspec check --all` reads the mapping and the harness directories.
+`tspec install --force` leaves a technique skill alone, so an update is the project's own step.

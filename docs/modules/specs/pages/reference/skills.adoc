@@ -31,6 +31,7 @@ The stage stays the authority.
 An attached skill may state how the work is done; it allocates no identifier, writes no traceability item, changes no status, and touches no ticket.
 Graph writes belong to the stage skill and `tspec-write-item`, so an attached skill that would write one is out of contract.
 A skill that declares `stage:` in its frontmatter states which stage it belongs to; `tspec check --all` reports an attachment whose skill declares a different stage, and an attachment or stage key that no project harness directory resolves.
+xref:how-to/attach-a-technique-skill.adoc[How to attach a technique skill] installs one, declares the mapping, and reads the findings.
 
 == Skill evaluation suite
 
