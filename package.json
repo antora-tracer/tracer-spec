@@ -1,13 +1,29 @@
 {
-  "name": "tracer-spec",
-  "private": true,
+  "name": "@antora-tracer/tspec",
+  "version": "0.1.0",
+  "description": "Tracer Spec Workflow — scaffold a project and install the workflow skills",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antora-tracer/tracer-spec.git"
+  },
   "type": "module",
   "bin": {
     "tspec": "./bin/tspec.js"
   },
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "skills",
+    "agents",
+    "commands",
+    "scripts"
+  ],
   "scripts": {
     "validate": "antora-tracer validate -i docs --config traceability.yml && antora-tracer lint -i docs --config traceability.yml --max-warnings 0 && tspec check --all",
     "build": "npx antora antora-playbook.yml",
+    "test": "node --test",
     "lint:prose": "command -v vale >/dev/null || { echo 'vale not installed: https://vale.sh'; exit 1; } && vale --config=node_modules/@antora-tracer/core/lib/src/vale/.vale.ini --minAlertLevel=warning --output=JSON docs | node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d).on(\"end\",()=>{const o=JSON.parse(s||\"{}\");const n=Object.values(o).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0);if(n){console.error(n+\" prose finding(s)\");process.exit(1)}})'"
   },
   "dependencies": {
