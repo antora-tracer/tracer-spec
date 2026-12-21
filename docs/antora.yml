@@ -1,6 +1,7 @@
 name: tracer-spec
-version: ~
 title: Tracer Spec
+version:
+  v(?<v>+({0..9}).+({0..9})).x: $<v>
 nav:
   - modules/specs/nav.adoc
 
