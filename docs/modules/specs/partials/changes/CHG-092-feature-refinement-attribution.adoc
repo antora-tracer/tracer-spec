@@ -1,4 +1,4 @@
-[#CHG-092, item, role=change, status=verified, addresses=REQ-112 REQ-114 REQ-115 REQ-116 REQ-117 REQ-119, records=DSN-079, title="Attribute the feature-refinement rules to the skills that implement them"]
+[#CHG-092, item, role=change, status=closed, addresses=REQ-112 REQ-114 REQ-115 REQ-116 REQ-117 REQ-119, records=DSN-079, title="Attribute the feature-refinement rules to the skills that implement them"]
 --
 Rationale:: `REQ-112`, `REQ-114`, `REQ-115`, `REQ-116`, `REQ-117`, and `REQ-119` are approved and their behavior ships. `CHG-013` recorded them, added `DEC-017`, and was then rejected on the ground that its outcome was already delivered. A rejected change is not a delivering state, so `tspec delivery` reports all six as unclaimed. Its three siblings, `REQ-030`, `REQ-113`, and `REQ-118`, escape that read only because later closed changes address them as well.
 

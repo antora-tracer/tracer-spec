@@ -6,9 +6,9 @@ Approach:: Attribute each obligation to the artifact that carries it, and record
 The use cases carry `REQ-112`: every `UC` item links to its derived requirements through `leads_to`.
 `REQ-114`, `REQ-115`, and `REQ-117` are carried by the refinement skills. `tspec-refine-feature` keeps unanswered questions visible and reports `needs refinement` with the specific open questions. It advances a requirement to `approved` only after the user confirms the feature is complete and estimatable. `tspec-refine-change` asks for the same confirmation and creates `tspec/<change-id>/tasks.md` only after the change is `refined`.
 `REQ-116` and `REQ-119` are carried by `tspec-new-change`. Proposing writes no detailed requirement and no task file, and a change with no approved anchor stops and asks for one rather than inventing a link.
-No skill, page, or item changes. The deliverable is the attribution plus the delivering claim that `CHG-092` supplies.
+No skill and no item body changes. The two collection indexes, `pages/changes.adoc` and `pages/designs.adoc`, gain the include each new item needs, and nothing else moves. The deliverable is the attribution plus the delivering claim that `CHG-092` supplies.
 
-Architecture impact:: None. No architecture item's description becomes untrue. The change writes no code, no page, and no skill, so no design specification is updated: `DSP-002` describes `src/scaffold.js`, `DSP-009` describes `bin/tspec.js`, and `DSP-012` describes `src/change-status.js`.
+Architecture impact:: None. No architecture item's description becomes untrue. The change writes no code, no page content, and no skill, so no design specification is updated: `DSP-002` describes `src/scaffold.js`, `DSP-009` describes `bin/tspec.js`, and `DSP-012` describes `src/change-status.js`.
 
 Alternatives and trade-offs:: Amending `CHG-013` to a delivering state was rejected. `DEC-043` preserves the relations a past change wrote, and `CHG-013`'s own record states that rewriting verified history is out of scope.
 Rejecting the six was rejected. Each states an obligation the shipped skills enforce, so a rejection would be false.
