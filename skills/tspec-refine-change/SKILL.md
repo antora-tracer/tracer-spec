@@ -48,3 +48,8 @@ The one rule still to be written lives in the pinned engine, tracked in `plans/r
 - Create each requirement you own `draft`, move it to `reviewed` once the refinement the user reviewed is recorded, and to `approved` on approval; never write it `approved` outright.
 - Do not create external tickets, update ticket descriptions/status/estimates, or require epics/stories.
 - Keep behavior scenarios in requirement prose; use distinct test items only when requested.
+
+## Attached technique skills
+
+When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.
+An attached skill informs how the work is done: this stage keeps its own transitions, approval gates, and graph writes, and an attached skill that allocates an identifier, writes an item, or advances a status is out of contract.

@@ -1,0 +1,28 @@
+[#DSN-063, item, role=design, status=accepted, recorded_by=CHG-078, realizes=REQ-260 REQ-261 REQ-262 REQ-263, affects=ARC-002, references=DEC-040, updates=DSP-010, title="Design for CHG-078: Attach project-supplied technique skills to workflow stages"]
+--
+Context:: The nine shipped skills own the lifecycle stages and nothing in the graph, the configuration, or the checks names a skill the workflow does not ship.
+A project that wants a technique therefore keeps it outside the stage's work or edits a copy of a shipped skill, which the next `tspec install --force` replaces.
+The two places that already resolve project facts are the configuration reader and the check engine: `readTspecConfig` reads `tspec.yml` for every graph-reading command, and `checkGraphRules` reports configuration and graph defects from `tspec check --all`.
+Both readers exist; what is missing is the declaration they read, the sentence the stage skills act on, and the findings for a mapping that resolves to nothing.
+
+Approach:: One optional `stageSkills` mapping in `tspec.yml`, keyed by the workflow stage the project holds, each value a skill name or a list of them.
+A stage skill reads the mapping from the same file it already reads for `docsRoot`, resolves each attached name against the harness directories the project holds — the project-scope directories `tspec install` writes through, deduplicated — and loads each skill it finds before performing the stage's work.
+The stage skill stays the authority for the stage: the attached skills inform the work, and the stage's own transitions, approval gates, and graph writes are unchanged, so an attached skill that would allocate an identifier or write an item is out of contract (DEC-040).
+A new rule in `checkGraphRules` reads the same mapping and reports three findings as `stage-skill` violations: an attached name that no project harness directory holds, an attached skill whose frontmatter declares a different stage, and a stage key that names no workflow skill the project holds — a key the packaged skills directory does not ship, or one the project does not hold in a harness directory.
+The rule probes with the harness directory table the installers already declare, and reads the `stage` attribute from the found `SKILL.md` with the YAML reader the CLI already depends on; a skill that declares no stage is loaded and unreported, matching how an absent `level` is treated.
+No new command, no installer change, and no shipped technique skill: the seam is a configuration key, one sentence per stage skill, and one rule.
+
+Architecture impact:: `ARC-002` gains one obligation for the stage skills — load the skills the project attaches to the stage, and keep the stage's own transitions and gates — which is a description update rather than a new building block or harness directory, and is reconciled at archive.
+`DSP-010` records the rule; the check engine's module design gains the mapping it reads and the findings it reports.
+
+Alternatives and trade-offs:: Attaching by frontmatter convention alone removes the configuration key and the first finding with it: a skill that declares its stage is discovered, and nothing in the project states which skills a stage is meant to run, so a mistyped name or an uninstalled skill stays silent. The rule can only check a mapping that is written down, which is the same reason the level ladder is declared rather than inferred.
+Shipping the technique skills in this package was rejected in DEC-040: it version-locks stack-specific practice to the workflow's release cadence and puts a second family of trigger prose beside the nine stage skills.
+A stage key is checked against the skills this package ships as well as against the project's directories, so a key naming a technique skill the project holds is reported rather than quietly loading nothing; the shipped set is read from the packaged skills directory at check time instead of restated as a list, so it cannot drift from the skills the installer writes. An unreadable packaged directory drops that half rather than reporting every key.
+Resolving the mapping in a new `tspec stage-skills` command was left out: the stage skill already reads `tspec.yml`, and an extra command would add surface without adding a check.
+The rule probes the project-scope harness directories only, so a project that installed its workflow skills at user scope (`tspec install --scope user`) and attaches a technique skill gets a `stage-skill` finding for a stage key no project directory resolves, even though the stage skill loads at runtime. That is the declared ceiling: an attachment is a project fact that a teammate's checkout has to resolve, so the mapping's skills belong in the project; a project that cannot keep them there reports the finding rather than resolving it. Reading the user-scope directories as well is the upgrade path if that ceiling bites.
+
+[plantuml]
+----
+include::example$diagrams/DSN-063-stage-skill-seam.puml[]
+----
+--

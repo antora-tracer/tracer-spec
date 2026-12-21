@@ -82,6 +82,8 @@ include::partial$decisions/DEC-037-home-and-listing-pages-are-self-traceability-
 
 include::partial$decisions/DEC-038-evidence-in-commit-history.adoc[]
 
+include::partial$decisions/DEC-040-attach-technique-skills-by-config-key.adoc[]
+
 == Proposed
 
 include::partial$decisions/DEC-023-report-unclosed-change-queue-before-recording.adoc[]

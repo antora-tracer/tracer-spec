@@ -32,3 +32,31 @@ The `validate` script of a scaffolded project SHALL run `antora-tracer lint --ma
 --
 The `package.json` a scaffolded project receives SHALL name, for `@antora-tracer/core`, the range the workflow package's own `package.json` declares.
 --
+
+[#REQ-260, item, role=requirement, level=software, status=approved, refines=REQ-224, title="Load the technique skills a project attaches to a stage"]
+--
+WHEN a project attaches a technique skill to a workflow stage, the shipped skill for that stage SHALL load each attached skill the project holds before performing the stage's work.
+
+Example: Given `tspec.yml` attaches `tdd-workflow` to `apply-change` and the project holds `.omp/skills/tdd-workflow/SKILL.md`, when `tspec-apply-change CHG-001` runs, the run follows `tdd-workflow`'s instructions and the stage still records its own approvals and graph writes.
+--
+
+[#REQ-261, item, role=requirement, level=software, status=approved, refines=REQ-239, title="Report an attached skill name no harness directory holds"]
+--
+WHEN `tspec check --all` reads a project that attaches a skill name to a workflow stage, the system SHALL report each attached name that no harness directory of the project holds, and exit nonzero.
+
+Example: Given `tspec.yml` attaches `tdd-workflow` to `apply-change` and the project holds no skill of that name, when `tspec check --all` runs, it names the stage and the name and exits nonzero.
+--
+
+[#REQ-262, item, role=requirement, level=software, status=approved, refines=REQ-239, title="Report an attached skill that declares another stage"]
+--
+WHEN `tspec check --all` reads a project that attaches a skill name to a workflow stage, the system SHALL report the attachment when the skill the project holds declares a different stage, and exit nonzero.
+
+Example: Given `tspec.yml` attaches `tdd-workflow` to `apply-change` and `.omp/skills/tdd-workflow/SKILL.md` declares `stage: archive`, when `tspec check --all` runs, it names both stages and the skill and exits nonzero.
+--
+
+[#REQ-263, item, role=requirement, level=software, status=approved, refines=REQ-239, title="Report a stage that names no workflow skill the project holds"]
+--
+WHEN `tspec check --all` reads a project that attaches skill names to a workflow stage, the system SHALL report each stage that names no workflow skill the project holds, and exit nonzero.
+
+Example: Given `tspec.yml` attaches `tdd-workflow` to `tspec-apply-changes` while the project holds `tspec-apply-change`, when `tspec check --all` runs, it names `tspec-apply-changes` and exits nonzero.
+--

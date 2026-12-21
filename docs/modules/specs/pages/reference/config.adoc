@@ -248,6 +248,11 @@ It sits beside `traceability.yml` and is read by `tspec-track`; provider credent
 ----
 docsRoot: docs          # AsciiDoc content root
 
+# Technique skills attached to a workflow stage, keyed by the workflow skill
+# that owns the stage. Optional; install the referenced skills in the project.
+# stageSkills:
+#   tspec-apply-change: [tdd-workflow]
+
 tracker:
   provider: none        # none | github | jira | forgejo
 
@@ -270,6 +275,7 @@ tracker:
 | `scaffoldedWith` | The workflow revision the project was scaffolded from. `tspec init` writes it from the version of the CLI that ran, or from the commit of the checkout when the package declares no version. Nothing compares it; it is the record a reader or a later command starts from.
 | `playbook` | The Antora playbook the graph-reading commands harvest, relative to the project root. Optional: when it is absent the default playbook at the project root applies, and `--playbook` overrides both. Name it when the project keeps more than one playbook and one of them is canonical for the graph.
 | `docsRoot` | The AsciiDoc content root, relative to the project root. Defaults to `docs`. It applies only when no playbook resolves: with a playbook, the commands take the root from its `content.sources[].start_path`, and `--docs` overrides both. It is what the workflow skills write under, so it must name a directory the playbook harvests.
+| `stageSkills` | Technique skills the project attaches to a workflow stage, keyed by the name of the shipped skill that owns the stage (`tspec-explore`, `tspec-refine-feature`, `tspec-new-change`, `tspec-refine-change`, `tspec-apply-change`, `tspec-archive`). Each value is a skill name or a list of them. The stage skill loads every attached skill the project holds in a project harness directory; an attached skill informs how the stage's work is done and writes no traceability item of its own. `tspec check --all` reports a stage key or an attached name no project harness directory holds, and an attached skill whose frontmatter declares a different stage. A key names a skill the package ships as well as one the project holds, so a key naming any other shipped skill resolves without a finding even though no stage reads it; the six stage skills are the keys that load anything. The workflow ships no technique skill: install the ones a project attaches, so a checkout resolves them.
 | `tracker.provider` | The issue-ticket provider: `none` (default), `github`, `jira`, or `forgejo`. `none` disables external ticket access.
 | `tracker.github.repo` | For `github`: the `owner/repo` reached by authenticated `gh`.
 | `tracker.jira.url` | For Jira Cloud: the REST base URL; authenticate with the user's existing `~/.netrc` entry for that host.

@@ -38,3 +38,8 @@ Archive (close) a verified change.
 - Architecture baseline updates require user approval and must preserve historical ARC identity and links.
 - The conformance verification is read-only and independent of the proposing and implementing agent; never close on a NOT-satisfied verdict, a STALE design specification, or a stale architecture baseline.
 - The durable residue of the change (its items and relations) stays in the graph; only `tspec/` is removed.
+
+## Attached technique skills
+
+When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.
+An attached skill informs how the work is done: this stage keeps its own transitions, approval gates, and graph writes, and an attached skill that allocates an identifier, writes an item, or advances a status is out of contract.

@@ -1,0 +1,17 @@
+[#DEC-040, item, role=decision, kind=business, status=accepted, recorded_by=CHG-078, leads_to=REQ-260 REQ-261 REQ-262 REQ-263, title="Attach technique skills to a stage through a tspec.yml mapping"]
+--
+Context:: The workflow ships nine skills, each owning one stage, and a project that wants a technique — test-driven development, architecture review, requirements engineering, brainstorming, a frontend or backend practice — has no declared place to put it. Shipping the technique inside this package version-locks it to the workflow's release cadence; an undeclared convention leaves the attachment unverifiable.
+
+Options:: Ship the technique skills in this package, so a project receives them with `tspec install`. They then follow the workflow's release cadence rather than the stack they serve, each installed copy goes stale between refreshes, and their trigger prose competes with the nine stage skills for the harness's skill selection.
+Attach by convention alone: a skill in a harness directory declares its stage and the stage skill picks up whatever declares that stage. That costs no configuration, but nothing can report an attachment that resolves to nothing, and the set the project intends is not readable from the project's own configuration.
+Declare the mapping in `tspec.yml` (chosen).
+
+Decision:: A project attaches technique skills to a stage under `stageSkills` in `tspec.yml`, keyed by the workflow skill that owns the stage, and the shipped skill for that stage loads each attached skill the project holds before performing the stage's work. `tspec check --all` reports an attached name no project harness directory holds, an attached skill that declares a different stage, and a stage key that names no workflow skill the project holds.
+An attached skill informs how the stage's work is done and writes no traceability item of its own: identifiers come from the configured allocator (REQ-250), items are written through `tspec-write-item`, and the stage keeps its declared transitions and approval gates (REQ-167).
+
+Rationale:: The mapping is the smallest declaration that makes the attachment reviewable. It is read from the project's own configuration, so the attachment is a project fact rather than a stage skill's assumption; the rule set that already reports configuration defects reports a mapping that resolves to nothing; and the technique stays outside this package, so its release cadence follows the stack it serves.
+
+Consequences:: A project installs technique skills itself, in its own harness directories, and names them in `tspec.yml`; the workflow ships no technique skill and its nine-skill reference stays accurate.
+The `stage` a skill declares in its frontmatter is a stamp the check compares, not a discovery mechanism: a skill without one is loaded and unreported.
+The contract such a skill satisfies is stated in `reference/skills.adoc`, and nothing but review enforces what a skill does with the graph once it is loaded.
+--

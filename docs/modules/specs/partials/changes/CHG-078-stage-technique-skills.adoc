@@ -1,0 +1,17 @@
+[#CHG-078, item, role=change, status=closed, addresses=REQ-224 REQ-239, records=DEC-040 DSN-063, updates=ARC-002, title="Attach project-supplied technique skills to workflow stages"]
+--
+Rationale:: The workflow ships nine skills, and each stage of the lifecycle is one the shipped skill performs alone.
+A project that wants test-driven development, a stack-specific frontend or backend practice, or a house requirements-engineering method has nowhere to put it that the workflow knows about.
+The technique is either left out of the stage's work or written into a copy of a shipped skill, which the next `tspec install --force` replaces (REQ-238).
+Nothing in the graph, the configuration, or the checks names a skill the workflow does not ship, so an attached skill is unreviewable and a mapping that names a skill the project does not hold fails silently.
+The harness directories are already where a project's skills live (REQ-224) and the workflow's hygiene checks already report configuration defects from `tspec check --all` (REQ-239); what is missing is the declared attachment point and a finding for a mapping that resolves to nothing.
+
+Outcome:: A project declares the technique skills it attaches to a stage in `tspec.yml`, and the shipped skill for that stage loads them before performing the stage's work while keeping the stage's own transitions and approval gates.
+`tspec check --all` reports each mapped name that no project harness directory holds, each held skill that declares a different stage, and each stage key that names no workflow skill the project holds.
+The shipped stage skills, the configuration reference, and the skills reference state the contract such a skill satisfies, so the workflow keeps the stage and the technique stays a technique.
+
+Out-of-scope:: Shipping any technique skill: test-driven development, architecture review, requirements engineering, brainstorming, and frontend or backend practices stay outside this package and are installed by the project that wants them.
+Changing the install surface, the harness selection, or the stage ownership and status transitions of the nine shipped skills.
+Resolving what an attached skill instructs: the contract covers what a stage loads and what an attached skill may not write, not what it says.
+Reading a tracker, or associating an attached skill with a ticket.
+--

@@ -29,6 +29,11 @@ Implement an accepted change.
 - Do not modify requirements in place; if a requirement's meaning changes, supersede it.
 - Do not mark the arc42 baseline as current until the implemented architecture has been reconciled during archive.
 
+## Attached technique skills
+
+When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.
+An attached skill informs how the work is done: this stage keeps its own transitions, approval gates, and graph writes, and an attached skill that allocates an identifier, writes an item, or advances a status is out of contract. It is loaded for the technique, not for the graph.
+
 ## Next
 
 `tspec-archive <change-id>` once verified.

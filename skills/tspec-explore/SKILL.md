@@ -35,6 +35,11 @@ If no change is warranted, state why. Distinguish an existing item that already 
 
 Do not write anything durable.
 
+## Attached technique skills
+
+When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.
+An attached skill informs how the work is done: this stage keeps its own transitions, approval gates, and graph writes, and an attached skill that allocates an identifier, writes an item, or advances a status is out of contract.
+
 ## Next
 
 - After the user confirms a feature-sized sketch, hand off to `tspec-refine-feature` to refine an existing feature ticket into approved graph items and an optional ticket-description section.

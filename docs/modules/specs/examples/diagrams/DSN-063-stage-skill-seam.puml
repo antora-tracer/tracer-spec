@@ -1,0 +1,28 @@
+@startuml
+title Stage technique skills — one declaration, one loader, one rule
+skinparam defaultTextAlignment center
+
+rectangle "tspec.yml\nstageSkills:\n  apply-change: [tdd-workflow]" as CONFIG
+rectangle "project harness directories\n.omp/skills, .claude/skills,\n.agents/skills, .pi/skills" as HARNESS
+rectangle "shipped stage skill\ntspec-apply-change" as STAGE
+rectangle "attached technique skill\ntdd-workflow" as TECHNIQUE
+rectangle "tspec check --all\nrule stage-skill" as CHECK
+
+CONFIG --> STAGE : read the stage's mapping
+HARNESS --> STAGE : resolve each attached name
+STAGE --> TECHNIQUE : load, then do the stage's work
+TECHNIQUE --> STAGE : informs the work;\nwrites no graph item
+note right of STAGE
+  the stage keeps its own
+  transitions, approval gates,
+  and graph writes
+end note
+
+CHECK --> CONFIG : read the mapping
+CHECK --> HARNESS : probe the held skill\nand its stage stamp
+note bottom of CHECK
+  reports: a name no directory holds,
+  a skill declaring another stage,
+  a stage naming no workflow skill
+end note
+@enduml

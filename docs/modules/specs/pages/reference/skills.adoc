@@ -21,6 +21,17 @@ The `SKILL.md` files are the source of truth — this page mirrors their frontma
 | `tspec-track` | Read or update an existing feature ticket. | `--read` or `--update-refinement` with `<feature-ticket-id>` | `antora-tracer`, `gh`, `curl`, `node`
 |===
 
+== Attached technique skills
+
+A project attaches its own technique skills to a stage under `stageSkills` in `tspec.yml`, keyed by the name of the shipped skill that owns the stage.
+The stage skill loads each attached skill the project holds before doing the stage's work, so test-driven development, a stack-specific frontend or backend practice, or a house requirements-engineering method informs one stage instead of being folded into a copy of a shipped skill.
+The workflow ships no technique skill: a project installs the ones it attaches, in a project harness directory, so a fresh checkout resolves them.
+
+The stage stays the authority.
+An attached skill may state how the work is done; it allocates no identifier, writes no traceability item, changes no status, and touches no ticket.
+Graph writes belong to the stage skill and `tspec-write-item`, so an attached skill that would write one is out of contract.
+A skill that declares `stage:` in its frontmatter states which stage it belongs to; `tspec check --all` reports an attachment whose skill declares a different stage, and an attachment or stage key that no project harness directory resolves.
+
 == Skill evaluation suite
 
 Evaluation suites are JSON files at `skills/<skill>/evals/evals.json`.

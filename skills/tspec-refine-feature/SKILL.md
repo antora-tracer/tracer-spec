@@ -44,3 +44,8 @@ Per-item writing rules (specific actor, one SHALL, the `Solution prescription` c
 - Never update the ticket before graph validation or without the separate approval for its exact section. Graph-item approval is not ticket-update approval.
 - Ticket description summarizes graph references; it does not replace the graph or carry a second full copy of the requirements.
 - Never create a feature ticket, set estimates, or change backlog/status state.
+
+## Attached technique skills
+
+When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.
+An attached skill informs how the work is done: this stage keeps its own transitions, approval gates, and graph writes, and an attached skill that allocates an identifier, writes an item, or advances a status is out of contract.

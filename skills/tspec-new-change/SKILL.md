@@ -45,6 +45,11 @@ Add `externalId=<existing-id>` to the header only when applicable.
 - Do not create detailed requirements or `tspec/<change-id>/tasks.md`; use `tspec-refine-change` after this proposed change is saved.
 - Do not create requirements or decisions merely to complete a template.
 
+## Attached technique skills
+
+When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.
+An attached skill informs how the work is done: this stage keeps its own transitions, approval gates, and graph writes, and an attached skill that allocates an identifier, writes an item, or advances a status is out of contract.
+
 ## Next
 
 Refine this one change with `tspec-refine-change <change-id>`. The existing human acceptance and apply/archive lifecycle still applies.
