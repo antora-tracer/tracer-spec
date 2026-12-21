@@ -5,3 +5,9 @@ public/
 .DS_Store
 .tspec-baseline/
 tspec/
+# Workflow skills installed at project scope by `tspec install`. They are copies
+# of the shipped skills; regenerate them instead of committing them.
+.agents/skills/tspec-*/
+.claude/skills/tspec-*/
+.omp/skills/tspec-*/
+.pi/skills/tspec-*/
