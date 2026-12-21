@@ -251,4 +251,12 @@ include::partial$designs/DSN-061-repin-the-core-dependency.adoc[]
 
 include::partial$designs/DSN-062-eval-declared-ladder.adoc[]
 
+== CHG-078 — Attach project-supplied technique skills to workflow stages
+
+include::partial$designs/DSN-063-stage-technique-skills.adoc[]
+
+== CHG-082 — Name every check rule in the validation reference
+
+include::partial$designs/DSN-065-check-rule-enumeration.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
