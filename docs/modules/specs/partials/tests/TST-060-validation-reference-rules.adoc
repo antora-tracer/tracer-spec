@@ -1,0 +1,9 @@
+[#TST-060, item, role=test, verifies=REQ-267, title="The validation reference names every check rule"]
+--
+Test method: Run `node --test test/validation-reference.test.js`. The test reads `src/change-status.js`, collects the name of every rule the two rule readers push, collects the rule names the table rows enforced by `tspec check --all` in `docs/modules/specs/pages/reference/validation.adoc` state, and asserts the first set is contained in the second.
+Then compare the two sets by hand: sixteen rules, including `undeclared-level`, `refines-narrower`, and `stage-skill`.
+
+Expected evidence: The test passes with sixteen engine rules all enumerated. Removing a name that only the enumeration row states fails the test, naming it — including `empty-graph`, which the prose below the table also mentions, because the assertion reads the enumeration rows rather than the whole page. A name the page states on a row of its own as well, `accepted-requires-role` and `status-state`, still satisfies the assertion when the enumeration row drops it. A rule added to `src/change-status.js` as a double-quoted `rule:` literal without an entry fails it the same way. The assertion runs in one direction: a page that names a rule no reader pushes is left alone.
+
+Automated test path: `node --test test/validation-reference.test.js`.
+--

@@ -1,0 +1,12 @@
+[#CHG-082, item, role=change, status=closed, addresses=REQ-021, records=DSN-065, title="Name every check rule in the validation reference"]
+--
+Rationale:: `reference/validation.adoc` states what the workflow's checks enforce, and its rule table enumerates the rules `tspec check --all` adds on top of `antora-tracer validate` and `antora-tracer lint`.
+The enumeration is prose: no rule reads it, and two rules the level-ladder change added — `undeclared-level` and `refines-narrower` — never reached it, so a reader who trusts the page believes neither rule runs.
+A reader found the omission while reviewing another change, not a check, and the same page carried a second drift the review pass had to catch by hand.
+
+Outcome:: The validation reference names every rule `tspec check --all` reports, and a test fails when the engine reports a rule the page does not name, so the enumeration cannot fall behind again.
+
+Out-of-scope:: Changing which rules the engine reports, or what any rule reports.
+Making the enumeration a checked project rule: the page is this repository's reference rather than a fact a project's `traceability.yml` declares, and the engine holds no registry to compare against.
+Rewriting the page's rule descriptions: the change adds the two missing names to the table that lists them.
+--
