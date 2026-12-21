@@ -6,6 +6,7 @@ argument-hint: "<change-id>"
 license: MIT
 compatibility: antora-tracer
 allowed-tools: Bash(antora-tracer:*, git:*)
+loads: stageSkills
 ---
 
 Archive (close) a verified change.
