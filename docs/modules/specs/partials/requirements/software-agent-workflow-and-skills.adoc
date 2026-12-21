@@ -70,3 +70,18 @@ The workflow SHALL assign each declared level to exactly one refinement stage, s
 --
 WHEN a requirement a change addresses is documented by a documentation item, the change refinement SHALL recheck that item's page, or record that the change affects no documented page.
 --
+
+[#REQ-278, item, role=requirement, level=software, status=approved, refines=REQ-033, title="Name the approved requirements a change sketch would address"]
+--
+WHEN an exploration concludes that a change is warranted, the change sketch SHALL name the approved requirements at the broad levels that change would address.
+--
+
+[#REQ-279, item, role=requirement, level=software, status=approved, refines=REQ-118, title="Hand an uncovered need to feature refinement"]
+--
+IF no approved requirement covers the explored need, THEN the explore stage SHALL hand the need to feature refinement instead of presenting it as a change to record.
+--
+
+[#REQ-285, item, role=requirement, level=software, status=approved, refines=REQ-026, title="Decide a declared check by matching its pattern case-insensitively"]
+--
+WHEN a declared check carries the pattern comparison type, the runner SHALL decide the check by matching its `value` as a case-insensitive regular expression against the final assistant response.
+--

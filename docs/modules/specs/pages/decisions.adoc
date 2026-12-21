@@ -60,8 +60,6 @@ include::partial$decisions/DEC-022-guidance-pages-are-reference-mode.adoc[]
 
 include::partial$decisions/DEC-012-enforce-what-not-how-at-propose.adoc[]
 
-include::partial$decisions/DEC-024-repoint-updates-on-supersession.adoc[]
-
 include::partial$decisions/DEC-025-one-decision-role.adoc[]
 
 include::partial$decisions/DEC-026-harness-install-command.adoc[]
@@ -84,6 +82,10 @@ include::partial$decisions/DEC-038-evidence-in-commit-history.adoc[]
 
 include::partial$decisions/DEC-040-attach-technique-skills-by-config-key.adoc[]
 
+include::partial$decisions/DEC-043-supersede-baselined-items.adoc[]
+
+include::partial$decisions/DEC-044-parent-status-qualifier.adoc[]
+
 == Proposed
 
 include::partial$decisions/DEC-023-report-unclosed-change-queue-before-recording.adoc[]
@@ -99,7 +101,5 @@ include::partial$decisions/DEC-039-shared-refinement-fixture-ladder.adoc[]
 include::partial$decisions/DEC-041-delivered-states-declared.adoc[]
 
 include::partial$decisions/DEC-042-in-progress-verdict.adoc[]
-
-include::partial$decisions/DEC-044-parent-status-qualifier.adoc[]
 
 include::partial$decisions/superseded.adoc[opts=optional]

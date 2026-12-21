@@ -104,6 +104,16 @@ relations:
       decides:
         reverse: decided_by
 
+# The relations that record what a past change did rather than what is true
+# now. A link of one of them is not stale when the item it names is retired,
+# which keeps a supersession to the links that still claim current state.
+# `tspec check` reads this today; the pinned core does not read the key yet.
+historyRelations:
+  - updates
+  - affects
+  - records
+  - references
+
 matrices:
   - name: changes-to-requirements
     description: Changes traced to addressed requirements

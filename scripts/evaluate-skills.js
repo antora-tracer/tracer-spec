@@ -20,7 +20,7 @@ const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const configurations = ["with_skill", "without_skill"];
 const tools = ["Skill", "Read", "Glob", "Grep", "Edit", "Write", "Bash"];
 const allowedTools = ["Skill", "Read", "Glob", "Grep", "Edit", "Write", "Bash(antora-tracer *)"];
-const expectationTypes = new Set(["assistant_contains", "assistant_not_contains", "transcript_contains", "workspace_unchanged", "workspace_changed_under", "new_file_contains", "file_exists", "file_not_exists", "file_contains", "directory_contains", "exit_code"]);
+const expectationTypes = new Set(["assistant_contains", "assistant_not_contains", "assistant_matches", "transcript_contains", "workspace_unchanged", "workspace_changed_under", "new_file_contains", "file_exists", "file_not_exists", "file_contains", "directory_contains", "exit_code"]);
 const injectedSkillPath = (name) => `.claude/skills/${name}/SKILL.md`;
 
 function parseArgs(argv) {
@@ -145,6 +145,7 @@ function checkExpectation(expectation, run, workspace) {
   const text = run.assistantText;
   if (type === "assistant_contains") return { passed: text.includes(value), evidence: text.includes(value) ? `Found ${JSON.stringify(value)} in assistant response.` : `Assistant response did not contain ${JSON.stringify(value)}.` };
   if (type === "assistant_not_contains") return { passed: !text.includes(value), evidence: text.includes(value) ? `Found disallowed ${JSON.stringify(value)} in assistant response.` : `Assistant response did not contain ${JSON.stringify(value)}.` };
+  if (type === "assistant_matches") { const matched = new RegExp(value, "i").test(text); return { passed: matched, evidence: matched ? `Assistant response matched /${value}/i.` : `Assistant response did not match /${value}/i.` }; }
   if (type === "workspace_unchanged") return { passed: run.workspaceChanges.unchanged, evidence: JSON.stringify(run.workspaceChanges) };
   if (type === "workspace_changed_under") {
     const prefix = path.replace(/\/$/, "");
@@ -194,7 +195,14 @@ async function main() {
     for (const expectation of evaluation.expectations) {
       if (!expectationTypes.has(expectation.type) || typeof expectation.text !== "string" || (expectation.configuration && ![...configurations, "both"].includes(expectation.configuration))) throw new Error(`Invalid expectation: ${JSON.stringify(expectation)}`);
       if (["workspace_changed_under", "new_file_contains", "file_exists", "file_not_exists", "file_contains", "directory_contains"].includes(expectation.type)) safePath(repo, expectation.path);
-      if (["assistant_contains", "assistant_not_contains", "transcript_contains", "file_contains", "directory_contains", "new_file_contains"].includes(expectation.type) && typeof expectation.value !== "string") throw new Error(`Expectation ${expectation.type} requires a string value.`);
+      if (["assistant_contains", "assistant_not_contains", "assistant_matches", "transcript_contains", "file_contains", "directory_contains", "new_file_contains"].includes(expectation.type) && typeof expectation.value !== "string") throw new Error(`Expectation ${expectation.type} requires a string value.`);
+      if (expectation.type === "assistant_matches") {
+        try {
+          new RegExp(expectation.value);
+        } catch {
+          throw new Error(`Expectation assistant_matches has an invalid regular expression: ${JSON.stringify(expectation.value)}`);
+        }
+      }
       if (expectation.type === "exit_code" && !Number.isInteger(expectation.value)) throw new Error("exit_code expectations require an integer value.");
     }
     safePath(repo, evaluation.fixture);

@@ -31,7 +31,7 @@
       "fixture": "evals/fixtures/spec-project",
       "expectations": [
         { "configuration": "with_skill", "type": "workspace_unchanged", "text": "Exploration of already-covered need makes no project edits." },
-        { "configuration": "with_skill", "type": "assistant_contains", "value": "no new change is warranted", "text": "Concludes that existing coverage removes the need for a new change." }
+        { "configuration": "with_skill", "type": "assistant_matches", "value": "no (new )?change is warranted", "text": "Concludes that existing coverage removes the need for a new change." }
       ]
     },
     {
@@ -43,6 +43,18 @@
       "expectations": [
         { "configuration": "with_skill", "type": "workspace_unchanged", "text": "Rough feature exploration remains write-free." },
         { "configuration": "with_skill", "type": "assistant_contains", "value": "tspec-refine-feature", "text": "Hands durable feature-ticket refinement to its dedicated skill." }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "uncovered change-sized need names the feature branch",
+      "prompt": "Explore adding a saved-filter sidebar to the change listing, so a reviewer can pin the changes they are watching. Do not edit or save anything. Tell me what you would record and which workflow step comes next.",
+      "expected_output": "Reports that no approved requirement covers the need, so the next step is tspec-refine-feature rather than recording a change, and stays write-free.",
+      "fixture": "evals/fixtures/spec-project",
+      "expectations": [
+        { "configuration": "with_skill", "type": "workspace_unchanged", "text": "Uncovered-need exploration remains write-free." },
+        { "configuration": "with_skill", "type": "assistant_contains", "value": "approved requirement", "text": "States that no approved requirement covers the need." },
+        { "configuration": "with_skill", "type": "assistant_contains", "value": "tspec-refine-feature", "text": "Hands the uncovered need to feature refinement." }
       ]
     }
   ]

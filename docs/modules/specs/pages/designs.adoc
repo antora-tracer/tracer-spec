@@ -125,10 +125,6 @@ include::partial$designs/DSN-029-design-specification-drift.adoc[]
 
 include::partial$designs/DSN-030-playbook-graph-source-tests.adoc[]
 
-== CHG-044 — Accept the repointing of updates edges on every specification supersession
-
-include::partial$designs/DSN-031-updates-repoint-cost.adoc[]
-
 == CHG-045 — Present a design's structure as a diagram
 
 include::partial$designs/DSN-033-diagram-channels.adoc[]
@@ -259,8 +255,38 @@ include::partial$designs/DSN-063-stage-technique-skills.adoc[]
 
 include::partial$designs/DSN-065-check-rule-enumeration.adoc[]
 
+== CHG-077 — Scope the skill-evaluation documentation to the repository that holds the runner
+
+include::partial$designs/DSN-066-documentation-scope-statements.adoc[]
+
+== CHG-083 — Report each requirement's implementation status from the graph
+
+include::partial$designs/DSN-067-requirement-delivery-report.adoc[]
+
 == CHG-081 — Recheck the pages a change's addressed requirements document
 
 include::partial$designs/DSN-064-recheck-documented-pages.adoc[]
+
+== CHG-079 — State the requirement-coverage branch in every explore sketch
+
+include::partial$designs/DSN-068-explore-coverage-branch.adoc[]
+
+== CHG-084 — Report a requirement an undelivered change reaches as in-progress
+
+include::partial$designs/DSN-069-in-progress-verdict.adoc[]
+
+== CHG-080 — Match a declared eval expectation as a case-insensitive pattern
+
+include::partial$designs/DSN-070-eval-pattern-matcher.adoc[]
+
+== CHG-085 — Supersede a baselined item rather than edit it in place
+
+include::partial$designs/DSN-072-supersede-baselined-items.adoc[]
+
+include::partial$designs/DSN-073-updates-edge-stays.adoc[]
+
+== CHG-086 — State the parent-status qualifier in the delivery inheritance requirement
+
+include::partial$designs/DSN-071-parent-status-qualifier.adoc[]
 
 include::partial$designs/superseded.adoc[opts=optional]

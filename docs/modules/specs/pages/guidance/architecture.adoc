@@ -46,13 +46,16 @@ Rendering runs during the documentation build through `asciidoctor-kroki`, confi
 
 == Replacing an element
 
-When an architectural element is materially replaced, keep the prior `ARC` item rather than repurposing it.
+An `ARC` item is frozen in `accepted`: when its meaning must change, keep the prior item rather than repurposing it.
 
-Write the successor as a new item with its own identifier, and retire the old one to `partials/architecture/superseded.adoc` with `status=superseded`, the same way a superseded requirement moves.
-A superseded element keeps its identifier, its description, and its inbound trace links, so a reader can still follow why the current design looks the way it does; `validate` reports any relation that still points at it, for review.
+Write the successor as a new item with its own identifier and `supersedes=ARC-OLD`, and retire the old one to `partials/architecture/superseded.adoc` with `status=superseded`, the same way a superseded requirement moves.
+The successor carries the relations that still claim current state — its `realizes` links, its `decided_by` decision, its diagram — and the change that wrote this version records itself on it.
+The relations that record a past change, such as the `updated_by` edge of each change that wrote the element earlier, stay on the retired item, which is otherwise unchanged.
+Both items stay in the graph: a superseded element keeps its identifier, its description, and its trace links, so a reader can still follow why the current design looks the way it does, and `validate` reports the relations that still claim current state and point at it, for review.
 
+The change's own record carries the delta: its design states what the successor adds or drops.
 Do not edit the old item into a new meaning and do not delete it.
-This applies only to a material replacement: correcting a typo, sharpening a summary, or fixing a link is an ordinary edit.
+A non-semantic fix — a typo, a broken link, a sharper summary — is an ordinary edit and needs no successor.
 The rule exists because a silently repurposed element breaks every link and decision that referred to the old design, leaving the record of why the change happened unrecoverable.
 
 == Item template

@@ -252,3 +252,13 @@ Superseded because it states no status for the broader requirement whose claim i
 `REQ-286` replaces it with the qualifier the code and the page hold.
 --
 
+
+[#REQ-088, item, role=requirement, level=component, status=superseded, supersedes=REQ-050, refines=REQ-051, title="Retain the record of a materially replaced element"]
+--
+WHEN an architecture element is materially replaced, the workflow SHALL keep its prior record traceable rather than silently repurposing it.
+--
+
+[#REQ-184, item, role=requirement, level=software, status=superseded, refines=REQ-155, title="Re-point an updates edge when its specification is superseded"]
+--
+WHEN a design specification is superseded, the `updates:` edges naming it SHALL be re-pointed to its successor.
+--

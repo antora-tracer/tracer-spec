@@ -1,0 +1,8 @@
+[#TST-063, item, role=test, verifies=REQ-278 REQ-279 REQ-280, title="The explore sketch states the coverage branch and hands an uncovered need to feature refinement"]
+--
+Test method: Read `skills/tspec-explore/SKILL.md` and `docs/modules/specs/pages/reference/skills.adoc`, and run the skill's evaluation suite with `node scripts/evaluate-skills.js --skill tspec-explore`. Confirm the sketch's output rule states the branch, the stage's `Next` section carries both continuations, and the reference entry's operations state the verdict. Run `npm run validate` and `npm run build`.
+
+Expected evidence: The output rule names the approved requirements at the broad levels the change would address or states that none covers the need; the `Next` section hands an uncovered need to `tspec-refine-feature` and a sketch that named approved requirements to `tspec-new-change`; the explore entry's `Operations` states the coverage branch. Case 5 of the suite, whose fixture `evals/fixtures/spec-project` carries one requirement, `REQ-001`, `status=draft`, passes its three expectations: the exploration stays write-free, the response states that no approved requirement covers the need, and it hands the need to `tspec-refine-feature`. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` exits 0.
+
+Automated test path: `node scripts/evaluate-skills.js --skill tspec-explore` must pass every expectation of case 5, naming the model with `--model <id>` when the CLI's default model is one the configured gateway does not serve; `npm run validate`; `npm run build`; `grep -c 'none covers the need' build/site/tracer-spec/specs/reference/skills.html` must print at least 1.
+--

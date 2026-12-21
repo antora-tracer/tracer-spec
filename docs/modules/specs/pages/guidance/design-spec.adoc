@@ -2,7 +2,12 @@
 
 A design specification records how one implementation module works as built, for a contributor who has to change it. Write one per module that has internal structure worth stating — an algorithm, an invariant, a guard sequence, a data path — not per file, and not per feature: a feature's approach belongs in a change design.
 
-Keep it current. The item is baselined in `accepted`: a change that alters a module's design updates its specification through the change that records it, and `antora-tracer diff` reports an in-place body change with no superseding successor before a change closes. When a module is materially replaced, write a new specification with its own identifier, declare `supersedes=DSP-OLD` from it, and move the old item to `partials/design-specs/superseded.adoc`.
+Keep it current by superseding it. The item is frozen in `accepted`: when a module's design changes, write a successor specification with its own identifier, declare `supersedes=DSP-OLD` from it, and move the old item to `partials/design-specs/superseded.adoc`, otherwise unchanged.
+The successor carries the `realizes` links that still claim current state, while the relations that record a past change — the `updated_by` edge of each change that wrote the earlier version — stay on the retired item.
+No `updates` edge is re-pointed to the successor, which reverses the duty the superseded `REQ-184` stated: the edge names the item the change wrote to, not the item that carries the module's design now.
+The change whose version this is records itself on the successor, and its design states what the new specification changes.
+A non-semantic fix — a typo, a broken link, a sharper summary — is an ordinary edit and needs no successor.
+`antora-tracer diff` reports a frozen item whose body changed with no superseding successor, and `tspec archive` shows that report before it closes a change.
 
 == Placement
 

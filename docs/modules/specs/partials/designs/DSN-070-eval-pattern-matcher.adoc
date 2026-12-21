@@ -1,0 +1,20 @@
+[#DSN-070, item, role=design, status=proposed, architecture=none, recorded_by=CHG-080, realizes=REQ-285, title="Design for CHG-080: Match a declared eval expectation as a case-insensitive pattern"]
+--
+Context:: `TST-001` verifies `REQ-025` and `REQ-026`, and the runner compares a declared expectation with the assistant's response as a literal substring, so a check that asserts a verdict must pin the exact wording and capitalization a run happens to produce.
+`tspec-explore` case 3 asserts that existing coverage removes the need for a change, and its literal `no new change is warranted` failed against a run that wrote the verdict without `new`, while case 5's lowercase check failed against a run that capitalized the sentence's first word — a check `CHG-079` repaired by lowering the literal to the phrase both runs share.
+A verdict whose wording alternates between `no` and `no new` cannot be pinned to one literal at all: lowering it until every phrasing matches leaves a check no wrong verdict fails.
+`DOC-003` documents `REQ-025` and `REQ-026`, and the how-to and the skills reference list the check types a suite may declare.
+
+Approach:: One entry in the runner's declared type set, one comparison branch beside the two literal checks, and one guard before any run.
+The branch decides the check by matching `value` as a case-insensitive regular expression against the final assistant response, and reports the pattern beside the result so a reader sees what matched.
+The guard compiles each declared pattern while the suite is validated, so a pattern that does not compile stops the run with its own message rather than failing every expectation that carries it; a missing `value` is rejected by the same check the literal types use.
+`tspec-explore` case 3 then asserts the verdict with the pattern `no (new )?change is warranted` instead of a literal, and the how-to and the skills reference state the type beside the literal checks, each in the sentence that lists them.
+
+Architecture impact:: None. No ARC item is added, replaced, or superseded: the evaluation runner is repository tooling outside the arc42 elements, and no design specification describes `scripts/evaluate-skills.js`, so none is updated.
+
+Alternatives and trade-offs:: Lowering the literal until every phrasing a run produces matches was the first repair and was rejected: it leaves a check no wrong verdict fails, and must be redone whenever a run's wording moves.
+A case-insensitive literal was rejected: it fixes capitalization and nothing else, so the `no`/`no new` alternation still cannot be pinned.
+Accepting a pattern only in the suite's own JavaScript was rejected: expectations are data, and a suite that cannot state a comparison cannot be reviewed.
+No decision item: the mechanism applies `REQ-026` and chooses no architecture or workflow option the graph does not already fix.
+No diagram: the change adds one comparison beside the two literal checks and one guard inside the validation the runner already performs, so it draws no pipeline, branch sequence, or hand-off of its own.
+--

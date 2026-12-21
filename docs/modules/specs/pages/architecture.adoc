@@ -26,14 +26,14 @@ include::partial$architecture/ARC-001-traceability-graph-is-canonical.adoc[]
 
 == 5. Building Block View
 
-include::partial$architecture/ARC-002-staged-change-lifecycle.adoc[]
+include::partial$architecture/ARC-006-stage-change-lifecycle.adoc[]
 
 [c4plantuml]
 ----
 include::example$diagrams/view-building-block.puml[]
 ----
 
-The graph is ARC-001, the stage skills are ARC-002, and the durable-versus-temporary split that governs what the graph holds is ARC-003.
+The graph is ARC-001, the stage skills are ARC-006, and the durable-versus-temporary split that governs what the graph holds is ARC-003.
 
 The internal design of the CLI modules is a component concern recorded as xref:design-specs.adoc[design specifications], not as building blocks here.
 

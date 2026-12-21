@@ -158,7 +158,13 @@ include::partial$changes/CHG-075-repin-the-core-dependency.adoc[]
 
 include::partial$changes/CHG-076-eval-declared-ladder.adoc[]
 
+include::partial$changes/CHG-077-eval-runner-documentation-scope.adoc[]
+
 include::partial$changes/CHG-078-stage-technique-skills.adoc[]
+
+include::partial$changes/CHG-079-explore-coverage-branch.adoc[]
+
+include::partial$changes/CHG-080-eval-pattern-matcher.adoc[]
 
 include::partial$changes/CHG-081-recheck-documented-pages.adoc[]
 
@@ -167,6 +173,8 @@ include::partial$changes/CHG-082-check-rule-enumeration.adoc[]
 include::partial$changes/CHG-083-requirement-delivery-report.adoc[]
 
 include::partial$changes/CHG-084-in-progress-verdict.adoc[]
+
+include::partial$changes/CHG-085-supersede-baselined-items.adoc[]
 
 include::partial$changes/CHG-086-parent-status-qualifier.adoc[]
 

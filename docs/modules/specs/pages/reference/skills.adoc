@@ -34,7 +34,7 @@ A skill that declares `stage:` in its frontmatter states which stage it belongs 
 
 == Skill evaluation suite
 
-Evaluation suites are JSON files at `skills/<skill>/evals/evals.json`.
+Evaluation suites are JSON files at `skills/<skill>/evals/evals.json` in the Tracer Spec repository; a scaffolded project receives neither the suites nor the runner that reads them.
 Each suite contains a matching `skill_name` and a non-empty `evals` array.
 Each evaluation has a numeric `id`, `name`, task `prompt`, repository-relative fixture directory, optional `expected_output`, and `expectations` array.
 
@@ -46,6 +46,7 @@ If the selector is omitted, the check runs against both configurations.
 | Type | Result
 
 | `assistant_contains`, `assistant_not_contains` | Check the final assistant response for a literal substring.
+| `assistant_matches` | Match `value` as a case-insensitive regular expression against the final assistant response.
 | `transcript_contains` | Check the complete CLI transcript for a literal substring.
 | `workspace_unchanged` | Require no fixture-file changes.
 | `workspace_changed_under` | Require at least one fixture-file change under the relative `path`.
@@ -66,7 +67,7 @@ Read-only by discipline: it may read files, search code, and run commands, but m
 
 Trigger:: Use before proposing or recording a change, requirement, or design decision when the user wants to think it through, including without naming the workflow.
 Arguments:: `<topic>`
-Operations:: Read relevant code, documentation, and traceability items; clarify goals and unknowns; compare options; sketch rationale, outcome, scope, and (for rough feature ideas) candidate use cases and outcomes. Do not write durable content or modify external systems.
+Operations:: Read relevant code, documentation, and traceability items; clarify goals and unknowns; compare options; sketch rationale, outcome, scope, and (for rough feature ideas) candidate use cases and outcomes; state the coverage branch the sketch names, either the approved requirements at the broad levels the change would address or that none covers the need; hand an uncovered need to `tspec-refine-feature`. Do not write durable content or modify external systems.
 Configuration:: No configuration reads are specified.
 
 == tspec-refine-feature

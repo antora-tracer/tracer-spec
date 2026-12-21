@@ -10,9 +10,9 @@ Headings and explanatory prose do not require graph items.
 The workflow SHALL organize and describe the architecture items in an arc42-aligned baseline that reflects the implemented architecture.
 --
 
-[#REQ-088, item, role=requirement, level=component, status=approved, supersedes=REQ-050, refines=REQ-051, title="Retain the record of a materially replaced element"]
+[#REQ-284, item, role=requirement, level=component, status=approved, supersedes=REQ-088, refines=REQ-051, title="Supersede a baselined item instead of editing it in place"]
 --
-WHEN an architecture element is materially replaced, the workflow SHALL keep its prior record traceable rather than silently repurposing it.
+WHEN a baselined item's meaning must change, the workflow SHALL write a successor item that supersedes it, SHALL retain the predecessor's record unchanged together with the relations that record its history, and SHALL carry the links that still claim current state on the successor.
 --
 
 [#REQ-140, item, role=requirement, level=component, status=approved, refines=REQ-051, title="Report a trace link that points at a superseded item"]

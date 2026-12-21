@@ -4,6 +4,8 @@ include::partial$documentation/DOC-003-evaluate-workflow-skills.adoc[]
 
 This guide runs a skill's scenario suite with and without the skill in isolated copies of the same project fixture.
 
+This is tooling of the Tracer Spec repository itself: a scaffolded project receives no `scripts/evaluate-skills.js`, no scenario suites under `skills/<skill>/evals/`, and no fixtures under `evals/fixtures/`, so every path below is relative to a checkout of that repository.
+
 == Prerequisites
 
 - Node.js 20 or later.
@@ -66,7 +68,8 @@ Example:
 ----
 
 Each expectation may apply to `with_skill`, `without_skill`, or `both` configurations; omitting `configuration` applies it to both.
-Supported checks are `assistant_contains`, `assistant_not_contains`, `transcript_contains`, `workspace_unchanged`, `workspace_changed_under`, `new_file_contains`, `file_exists`, `file_not_exists`, `file_contains`, `directory_contains`, and `exit_code`.
+Supported checks are `assistant_contains`, `assistant_not_contains`, `assistant_matches`, `transcript_contains`, `workspace_unchanged`, `workspace_changed_under`, `new_file_contains`, `file_exists`, `file_not_exists`, `file_contains`, `directory_contains`, and `exit_code`.
+`assistant_contains`, `assistant_not_contains`, and `transcript_contains` compare literal substrings; `assistant_matches` interprets `value` as a regular expression and matches it case-insensitively against the final assistant response.
 Use relative paths for filesystem checks so the runner can reject paths outside the fixture.
 
 == Interpret the results

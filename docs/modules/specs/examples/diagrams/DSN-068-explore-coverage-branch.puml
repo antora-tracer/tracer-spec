@@ -1,0 +1,17 @@
+@startuml
+title Explore coverage branch — the continuation a sketch names
+skinparam defaultTextAlignment center
+
+start
+:explore the need, and write nothing durable;
+if (approved requirements cover the need at the broad levels?) then (yes)
+  :sketch names them as the addresses
+  the change would carry;
+  :tspec-new-change records the change;
+else (no)
+  :sketch states that no approved
+  requirement covers the need;
+  :tspec-refine-feature refines the feature;
+endif
+stop
+@enduml

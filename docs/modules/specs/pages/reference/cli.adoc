@@ -362,6 +362,7 @@ See xref:reference/validation.adoc[Validation Reference] for what `validate` che
 == Skill evaluation
 
 `node scripts/evaluate-skills.js` runs one skill's scenario suite with Claude Code.
+The runner and the suites it reads belong to the Tracer Spec repository; a scaffolded project receives neither.
 Each scenario runs once with the skill and once with skill commands disabled, against separate copies of the same fixture.
 
 [source,bash]

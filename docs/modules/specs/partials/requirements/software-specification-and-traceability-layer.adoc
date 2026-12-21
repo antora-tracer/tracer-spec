@@ -29,7 +29,7 @@ IF a change has no architecture impact, THEN the design SHALL state that explici
 WHEN an implemented change alters architecture, the workflow SHALL ensure the arc42 baseline and current architecture items reflect the as-built system before the change is closed.
 --
 
-[#REQ-097, item, role=requirement, level=software, status=approved, supersedes=REQ-054, refines=REQ-088, title="Retain trace links when an element is replaced"]
+[#REQ-097, item, role=requirement, level=software, status=approved, supersedes=REQ-054, refines=REQ-284, title="Retain trace links when an element is replaced"]
 --
 IF an architecture element is materially replaced, THEN its prior record and trace links SHALL remain available.
 --
@@ -247,11 +247,6 @@ The command tests SHALL compare the findings `tspec check --all` reports from a 
 The command tests SHALL declare two components that share an item ID.
 --
 
-[#REQ-184, item, role=requirement, level=software, status=approved, refines=REQ-155, title="Re-point an updates edge when its specification is superseded"]
---
-WHEN a design specification is superseded, the `updates:` edges naming it SHALL be re-pointed to its successor.
---
-
 [#REQ-200, item, role=requirement, level=software, status=approved, refines=REQ-199, title="Name the scaffolded role set's source in the deployment element"]
 --
 The deployment element for the CLI SHALL name the configuration that defines the scaffolded role set and the decision that keeps that set smaller than this repository's.
@@ -427,4 +422,28 @@ Example: Given one approved requirement a closed change addresses, one only an `
 WHEN an approved requirement holds no delivered claim of its own and an approved requirement it refines holds one, the system SHALL report it as inherited rather than unclaimed.
 
 Example: Given `REQ-041` refines `REQ-035`, `REQ-035` is a `draft` requirement that a closed change addresses, and no change claims `REQ-041`, when the delivery of `REQ-041` is requested, then it is reported as unclaimed.
+--
+
+
+[#REQ-287, item, role=requirement, level=software, status=approved, refines=REQ-140, title="Exempt a declared history relation from the stale-link report"]
+--
+WHEN `tspec check --all` runs, the system SHALL NOT report a trace link as stale when the project names the link's relation type, in either spelling, under `historyRelations`.
+
+Example: Given a project declaring `historyRelations: [affects]`, an accepted design that `affects` a superseded item, and no successor carrying the same link, when the stale-link check runs, then the `affects` link raises no finding while the same design's `realizes` link to the superseded item does.
+--
+
+
+[#REQ-288, item, role=requirement, level=software, status=approved, refines=REQ-284, title="Name the relations that record history in the project configuration"]
+--
+The relation types a supersession leaves on a retired record as history SHALL be the types the project names under `historyRelations`, and a name that no `relations` entry declares SHALL add no type to that set.
+
+Example: Given `historyRelations` naming `updated_by` and an undeclared `depends_on`, when a change's `updates` link and a `depends_on` link point at a retired item, then the `updates` link raises no finding and `depends_on` is reported as stale.
+--
+
+
+[#REQ-289, item, role=requirement, level=software, status=approved, refines=REQ-155, supersedes=REQ-184, title="Keep an updates edge on the record its change wrote"]
+--
+WHEN a design specification is superseded, an `updates` edge naming it SHALL remain on the retired record as the record of the change that wrote it, and a change that alters the specification afterwards SHALL name its successor.
+
+Example: Given an accepted specification that two changes have updated, when a third change supersedes it with a successor, then the two edges still name the superseded item and the third names the successor, and no edge is re-pointed.
 --

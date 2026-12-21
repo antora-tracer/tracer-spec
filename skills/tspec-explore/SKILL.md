@@ -31,6 +31,8 @@ Explore a problem before deciding whether to propose a change.
 
 For a justified change, end with a concise change sketch covering the rationale, intended outcome, and out-of-scope boundaries; label material assumptions or open questions. For rough feature ideas, include candidate use cases and outcomes at the broad levels in that sketch.
 
+Every sketch states the branch that approved-requirement coverage decides, because it is the branch the next stage can act on: name the approved requirements at the broad levels the change would address, or state that no approved requirement covers the need. A need no approved requirement covers is feature refinement rather than a change, and `tspec-new-change` refuses an unanchored change.
+
 If no change is warranted, state why. Distinguish an existing item that already covers the need from a need that is not justified. If the need is a requirement or another single traceability item rather than a change, say so instead of drafting a change sketch.
 
 Do not write anything durable.
@@ -42,7 +44,7 @@ An attached skill informs how the work is done: this stage keeps its own transit
 
 ## Next
 
-- After the user confirms a feature-sized sketch, hand off to `tspec-refine-feature` to refine an existing feature ticket into approved graph items and an optional ticket-description section.
-- After the user confirms an implementation change sketch, use `tspec-new-change` to record one implementation change against applicable approved requirements at the broad levels; include optional `externalId` only when the change already has an external item.
+- After the user confirms a sketch for a need no approved requirement covers, hand off to `tspec-refine-feature` to refine an existing feature ticket into approved graph items and an optional ticket-description section.
+- After the user confirms an implementation change sketch that names the approved requirements at the broad levels it addresses, use `tspec-new-change` to record one implementation change against them; include optional `externalId` only when the change already has an external item.
 - For a requirement or another single item, suggest `tspec-write-item` instead.
 - If no change or item is warranted, explain the conclusion and stop.

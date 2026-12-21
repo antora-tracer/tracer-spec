@@ -1,0 +1,18 @@
+@startuml
+title Classifying a baselined item's incoming links at a retirement
+skinparam defaultTextAlignment center
+
+start
+:write a successor item that carries\nthe predecessor's current-state links;
+:take each functional link\na live item declares to the retiring item;
+if (relation type is in\nhistoryRelations?) then (yes)
+  :leave the link on the\nretired record;
+else (no)
+  if (the successor carries\nthat relation to the same item?) then (yes)
+    :carry the link on the successor;
+  else (no)
+    :report 'stale-link', naming\nthe declaring item;
+  endif
+endif
+stop
+@enduml

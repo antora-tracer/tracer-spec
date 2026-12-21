@@ -42,3 +42,22 @@ The site SHALL name every rule `tspec check --all` reports in the validation ref
 
 Example: Given the engine reports `undeclared-level` and `refines-narrower`, when a reader opens the validation reference, then both names appear among the check rules it enumerates.
 --
+
+[#REQ-268, item, role=requirement, level=software, status=approved, refines=REQ-264, title="State the repository boundary of the evaluation tooling in the how-to"]
+--
+The skill-evaluation how-to SHALL state that the runner, its scenario suites, and its fixtures belong to the Tracer Spec repository and that a scaffolded project receives none of them.
+
+Scenario:: Given a reader holding a scaffolded project, when they open the skill-evaluation how-to, then it names the runner, the suites, and the fixtures as repository content and says a scaffolded project receives none of them.
+--
+
+[#REQ-269, item, role=requirement, level=software, status=approved, refines=REQ-264, title="State the repository boundary of the evaluation tooling in each reference page that names it"]
+--
+WHEN a reference page names the runner or its scenario suites, the page SHALL state that they belong to the Tracer Spec repository and are absent from a scaffolded project.
+
+Example: Given a reader who reaches the runner's name through the CLI or skills reference, when they read the sentence that names it, then the same sentence says the runner is repository content a scaffolded project does not have.
+--
+
+[#REQ-280, item, role=requirement, level=software, status=approved, refines=REQ-258, title="State the coverage branch in the explore entry's operations"]
+--
+The skills reference SHALL state the coverage branch and its hand-off in the operations it lists for the explore stage.
+--

@@ -223,6 +223,7 @@ async function loadGraphFromPlaybook(projectDirectory, playbookPath, configPath,
     files,
     warnings: diagnostics.warnings,
     source: { kind: "playbook", path: playbookPath, roots },
+    historyRelations: declaredHistoryRelations(configPath),
   };
 }
 
@@ -274,6 +275,7 @@ async function loadGraph(projectDirectory, options = {}) {
     files,
     warnings: parsed.result.warnings,
     source: { kind: "directory", path: docsRoot },
+    historyRelations: declaredHistoryRelations(configPath),
   };
 }
 
@@ -358,6 +360,43 @@ function declaredRelations(relations = {}) {
 function relationKey({ name, reverse, source, target }) {
   const names = [name, reverse].filter(Boolean).sort();
   return `${names.join("/")}:${[source, target].sort().join(",")}`;
+}
+
+/**
+ * `historyRelations` as the project declares it.
+ *
+ * The names are read from the file rather than from the loaded configuration:
+ * the core carries the keys a release knows and drops one it does not when the
+ * configuration extends a preset, which every project extending `minimal`
+ * does. A name no `relations` entry declares is ignored here; the core rejects
+ * it once its own reader ships.
+ */
+function declaredHistoryRelations(configPath) {
+  const declared = yamlLoad(readFileSync(configPath, "utf8"))?.historyRelations;
+  return Array.isArray(declared) ? declared.map((name) => String(name).toLowerCase()) : [];
+}
+
+/**
+ * The relation types that record what a past change did rather than what is
+ * true now, so a link of one of them is history rather than a stale claim when
+ * the item it names is retired.
+ *
+ * `historyRelations` names them in either spelling; the graph stores the
+ * declared primary, so a configured reverse name resolves to its primary
+ * through the declared relations. The supersession pair is always history, as
+ * the core classifies it, and a name no `relations` entry declares adds
+ * nothing.
+ */
+function historyRelationTypes(relations = {}, configured = []) {
+  const history = new Set(["supersedes", "superseded_by"]);
+  const named = new Set(
+    (Array.isArray(configured) ? configured : []).map((name) => String(name).toLowerCase()),
+  );
+  if (named.size === 0) return history;
+  for (const { name, reverse } of declaredRelations(relations).values()) {
+    if (named.has(name) || (reverse && named.has(reverse))) history.add(name);
+  }
+  return history;
 }
 
 /**
@@ -452,10 +491,13 @@ function terminalStates(config) {
  * the same graph core produces. Read-only; the caller decides what to do.
  */
 export async function checkGraphRules(projectDirectory, options = {}) {
-  const { graph, config, files, warnings, source } = await loadGraph(projectDirectory, {
-    ...options,
-    allowEmpty: true,
-  });
+  const { graph, config, files, warnings, source, historyRelations } = await loadGraph(
+    projectDirectory,
+    {
+      ...options,
+      allowEmpty: true,
+    },
+  );
   const docsRoot = resolveContentRoot(projectDirectory, options);
   const violations = [];
 
@@ -655,6 +697,7 @@ export async function checkGraphRules(projectDirectory, options = {}) {
   // of a relation follows the configuration, not the item that authored the
   // macro, so the declaring item is resolved from the graph: within the
   // relation's file, the item whose block starts last at or before its line.
+  const history = historyRelationTypes(config.relations, historyRelations);
   const supersededIds = new Set();
   const successorsOf = new Map();
   for (const relation of graph.getAllRelationships()) {
@@ -680,7 +723,7 @@ export async function checkGraphRules(projectDirectory, options = {}) {
     // the link when it holds the same relation type to the same other item.
     const linksByItem = new Map();
     for (const relation of graph.getAllRelationships()) {
-      if (relation.type === "supersedes" || relation.type === "superseded_by") continue;
+      if (history.has(relation.type)) continue;
       for (const [id, other] of [
         [relation.fromId, relation.targetId],
         [relation.targetId, relation.fromId],
@@ -713,7 +756,7 @@ export async function checkGraphRules(projectDirectory, options = {}) {
     };
 
     for (const relation of graph.getAllRelationships()) {
-      if (relation.type === "supersedes" || relation.type === "superseded_by") continue;
+      if (history.has(relation.type)) continue;
       const superseded = [relation.fromId, relation.targetId].find((id) => supersededIds.has(id));
       if (!superseded) continue;
       const other = superseded === relation.fromId ? relation.targetId : relation.fromId;

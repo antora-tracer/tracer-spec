@@ -1,0 +1,8 @@
+[#TST-064, item, role=test, verifies=REQ-285, title="A declared pattern check decides case-insensitively and an uncompilable pattern stops the suite"]
+--
+Test method: Read `scripts/evaluate-skills.js` and run `node scripts/evaluate-skills.js --skill tspec-explore`, naming the model with `--model <id>` when the CLI's default model is one the configured gateway does not serve. Confirm that the declared type set carries the pattern comparison, that the branch matches `value` case-insensitively against the final assistant response, that a pattern failing to compile is rejected while the suite is validated before any run starts, and that `tspec-explore` case 3 asserts its verdict with the pattern `no (new )?change is warranted`.
+
+Expected evidence: Case 3's skill-enabled run passes its expectation with the evidence naming the pattern, as `Assistant response matched /no (new )?change is warranted/i.` A suite whose pattern does not compile is rejected with the runner's own message and starts no case, and a pattern expectation whose `value` is missing is rejected by the same check the literal types use.
+
+Automated test path: `node scripts/evaluate-skills.js --skill tspec-explore` must pass every expectation of case 3; `node scripts/evaluate-skills.js --skill tspec-explore --scenario <a suite copy whose pattern does not compile>` must exit nonzero with the runner's message and create no run directory; `npm run validate`; `npm run build`.
+--

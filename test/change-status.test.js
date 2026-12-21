@@ -17,11 +17,11 @@ relations:
         reverse: refined_by
 `
 
-function project (t, items) {
+function project (t, items, configText = config) {
   const directory = mkdtempSync(join(tmpdir(), 'tracer-status-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   mkdirSync(join(directory, 'docs'), { recursive: true })
-  writeFileSync(join(directory, 'traceability.yml'), config)
+  writeFileSync(join(directory, 'traceability.yml'), configText)
   writeFileSync(join(directory, 'docs/changes.adoc'), items)
   return directory
 }
@@ -870,6 +870,42 @@ test('check --all exempts a link declared by a superseded item\'s own record', (
 
   assert.equal(result.status, 0, result.stderr)
   assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all exempts a relation the configuration classifies as history', (t) => {
+  const directory = project(t, [
+    requirement('REQ-A', 'approved'),
+    requirement('REQ-B', 'approved', 'supersedes:REQ-A[]'),
+    testItem('TST-1', 'verifies:REQ-A[]')
+  ].join('\n'), `${config}historyRelations: [verified_by]\n`)
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all reads a history relation from its configured reverse name', (t) => {
+  const directory = project(t, [
+    requirement('REQ-A', 'approved'),
+    requirement('REQ-B', 'approved', 'supersedes:REQ-A[]'),
+    testItem('TST-1', 'verifies:REQ-A[]')
+  ].join('\n'), `${config}historyRelations: [verifies]\n`)
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), 'graph rules=ok')
+})
+
+test('check --all still reports a relation the configuration does not classify as history', (t) => {
+  const directory = project(t, [
+    requirement('REQ-A', 'approved'),
+    requirement('REQ-B', 'approved', 'supersedes:REQ-A[]'),
+    testItem('TST-1', 'verifies:REQ-A[]')
+  ].join('\n'), `${config}historyRelations: [depends_on]\n`)
+  const result = checkAll(directory)
+
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /TST-1 link 'verified_by' to 'REQ-A' is stale.*\[stale-link\]/)
 })
 
 // ---------------------------------------------------------------------------

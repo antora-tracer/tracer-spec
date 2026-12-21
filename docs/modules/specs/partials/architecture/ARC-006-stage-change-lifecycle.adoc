@@ -1,10 +1,10 @@
-[#ARC-002, item, role=architecture, status=accepted, kind=building_block, realizes=REQ-083 REQ-211 REQ-212 REQ-265, updated_by=CHG-012 CHG-018 CHG-056 CHG-078 CHG-081, title="Stage skills manage the change lifecycle"]
+[#ARC-006, item, role=architecture, status=accepted, kind=building_block, supersedes=ARC-002, realizes=REQ-083 REQ-211 REQ-212 REQ-265, updated_by=CHG-085, title="Stage skills manage the change lifecycle"]
 --
 Summary:: The workflow separates exploration, feature refinement, change refinement, implementation, and archive into reviewable skill stages.
 Description:: Each stage consumes the durable graph and adds its own approved records. A human accepts a refined change before implementation begins. A stage also loads the technique skills the project attaches to it under `stageSkills` in `tspec.yml`, and it keeps its own transitions, approval gates, and graph writes, so an attached skill informs the stage's work without becoming a second writer of the graph.
 
 [plantuml]
 ----
-include::example$diagrams/ARC-002-stage-flow.puml[]
+include::example$diagrams/ARC-006-stage-flow.puml[]
 ----
 --

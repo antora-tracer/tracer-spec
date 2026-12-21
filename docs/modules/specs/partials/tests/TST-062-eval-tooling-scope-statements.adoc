@@ -1,0 +1,8 @@
+[#TST-062, item, role=test, verifies=REQ-268 REQ-269, title="The pages naming the evaluation tooling state the repository boundary"]
+--
+Test method: Read `docs/modules/specs/pages/how-to/evaluate-workflow-skills.adoc`, `docs/modules/specs/pages/reference/cli.adoc`, and `docs/modules/specs/pages/reference/skills.adoc`, and confirm that every page naming the runner, its scenario suites, or its fixtures states both that the tooling belongs to the Tracer Spec repository and that a scaffolded project receives none of it. Confirm the premise in the repository: `src/scaffold.js` writes only `forgejo-issue.js` and `update-ticket-refinement.js` from `scripts/`, and `templates/` holds no runner, no `evals/` tree, and no fixture. Run `npm run validate` and `npm run build`.
+
+Expected evidence: The how-to states the boundary for the runner, the suites, and the fixtures; the CLI reference states it for the runner and its suites; the skills reference states it for the suites, and no page among the three leaves an artifact it names unstated. `find templates -name evals -o -name evaluate-skills.js` prints nothing, `templates/scripts` does not exist, and `templates/package.json` declares `validate` and `build` alone. `npm run validate` reports no errors with `graph rules=ok`, and `npm run build` exits 0.
+
+Automated test path: `npm run validate`; `npm run build`; `grep -c 'Tracer Spec repository' build/site/tracer-spec/specs/how-to/evaluate-workflow-skills.html`, `build/site/tracer-spec/specs/reference/cli.html`, and `build/site/tracer-spec/specs/reference/skills.html` must each print 1; `find templates -name evals -o -name evaluate-skills.js | wc -l` must print 0.
+--

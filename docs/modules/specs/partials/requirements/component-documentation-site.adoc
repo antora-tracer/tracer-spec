@@ -37,3 +37,8 @@ The system SHALL list all nine workflow skills, including `tspec-refine-feature`
 --
 WHEN a listing page presents the items of one role, the site SHALL place each item under a heading that names the subject the item addresses, so a reader locates an item by what it is about rather than by identifier.
 --
+
+[#REQ-264, item, role=requirement, level=component, status=approved, title="State where tooling a scaffolded project does not receive belongs"]
+--
+WHEN a site page documents workflow tooling that `tspec init` does not install, the site SHALL state that the tooling belongs to the Tracer Spec repository and that a scaffolded project receives none of it.
+--

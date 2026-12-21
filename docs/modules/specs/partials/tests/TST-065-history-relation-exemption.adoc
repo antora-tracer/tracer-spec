@@ -1,0 +1,8 @@
+[#TST-065, item, role=test, verifies=REQ-287 REQ-288, title="A declared history relation raises no stale-link finding on a retired item"]
+--
+Test method: Run `node --test test/change-status.test.js`, `node bin/tspec.js check --all`, and `npx antora-tracer supersession check ARC-002 --inherited`, and read `traceability.yml` with `templates/traceability.yml`. Confirm that a link whose relation type the project names under `historyRelations`, in either spelling, is exempt from the stale-link report, that a name no `relations` entry declares adds no type to the set, and that `ARC-002` keeps the twelve history links a supersession leaves on a retired record.
+
+Expected evidence: The unit tests cover the canonical name, the reverse spelling, and an undeclared name, and pass: 79 tests, 79 pass, 0 fail. `tspec check --all` reports `graph rules=ok` with no stale-link finding for the twelve links that `updates` and `affects` place on the retired `ARC-002`, while `npx antora-tracer supersession check ARC-002 --inherited` still counts them as `12 require a decision, 4 inherited by a successor` and `npm run validate` warns on each of the twelve. Both `traceability.yml` and `templates/traceability.yml` declare `updates`, `affects`, `records`, and `references` under `historyRelations`.
+
+Automated test path: `node --test test/change-status.test.js` must report no failing test; `node bin/tspec.js check --all` must report no stale-link finding while `npm run validate` still warns on each of the twelve; `npx antora-tracer supersession check ARC-002 --inherited` must print `12 require a decision, 4 inherited by a successor`; `grep -c historyRelations templates/traceability.yml` must print at least 1.
+--

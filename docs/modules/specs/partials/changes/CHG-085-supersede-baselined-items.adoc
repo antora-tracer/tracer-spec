@@ -1,0 +1,21 @@
+[#CHG-085, item, role=change, status=closed, addresses=REQ-140 REQ-284, records=DEC-043 DSN-072 DSN-073, updates=ARC-006, title="Supersede a baselined item rather than edit it in place"]
+--
+Rationale:: The rule that governs a frozen item is shipped and this repository does not follow it: the core's configuration reference states that a change to a baselined item's body requires a new item that `supersedes` it, never an in-place edit, and `traceability.yml` freezes `architecture` in `accepted`, so the rule covers `ARC-002`.
+The item has recorded six updating changes, and the latest pair — the edge that `CHG-079` appended and the `realizes:REQ-265[]` link `DSN-064` added — left its Description untouched, so each was a relation edit reconciled in place.
+Nothing enumerated the items linked to it: the graph diff's in-place report compares `content` and `title` (`DEC-030`), and the supersession review that does enumerate them runs only when an item is retired.
+What makes retirement unattractive is the review itself: retiring `ARC-002` here reported twelve links requiring a decision — six changes' `updates` and six designs' `affects` — and not one of those links claims anything untrue about the retired element.
+Twelve repoints for links that record a past action is what makes the in-place edit the easier path, which leaves the enumeration to nothing.
+
+Outcome:: `ARC-002` is retired as `ARC-006`, which carries the same `realizes` links, its `supersedes` edge, and `updated_by:CHG-085[]`; the predecessor's record moves to `partials/architecture/superseded.adoc` unchanged, keeping its Description and every edge it accumulated.
+`REQ-088` gives way to `REQ-284`, which states the rule, and the links that still claim current state move with it: `CHG-012`'s `addresses`, `DOC-008`'s `documents`, `DSN-001`'s `realizes`, and `TST-004`'s `verifies`.
+The six `updates` links and the six `affects` links stay on the retired record as `DEC-043` decides, so the shipped core still reports all twelve: `validate` warns on each of the twelve, and `supersession check ARC-002 --inherited` counts twelve requiring a decision against four inherited.
+`DSP-010`'s recording of the engine gains the read, so `DSP-011` supersedes it with the predecessor's `realizes` links, and its `supersedes` edge is what the baseline diff's in-place report reads.
+`traceability.yml` declares `historyRelations` naming `updates`, `affects`, `records`, and `references` and the scaffolded `templates/traceability.yml` declares the same set, and `tspec check`'s stale-link rule reads the key, so the twelve are not reported here while the pinned core does not read it yet; the repin change deletes that read, and the declaration keeps working unchanged.
+The classification reached the duty the rule had contradicted: `REQ-184`, which required an `updates` edge to be re-pointed to a specification's successor, gives way to `REQ-289`, and `DEC-043` supersedes `DEC-024` so an `updates` edge stays on the record the change wrote it to.
+`docs/modules/specs/pages/guidance/architecture.adoc`, `docs/modules/specs/pages/guidance/design-spec.adoc`, and `docs/modules/specs/pages/guidance/decision.adoc` state the rule for every baselined role: a change to the item's meaning writes a successor carrying `supersedes=`, the predecessor moves to the role's `superseded.adoc` unchanged, and the change's own record carries the delta, while a non-semantic fix stays an ordinary edit.
+The next meaning change to a baselined item is written the same way, and once the pin carries the key its `supersession check --inherited` run lists only the links that require a decision.
+
+Out-of-scope:: The core release that carries `historyRelations` and the pin that consumes it, which is its own change on the `DSN-061` precedent.
+Migrating the edges already accumulated on live items, and the accumulation `REQ-201` and `DEC-031` state: an item that is not re-edited keeps the edges it has.
+Re-pointing the relations that record a past change, which `DEC-024` chose and `DEC-043` reverses for the four history types.
+--

@@ -1,4 +1,4 @@
-[#DEC-044, item, role=decision, kind=business, status=proposed, recorded_by=CHG-086, title="Qualify the inheritance rule by the parent requirement's status"]
+[#DEC-044, item, role=decision, kind=business, status=accepted, recorded_by=CHG-086, title="Qualify the inheritance rule by the parent requirement's status"]
 --
 Context:: `REQ-274` reports a requirement as `inherited` when "a requirement it refines holds a delivered claim", with no status on the parent.
 The engine reads that claim only from a broader requirement whose status is `approved`, so an approved requirement refining a draft parent that a closed change delivers reads `unclaimed`.

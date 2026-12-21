@@ -8,6 +8,7 @@ Each section names a requirement container, and a test sits under the container 
 === Rule checks
 
 include::partial$tests/TST-016-graph-rule-check.adoc[]
+include::partial$tests/TST-065-history-relation-exemption.adoc[]
 include::partial$tests/TST-018-stale-trace-link-rule.adoc[]
 include::partial$tests/TST-020-requirement-behaviour-association.adoc[]
 include::partial$tests/TST-058-requirement-level-ladder.adoc[]
@@ -53,6 +54,8 @@ include::partial$tests/TST-027-solution-prescription-check.adoc[]
 include::partial$tests/TST-028-requirement-review-state.adoc[]
 include::partial$tests/TST-034-diagram-conventions.adoc[]
 include::partial$tests/TST-043-archive-review-design-specifications.adoc[]
+include::partial$tests/TST-063-explore-coverage-branch.adoc[]
+include::partial$tests/TST-064-eval-pattern-matcher.adoc[]
 
 == tspec CLI
 
@@ -84,6 +87,10 @@ include::partial$tests/TST-046-harness-receipts.adoc[]
 
 include::partial$tests/TST-038-specification-page-sections.adoc[]
 include::partial$tests/TST-041-tests-page-sections.adoc[]
+
+=== Tooling scope statements
+
+include::partial$tests/TST-062-eval-tooling-scope-statements.adoc[]
 
 == Harness Installation
 
