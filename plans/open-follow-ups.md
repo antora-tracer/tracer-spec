@@ -115,6 +115,48 @@ files a run wrote, and the fixtures declare no ladder, so `level=software` and
 skill run, so rewording one is an eval revision to make with a run, not a
 documentation edit.
 
+## Core: the criterion for splitting a long requirement, and the verdict on the rest
+
+`openspec validate` flags any requirement whose prose exceeds 500 characters.
+Measured 2026-12-21: **19 of core's 387 requirements**, spread over 15
+capabilities, lengths 503–1042 with a median near 650. The count is what the
+tool reports; an earlier hand-list of the offenders misread which capability each
+INFO belonged to (grep context lines made neighbouring spec headers look like
+owners), so re-derive the list from `openspec validate --all --json`.
+
+The threshold is a hardcoded constant (`MAX_REQUIREMENT_TEXT_LENGTH = 500` in
+`@fission-ai/openspec`'s `dist/core/validation/constants.js`), not a
+`openspec/config.yaml` setting — the `rules:` block there is prompt hints, not
+validator thresholds. It counts **only the requirement's own prose**, up to its
+first scenario, so a requirement with fourteen scenarios is unremarkable while a
+six-paragraph paragraph is not.
+
+**The split criterion is not length.** It is whether the clauses will change
+independently — different carriers with different reasons to be edited. A blanket
+sweep is not worth it: each split costs an openspec change, an archive, up to six
+new mirror items with `supersedes` edges, and the re-pointing of every
+`addresses:`/`verifies:` link that named the predecessor. The only automated
+guard is structural, so a sweep of 19 would add ~38 items and ~38 commits for a
+style INFO while `validate` stays green either way.
+
+Two were split on 2026-12-21 (`2026-12-21-split-gate-and-guidance-requirements`,
+archived the same day, `REQ-481..REQ-486`): `validation-metadata-gates`'s
+`requiresRelations` requirement into matching / load-time rejection / report, and
+`role-guidance`'s CLI requirement into the command / the `--json` report / the
+no-guidance case. Both bundles had clauses whose owners are different files
+(`matchesRelationObligation` versus `TraceabilityConfig` versus the diagnostic;
+the prose path versus the `--json` branch versus the not-found path), which is
+what made them worth splitting.
+
+The remaining 15 are single rules whose length is their examples and their
+`SHALL NOT` carve-outs; their detail is already distributed across their
+scenarios, and splitting the prose would duplicate the shared preamble into each
+successor and read longer overall. Best done opportunistically: take one when the
+next real change to that capability is already paying the change/archive/
+re-point cost. `role-guidance` and `validation-metadata-gates` each keep one long
+requirement after the split — `Default guidance ships with presets` (614) and the
+`requiresRoles` one (`REQ-474`) — and neither is worth a change on its own.
+
 ## Historical items keep their fixed-level statements
 
 Closed changes `CHG-036`, `CHG-038`, `CHG-047`, `CHG-048`, and `CHG-055` keep
