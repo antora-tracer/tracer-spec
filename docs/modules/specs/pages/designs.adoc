@@ -293,4 +293,8 @@ include::partial$designs/DSN-071-parent-status-qualifier.adoc[]
 
 include::partial$designs/DSN-074-close-inline-literals.adoc[]
 
+== CHG-088 — Attach a technique skill to four stages and document the attachment
+
+include::partial$designs/DSN-075-attach-a-technique-skill.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

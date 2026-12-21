@@ -1,0 +1,20 @@
+[#DSN-075, item, role=design, status=accepted, recorded_by=CHG-088, realizes=REQ-293, architecture=none, references=DEC-040, title="Design for CHG-088: attach a technique skill and hold it where the checks resolve it"]
+--
+Context:: REQ-260 makes a stage load the technique skills the project attaches. REQ-261 to REQ-263 make the check report an attachment that resolves to nothing. The repository declared no attachment, so no stage of this checkout loaded a technique skill, and the guides carried no worked example.
+
+Approach:: One `stageSkills` mapping in `tspec.yml` attaches `asd-ste100` to the four stages that record change, design, decision, architecture, and test items.
+The project holds the skill at `.agents/skills/asd-ste100/`, and `skills-lock.json` pins its source, commit, and hash.
+REQ-263 resolves a stage key in a project harness directory rather than in the package. The setup script therefore installs the nine workflow skills at project scope before it runs the graph checks.
+A `.gitignore` rule keeps those installed copies out of the tree, so `skills/` stays the source they come from.
+The scaffold template carries the mapping as a comment. One how-to page carries the worked example: the install, the mapping, the roles each stage records, the stamp, the findings, and the update path.
+The technique stays a reader. It allocates no identifier, writes no item, and advances no status, and the stage keeps its transitions, gates, and graph writes.
+
+Architecture impact:: None. The change uses the seam `ARC-006` describes and changes no architecture item's description. It adds no CLI surface, so `ARC-004` stays as written, and the site `ARC-005` publishes gains one page.
+
+Alternatives and trade-offs:: Attaching nothing was rejected. The repository ships the seam and demonstrates it nowhere, so a reader copies a mapping that the checkout does not prove.
+Attaching the skill to all six stages was rejected. Exploration and feature refinement record use cases and requirements, and the four named stages record the five roles this change governs.
+Committing the installed workflow skills was rejected. `tspec install` writes them from `skills/`, so a committed copy drifts from the source the installer reads.
+A `roleSkills` key space was left out: the key is a stage, so one attachment reaches every role its stage writes. That reach is the declared ceiling, and role keys are the upgrade path if it bites.
+Enforcing the load was left out: no check reports whether a run loaded an attached skill, because DEC-040 leaves a technique's effect to review. The checks cover the mapping, not the load.
+Comparing the held skill to the pin in `skills-lock.json` was left out: the lock records the source and the hash, and nothing reads it yet.
+--
