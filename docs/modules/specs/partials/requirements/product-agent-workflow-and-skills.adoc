@@ -8,6 +8,11 @@ WHEN a user corrects an agent that is running a workflow stage, the workflow SHA
 IF a user's correction applies to no shipped stage skill, THEN the workflow SHALL report it as unmatched feedback rather than record it against a skill.
 --
 
+[#REQ-502, item, role=requirement, level=product, status=approved, externalId=9, title="Keep the feedback entry a scenario came from"]
+--
+The workflow SHALL retain, for each scenario in a skill's scenario suite, the feedback entry that scenario came from.
+--
+
 [#REQ-503, item, role=requirement, level=product, status=approved, externalId=9, title="Report a recurring correction as a scenario candidate"]
 --
 WHEN a correction recorded for a shipped skill recurs, the workflow SHALL report it as a candidate scenario for that skill.

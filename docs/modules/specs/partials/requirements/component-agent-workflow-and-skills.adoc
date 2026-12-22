@@ -83,11 +83,6 @@ WHEN a project configures an identifier allocator, the workflow SHALL obtain eac
 WHEN the configured identifier allocator cannot be reached, the workflow SHALL fail rather than allocate an identifier locally.
 --
 
-[#REQ-502, item, role=requirement, level=component, status=approved, externalId=9, title="Keep the feedback entry a scenario came from"]
---
-The workflow SHALL retain, for each scenario in a skill's scenario suite, the feedback entry that scenario came from.
---
-
 [#REQ-507, item, role=requirement, level=component, status=approved, refines=REQ-503, externalId=9, title="Count a correction as recurring per skill"]
 --
 The workflow SHALL count a correction as recurring for a skill when the same correction is recorded for that skill more than once.
