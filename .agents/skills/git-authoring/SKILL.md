@@ -227,6 +227,34 @@ In every row the state that remains is safe: the commit stays local, or the work
 
 Two refusals come before this list. An ambiguous execution intent keeps the skill read-only ("Usage modes"). An empty index stops the default workflow (step 1).
 
+## Mode 5: Release note (only when asked)
+
+Runs **only when the user asks for the note for a version** — "write the release notes for 0.2.0", "what went into this release". The output is one Markdown block to paste; this mode tags nothing, publishes nothing, and writes no file.
+
+1. **Establish the range before reading anything.** The lower bound is the last published release, not the tag that sorts highest: a maintenance line (`v0.1.x` here) carries patch tags of its own, and `v0.1.0` here is tagged with no release at all. Read the releases, not only the tags.
+
+   ```bash
+   gh release list --limit 10
+   gh release view <prev> --json tagName,publishedAt,body
+   git tag --sort=-v:refname | head -10
+   git branch -r --contains <prev>
+   git log --oneline <prev>..<target>
+   ```
+
+   Name both ends of the range and the ref it came from, and say so when the target is not the branch tip. With no previous release, say the note covers the first release rather than inventing a baseline.
+
+2. **Read what landed, not what was attempted.** A change merged and then reverted, one superseded later in the same range, and a commit that only touched tests are not release content. Read the diff, not the subject lines: `--no-merges` drops integration noise, and "add X" sitting above a revert of X is the trap this step exists to catch.
+
+3. **Let the commit type choose the sections.** `feat` → features, `fix` → fixes, `perf` → performance. `docs`, `style`, `refactor`, `test`, `build`, `ci`, and `chore` trigger no release on their own, so one earns a line only when a user would notice it. Sweep the whole range for breaking changes — `!` before the colon or a `BREAKING CHANGE:` footer — and lead with those plus the migration.
+
+4. **Write for the person using the software.** Say what changed for them and what they must do about it, not which files moved. No commit hashes as content, no narration of internal restructuring, no "various improvements". Where a change answers something the reader reported, the issue reference is worth more than a hash.
+
+5. **Claim only what the range contains.** Do not credit a fix that landed after the target, do not describe a feature that is still behind a flag, and state plainly what you could not verify. When the range is all `fix` and the version number promises more, that mismatch is worth one line.
+
+**Sections are chosen by content and an empty one is dropped** — never "N/A", never a heading with nothing under it. Two substantive sections beat five padded ones.
+
+**Publishing is a separate act.** This mode produces text. Tagging and publishing take the explicit autonomous request mode 4 needs *and* a request to publish, together.
+
 ## Mode 6: Reviewing an incoming pull request (only when asked)
 
 Runs **only when the user asks for help reviewing or landing a pull request** — "review PR 412", "should I merge this", "look at this PR with me". Written for the maintainer on the receiving end, deciding what to do with someone else's branch. Never fires as part of a commit or PR-authoring request. Read-only throughout: it reads the PR, works the decision through with the user, and produces one Markdown block for them to paste into GitHub.
