@@ -102,3 +102,8 @@ WHEN the workflow reports a change to a shipped skill, the system SHALL compare 
 --
 WHEN the workflow adds a scenario for a recorded correction, the system SHALL report whether the skill's current text passes that scenario.
 --
+
+[#REQ-510, item, role=requirement, level=component, status=draft, refines=REQ-504, externalId=9, title="Add a correction no declared expectation covers as a review case"]
+--
+WHEN a recorded correction has no declared expectation that covers it, the workflow SHALL add it to the skill's scenario suite as a case whose evidence is its transcript rather than a declared expectation.
+--

@@ -18,6 +18,6 @@
 | Minimal Guarantee | A correction that is not recorded leaves the shipped skills and their scenario suites unchanged
 | Priority | High
 | Frequency | For each correction a user makes during a workflow stage
-| Notes | Where entries live, and whether capture is automatic, are design decisions for the change that implements this; the ticket is external issue 9
+| Notes | Capture is a dedicated workflow skill invoked at the end of a session, or handed off to by the stage that received the correction (assumption, 2026-12-22). The entry log, not the capture trigger, is what the loop reads, so unattended capture can be added later behind the same log. Where entries live, and what makes two corrections the same, stay open for the change that implements this. The tenth shipped skill makes the "nine workflow skills" statements stale, so the change that adds it supersedes REQ-022 and REQ-024. The ticket is external issue 9
 |===
 --
