@@ -56,6 +56,7 @@ include::partial$tests/TST-034-diagram-conventions.adoc[]
 include::partial$tests/TST-043-archive-review-design-specifications.adoc[]
 include::partial$tests/TST-063-explore-coverage-branch.adoc[]
 include::partial$tests/TST-064-eval-pattern-matcher.adoc[]
+include::partial$tests/TST-070-refine-feature-gates.adoc[]
 
 == tspec CLI
 

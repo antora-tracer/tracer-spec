@@ -325,4 +325,8 @@ include::partial$designs/DSN-081-tests-page-evidence.adoc[]
 
 include::partial$designs/DSN-082-validate-command-evidence.adoc[]
 
+== CHG-099 — Pin the feature-refinement gates that keep a partial refinement draft and approve only on confirmation
+
+include::partial$designs/DSN-083-refine-feature-gates.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
