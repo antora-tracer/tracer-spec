@@ -1,4 +1,4 @@
-[#TST-077, item, role=test, verifies=REQ-503 REQ-504 REQ-505 REQ-508 REQ-509 REQ-525, title="The runner reports the scenarios a change turns from pass to fail"]
+[#TST-077, item, role=test, verifies=REQ-505 REQ-508 REQ-519, title="The runner reports the scenarios a change turns from pass to fail"]
 --
 Test method: Run `node --test test/evaluate-skills-compare.test.js`. It calls the runner's exported `compareRuns` and `renderComparison` with a previous report and a current one, without running a model.
 

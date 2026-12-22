@@ -1,6 +1,6 @@
 [#DEC-052, item, role=decision, kind=business, status=proposed, recorded_by=CHG-107, leads_to=REQ-511 REQ-525, title="Keep the feedback log in the repository beside the evaluation fixtures"]
 --
-Context:: The feedback log's home decides whether the loop's evidence is reviewable and shared: REQ-511 writes corrections into the log, and REQ-513 makes each scenario name the entry it came from.
+Context:: The feedback log's home decides whether the loop's evidence is reviewable and shared: REQ-511 writes corrections into the log, and REQ-525 makes the scenario added for a correction name the entry it came from.
 Options::
 * A tracked file under `evals/feedback/`.
 ** Good: reviewed in the same diff as the scenario it feeds, shared across checkouts, and beside the fixtures the runner already reads.
