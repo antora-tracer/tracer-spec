@@ -7,9 +7,9 @@ export function buildIssueUrl (baseUrl, repository, issueIndex) {
   if (base.protocol !== 'https:' && !(base.protocol === 'http:' && loopbackHosts.has(base.hostname))) {
     throw new Error('Forgejo URLs must use HTTPS except for loopback hosts')
   }
-  if (base.username || base.password || base.search || base.hash) {
-    throw new Error('Forgejo URL must not contain credentials, query, or fragment')
-  }
+  if (base.username || base.password) throw new Error('Forgejo URL must not contain credentials')
+  if (base.search) throw new Error('Forgejo URL must not contain a query')
+  if (base.hash) throw new Error('Forgejo URL must not contain a fragment')
 
   const [owner, repo, extra] = repository.split('/')
   if (!owner || !repo || extra !== undefined || [owner, repo].some(part => part === '.' || part === '..')) {
