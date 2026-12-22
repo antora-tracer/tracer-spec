@@ -1,4 +1,4 @@
-[#TST-042, item, role=test, verifies=REQ-210, title="A dropped item header is reported and a kept item is not"]
+[#TST-042, item, role=test, verifies=REQ-312, title="A dropped item header is reported and a kept item is not"]
 --
 Test method: run `tspec check --all` against a scratch project whose item header has no content block; repeat with a header whose delimiters are adjacent, with a header that has no closing `]`, with a header stating no `role`, with a header stating no id, with a body holding only `tracer:links[]`, with an item block holding only a blank line, with a header inside a `----` fence, and with a header inside a `////` comment fence.
 

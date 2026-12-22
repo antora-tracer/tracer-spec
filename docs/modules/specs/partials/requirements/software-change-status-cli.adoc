@@ -47,11 +47,31 @@ IF the project graph contains more than one definition for any item ID, THEN the
 Example: Given a child change is defined twice in one document and the second definition contains a parent link, when the parent status is queried, the command exits nonzero without a status line.
 --
 
-[#REQ-048, item, role=requirement, level=software, status=approved, refines=REQ-039, title="Resolve status graph paths from explicit options, the playbook, or the configured root"]
+[#REQ-306, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Resolve the status options relative to the invocation's working directory"]
 --
-WHEN a user invokes `tspec status`, the system SHALL resolve `--config` or `-c`, `--docs`, and `--playbook` independently relative to the invocation's working directory. An explicit `--docs` SHALL select the local walk over that directory in place of the playbook. Otherwise the system SHALL harvest the playbook that resolves — the explicit `--playbook`, else `tspec.yml`&#8217;s `playbook`, else `antora-playbook.yml` when it exists — and SHALL fall back to the local walk over `tspec.yml`&#8217;s `docsRoot`, else `docs`, when no playbook resolves. The configuration path SHALL be the explicit `--config` when given, otherwise the path the resolved playbook declares, otherwise `traceability.yml`.
+WHEN a user invokes `tspec status`, the system SHALL resolve `--config` or `-c`, `--docs`, and `--playbook` independently relative to the invocation's working directory.
 
 Example: From outside the project, when the user runs `tspec status CHG-004 --config project/traceability.yml --docs project/docs`, the result matches running the command from the project root with defaults.
+--
+
+[#REQ-307, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Select the local walk when `--docs` is explicit"]
+--
+WHEN `tspec status` is given an explicit `--docs`, the system SHALL select the local walk over that directory in place of the playbook.
+--
+
+[#REQ-308, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Harvest the playbook that resolves"]
+--
+WHEN `tspec status` gets no explicit `--docs`, the system SHALL harvest the playbook that resolves — the explicit `--playbook`, else `tspec.yml`&#8217;s `playbook`, else `antora-playbook.yml` when it exists.
+--
+
+[#REQ-309, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Fall back to the configured content root when no playbook resolves"]
+--
+WHEN no playbook resolves, the system SHALL fall back to the local walk over `tspec.yml`&#8217;s `docsRoot`, else `docs`.
+--
+
+[#REQ-310, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Resolve the traceability configuration path"]
+--
+The configuration path SHALL be the explicit `--config` when given, otherwise the path the resolved playbook declares, otherwise `traceability.yml`.
 --
 
 [#REQ-049, item, role=requirement, level=software, status=approved, refines=REQ-039, title="Reject unreadable status input paths"]

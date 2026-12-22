@@ -1,6 +1,6 @@
-[#DSN-078, item, role=design, status=accepted, recorded_by=CHG-091, realizes=REQ-291 REQ-292 REQ-294 REQ-295, architecture=none, references=DEC-045 DEC-046, title="Design for CHG-091: publish the package through a guarded release pipeline"]
+[#DSN-078, item, role=design, status=accepted, recorded_by=CHG-091, realizes=REQ-291 REQ-323 REQ-324 REQ-325 REQ-326 REQ-295, architecture=none, references=DEC-045 DEC-046, title="Design for CHG-091: publish the package through a guarded release pipeline"]
 --
-Context:: `REQ-291` distributes the CLI as a package on the public npm registry. `REQ-292`, `REQ-294`, and `REQ-295` state how a release runs. One released version appears in three records: the git tag, the `package.json` version, and the `v<major>.<minor>.x` branch that carries the version's documentation. Nothing read the three together, so a tag, a manifest, and a branch could disagree without a report.
+Context:: `REQ-291` distributes the CLI as a package on the public npm registry. `REQ-323 REQ-324`, `REQ-325 REQ-326`, and `REQ-295` state how a release runs. One released version appears in three records: the git tag, the `package.json` version, and the `v<major>.<minor>.x` branch that carries the version's documentation. Nothing read the three together, so a tag, a manifest, and a branch could disagree without a report.
 
 Approach:: A `v*` tag push runs the release workflow. The workflow checks out with full history, because the check reads the maintenance branch that a single-ref tag checkout does not fetch. It installs from the committed lockfile and runs the suite, so a failing test stops the release before anything is staged.
 

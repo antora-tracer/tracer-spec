@@ -1,0 +1,8 @@
+[#CHG-103, item, role=change, status=closed, addresses=REQ-069, records=DSN-087, title="Split the eleven multi-obligation requirements into atomic items"]
+--
+Rationale:: `DEC-047` left eleven live requirements in `atomicityReview`, because a count cannot decide whether an item states one outcome or several, and it gave that verdict to a review. `REQ-069` asks each requirement to carry one obligation, so one verdict decides it. The eleven stated two or three clauses each that fail apart, and ten of them were `approved`, so each needed supersession rather than an edit.
+
+Outcome:: The ten approved offenders are superseded by twenty-two atomic successors, each stating one clause of its original word for word in substance. Every live link that named a retired item names its successors, and `REQ-097`'s refine link follows the clause it refines. `REQ-255` was `reviewed` rather than `approved`, so it is not frozen: its body keeps the declared-order clause and `REQ-315` takes the default-ladder clause. `atomicityReview` is empty, so the rule reports any offender a later change introduces.
+
+Out-of-scope:: Changing the meaning of any requirement: each successor states the obligations of its original and no more, whether it takes one clause or two that one outcome covers. Adding a validation rule for SHALL counts, which `DEC-048` keeps out of the check and leaves to the conformance review.
+--

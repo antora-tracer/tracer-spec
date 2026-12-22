@@ -1,10 +1,10 @@
-[#DSN-073, item, role=design, status=proposed, architecture=none, recorded_by=CHG-085, realizes=REQ-289, references=DEC-043, supersedes=DSN-031, title="Design for CHG-085: keep an updates edge on the record its change wrote"]
+[#DSN-073, item, role=design, status=proposed, architecture=none, recorded_by=CHG-085, realizes=REQ-321 REQ-322, references=DEC-043, supersedes=DSN-031, title="Design for CHG-085: keep an updates edge on the record its change wrote"]
 --
 Context:: `REQ-184` required an `updates` edge naming a superseded design specification to be re-pointed to its successor, and `DEC-024` chose that duty over exempting the relation: at `ec2d709` three designs named `DSP-005`, and `CHG-041` and `CHG-042` repointed them twice, both landings in one commit.
 Retiring `DSP-010` as `DSP-011` showed the duty's cost at this size: the retirement left 24 `updates` edges to re-point — six changes and eighteen designs — and each repoint would make a design name a specification written after it.
 `DEC-043` classifies `updates` as a relation that records a past change, which leaves the edge where the change wrote it and reverses `DEC-024`.
 
-Approach:: `REQ-289` carries the duty in `REQ-184`&#8217;s place: an `updates` edge stays on the retired record, and the change that alters the successor names the successor.
+Approach:: `REQ-321` and `REQ-322` carry the duty in `REQ-184`&#8217;s place: an `updates` edge stays on the retired record, and the change that alters the successor names the successor.
 The 24 edges on `DSP-010` stay where they are, `DSP-011` takes the retirement's own edge from `DSN-072`, the relation table's on-supersession cell states the duty, and the design-specification guidance says no edge is re-pointed.
 `TST-032` verifies the duty where it is recorded, and this design supersedes `DSN-031`, whose approach accepted the repointing cost.
 No diagram: the classification the rule turns on is the guard sequence `DSN-072` already draws, and its application to a specification is one decision per retirement.
@@ -12,5 +12,5 @@ No diagram: the classification the rule turns on is the guard sequence `DSN-072`
 Architecture impact:: None: the duty is an authoring rule over relation edges, and no element is added, replaced, or superseded, which the `architecture=none` attribute records.
 
 Alternatives and trade-offs:: Re-pointing the 24 edges obeys the duty as it stands and quiets `validate` for `DSP-010`, at the price of naming a specification written after each design and of shedding the accumulation that `REQ-201` and `DEC-031` keep on a retired record.
-The classification `DEC-043` states was chosen instead, so `REQ-184` gives way to `REQ-289` and `DEC-043` supersedes `DEC-024`.
+The classification `DEC-043` states was chosen instead, so `REQ-184` gives way to `REQ-321 REQ-322` and `DEC-043` supersedes `DEC-024`.
 --

@@ -1,0 +1,18 @@
+[#DSN-087, item, role=design, status=accepted, architecture=none, recorded_by=CHG-103, realizes=REQ-069, references=DEC-048 DEC-043, title="Design for CHG-103: split the eleven multi-obligation requirements"]
+--
+Context:: `CHG-102` added the rule `requirement-atomicity`, which reports a live requirement that states more than one SHALL unless the project names it in `atomicityReview`, and this repository named the eleven a count found. A name in that set records a debt rather than an exemption, so the eleven still stated two or three obligations each and `REQ-069` was unmet for them.
+
+Approach:: Supersede the ten approved offenders with atomic successors, following the approach `DSN-006` recorded: supersede each offender with successors that carry its clauses, and repoint its links, rather than edit an approved body in place.
+Split each item on its clause boundaries, one successor per clause that fails on its own. Two clauses that are one observable outcome stay in one successor with one SHALL: `REQ-180`'s compare-and-report became one sentence, `REQ-210`'s report-and-exit-nonzero kept the shape every other rule requirement already uses, and `REQ-016`'s two prohibitions on the item's `externalId` became `REQ-305`'s one sentence, because its example observes a single thing — the read never consults the item's metadata.
+`REQ-255` was `reviewed`, and `workflow.requirement.baselined` names `approved`, so it is not frozen. Its body keeps the declared-order clause and `REQ-315` takes the default-ladder clause.
+Retire each superseded item into `requirements/superseded.adoc` with its body unchanged, and repoint every live link that named a retired item: `addresses`, `realizes`, `verifies`, `documents`, `leads_to`, and one `refines`. Add `REQ-315` to the three items that already covered `REQ-255`.
+Two successors refine another successor rather than a retired item: `REQ-319` and `REQ-320` refine `REQ-317`, and `REQ-325` and `REQ-326` refine `REQ-323`, because that is the clause each refines.
+Empty `atomicityReview`, so the rule reports any offender a later change introduces.
+
+Architecture impact:: None. The change edits requirement items and the link headers that name them, and it adds no code, no CLI surface, and no configuration key beyond emptying one. `DSP-013` describes `src/change-status.js`, whose behavior is unchanged: the rule reports what it reported, and the graph it reads now holds no offender. `ARC-006` states the lifecycle and the stage mappings, and requirement atomicity is neither.
+
+Alternatives and trade-offs:: Splitting every clause, including a clause that states only a mechanism, was rejected. `REQ-180`'s comparison is how the drift report is computed, not a behaviour of its own, so a successor for it would state no observable and no test could fail it.
+Leaving the eleven in `atomicityReview` was rejected. `REQ-069` asks for one obligation per requirement, and a name in that set is a debt rather than an exemption.
+Editing the ten approved bodies in place was rejected. `DEC-043` freezes a baselined item, and an approval applies to the text that was approved.
+Splitting each item without regard to its links was rejected. A live link to a retired item that no successor carries is reported by `stale-link`, so each retired item needed every declaring item repointed.
+--

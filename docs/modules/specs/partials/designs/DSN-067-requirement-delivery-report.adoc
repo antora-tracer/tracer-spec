@@ -1,4 +1,4 @@
-[#DSN-067, item, role=design, status=proposed, architecture=none, recorded_by=CHG-083, realizes=REQ-270 REQ-271 REQ-273 REQ-276 REQ-277 REQ-281 REQ-283 REQ-286, references=DEC-041, updates=DSP-009 DSP-010, title="Design for CHG-083: report each requirement's delivery from the graph"]
+[#DSN-067, item, role=design, status=proposed, architecture=none, recorded_by=CHG-083, realizes=REQ-270 REQ-271 REQ-273 REQ-276 REQ-277 REQ-281 REQ-313 REQ-314 REQ-286, references=DEC-041, updates=DSP-009 DSP-010, title="Design for CHG-083: report each requirement's delivery from the graph"]
 --
 Context:: The graph records delivery through three link paths — a change's addressed requirement, a design the change records that realizes it, and the broader requirement a requirement refines — and no command reads them.
 `tspec status` reports one change's lifecycle, and `tspec coverage` (`REQ-301`) counts tests, so a reader asking about a requirement builds the answer by hand.

@@ -276,3 +276,62 @@ WHEN coverage is requested, the system SHALL report the number of current requir
 
 Example: Given 106 current requirements and 46 with a verifying test, when `tspec coverage` runs, then it reports 46 of 106 covered and lists the uncovered requirement IDs.
 --
+
+[#REQ-016, item, role=requirement, level=component, status=superseded, title="Read the named existing ticket through the configured provider"]
+--
+WHEN tracker information is requested for an existing supported ticket, the system SHALL read that ticket through the configured provider, identifying it by the ticket ID the user supplies. The item's `externalId` SHALL NOT be required, and SHALL NOT be resolved to a ticket automatically.
+
+Example: Given a change carries `externalId=FEAT-42`, when the user asks to read `FEAT-42`, `tspec-track --read` reads it through the configured provider without consulting the item's metadata.
+--
+[#REQ-048, item, role=requirement, level=software, status=superseded, refines=REQ-039, title="Resolve status graph paths from explicit options, the playbook, or the configured root"]
+--
+WHEN a user invokes `tspec status`, the system SHALL resolve `--config` or `-c`, `--docs`, and `--playbook` independently relative to the invocation's working directory. An explicit `--docs` SHALL select the local walk over that directory in place of the playbook. Otherwise the system SHALL harvest the playbook that resolves — the explicit `--playbook`, else `tspec.yml`&#8217;s `playbook`, else `antora-playbook.yml` when it exists — and SHALL fall back to the local walk over `tspec.yml`&#8217;s `docsRoot`, else `docs`, when no playbook resolves. The configuration path SHALL be the explicit `--config` when given, otherwise the path the resolved playbook declares, otherwise `traceability.yml`.
+
+Example: From outside the project, when the user runs `tspec status CHG-004 --config project/traceability.yml --docs project/docs`, the result matches running the command from the project root with defaults.
+--
+[#REQ-180, item, role=requirement, level=software, status=superseded, refines=REQ-178, title="Compare module and specification commits to detect drift"]
+--
+The drift check SHALL compare the newest commit touching a specification's `describes` path with the newest commit touching the specification item or an item declaring `updates:` to it, and SHALL report the specification when the module's commit is newer.
+--
+[#REQ-210, item, role=requirement, level=software, status=superseded, refines=REQ-133, supersedes=REQ-209, title="Report an item header the parser dropped"]
+--
+WHEN `tspec check --all` runs, the system SHALL report every item header the parser dropped for having no content block, naming the item identifier, its role, and its source file, and SHALL exit nonzero.
+
+Scenario:: Given an item header with no content block, when `tspec check --all` runs, then the rule reports the header with its identifier, role, and file, and the command exits nonzero.
+Scenario:: Given an item block whose body holds only a blank or whitespace-only line, when the check runs, then the item is not reported, because the parser reads a block there and keeps it.
+Scenario:: Given an item header inside a `----` or `....` verbatim block, when the check runs, then nothing is reported.
+--
+[#REQ-283, item, role=requirement, level=software, status=superseded, refines=REQ-002, supersedes=REQ-275, title="Summarize the graph's delivery verdicts and name the unclaimed requirements"]
+--
+WHEN a user asks for the project's requirement delivery without naming one identifier, the system SHALL report the number of approved requirements holding a delivered claim, the number covered only by inheritance, the number a change that neither delivers nor is terminal reaches, and the number holding none, and SHALL name each requirement holding none.
+
+Example: Given one approved requirement a closed change addresses, one only an `accepted` change addresses, and one only a `rejected` change addresses, when `tspec delivery` runs, then it counts the first as delivered, the second as in-progress, the third among the requirements holding none, and names the third alone.
+--
+[#REQ-284, item, role=requirement, level=component, status=superseded, supersedes=REQ-088, refines=REQ-051, title="Supersede a baselined item instead of editing it in place"]
+--
+WHEN a baselined item's meaning must change, the workflow SHALL write a successor item that supersedes it, SHALL retain the predecessor's record unchanged together with the relations that record its history, and SHALL carry the links that still claim current state on the successor.
+--
+[#REQ-288, item, role=requirement, level=software, status=superseded, refines=REQ-284, title="Name the relations that record history in the project configuration"]
+--
+The relation types a supersession leaves on a retired record as history SHALL be the types the project names under `historyRelations`, and a name that no `relations` entry declares SHALL add no type to that set.
+
+Example: Given `historyRelations` naming `updated_by` and an undeclared `depends_on`, when a change's `updates` link and a `depends_on` link point at a retired item, then the `updates` link raises no finding and `depends_on` is reported as stale.
+--
+[#REQ-289, item, role=requirement, level=software, status=superseded, refines=REQ-155, supersedes=REQ-184, title="Keep an updates edge on the record its change wrote"]
+--
+WHEN a design specification is superseded, an `updates` edge naming it SHALL remain on the retired record as the record of the change that wrote it, and a change that alters the specification afterwards SHALL name its successor.
+
+Example: Given an accepted specification that two changes have updated, when a third change supersedes it with a successor, then the two edges still name the superseded item and the third names the successor, and no edge is re-pointed.
+--
+[#REQ-292, item, role=requirement, level=software, status=superseded, refines=REQ-291, title="Publish the package on a version tag after the tests pass"]
+--
+WHEN a version tag is pushed, the release workflow SHALL run the test suite and then stage the tagged version for publication to the public npm registry with provenance, and SHALL skip a version the registry already holds.
+
+Example: Given the version in `package.json` is absent from the registry, when a `v` tag is pushed and the suite passes, the version is staged with provenance and a GitHub release is created.
+--
+[#REQ-294, item, role=requirement, level=software, status=superseded, refines=REQ-292, title="Refuse to stage a release whose version, tag, and maintenance branch disagree"]
+--
+WHEN a version tag is pushed, the release workflow SHALL verify the release invariants before staging and SHALL fail the release when the tag, the `package.json` version, or the maintenance branch that carries the versioned documentation disagree.
+
+Example: Given `package.json` holds `0.2.0` while the pushed tag is `v0.2.1`, when the release workflow runs, then it reports the missing tag and stages nothing.
+--

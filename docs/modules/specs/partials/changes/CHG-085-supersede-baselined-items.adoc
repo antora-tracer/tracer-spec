@@ -1,4 +1,4 @@
-[#CHG-085, item, role=change, status=closed, addresses=REQ-140 REQ-284, records=DEC-043 DSN-072 DSN-073, updates=ARC-006, title="Supersede a baselined item rather than edit it in place"]
+[#CHG-085, item, role=change, status=closed, addresses=REQ-140 REQ-316 REQ-317 REQ-318, records=DEC-043 DSN-072 DSN-073, updates=ARC-006, title="Supersede a baselined item rather than edit it in place"]
 --
 Rationale:: The rule that governs a frozen item is shipped and this repository does not follow it: the core's configuration reference states that a change to a baselined item's body requires a new item that `supersedes` it, never an in-place edit, and `traceability.yml` freezes `architecture` in `accepted`, so the rule covers `ARC-002`.
 The item has recorded six updating changes, and the latest pair — the edge that `CHG-079` appended and the `realizes:REQ-265[]` link `DSN-064` added — left its Description untouched, so each was a relation edit reconciled in place.
@@ -7,7 +7,7 @@ What makes retirement unattractive is the review itself: retiring `ARC-002` here
 Twelve repoints for links that record a past action is what makes the in-place edit the easier path, which leaves the enumeration to nothing.
 
 Outcome:: `ARC-002` is retired as `ARC-006`, which carries the same `realizes` links, its `supersedes` edge, and `updated_by:CHG-085[]`; the predecessor's record moves to `partials/architecture/superseded.adoc` unchanged, keeping its Description and every edge it accumulated.
-`REQ-088` gives way to `REQ-284`, which states the rule, and the links that still claim current state move with it: `CHG-012`&#8217;s `addresses`, `DOC-008`&#8217;s `documents`, `DSN-001`&#8217;s `realizes`, and `TST-004`&#8217;s `verifies`.
+`REQ-088` gives way to `REQ-316`, `REQ-317`, and `REQ-318`, which state the rule, and the links that still claim current state move with it: `CHG-012`&#8217;s `addresses`, `DOC-008`&#8217;s `documents`, `DSN-001`&#8217;s `realizes`, and `TST-004`&#8217;s `verifies`.
 The six `updates` links and the six `affects` links stay on the retired record as `DEC-043` decides, so the shipped core still reports all twelve: `validate` warns on each of the twelve, and `supersession check ARC-002 --inherited` counts twelve requiring a decision against four inherited.
 `DSP-010`&#8217;s recording of the engine gains the read, so `DSP-011` supersedes it with the predecessor's `realizes` links, and its `supersedes` edge is what the baseline diff's in-place report reads.
 `traceability.yml` declares `historyRelations` naming `updates`, `affects`, `records`, and `references` and the scaffolded `templates/traceability.yml` declares the same set, and `tspec check`&#8217;s stale-link rule reads the key, so the twelve are not reported here while the pinned core does not read it yet; the repin change deletes that read, and the declaration keeps working unchanged.

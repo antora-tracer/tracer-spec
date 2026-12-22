@@ -1,0 +1,8 @@
+[#TST-074, item, role=test, verifies=REQ-069, title="Every live requirement states one obligation"]
+--
+Test method: Run `tspec check --all`, whose `requirement-atomicity` rule reports a live requirement that states more than one SHALL and is not named in `atomicityReview`. Read the successors of the ten retired offenders and of `REQ-255`, and compare each with the clauses of its original.
+
+Expected evidence: `tspec check --all` prints `graph rules=ok` while `atomicityReview` is empty, so no live requirement states more than one obligation. The ten approved offenders are `superseded` in `requirements/superseded.adoc` with their bodies unchanged, and `REQ-255` is live with one clause. Each successor of a retired offender names it in `supersedes`, and the successors of an item together carry every clause it stated. `REQ-315` names no original, because `REQ-255` stays live and keeps its first clause. No live item names one of the ten retired offenders in a functional relation, which the `stale-link` rule confirms.
+
+Automated test path: `node bin/tspec.js check --all`; `npm run validate`, which runs `antora-tracer validate`, `antora-tracer lint --max-warnings 0`, and then it.
+--

@@ -85,3 +85,25 @@ Rationale:: Atomicity is semantic at the edges, so the structural check would tr
 
 Consequences:: The four superseded offenders are replaced by atomic successors. Earlier approved items that carried several SHALLs — REQ-005, REQ-006, REQ-028, REQ-029, REQ-038, REQ-050, REQ-052, REQ-053, REQ-054, and the REQ-066/067/068 diagram trio — were grandfathered at the time of this decision; CHG-021 has since superseded all twelve with atomic successors. Reviewers flag multi-obligation items as ambiguous verdicts and must exempt single-outcome "and" joins. If approved offenders keep appearing, revisit a validation warning.
 --
+
+[#DEC-047, item, role=decision, status=superseded, kind=business, supersedes=DEC-020, title="Keep the multi-obligation count in a reviewed set the check reads"]
+--
+Context:: `DEC-020` put requirement atomicity at authoring time and at the conformance review, and it added no validation rule. It also said to revisit a validation warning if approved offenders kept appearing. They did. Eleven live requirements state more than one SHALL, ten approved and one reviewed, and no review has adjudicated them. `TST-011` named the eleven in prose, so the list goes stale the moment a twelfth appears, and nothing fails when it does.
+
+Options::
+* A rule that fails any requirement stating more than one SHALL.
+** Good: automatic, and it catches every offender at once.
+** Bad: it decides atomicity, which is semantic at the edges. It would fail the legitimate single-outcome "and" joins `DEC-020` protects.
+* Keep the count in prose in `TST-011`.
+** Good: no code, and the conformance reviewer already reads each requirement.
+** Bad: the list rots. A new offender leaves the prose wrong and the build green.
+* A count that reads a reviewed set the project declares, and reports any disagreement in either direction.
+** Good: the set is data a check reads, so it cannot rot silently. The rule reports a new offender, and it reports a name that stopped being one. It leaves the verdict to the review, so it does not decide atomicity.
+** Bad: one config key, and an offender stays in the graph until a review splits it or accepts it.
+
+Decision:: Add the count to `tspec check --all` as the rule `requirement-atomicity`. The rule reads an optional `atomicityReview` set from `tspec.yml`. It reports a live requirement that states more than one SHALL and is not in the set. It also reports a name in the set that the graph no longer holds as a live requirement, or that no longer states more than one SHALL. It exits nonzero on any finding. A project that declares no set gets no report.
+
+Rationale:: The objection in `DEC-020` holds: a count cannot decide atomicity. So the rule does not decide it. It moves only the membership of the reviewed set out of prose and into a file a check reads. The verdict stays with the conformance review, which reads each addressed requirement anyway. That keeps the precision `DEC-020` chose and removes its one weakness, a prose list nobody re-derives.
+
+Consequences:: The eleven items a SHALL count finds are named in `tspec.yml` under `atomicityReview`. They stay in the graph until a review splits each one or accepts it. `TST-011` states the rule instead of the eleven names. `DEC-020` is superseded. A new offender fails `tspec check --all` until a review adds it or splits it, and an item that leaves the graph fails until its name comes out.
+--

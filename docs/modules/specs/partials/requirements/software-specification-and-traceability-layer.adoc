@@ -29,7 +29,7 @@ IF a change has no architecture impact, THEN the design SHALL state that explici
 WHEN an implemented change alters architecture, the workflow SHALL ensure the arc42 baseline and current architecture items reflect the as-built system before the change is closed.
 --
 
-[#REQ-097, item, role=requirement, level=software, status=approved, supersedes=REQ-054, refines=REQ-284, title="Retain trace links when an element is replaced"]
+[#REQ-097, item, role=requirement, level=software, status=approved, supersedes=REQ-054, refines=REQ-318, title="Retain trace links when an element is replaced"]
 --
 IF an architecture element is materially replaced, THEN its prior record and trace links SHALL remain available.
 --
@@ -246,9 +246,9 @@ A transition check SHALL read a transition only from two backticked state names 
 A design-specification item SHALL name each source path it describes in a `describes` item attribute.
 --
 
-[#REQ-180, item, role=requirement, level=software, status=approved, refines=REQ-178, title="Compare module and specification commits to detect drift"]
+[#REQ-311, item, role=requirement, level=software, status=approved, refines=REQ-178, supersedes=REQ-180, title="Report a design specification its module has moved past"]
 --
-The drift check SHALL compare the newest commit touching a specification's `describes` path with the newest commit touching the specification item or an item declaring `updates:` to it, and SHALL report the specification when the module's commit is newer.
+The drift check SHALL report a specification when the newest commit touching its `describes` path is newer than the newest commit touching the specification item or an item declaring `updates:` to it.
 --
 
 [#REQ-182, item, role=requirement, level=software, status=approved, refines=REQ-181, title="Compare playbook and directory findings over one content source"]
@@ -292,9 +292,9 @@ WHEN the verification tests page presents a test, the site SHALL present it exac
 Scenario:: Given a test item in the graph, when the page is built, then its content appears once, under one of the page's `==` headings.
 --
 
-[#REQ-210, item, role=requirement, level=software, status=approved, refines=REQ-133, supersedes=REQ-209, title="Report an item header the parser dropped"]
+[#REQ-312, item, role=requirement, level=software, status=approved, refines=REQ-133, supersedes=REQ-209 REQ-210, title="Report an item header the parser dropped"]
 --
-WHEN `tspec check --all` runs, the system SHALL report every item header the parser dropped for having no content block, naming the item identifier, its role, and its source file, and SHALL exit nonzero.
+WHEN `tspec check --all` runs, the system SHALL report every item header the parser dropped for having no content block, naming the item identifier, its role, and its source file, and exit nonzero.
 
 Scenario:: Given an item header with no content block, when `tspec check --all` runs, then the rule reports the header with its identifier, role, and file, and the command exits nonzero.
 Scenario:: Given an item block whose body holds only a blank or whitespace-only line, when the check runs, then the item is not reported, because the parser reads a block there and keeps it.
@@ -423,11 +423,18 @@ Example: Given a delivered broader requirement `REQ-035` that `REQ-041` refines 
 --
 
 
-[#REQ-283, item, role=requirement, level=software, status=approved, refines=REQ-002, supersedes=REQ-275, title="Summarize the graph's delivery verdicts and name the unclaimed requirements"]
+[#REQ-313, item, role=requirement, level=software, status=approved, refines=REQ-002, supersedes=REQ-275 REQ-283, title="Summarize the graph's delivery verdicts"]
 --
-WHEN a user asks for the project's requirement delivery without naming one identifier, the system SHALL report the number of approved requirements holding a delivered claim, the number covered only by inheritance, the number a change that neither delivers nor is terminal reaches, and the number holding none, and SHALL name each requirement holding none.
+WHEN a user asks for the project's requirement delivery without naming one identifier, the system SHALL report the number of approved requirements holding a delivered claim, the number covered only by inheritance, the number a change that neither delivers nor is terminal reaches, and the number holding none.
 
-Example: Given one approved requirement a closed change addresses, one only an `accepted` change addresses, and one only a `rejected` change addresses, when `tspec delivery` runs, then it counts the first as delivered, the second as in-progress, the third among the requirements holding none, and names the third alone.
+Example: Given one approved requirement a closed change addresses, one only an `accepted` change addresses, and one only a `rejected` change addresses, when `tspec delivery` runs, then it counts the first as delivered, the second as in-progress, and the third among the requirements holding none.
+--
+
+[#REQ-314, item, role=requirement, level=software, status=approved, refines=REQ-002, supersedes=REQ-275 REQ-283, title="Name the requirements holding no delivery verdict"]
+--
+WHEN a user asks for the project's requirement delivery without naming one identifier, the system SHALL name each requirement holding none.
+
+Example: Given one approved requirement that no change reaches, when `tspec delivery` runs, then it names that requirement.
 --
 
 
@@ -447,19 +454,33 @@ Example: Given a project declaring `historyRelations: [affects]`, an accepted de
 --
 
 
-[#REQ-288, item, role=requirement, level=software, status=approved, refines=REQ-284, title="Name the relations that record history in the project configuration"]
+[#REQ-319, item, role=requirement, level=software, status=approved, refines=REQ-317, supersedes=REQ-288, title="Name the relations that record history in the project configuration"]
 --
-The relation types a supersession leaves on a retired record as history SHALL be the types the project names under `historyRelations`, and a name that no `relations` entry declares SHALL add no type to that set.
+The relation types a supersession leaves on a retired record as history SHALL be the types the project names under `historyRelations`.
 
-Example: Given `historyRelations` naming `updated_by` and an undeclared `depends_on`, when a change's `updates` link and a `depends_on` link point at a retired item, then the `updates` link raises no finding and `depends_on` is reported as stale.
+Example: Given `historyRelations` naming `updated_by`, when a change's `updates` link points at a retired item, then that link raises no finding.
+--
+
+[#REQ-320, item, role=requirement, level=software, status=approved, refines=REQ-317, supersedes=REQ-288, title="Add no history type for a relation no `relations` entry declares"]
+--
+A name the project gives under `historyRelations` that no `relations` entry declares SHALL add no type to the set of relations a supersession leaves as history.
+
+Example: Given `historyRelations` naming an undeclared `depends_on`, when a `depends_on` link points at a retired item, then the link is reported as stale.
 --
 
 
-[#REQ-289, item, role=requirement, level=software, status=approved, refines=REQ-155, supersedes=REQ-184, title="Keep an updates edge on the record its change wrote"]
+[#REQ-321, item, role=requirement, level=software, status=approved, refines=REQ-155, supersedes=REQ-184 REQ-289, title="Keep an updates edge on the record its change wrote"]
 --
-WHEN a design specification is superseded, an `updates` edge naming it SHALL remain on the retired record as the record of the change that wrote it, and a change that alters the specification afterwards SHALL name its successor.
+WHEN a design specification is superseded, an `updates` edge naming it SHALL remain on the retired record as the record of the change that wrote it.
 
-Example: Given an accepted specification that two changes have updated, when a third change supersedes it with a successor, then the two edges still name the superseded item and the third names the successor, and no edge is re-pointed.
+Example: Given an accepted specification that two changes have updated, when a third change supersedes it with a successor, then the two edges still name the superseded item.
+--
+
+[#REQ-322, item, role=requirement, level=software, status=approved, refines=REQ-155, supersedes=REQ-184 REQ-289, title="Name the successor when a change alters a superseded specification"]
+--
+WHEN a change alters a design specification after its supersession, that change SHALL name the successor.
+
+Example: Given a superseded specification with an accepted successor, when a further change alters the specification, then that change's `updates` edge names the successor.
 --
 
 [#REQ-297, item, role=requirement, level=software, status=approved, refines=REQ-132, title="Exclude the installed copies of the shipped skills in every project harness destination"]

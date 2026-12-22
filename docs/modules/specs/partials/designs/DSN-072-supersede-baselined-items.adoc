@@ -1,12 +1,12 @@
-[#DSN-072, item, role=design, status=proposed, recorded_by=CHG-085, realizes=REQ-287 REQ-288 REQ-289, affects=ARC-006, references=DEC-043, updates=DSP-011, title="Design for CHG-085: supersede a baselined item rather than edit it in place"]
+[#DSN-072, item, role=design, status=proposed, recorded_by=CHG-085, realizes=REQ-287 REQ-319 REQ-320 REQ-321 REQ-322, affects=ARC-006, references=DEC-043, updates=DSP-011, title="Design for CHG-085: supersede a baselined item rather than edit it in place"]
 --
-Context:: `REQ-284` requires a baselined item whose meaning changes to be written as a successor that retains the predecessor's record "together with the relations that record its history", and `REQ-140` requires a functional link to a superseded item to be reported unless a successor carries it.
+Context:: `REQ-316` and `REQ-317` require a baselined item whose meaning changes to be written as a successor that retains the predecessor's record "together with the relations that record its history", and `REQ-140` requires a functional link to a superseded item to be reported unless a successor carries it.
 Both leave the class of relations that record history undecided, and retiring `ARC-002` in this repository showed the cost: twelve incoming functional links required a decision — six changes' `updates` and six designs' `affects` — and not one of them claims something untrue of the retired element.
 Repointing one of them edits an accepted design to declare an architecture impact it never had, and the in-place route that avoids the repoint enumerates nothing: the graph diff's in-place report compares `content` and `title` (`DEC-030`), so the stale Context `DEC-029` carried was caught only by a later conformance review and `CHG-058` repaired an edge a change replaced instead of appending.
 `src/change-status.js` already applies the stale-link rule over `request`-loaded `relations` and `workflow`, so the classification has both a consumer and a home in the project's configuration, which `DEC-043` chooses over the tool's defaults.
 
 Approach:: One configuration key, `historyRelations`, names the relation types whose links record a past change.
-`declaredHistoryRelations` reads the key and `historyRelationTypes` folds each declared name to the type its `relations` entry declares, in either spelling, so a project may name `updates` or `updated_by` and a name no `relations` entry declares adds no type at all: `REQ-288`.
+`declaredHistoryRelations` reads the key and `historyRelationTypes` folds each declared name to the type its `relations` entry declares, in either spelling, so a project may name `updates` or `updated_by` and a name no `relations` entry declares adds no type at all: `REQ-319 REQ-320`.
 The stale-link rule skips a link whose type is one of the declared ones, which leaves the report to the links that still claim current state: `REQ-287`.
 At a retirement, each incoming functional link is then classified once:
 
@@ -27,6 +27,6 @@ Alternatives and trade-offs:: Reconciling `ARC-002` in place, as `DSN-064` did, 
 Superseding and repointing every declarer buys that enumeration at the price of twelve decisions for links that say nothing untrue, six of which would edit an accepted design to declare an impact it never had.
 Declaring the history types in the tool's defaults was rejected: which relations record history is a statement about this project's model, and a workflow that never supersedes is unaffected by a key it does not declare.
 Re-pointing the `updates` edges of a superseded specification, which `DEC-024` chose and the pinned `REQ-184` required, was rejected for the same reason the classification exists: the edge records what a change wrote to the specification as it then stood, so re-pointing it would name a specification written after the change.
-`DEC-043` therefore supersedes `DEC-024`, and `REQ-289` carries the duty in `REQ-184`&#8217;s place, which the two items that realized and verified the old duty now name.
+`DEC-043` therefore supersedes `DEC-024`, and `REQ-321` and `REQ-322` carry the duty in `REQ-184`&#8217;s place, which the two items that realized and verified the old duty now name.
 Keeping the pinned core's read and the local one in parallel was rejected as well, since two readers of one key disagree the moment either moves; the local read is deleted by the repin change instead.
 --

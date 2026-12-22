@@ -7,7 +7,7 @@ The failure is silent: no rule reports it, and the build succeeds. One occurrenc
 
 Approach:: Every occurrence closes its literal by writing the following apostrophe or closing quote as the escaped glyph (`&#8217;`, `&#8221;`). The one literal that holds a literal becomes a quoted row.
 For the 126 possessive forms the reader sees the glyph the site already showed. For the 4 closing-quote forms the reader sees `&#8221;` where a straight quote stood. So the sweep rewords no sentence, and no item's words change.
-Nine of the retyped items are baselined: six accepted decisions, two approved requirements, and one accepted design specification, across the eleven files the sweep touches. The sweep retypes those bodies in place. `REQ-082` permits a non-semantic fix that an author edits in place. The supersession duty `REQ-284` triggers on a change of meaning, and a backtick carries none.
+Nine of the retyped items are baselined: six accepted decisions, two approved requirements, and one accepted design specification, across the eleven files the sweep touches. The sweep retypes those bodies in place. `REQ-082` permits a non-semantic fix that an author edits in place. The supersession duty `REQ-316` triggers on a change of meaning, and a backtick carries none.
 The outcome is read from the built site. A scan of every published page for a code element that holds a backtick names each occurrence. That scan printed nothing once the sweep was complete. It printed three after the possessive pass alone.
 The one page a documentation item names for `REQ-021` is `DOC-004`, the CLI reference. That page is among the pages the sweep edits, and the sweep rechecks it. The item's own body carries nothing but its link list, so the sweep leaves it as it stands.
 

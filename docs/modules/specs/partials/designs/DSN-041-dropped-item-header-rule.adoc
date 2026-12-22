@@ -1,4 +1,4 @@
-[#DSN-041, item, role=design, status=accepted, architecture=none, recorded_by=CHG-055, realizes=REQ-210, updates=DSP-010, title="Design for CHG-055: Report an item header the parser dropped"]
+[#DSN-041, item, role=design, status=accepted, architecture=none, recorded_by=CHG-055, realizes=REQ-312, updates=DSP-010, title="Design for CHG-055: Report an item header the parser dropped"]
 --
 Context:: `@antora-tracer/core` locates the block that follows an item header and skips the item with only a non-fatal warning when no block follows (`DocumentParser`, "Item block macro at line N has no content block (missing delimiter)"), so the item is absent from the graph while `antora-tracer validate` exits 0 and no rule reports it.
 Every rule in `checkGraphRules` reads parsed items, so a lost item is the one defect no rule can see: this rule reads the files the command loaded and the parser's own account of what it dropped.

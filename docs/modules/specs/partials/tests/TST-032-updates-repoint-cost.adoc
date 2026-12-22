@@ -1,8 +1,8 @@
-[#TST-032, item, role=test, verifies=REQ-289, title="An updates edge stays on the record its change wrote"]
+[#TST-032, item, role=test, verifies=REQ-321 REQ-322, title="An updates edge stays on the record its change wrote"]
 --
 Test method: Read the `updates:DSP-NNN[]` row of the relation table in `pages/reference/roles.adoc` and the decisions `DEC-043` and `DEC-024`. Then run `npm run validate` and `npm run build`, and read the retired `DSP-010` and its successor `DSP-011`.
 
-Expected evidence: The row's On-supersession cell states that the edge stays on the record the change wrote it to and names the decision that reversed the re-pointing duty, so the duty `REQ-289` states is read where the relation is documented. `DEC-024` is `superseded`, `DEC-043` carries `supersedes=DEC-024` and states the reversal, and `REQ-184` is superseded by `REQ-289`. The retired `DSP-010` keeps the 24 `updates` edges that named it, and `DSP-011` carries the edge `DSN-072` wrote. `npm run validate` reports no errors with `graph rules=ok`, `relations-documented` reads the same table, and the site build passes.
+Expected evidence: The row's On-supersession cell states that the edge stays on the record the change wrote it to and names the decision that reversed the re-pointing duty, so the duty `REQ-321 REQ-322` states is read where the relation is documented. `DEC-024` is `superseded`, `DEC-043` carries `supersedes=DEC-024` and states the reversal, and `REQ-184` is superseded by `REQ-321 REQ-322`. The retired `DSP-010` keeps the 24 `updates` edges that named it, and `DSP-011` carries the edge `DSN-072` wrote. `npm run validate` reports no errors with `graph rules=ok`, `relations-documented` reads the same table, and the site build passes.
 
 Limit: the rule that reports a link to a superseded item is `stale-link`, whose behaviour is covered by the `check --all` cases in `test/change-status.test.js`. This item verifies that the duty and the decision that reversed it are recorded, not that the rule fires.
 

@@ -1,4 +1,4 @@
-[#CHG-012, item, role=change, status=closed, trackerId=2, addresses=REQ-091 REQ-161 REQ-093 REQ-094 REQ-190 REQ-086 REQ-087 REQ-284 REQ-051, records=DEC-016 DEC-027 DSN-001, title="Trace architecture elements and change designs"]
+[#CHG-012, item, role=change, status=closed, trackerId=2, addresses=REQ-091 REQ-161 REQ-093 REQ-094 REQ-190 REQ-086 REQ-087 REQ-316 REQ-317 REQ-318 REQ-051, records=DEC-016 DEC-027 DSN-001, title="Trace architecture elements and change designs"]
 --
 Rationale:: ADRs preserve consequential choices but do not describe the system's architecture or a change's technical design.
 The workflow needs traceable architectural elements and a durable design record for each implementation change.

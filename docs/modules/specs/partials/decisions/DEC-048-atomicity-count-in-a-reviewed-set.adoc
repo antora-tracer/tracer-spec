@@ -1,4 +1,4 @@
-[#DEC-047, item, role=decision, status=accepted, kind=business, recorded_by=CHG-102, supersedes=DEC-020, leads_to=REQ-069 REQ-303, title="Keep the multi-obligation count in a reviewed set the check reads"]
+[#DEC-048, item, role=decision, status=accepted, kind=business, recorded_by=CHG-103, supersedes=DEC-047, leads_to=REQ-069 REQ-303, title="Keep the multi-obligation count in a reviewed set the check reads"]
 --
 Context:: `DEC-020` put requirement atomicity at authoring time and at the conformance review, and it added no validation rule. It also said to revisit a validation warning if approved offenders kept appearing. They did. Eleven live requirements state more than one SHALL, ten approved and one reviewed, and no review has adjudicated them. `TST-011` named the eleven in prose, so the list goes stale the moment a twelfth appears, and nothing fails when it does.
 
@@ -17,5 +17,5 @@ Decision:: Add the count to `tspec check --all` as the rule `requirement-atomici
 
 Rationale:: The objection in `DEC-020` holds: a count cannot decide atomicity. So the rule does not decide it. It moves only the membership of the reviewed set out of prose and into a file a check reads. The verdict stays with the conformance review, which reads each addressed requirement anyway. That keeps the precision `DEC-020` chose and removes its one weakness, a prose list nobody re-derives.
 
-Consequences:: The eleven items a SHALL count finds are named in `tspec.yml` under `atomicityReview`. They stay in the graph until a review splits each one or accepts it. `TST-011` states the rule instead of the eleven names. `DEC-020` is superseded. A new offender fails `tspec check --all` until a review adds it or splits it, and an item that leaves the graph fails until its name comes out.
+Consequences:: The items a SHALL count found were named in `tspec.yml` under `atomicityReview`, and each stayed in the graph until a review split it or accepted it. `CHG-103` split all eleven into atomic items, so the set is empty and the rule reports any new offender. `TST-011` states the rule instead of the names. `DEC-020` is superseded. A new offender fails `tspec check --all` until a review adds it or splits it, and an item that leaves the graph fails until its name comes out.
 --

@@ -19,5 +19,5 @@ Alternatives and trade-offs:: Relaxing `readDelivery` to inherit from any parent
 Editing `REQ-274` in place was rejected: it is `approved` (`workflow.requirement.baselined`), so the refinement supersedes it and every live item that names it carries the link to its successor instead. The `stale-link` rule reports a relation into a superseded item that no successor carries, so retargeting is the read it asks for.
 No diagram: the approach is one text qualifier, one supersession, and four relation retargets, with no ordered pipeline, branch, or state transition to draw.
 
-Out-of-scope:: The engine's filter on the parent's status (`DEC-044`); which change states deliver (`REQ-271`, `DEC-041`); the four verdicts and their counts (`REQ-281`, `REQ-282`, `REQ-283`); reading the `refines` closure transitively; repairing a requirement the report names unclaimed.
+Out-of-scope:: The engine's filter on the parent's status (`DEC-044`); which change states deliver (`REQ-271`, `DEC-041`); the four verdicts and their counts (`REQ-281`, `REQ-282`, `REQ-313`, `REQ-314`); reading the `refines` closure transitively; repairing a requirement the report names unclaimed.
 --

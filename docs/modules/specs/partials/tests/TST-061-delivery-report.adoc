@@ -1,4 +1,4 @@
-[#TST-061, item, role=test, verifies=REQ-270 REQ-271 REQ-273 REQ-276 REQ-277 REQ-281 REQ-282 REQ-283 REQ-286, title="The delivery report reads claims from both directions and fails closed"]
+[#TST-061, item, role=test, verifies=REQ-270 REQ-271 REQ-273 REQ-276 REQ-277 REQ-281 REQ-282 REQ-313 REQ-314 REQ-286, title="The delivery report reads claims from both directions and fails closed"]
 --
 Test method: Run `node --test test/delivery-report.test.js`, which covers nine cases over a fixture holding one closed change addressing a requirement, one implemented change addressing another, a design a closed change records that realizes a third, a requirement only a delivered broader requirement covers, a requirement a rejected change reaches, a requirement a delivered broader requirement covers while an accepted change addresses it, an approved requirement nothing claims, a draft requirement a closed change addresses, and an approved requirement refining it.
 Read the declared `workflow.change.delivered` in the fixture `traceability.yml`, in `templates/traceability.yml`, and in `docs/modules/specs/pages/reference/cli.adoc`.

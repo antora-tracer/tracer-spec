@@ -1,4 +1,4 @@
-[#TST-065, item, role=test, verifies=REQ-287 REQ-288, title="A declared history relation raises no stale-link finding on a retired item"]
+[#TST-065, item, role=test, verifies=REQ-287 REQ-319 REQ-320, title="A declared history relation raises no stale-link finding on a retired item"]
 --
 Test method: Run `node --test test/change-status.test.js`, `node bin/tspec.js check --all`, and `npx antora-tracer supersession check ARC-002 --inherited`, and read `traceability.yml` with `templates/traceability.yml`. Confirm that a link whose relation type the project names under `historyRelations`, in either spelling, is exempt from the stale-link report, that a name no `relations` entry declares adds no type to the set, and that `ARC-002` keeps the twelve history links a supersession leaves on a retired record.
 

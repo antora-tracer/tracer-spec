@@ -3,11 +3,18 @@
 The system SHALL preserve existing user-owned provider configuration when accessing feature tickets.
 --
 
-[#REQ-016, item, role=requirement, level=component, status=approved, title="Read the named existing ticket through the configured provider"]
+[#REQ-304, item, role=requirement, level=component, status=approved, supersedes=REQ-016, title="Read the named existing ticket through the configured provider"]
 --
-WHEN tracker information is requested for an existing supported ticket, the system SHALL read that ticket through the configured provider, identifying it by the ticket ID the user supplies. The item's `externalId` SHALL NOT be required, and SHALL NOT be resolved to a ticket automatically.
+WHEN tracker information is requested for an existing supported ticket, the system SHALL read that ticket through the configured provider, identifying it by the ticket ID the user supplies.
 
-Example: Given a change carries `externalId=FEAT-42`, when the user asks to read `FEAT-42`, `tspec-track --read` reads it through the configured provider without consulting the item's metadata.
+Example: Given a change carries `externalId=FEAT-42`, when the user asks to read `FEAT-42`, `tspec-track --read` reads it through the configured provider.
+--
+
+[#REQ-305, item, role=requirement, level=component, status=approved, supersedes=REQ-016, title="Consult no item metadata when a ticket is read"]
+--
+The item's `externalId` SHALL NOT be required or resolved to a ticket automatically.
+
+Example: Given a change carries `externalId=FEAT-42`, when the user asks to read a different ticket, `tspec-track --read` reads that ticket without consulting the item's metadata.
 --
 
 [#REQ-018, item, role=requirement, level=component, status=approved, title="Keep ticket-owned state outside the graph"]

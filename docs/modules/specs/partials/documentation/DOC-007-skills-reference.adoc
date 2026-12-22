@@ -1,5 +1,5 @@
 ////
-[#DOC-007, item, role=documentation, documents=REQ-022 REQ-030 REQ-190 REQ-110 REQ-116 REQ-117 REQ-118 REQ-119 REQ-016 REQ-018 REQ-019 REQ-017 REQ-106 REQ-107 REQ-108 REQ-109 REQ-111 REQ-264 REQ-266, title="Skills Reference"]
+[#DOC-007, item, role=documentation, documents=REQ-022 REQ-030 REQ-190 REQ-110 REQ-116 REQ-117 REQ-118 REQ-119 REQ-304 REQ-305 REQ-018 REQ-019 REQ-017 REQ-106 REQ-107 REQ-108 REQ-109 REQ-111 REQ-264 REQ-266, title="Skills Reference"]
 --
 tracer:links[]
 --

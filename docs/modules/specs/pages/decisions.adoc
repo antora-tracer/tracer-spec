@@ -88,7 +88,7 @@ include::partial$decisions/DEC-045-release-invariant-gate.adoc[]
 
 include::partial$decisions/DEC-046-maintenance-branch-doc-version.adoc[]
 
-include::partial$decisions/DEC-047-atomicity-count-in-a-reviewed-set.adoc[]
+include::partial$decisions/DEC-048-atomicity-count-in-a-reviewed-set.adoc[]
 
 == Proposed
 

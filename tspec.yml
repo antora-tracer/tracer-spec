@@ -28,20 +28,11 @@ stageSkills:
 # a debt a review settles rather than an approval. `tspec check --all` reports a
 # live requirement that states several obligations and is not named here, and a
 # name here that is no longer such a requirement, so the list cannot go stale
-# unnoticed. Optional: a project that declares none gets no report.
-# DEC-047 records why the count moved into the check.
-atomicityReview:
-  - REQ-016
-  - REQ-048
-  - REQ-180
-  - REQ-210
-  - REQ-255
-  - REQ-283
-  - REQ-284
-  - REQ-288
-  - REQ-289
-  - REQ-292
-  - REQ-294
+# unnoticed. Optional: a project that declares none gets no report. Empty, the
+# rule reports any new offender, so the ratchet stays armed.
+# DEC-048 records why the count moved into the check; CHG-103 split the
+# eleven names this list once carried.
+atomicityReview: []
 
 tracker:
   # none | github | jira | forgejo

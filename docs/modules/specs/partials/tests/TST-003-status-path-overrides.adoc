@@ -1,4 +1,4 @@
-[#TST-003, item, role=test, verifies=REQ-048 REQ-049, title="Status command graph path overrides"]
+[#TST-003, item, role=test, verifies=REQ-306 REQ-307 REQ-308 REQ-309 REQ-310 REQ-049, title="Status command graph path overrides"]
 --
 Test method: Run `node --test test/change-status.test.js` from the repository root. The path override test invokes the status command from a separate caller directory using relative configuration and docs paths, each option independently and both together; another test checks unreadable paths.
 

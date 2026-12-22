@@ -4,5 +4,5 @@ Rationale:: The delivery report answers whether a requirement is implemented wit
 A reader who runs the report on this project's graph to find the obligations nobody is building must then look each in-flight identifier up, which is the recheck the report exists to remove.
 `REQ-272` states the three outcomes and `REQ-275` counts three of them, so both are superseded rather than edited in place.
 Outcome:: `tspec delivery` reports `in-progress` for an approved requirement that no delivering change claims and that a change neither delivering nor rejected addresses or reaches through a design it records, and the summary line counts it beside the other verdicts, so the unclaimed list holds only the requirements no change names and those whose attempts were rejected.
-Out-of-scope:: Changing which change states deliver, which `DEC-041` declares; the verdict a rejected change leaves, which claims nothing; the identifier-rejection and absent-declaration failures; the inheritance rule `REQ-274` states.
+Out-of-scope:: Changing which change states deliver, which `DEC-041` declares; the verdict a rejected change leaves, which claims nothing; the identifier-rejection and absent-declaration failures; the inheritance rule `REQ-286` states.
 --

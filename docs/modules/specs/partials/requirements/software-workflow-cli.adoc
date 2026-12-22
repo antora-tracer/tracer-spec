@@ -83,21 +83,36 @@ WHEN `tspec init` takes the content root from the playbook, the system SHALL rec
 WHEN `tspec init` leaves a file unwritten because the project already holds it, the system SHALL name each such file as one the project owner must merge.
 --
 
-[#REQ-255, item, role=requirement, level=software, status=reviewed, refines=REQ-055, title="Report the levels a project declares for a role"]
+[#REQ-255, item, role=requirement, level=software, status=reviewed, refines=REQ-055, title="Report the levels a project declares for a role in declared order"]
 --
-The workflow CLI SHALL report the levels declared for a role in declared order, and SHALL report `product`, `component`, `software` when the project declares none.
+The workflow CLI SHALL report the levels declared for a role in declared order.
 --
 
-[#REQ-292, item, role=requirement, level=software, status=approved, refines=REQ-291, title="Publish the package on a version tag after the tests pass"]
+[#REQ-315, item, role=requirement, level=software, status=approved, refines=REQ-055, title="Report the default level ladder when a project declares none"]
 --
-WHEN a version tag is pushed, the release workflow SHALL run the test suite and then stage the tagged version for publication to the public npm registry with provenance, and SHALL skip a version the registry already holds.
+WHEN a project declares no levels for a role, the workflow CLI SHALL report `product`, `component`, and `software`.
+--
+
+[#REQ-323, item, role=requirement, level=software, status=approved, refines=REQ-291, supersedes=REQ-292, title="Publish the package on a version tag after the tests pass"]
+--
+WHEN a version tag is pushed, the release workflow SHALL run the test suite and then stage the tagged version for publication to the public npm registry with provenance.
 
 Example: Given the version in `package.json` is absent from the registry, when a `v` tag is pushed and the suite passes, the version is staged with provenance and a GitHub release is created.
 --
 
-[#REQ-294, item, role=requirement, level=software, status=approved, refines=REQ-292, title="Refuse to stage a release whose version, tag, and maintenance branch disagree"]
+[#REQ-324, item, role=requirement, level=software, status=approved, refines=REQ-291, supersedes=REQ-292, title="Skip a version the registry already holds"]
 --
-WHEN a version tag is pushed, the release workflow SHALL verify the release invariants before staging and SHALL fail the release when the tag, the `package.json` version, or the maintenance branch that carries the versioned documentation disagree.
+WHEN a version tag is pushed, the release workflow SHALL skip a version the registry already holds.
+--
+
+[#REQ-325, item, role=requirement, level=software, status=approved, refines=REQ-323, supersedes=REQ-294, title="Verify the release invariants before staging"]
+--
+WHEN a version tag is pushed, the release workflow SHALL verify, before it stages anything, that the tag, the `package.json` version, and the maintenance branch that carries the versioned documentation agree.
+--
+
+[#REQ-326, item, role=requirement, level=software, status=approved, refines=REQ-323, supersedes=REQ-294, title="Fail a release whose tag, version, and maintenance branch disagree"]
+--
+WHEN the tag, the `package.json` version, and the maintenance branch that carries the versioned documentation disagree, the release workflow SHALL fail the release.
 
 Example: Given `package.json` holds `0.2.0` while the pushed tag is `v0.2.1`, when the release workflow runs, then it reports the missing tag and stages nothing.
 --

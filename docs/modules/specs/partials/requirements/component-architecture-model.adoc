@@ -10,9 +10,19 @@ Headings and explanatory prose do not require graph items.
 The workflow SHALL organize and describe the architecture items in an arc42-aligned baseline that reflects the implemented architecture.
 --
 
-[#REQ-284, item, role=requirement, level=component, status=approved, supersedes=REQ-088, refines=REQ-051, title="Supersede a baselined item instead of editing it in place"]
+[#REQ-316, item, role=requirement, level=component, status=approved, refines=REQ-051, supersedes=REQ-088 REQ-284, title="Write a successor when a baselined item's meaning must change"]
 --
-WHEN a baselined item's meaning must change, the workflow SHALL write a successor item that supersedes it, SHALL retain the predecessor's record unchanged together with the relations that record its history, and SHALL carry the links that still claim current state on the successor.
+WHEN a baselined item's meaning must change, the workflow SHALL write a successor item that supersedes it.
+--
+
+[#REQ-317, item, role=requirement, level=component, status=approved, refines=REQ-051, supersedes=REQ-088 REQ-284, title="Retain the predecessor's record with the relations that record its history"]
+--
+WHEN a baselined item is superseded, the workflow SHALL retain the predecessor's record unchanged, together with the relations that record its history.
+--
+
+[#REQ-318, item, role=requirement, level=component, status=approved, refines=REQ-051, supersedes=REQ-088 REQ-284, title="Carry the links that still claim current state on the successor"]
+--
+WHEN a baselined item is superseded, the workflow SHALL carry the links that still claim current state on the successor.
 --
 
 [#REQ-140, item, role=requirement, level=component, status=approved, refines=REQ-051, title="Report a trace link that points at a superseded item"]

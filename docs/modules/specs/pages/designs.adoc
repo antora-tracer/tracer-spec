@@ -341,4 +341,8 @@ include::partial$designs/DSN-085-split-the-last-multi-obligation-requirements.ad
 
 include::partial$designs/DSN-086-atomicity-count-in-a-reviewed-set.adoc[]
 
+== CHG-103 — Split the eleven multi-obligation requirements with atomic successors
+
+include::partial$designs/DSN-087-split-the-eleven-multi-obligation-requirements.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
