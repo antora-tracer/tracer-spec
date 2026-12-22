@@ -13,11 +13,6 @@ The system SHALL report a change as finished exactly when its lifecycle status i
 WHEN an upper-level change is not closed or rejected and has one or more child changes linked by `refines`, the system SHALL report it as actionable exactly when every linked child change is actionable, applying the same rule recursively.
 --
 
-[#REQ-039, item, role=requirement, level=component, status=approved, refines=REQ-035, title="Limit change status output fields"]
---
-WHEN a user requests a change's status, the CLI SHALL report only the change ID, stored lifecycle status, actionable result, and finished result.
---
-
 [#REQ-040, item, role=requirement, level=component, status=approved, refines=REQ-035, title="Keep change status queries read-only"]
 --
 The change status query SHALL NOT modify traceability graph items or external tracker state.
@@ -36,4 +31,14 @@ WHEN the workflow checks a change that has a task checklist, the system SHALL re
 [#REQ-247, item, role=requirement, level=component, status=approved, title="Check the identifiers a change's tasks name"]
 --
 WHEN the workflow checks a change that has a task checklist, the system SHALL report each identifier a task names that the graph does not hold, and exit nonzero.
+--
+
+[#REQ-494, item, role=requirement, level=component, status=approved, supersedes=REQ-039, refines=REQ-035, title="Limit change status output fields"]
+--
+WHEN a user requests a change's status, the CLI SHALL report the change ID, stored lifecycle status, actionable result, and finished result, and the change's title only when the request or the project configuration asks for it.
+--
+
+[#REQ-495, item, role=requirement, level=component, status=approved, refines=REQ-035, title="Report the change title on each overview line on request"]
+--
+WHEN a user asks for the status of the project's changes rather than of one change, the system SHALL report each change's title on its line only when the request or the project configuration asks for it.
 --

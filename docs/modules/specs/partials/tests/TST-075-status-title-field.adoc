@@ -1,0 +1,8 @@
+[#TST-075, item, role=test, verifies=REQ-490 REQ-491 REQ-492 REQ-493 REQ-494 REQ-495, title="The status lines carry the change title only when the flag or the setting asks"]
+--
+Test method: Run `node --test --test-name-pattern="only when the flag" test/change-status.test.js`, which builds a throwaway project whose `docs/changes.adoc` holds `CHG-TITLED` with the declared title `Draw the pi destination`, `CHG-UNTITLED` with no title attribute, and `CHG-FLAT` declaring its own ID as the title, then runs the `tspec` CLI against that project.
+
+Expected evidence: `tspec status CHG-TITLED` prints `CHG-TITLED status=proposed actionable=false finished=false` and no title, and so does the same command under a `tspec.yml` whose `status.titles` reads the string `"true"` rather than the boolean. With `-t`, the same command prints that line and ` title=Draw the pi destination`, which is the stored title with its `<ID> — ` prefix removed, and `status --all --titles` prints the three rows with `title=CHG-FLAT`, `title=Draw the pi destination`, and `title=CHG-UNTITLED`: the declared title with the prefix stripped, an item the parser stored under its bare ID printed once, and an item whose stored title repeats its ID printed once. Under a `tspec.yml` whose `status.titles` is the boolean `true`, the same line appears with no flag, so the setting reaches the same field the flag does. Dropping the prefix strip prints `title=CHG-TITLED — Draw the pi destination` and fails the case; reading the setting instead of the flag fails the two flag assertions; ignoring the setting fails the configured assertion.
+
+Automated test path: `node --test --test-name-pattern="only when the flag" test/change-status.test.js`.
+--

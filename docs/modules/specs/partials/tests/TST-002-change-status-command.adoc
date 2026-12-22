@@ -1,8 +1,8 @@
-[#TST-002, item, role=test, verifies=REQ-041 REQ-042 REQ-043 REQ-044 REQ-045 REQ-046 REQ-047, title="Change status command behavior"]
+[#TST-002, item, role=test, verifies=REQ-496 REQ-042 REQ-043 REQ-044 REQ-045 REQ-046 REQ-047, title="Change status command behavior"]
 --
 Test method: Run `node --test test/change-status.test.js`, which invokes `tspec status` against temporary projects containing leaf and parent change graphs, duplicate and invalid IDs, and cyclic refinement links both within and outside the queried hierarchy.
 
-Expected evidence: All nine tests pass. The output contains only the target change's ID, stored status, actionability, and finished state. Parent actionability requires every descendant to be actionable. Duplicate item IDs anywhere in the project graph, invalid change IDs, and any refinement cycle exit nonzero without status records; the query leaves graph and task files unchanged.
+Expected evidence: All nine tests pass. The output carries the target change's ID, stored status, actionability, and finished state, and adds the stored title only when the request or the project configuration asks for it. Parent actionability requires every descendant to be actionable. Duplicate item IDs anywhere in the project graph, invalid change IDs, and any refinement cycle exit nonzero without status records; the query leaves graph and task files unchanged.
 
 Automated test path: `test/change-status.test.js`.
 --

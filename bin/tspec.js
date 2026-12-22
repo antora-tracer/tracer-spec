@@ -12,7 +12,7 @@ import {
   workflowRevision,
 } from "../src/scaffold.js";
 
-import { resolvePlaybook, resolvePlaybookContentRoot } from "../src/docs-root.js";
+import { readTspecConfig, resolvePlaybook, resolvePlaybookContentRoot } from "../src/docs-root.js";
 
 import {
   readChangeStatus,
@@ -276,21 +276,28 @@ program
   .option("--docs <path>", "Read one AsciiDoc directory instead of the playbook")
   .option("--playbook <path>", "Antora playbook to harvest (default: antora-playbook.yml)")
   .option("--all", "Report every change that is neither closed nor rejected")
+  .option("-t, --titles", "Append the change title to each reported line")
   .action(async (changeId, options) => {
     const wantsAll = options.all === true;
     if (wantsAll === Boolean(changeId)) {
       throw new Error("Pass one change ID, or --all to report every unclosed change");
     }
+    // The flag wins, then `tspec.yml`, then the built-in default of no title.
+    const titles =
+      options.titles === true || readTspecConfig(process.cwd())?.status?.titles === true;
+    const titleField = (row) => (titles ? ` title=${row.title}` : "");
     if (wantsAll) {
       const rows = await readChangeOverview(process.cwd(), options);
       for (const row of rows) {
-        console.log(`${row.id} status=${row.status} actionable=${row.actionable} next=${row.next}`);
+        console.log(
+          `${row.id} status=${row.status} actionable=${row.actionable} next=${row.next}${titleField(row)}`,
+        );
       }
       return;
     }
     const result = await readChangeStatus(process.cwd(), changeId, options);
     console.log(
-      `${result.id} status=${result.status} actionable=${result.actionable} finished=${result.finished}`,
+      `${result.id} status=${result.status} actionable=${result.actionable} finished=${result.finished}${titleField(result)}`,
     );
   });
 
