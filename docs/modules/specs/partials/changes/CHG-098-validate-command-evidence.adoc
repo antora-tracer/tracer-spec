@@ -1,0 +1,8 @@
+[#CHG-098, item, role=change, status=closed, addresses=REQ-125 REQ-126, records=DSN-082, title="Make the validation command's diagnostic and latency budget falsifiable"]
+--
+Rationale:: `REQ-125` requires a malformed configuration or an undeclared role to exit nonzero and report the offending location, and `REQ-126` requires a 1000-item graph to validate within one second. Both describe `antora-tracer validate`, which the pinned `@antora-tracer/core` supplies. The published tests exercised neither: `npm run validate` runs the command on this repository's own docs, so it shows the clean path alone. Nothing failed if a diagnostic lost its location, and nothing measured the budget the reference page states.
+
+Outcome:: `test/validate-command.test.js` runs three cases, each driving the pinned CLI as a black box against a throwaway project. A config that names an undeclared role exits nonzero and the diagnostic carries both the file and the role. A config that cannot be parsed exits nonzero with a line:column position and the offending source line. A generated 1000-item graph validates clean inside one second, measured at roughly 0.33 seconds on this toolchain. `TST-069` records that evidence, and `tspec coverage` reports both requirements as covered.
+
+Out-of-scope:: The command's implementation, which stays in the pinned core and unchanged here. The reference page's measured `0.4 seconds` figure, which the test does not assert: the test holds the one-second budget `REQ-126` states, so a regression that stays inside that budget leaves the page's figure unchecked. Every other `validate` behavior the reference page documents, such as the playbook source, the `--json` document, and the supersession review, which remain untested.
+--

@@ -53,18 +53,32 @@ WHEN validation runs on a graph of 1000 items, the system SHALL report its resul
 Example: Given a graph of 1000 items, when `antora-tracer validate` runs, then it completes in under one second.
 --
 
-[#REQ-127, item, role=requirement, level=software, status=approved, refines=REQ-091, title="Check that a change with tasks records a design"]
+[#REQ-299, item, role=requirement, level=software, status=approved, refines=REQ-091, supersedes=REQ-127, title="Verify that a change with tasks records a design"]
 --
-WHEN a change has a temporary task checklist, the system SHALL verify that the graph records a durable design item for it, and SHALL report a nonzero result naming the change when it does not.
+WHEN a change has a temporary task checklist, the system SHALL verify that the graph records a durable design item for it.
 
-Example: Given `tspec/CHG-001/tasks.md` exists and no design item carries `recorded_by:CHG-001[]`, when `tspec check CHG-001` runs, then it exits nonzero and names `CHG-001`.
+Example: Given `tspec/CHG-001/tasks.md` exists and a design item carries `records:DSN-X[]`, when `tspec check CHG-001` runs, then it reports that design and exits zero.
 --
 
-[#REQ-128, item, role=requirement, level=software, status=approved, title="Report requirement test coverage from the graph"]
+[#REQ-300, item, role=requirement, level=software, status=approved, refines=REQ-091, supersedes=REQ-127, title="Report a change whose tasks record no design"]
 --
-WHEN coverage is requested, the system SHALL report the number of current requirements that no test item verifies, alongside the total, and SHALL account for a superseded requirement separately from a current one.
+WHEN no durable design item records a change whose temporary task checklist exists, the system SHALL report a nonzero result naming the change.
+
+Example: Given `tspec/CHG-001/tasks.md` exists and no design item records `CHG-001`, when `tspec check CHG-001` runs, then it exits nonzero and names `CHG-001`.
+--
+
+[#REQ-301, item, role=requirement, level=software, status=approved, supersedes=REQ-128, title="Report the current requirements no test item verifies"]
+--
+WHEN coverage is requested, the system SHALL report the number of current requirements that no test item verifies, alongside the total.
 
 Example: Given 106 current requirements and 46 with a verifying test, when `tspec coverage` runs, then it reports 46 of 106 covered and lists the uncovered requirement IDs.
+--
+
+[#REQ-302, item, role=requirement, level=software, status=approved, supersedes=REQ-128, title="Account for a superseded requirement apart from a current one"]
+--
+WHEN coverage is requested, the system SHALL account for a superseded requirement separately from a current one.
+
+Example: Given a superseded requirement and a current one each carry a verifying test, when `tspec coverage` runs, then the superseded requirement counts in neither the total nor the covered figure.
 --
 
 [#REQ-132, item, role=requirement, level=software, status=approved, refines=REQ-004, title="Keep the temporary task directory out of version control"]
@@ -453,4 +467,11 @@ Example: Given an accepted specification that two changes have updated, when a t
 The repository and the scaffold SHALL exclude an installed copy of a shipped workflow skill from version control in every directory the CLI declares as a project-scope skill destination.
 
 Example: Given the CLI declares `.omp/skills`, `.claude/skills`, `.agents/skills`, and `.pi/skills` as project-scope skill destinations, when a reader runs `tspec install --scope project --tools all` in the repository and in a freshly scaffolded project, then `git status` names no installed copy.
+--
+
+[#REQ-303, item, role=requirement, level=software, status=approved, refines=REQ-069, title="Keep the reviewed multi-obligation set in agreement with the graph"]
+--
+WHEN `tspec check --all` reads a project that declares an `atomicityReview` set, the system SHALL report each live requirement that states more than one obligation and is not in the set, and each name in the set that is no longer such a requirement, and exit nonzero.
+
+Example: Given `tspec.yml` declares `atomicityReview: [REQ-001]`, and the graph holds a two-SHALL `REQ-001` beside a two-SHALL `REQ-002`, when `tspec check --all` runs, it names `REQ-002` as unreviewed, then exits nonzero. When a later change splits `REQ-001`, the same run names `REQ-001` as no longer multi-obligation.
 --

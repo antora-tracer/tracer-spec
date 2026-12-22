@@ -190,4 +190,24 @@ include::partial$changes/CHG-091-release-the-package-from-a-tag.adoc[]
 
 include::partial$changes/CHG-092-feature-refinement-attribution.adoc[]
 
+include::partial$changes/CHG-093-tracker-credential-tests.adoc[]
+
+include::partial$changes/CHG-094-draw-the-pi-destination-in-the-deployment-view.adoc[]
+
+include::partial$changes/CHG-095-published-site-realizes-the-inline-literal-requirement.adoc[]
+
+include::partial$changes/CHG-096-tests-page-evidence.adoc[]
+
+include::partial$changes/CHG-097-close-inline-literals-left-open-by-later-items.adoc[]
+
+include::partial$changes/CHG-098-validate-command-evidence.adoc[]
+
+include::partial$changes/CHG-099-refine-feature-gates.adoc[]
+
+include::partial$changes/CHG-100-superseded-coverage-count.adoc[]
+
+include::partial$changes/CHG-101-split-the-last-multi-obligation-requirements.adoc[]
+
+include::partial$changes/CHG-102-atomicity-count-in-a-reviewed-set.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

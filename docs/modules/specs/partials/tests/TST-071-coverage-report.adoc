@@ -1,0 +1,8 @@
+[#TST-071, item, role=test, verifies=REQ-301 REQ-302, title="The coverage report counts a superseded requirement apart from a current one"]
+--
+Test method: Run `node --test --test-name-pattern="coverage" test/change-status.test.js`, which builds throwaway projects under the system temporary directory and runs `tspec coverage` against each. The relevant cases are `coverage counts current requirements a test verifies, not superseded ones`, `coverage counts a superseded requirement a test verifies apart from a current one`, and `coverage uses the playbook by default`.
+
+Expected evidence: all cases pass. A graph holding three current requirements and one superseded, with one test verifying a current requirement, reports `requirements=3 covered=1 uncovered=2 coverage=33.3%`, lists the uncovered `REQ-B`, and does not list the superseded `REQ-C`. A graph holding a superseded requirement a test verifies, a current requirement a test verifies, and a current requirement no test verifies reports `requirements=2 covered=1 uncovered=1 coverage=50.0%`, so the superseded requirement counts in neither the total nor the covered figure. Two mutations were run against `src/change-status.js`. A lookup that reaches superseded items for the covered figure alone reports `requirements=2 covered=2 uncovered=1 coverage=100.0%` and fails this case while the other two pass. Replacing `getCurrentItemsByRole` with an unfiltered lookup fails both counting cases, reporting `requirements=3 covered=2 uncovered=1` for this one and `requirements=4 covered=1 uncovered=3` for the earlier one. With no `--docs` path the command reads the project's playbook.
+
+Automated test path: `node --test --test-name-pattern="coverage" test/change-status.test.js`.
+--

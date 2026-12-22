@@ -262,3 +262,17 @@ WHEN an architecture element is materially replaced, the workflow SHALL keep its
 --
 WHEN a design specification is superseded, the `updates:` edges naming it SHALL be re-pointed to its successor.
 --
+
+[#REQ-127, item, role=requirement, level=software, status=superseded, refines=REQ-091, title="Check that a change with tasks records a design"]
+--
+WHEN a change has a temporary task checklist, the system SHALL verify that the graph records a durable design item for it, and SHALL report a nonzero result naming the change when it does not.
+
+Example: Given `tspec/CHG-001/tasks.md` exists and no design item carries `recorded_by:CHG-001[]`, when `tspec check CHG-001` runs, then it exits nonzero and names `CHG-001`.
+--
+
+[#REQ-128, item, role=requirement, level=software, status=superseded, title="Report requirement test coverage from the graph"]
+--
+WHEN coverage is requested, the system SHALL report the number of current requirements that no test item verifies, alongside the total, and SHALL account for a superseded requirement separately from a current one.
+
+Example: Given 106 current requirements and 46 with a verifying test, when `tspec coverage` runs, then it reports 46 of 106 covered and lists the uncovered requirement IDs.
+--

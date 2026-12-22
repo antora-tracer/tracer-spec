@@ -13,6 +13,7 @@ include::partial$tests/TST-018-stale-trace-link-rule.adoc[]
 include::partial$tests/TST-020-requirement-behaviour-association.adoc[]
 include::partial$tests/TST-058-requirement-level-ladder.adoc[]
 include::partial$tests/TST-059-stage-skill-attachment.adoc[]
+include::partial$tests/TST-073-atomicity-count-in-a-reviewed-set.adoc[]
 include::partial$tests/TST-060-validation-reference-rules.adoc[]
 include::partial$tests/TST-023-core-enforcement-claims.adoc[]
 include::partial$tests/TST-024-states-documented.adoc[]
@@ -56,12 +57,15 @@ include::partial$tests/TST-034-diagram-conventions.adoc[]
 include::partial$tests/TST-043-archive-review-design-specifications.adoc[]
 include::partial$tests/TST-063-explore-coverage-branch.adoc[]
 include::partial$tests/TST-064-eval-pattern-matcher.adoc[]
+include::partial$tests/TST-070-refine-feature-gates.adoc[]
 
 == tspec CLI
 
 include::partial$tests/TST-002-change-status-command.adoc[]
 include::partial$tests/TST-003-status-path-overrides.adoc[]
 include::partial$tests/TST-061-delivery-report.adoc[]
+include::partial$tests/TST-071-coverage-report.adoc[]
+include::partial$tests/TST-072-design-recorded-for-a-change-with-tasks.adoc[]
 include::partial$tests/TST-005-cli-executable-tspec.adoc[]
 include::partial$tests/TST-021-unclosed-change-overview.adoc[]
 include::partial$tests/TST-050-harness-destination-classification.adoc[]
@@ -97,6 +101,12 @@ include::partial$tests/TST-062-eval-tooling-scope-statements.adoc[]
 
 include::partial$tests/TST-066-inline-literal-rendering.adoc[]
 
+== Issue Tracker (external)
+
+=== External tracker integration
+
+include::partial$tests/TST-068-tracker-credentials.adoc[]
+
 == Harness Installation
 
 include::partial$tests/TST-006-install-harness-files.adoc[]
@@ -106,3 +116,7 @@ include::partial$tests/TST-036-scaffolded-role-set-guard.adoc[]
 include::partial$tests/TST-052-scaffolded-validation-entrypoint.adoc[]
 include::partial$tests/TST-054-identifier-instruction-uses-the-playbook.adoc[]
 include::partial$tests/TST-057-site-reference-completeness.adoc[]
+
+== Validation Command
+
+include::partial$tests/TST-069-validate-command.adoc[]

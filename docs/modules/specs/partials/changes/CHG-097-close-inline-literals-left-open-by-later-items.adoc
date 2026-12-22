@@ -1,0 +1,16 @@
+[#CHG-097, item, role=change, status=proposed, addresses=REQ-290, title="Close the inline literals that later items left open"]
+--
+Rationale:: `REQ-290` requires each inline literal the published site carries to render as one code element, and `TST-066` scans the built pages and the sources for the two forms that leave one open.
+`CHG-087` closed the 130 occurrences the sources then held.
+Items written after that sweep reintroduced both forms: a literal whose closing backtick a possessive follows, and a literal whose closing backtick a quotation mark follows.
+`DSN-079`, `TST-067`, and `CHG-098` each carry the possessive form once, and `DSN-081` carries it once and the quoted form once.
+The last of the five landed after this change was recorded, and it sits in a change that is already closed.
+The built site therefore serves three code elements that hold a backtick, one on each of the designs, tests, and changes pages, so the scan `TST-066` names reports a failure where it reported nothing at the close of `CHG-087`.
+
+Outcome:: Every literal in the five occurrences sits before a plain word, so each closes where it opens.
+Both scans `TST-066` names print nothing again, and the designs, tests, and changes pages carry no code element holding a backtick.
+The five items keep their meaning and their states: `REQ-082` permits a non-semantic fix in place, so none is superseded.
+
+Out-of-scope:: A rule that rejects the form before a page publishes, which belongs to the validation entrypoint every scaffolded project receives, as `CHG-087` recorded when it rejected the same rule.
+The wording of the affected items beyond the five occurrences, and `REQ-290`, which stays as approved.
+--

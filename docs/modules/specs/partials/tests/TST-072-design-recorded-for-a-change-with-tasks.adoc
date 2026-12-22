@@ -1,0 +1,8 @@
+[#TST-072, item, role=test, verifies=REQ-299 REQ-300, title="A change with a task checklist reports the design it records, and the change that records none"]
+--
+Test method: Run `node --test --test-name-pattern="no recorded design" test/change-status.test.js`, which builds a throwaway project under the system temporary directory with a `tspec/CHG-X/tasks.md` checklist and a `change -> design records` relation, then runs `tspec check CHG-X` twice: once with no design item recording the change, and once with a design that does.
+
+Expected evidence: both assertions pass. With no design recording the change, the command exits 1, prints `records no design item` on stderr, and opens that message by naming the change, which the assertion reads at the start of the message because the identifier also appears in the checklist path the message quotes. With `records:DSN-X[]` on the change and the design item present, the command exits 0 and prints `check=ok design=DSN-X`, so the check reports the design the graph records rather than only failing on its absence. The two outcomes are separately readable, which is what makes the two successors independently failable.
+
+Automated test path: `node --test --test-name-pattern="no recorded design" test/change-status.test.js`.
+--

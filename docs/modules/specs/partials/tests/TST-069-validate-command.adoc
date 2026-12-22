@@ -1,0 +1,8 @@
+[#TST-069, item, role=test, verifies=REQ-125 REQ-126, title="A malformed configuration reports its location, and a thousand-item graph validates within one second"]
+--
+Test method: Run `node --test test/validate-command.test.js`, which spawns the pinned `antora-tracer validate` three times against a throwaway project built under the system temporary directory. Each case writes its own `traceability.yml` and `docs/` directory, so the config and the graph are the only inputs to the command.
+
+Expected evidence: all three cases pass. A config that declares `change` and a relation to an undeclared role exits nonzero, and the diagnostic carries both `traceability.yml` and the offending role name. A config whose YAML does not parse exits nonzero, and the diagnostic carries a line:column position and echoes the offending source line. A generated 1000-item graph exits zero, prints the `1000 items` summary, and completes in under one second, measured at roughly 0.33 seconds on this toolchain. Each case was shown to discriminate: a config that declares the role, a config that parses, and a 999-item graph each fail their own case alone.
+
+Automated test path: `node --test test/validate-command.test.js`.
+--

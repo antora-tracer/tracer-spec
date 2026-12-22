@@ -1,0 +1,14 @@
+[#CHG-094, item, role=change, status=proposed, addresses=REQ-096, title="Draw the pi skill destination in the deployment view"]
+--
+Rationale:: The Deployment View's diagram draws the harness directories the installer can write, and it lists four of the five destinations `src/scaffold.js` declares.
+The harness table declares `.omp/skills` for oh-my-pi, `.claude/skills` for claude, `.agents/skills` for codex and for the shared `.agents` entry, and `.pi/skills` for pi.
+The diagram draws the first three and omits `.pi/skills`, and it draws `.codex/agents`, so the omission is a gap rather than a scope choice.
+`REQ-096` requires the arc42 baseline to reflect the as-built system, and the harness table is the as-built system.
+The commit that added the pi destination, `fa7b0fd`, left the view as it was, and the diagram was edited again in `e6d637e` without gaining the artifact.
+
+Outcome:: The Deployment View's diagram draws `.pi/skills` beside the other harness directories.
+A reader of section 7 sees every destination the installer can write, and the baseline matches `src/scaffold.js`.
+
+Out-of-scope:: The ignore rules and the technique-skill how-to, which `CHG-090` settled under `REQ-297` and `REQ-298`.
+The `ARC-004` and `ARC-005` bodies, each of which describes the install surface and the site without naming a directory.
+--

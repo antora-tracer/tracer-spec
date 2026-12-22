@@ -1,0 +1,8 @@
+[#CHG-096, item, role=change, status=closed, addresses=REQ-208, records=DSN-081, title="Hold the verification-tests page to one include per test and no empty heading"]
+--
+Rationale:: `TST-041` is the evidence for `REQ-208`, which requires the page to present each test exactly once under a heading named for a requirement container. Its expected evidence named three quantities: 41 includes, five `==` headings, and at least two tests under every `===` heading. The page now carries 68 includes and six `==` headings, and three `===` headings hold one test each. No test read the page, so all three drifted unnoticed and a reader could not tell a stale record from a live one.
+
+Outcome:: `test/tests-page.test.js` reads `pages/tests.adoc` and the partials under `partials/tests/`, and asserts that every test partial is included exactly once, that no include names a partial that does not exist, that every include sits under a `==` heading, and that no `==` or `===` heading stands without a test under it. `TST-041` states that evidence without naming a count, so the record cannot drift again, and `node --test test/tests-page.test.js` fails when an include is dropped.
+
+Out-of-scope:: The page's section structure, which this change leaves as it is. `REQ-208` asks for one presentation under a container heading, not for a heading to hold a given number of tests.
+--

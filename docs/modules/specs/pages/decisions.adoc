@@ -52,8 +52,6 @@ include::partial$decisions/DEC-018-architecture-notation.adoc[]
 
 include::partial$decisions/DEC-019-kroki-diagram-rendering.adoc[]
 
-include::partial$decisions/DEC-020-enforce-atomicity-at-authoring-and-review.adoc[]
-
 include::partial$decisions/DEC-021-devbox-development-shell.adoc[]
 
 include::partial$decisions/DEC-022-guidance-pages-are-reference-mode.adoc[]
@@ -89,6 +87,8 @@ include::partial$decisions/DEC-044-parent-status-qualifier.adoc[]
 include::partial$decisions/DEC-045-release-invariant-gate.adoc[]
 
 include::partial$decisions/DEC-046-maintenance-branch-doc-version.adoc[]
+
+include::partial$decisions/DEC-047-atomicity-count-in-a-reviewed-set.adoc[]
 
 == Proposed
 

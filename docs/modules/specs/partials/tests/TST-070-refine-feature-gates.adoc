@@ -1,0 +1,10 @@
+[#TST-070, item, role=test, verifies=REQ-031 REQ-032, title="A partial refinement may stay draft, and approval follows review and the user's confirmation"]
+--
+Test method: Run `node --test test/refine-feature-gates.test.js`. The three cases read `skills/tspec-refine-feature/SKILL.md`, `skills/tspec-refine-feature/evals/evals.json`, and `workflow.requirement` in `traceability.yml` and `templates/traceability.yml`. The runner that would execute the eval suite needs the `claude` CLI, so no run is made here and the cases read the artifacts instead.
+
+Expected evidence: all three cases pass. Both configuration files declare `draft` among the requirement states and give it an outgoing transition, and both reach `approved` from `reviewed` alone with `draft` reaching `reviewed`. The suite names `tspec-refine-feature` and every `fixture` it declares resolves to a directory. Its `approved partial feature remains draft` case expects `status=draft` and expects no approval, and the skill states that a partial item is retained as a draft. Its `ticket update needs separate approval` case expects `status=approved`, and the skill states that advancement follows explicit confirmation and that estimatability is never inferred. Five mutations were run: a `draft -> approved` transition, a suite without the draft expectation, a skill without the draft-retention clause, a skill without the confirmation clause, and a fixture path that goes missing. Each failed its own case and left the other two green.
+
+Limit: no run executes the eval suite, so the requirements' model-level behavior is unmeasured. The cases pin the artifacts that carry the gates and the transitions the gates rest on; they do not show that a refinement run keeps a partial item draft or waits for a confirmation.
+
+Automated test path: `node --test test/refine-feature-gates.test.js`.
+--
