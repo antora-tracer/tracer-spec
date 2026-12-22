@@ -112,3 +112,7 @@ include::partial$tests/TST-036-scaffolded-role-set-guard.adoc[]
 include::partial$tests/TST-052-scaffolded-validation-entrypoint.adoc[]
 include::partial$tests/TST-054-identifier-instruction-uses-the-playbook.adoc[]
 include::partial$tests/TST-057-site-reference-completeness.adoc[]
+
+== Validation Command
+
+include::partial$tests/TST-069-validate-command.adoc[]

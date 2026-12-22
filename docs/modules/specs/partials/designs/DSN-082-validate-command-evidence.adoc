@@ -1,0 +1,19 @@
+[#DSN-082, item, role=design, status=accepted, recorded_by=CHG-098, realizes=REQ-125 REQ-126, architecture=none, title="Design for CHG-098: make the validation command's diagnostic and budget falsifiable"]
+--
+Context:: `antora-tracer validate` is supplied by the pinned `@antora-tracer/core` `^0.43.0`, and its binary resolves to `node_modules/@antora-tracer/core/lib/src/cli.js`. Two obligations attach to it. `REQ-125` asks a malformed configuration, or one that names a role it does not declare, to exit nonzero and report the offending location. `REQ-126` asks a 1000-item graph to validate within one second. The reference page at `docs/modules/specs/pages/reference/validation.adoc` states both behaviors, and its Performance section claims a measured 0.4 seconds. Two places already ran the command, and both showed the clean path alone: `npm run validate` runs it on the repository's own docs, and `test/tracker-scaffold.test.js` spawns it against a scaffolded project and asserts the `0 items` summary. Neither drove a malformed configuration and neither measured the budget, so a diagnostic that dropped the offending location, and a rewrite that missed the budget, both passed the suite.
+
+Approach:: Add `test/validate-command.test.js` with three cases, each spawning the pinned CLI through `process.execPath` against a project under `mkdtempSync`, and each failing when the behavior it covers is absent.
+The project carries a `traceability.yml` and a `docs/` directory and nothing else, so the config and the graph are the only inputs.
+The first case writes a config that declares `change` and a relation from `change` to an undeclared role, then asserts a nonzero exit and that the diagnostic carries both `traceability.yml` and the offending role name, so a message naming only one fails.
+The second writes a config whose YAML does not parse, then asserts a nonzero exit, a line:column position, and the offending source line echoed back.
+The third generates 1000 requirement items in anchor-block form, times the spawn with `process.hrtime.bigint`, and asserts a clean exit, the `1000 items` summary line, and an elapsed time under 1000 ms.
+A config that declares the role, a config that parses, and a 999-item graph were each tried: each broke its own case and left the other two green, so the cases discriminate.
+`TST-069` states the evidence for both requirements.
+
+Architecture impact:: None. No architecture item's description becomes untrue. The change adds one test file that spawns a pinned dependency, and it adds no shipped code path, no CLI surface, and no configuration key. No design specification describes the validation command: `DSP-002` describes `src/scaffold.js`, `DSP-009` describes `bin/tspec.js`, and `DSP-012` describes `src/change-status.js`. `DSP-009` carries `realizes=REQ-125` while describing `bin/tspec.js`, so `REQ-125` is realized by a specification that does not describe the command satisfying it, and `REQ-126` has no realizing specification at all. Both edges are gaps this design records rather than closes.
+
+Alternatives and trade-offs:: Asserting the diagnostic through `npm run validate` was rejected. That run supplies a well-formed config, so the malformed path stays untaken.
+Asserting a line:column position without the echoed source line was rejected. The position alone survives a diagnostic that points at the wrong line, and the echo is what makes the location concrete.
+Asserting the budget as a wall-clock threshold was accepted with its flake risk recorded. `REQ-126` is a latency obligation, so no other observable exists. The measured 0.33 seconds leaves roughly three times the budget in hand, and a machine that misses it fails a claim the reference page already makes.
+Copying this repository's `traceability.yml` into the fixture was rejected. `extends: minimal` plus the `change` role validates clean, so the fixture stays independent of this repository's role set and relations.
+--

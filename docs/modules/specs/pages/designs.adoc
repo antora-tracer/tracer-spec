@@ -321,4 +321,8 @@ include::partial$designs/DSN-080-tracker-credential-tests.adoc[]
 
 include::partial$designs/DSN-081-tests-page-evidence.adoc[]
 
+== CHG-098 — Make the validation command's diagnostic and latency budget falsifiable
+
+include::partial$designs/DSN-082-validate-command-evidence.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
