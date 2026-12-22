@@ -166,3 +166,32 @@ requirement after the split — `Default guidance ships with presets` (614) and 
 Closed changes `CHG-036`, `CHG-038`, `CHG-047`, `CHG-048`, and `CHG-055` keep
 their historical statements about the specifications they created; rewording
 those would falsify what they did.
+
+## Two design specifications still name requirements `CHG-107` superseded
+
+`CHG-107` (the skills-improvement loop) superseded `REQ-022`, `REQ-024`,
+`REQ-258`, `REQ-513`, and `REQ-520`. The third conformance review of that change
+found two earlier design specifications naming one of them in the present tense.
+Neither is `CHG-107`'s to fix, so they are recorded here:
+
+- `DSN-060:5` (`designs/DSN-060-complete-the-site-reference.adoc`) says
+  "`reference/skills.adoc` carries an operations table and configuration for
+  `tspec-track`, and a purpose paragraph for the other eight, which REQ-022 asks
+  to carry a trigger, arguments, operations, and configuration each." `REQ-022`
+  is superseded by `REQ-522`.
+- `DSN-068:3` (`designs/DSN-068-explore-coverage-branch.adoc`) says "`REQ-258`
+  obliges the skills reference to state each skill entry's operations."
+  `REQ-258` is superseded by `REQ-524`.
+
+The relation half is already corrected: `06bbee0` rewired `DSN-060`'s `realizes`
+from `REQ-258` to `REQ-524`, and `DSN-068` never carried the reference as a
+relation — only its `Context` prose does. `antora-tracer validate` follows an
+item's declared relations, not the prose of a design body, so both files stay
+green either way; this is a reading defect, not a check failure.
+
+Both files are the design record of a closed change (`DSN-060` of `CHG-073`,
+`DSN-068` of `CHG-079`), which is why they are not reworded here: their `Context`
+states what those changes knew, and the same argument that keeps the historical
+items above keeps this prose. Fix each one only when a later change to the
+documentation-site capability is already editing that file and paying the review
+cost.
