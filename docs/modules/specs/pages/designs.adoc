@@ -329,4 +329,8 @@ include::partial$designs/DSN-082-validate-command-evidence.adoc[]
 
 include::partial$designs/DSN-083-refine-feature-gates.adoc[]
 
+== CHG-100 — Count a superseded requirement apart from a current one in the coverage report
+
+include::partial$designs/DSN-084-superseded-coverage-count.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

@@ -331,6 +331,34 @@ test('coverage counts current requirements a test verifies, not superseded ones'
   assert.doesNotMatch(result.stdout, /REQ-C\n/)
 })
 
+test('coverage counts a superseded requirement a test verifies apart from a current one', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tracer-coverage-superseded-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  mkdirSync(join(directory, 'docs'), { recursive: true })
+  writeFileSync(join(directory, 'traceability.yml'), 'extends: minimal\n')
+  writeFileSync(join(directory, 'docs/items.adoc'), [
+    '[#REQ-A, item, role=requirement, level=software, status=approved, title="Covered"]',
+    '--', 'The system SHALL do A.', '--',
+    '[#REQ-C, item, role=requirement, level=software, status=approved, title="Replaced"]',
+    '--', 'The system SHALL do C.', '--',
+    '[#REQ-D, item, role=requirement, level=software, status=approved, title="Replacement"]',
+    '--', 'The system SHALL do C, revised.', 'supersedes:REQ-C[]', '--',
+    // The superseded requirement carries a verifying test, so a lookup that
+    // reached it for the covered figure alone counts two where one is expected.
+    // The total stays 2 either way, which is why the earlier case cannot show it.
+    '[#TST-A, item, role=test, title="Verifies A"]',
+    '--', 'Test method:: Check A.', 'verifies:REQ-A[]', '--',
+    '[#TST-C, item, role=test, title="Verifies C"]',
+    '--', 'Test method:: Check C.', 'verifies:REQ-C[]', '--',
+    ''
+  ].join('\n'))
+
+  const result = spawnSync(process.execPath, [cli, 'coverage'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
+  // REQ-A current and covered, REQ-D current and uncovered, REQ-C superseded.
+  assert.match(result.stdout, /requirements=2 covered=1 uncovered=1 coverage=50\.0%/)
+})
+
 test('check --all reports a status outside the declared workflow states', (t) => {
   const directory = mkdtempSync(join(tmpdir(), 'tracer-rules-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
