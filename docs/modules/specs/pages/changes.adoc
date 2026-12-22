@@ -192,7 +192,13 @@ include::partial$changes/CHG-092-feature-refinement-attribution.adoc[]
 
 include::partial$changes/CHG-093-tracker-credential-tests.adoc[]
 
+include::partial$changes/CHG-094-draw-the-pi-destination-in-the-deployment-view.adoc[]
+
+include::partial$changes/CHG-095-published-site-realizes-the-inline-literal-requirement.adoc[]
+
 include::partial$changes/CHG-096-tests-page-evidence.adoc[]
+
+include::partial$changes/CHG-097-close-inline-literals-left-open-by-later-items.adoc[]
 
 include::partial$changes/CHG-098-validate-command-evidence.adoc[]
 
