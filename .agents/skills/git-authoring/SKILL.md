@@ -20,7 +20,7 @@ Choose exactly one mode from the user's request.
 3. **Pull request:** write a title and structured Markdown description from the branch diff. Do not open it.
 4. **Autonomous stage, commit, and push:** run those operations end to end only when the user unmistakably asks the agent to do the work itself, such as "stage, commit, and push this for me" or "do it all yourself." On a further explicit request, this mode may also tag and publish a release.
 5. **Release note:** establish the range since the last release, read what actually landed, and write the note as a Markdown block. Do not tag, publish, or write a file.
-6. **Review an incoming pull request:** read someone else's PR through `gh`, work the decision through with the user, and write the review comment or the merge-commit message as a Markdown block for them to paste. Do not approve, request changes, comment, or merge.
+6. **Review an incoming pull request:** read someone else's PR through `gh`, work the decision through with the user, and write the review comment or the merge-commit message as a Markdown block for them to paste. Approve, request changes, comment, or merge only when the user names that action.
 7. **Repository operations:** branches, merges and rebases, history editing, undo, moving work, conflict resolution, and recovery. Read the real state, say what the situation is, and present the exact commands. Execute only under the mode 4 request.
 
 A request for a message, commands, file selection, PR content, release notes, a review, or repository work selects modes 1–3 and 5–7. A bare "commit this," "go ahead," or approval of proposed commands does not silently switch to mode 4. If execution intent is ambiguous, stay read-only and ask for an explicit autonomous request before mutating git.
@@ -226,6 +226,61 @@ Each condition below stops mode 4. Do not continue. Do not guess. Hand the work 
 In every row the state that remains is safe: the commit stays local, or the working tree stays as it was. Say which of the two it is. Never delete or reset that state to make the report clean.
 
 Two refusals come before this list. An ambiguous execution intent keeps the skill read-only ("Usage modes"). An empty index stops the default workflow (step 1).
+
+## Mode 6: Reviewing an incoming pull request (only when asked)
+
+Runs **only when the user asks for help reviewing or landing a pull request** — "review PR 412", "should I merge this", "look at this PR with me". Written for the maintainer on the receiving end, deciding what to do with someone else's branch. Never fires as part of a commit or PR-authoring request. Read-only throughout: it reads the PR, works the decision through with the user, and produces one Markdown block for them to paste into GitHub.
+
+1. **Gather it, read-only.**
+
+   ```bash
+   gh pr view <n>
+   gh pr diff <n>
+   gh pr checks <n>
+   gh pr view <n> --json commits,author,isCrossRepository,baseRefName,closingIssuesReferences,reviews
+   gh repo view --json mergeCommitAllowed,squashMergeAllowed,rebaseMergeAllowed
+   ```
+
+   Read `CONTRIBUTING.md` if present. Read the existing review threads before forming an opinion — someone may have raised the point already, or the contributor may have answered it. On a fork PR (`isCrossRepository` true), workflows often require maintainer approval before they run, so **empty `gh pr checks` output means "not run," not "passing"** — report which. On a large diff, read `--name-only` first and pull only the files that carry the change. If the base has moved a lot since the PR opened, say so rather than reviewing a stale picture.
+
+2. **Separate blocking from suggestion. Two buckets, only two.** Blocking means merging leaves the project worse off than not merging: breaks the build or an existing test, loses or corrupts data, opens a security hole, breaks a documented contract without notating it, or does not do what the PR claims. Everything else — naming, structure, a nicer approach, broader tests, clearer comments — is a suggestion, and a suggestion is never on its own a reason to withhold a merge. The test: *would you rather have this branch in the tree, or not have it?*
+
+3. **Calibrate the bar to the project.** Small project, few contributors, no stated convention, little CI — the blocking bar is high and most findings are optional. Missing tests in a repo with no test suite is not a blocker; ignoring a convention the project never wrote down is not a blocker. Larger projects with real gates are entitled to enforce them, but a convention miss is still usually a suggestion. Two rules hold at any size: **never manufacture a blocker** to make a review look thorough, and **lead with the verdict** — if nothing blocks, say so in one plain line before anything else.
+
+4. **Talk it through before writing anything.** Present what the PR does, what blocks it if anything, what is merely suggested — then ask what the user wants to do. Say what you would do when asked. Label taste as taste. When they merge over a finding you raised, that is their call; note it once if genuinely risky and do not relitigate.
+
+5. **Produce exactly one block, for the decision they made.** Either a review comment to paste into GitHub's review box, or the merge-commit message if they are accepting. Not both, not preemptively.
+
+6. **Carry out the action the user names.** By default, hand over the text and stop. When the user asks the agent to act — "approve it", "request changes", "post the comment", "merge it" — run the matching command yourself: `gh pr review <number> --approve`, `--request-changes`, or `--comment` with `--body-file`, or `gh pr merge <number>` with the repository's merge method and the message from "The merge-commit message", once the checks pass. A bare "go ahead" names no action: ask which one is meant. Never take an action the user did not name, such as closing the pull request or editing it.
+
+### The review comment
+
+Verdict in the first line. Blocking items grouped first, suggestions after, each labelled so the contributor knows what is required versus optional. Point at code and location, not at the person, and say what would resolve it. For an outside contributor the register differs from a teammate's — they gave unpaid work with no context on your standards, so put anything they could not have known on the project, not on them. Note what is genuinely good; skip it rather than manufacturing praise.
+
+### The merge-commit message
+
+Depends on the merge method read in step 1.
+
+- **Squash** — GitHub prefills the subject from the PR title and the body from every branch commit concatenated, which is usually noise, and this is the commit that lands on the default branch and stays in `git log` forever. Write it fresh from the diff with the normal discipline. The contributor's subjects (`wip`, `fix stuff`) are a hint at intent, not source text to tidy.
+- **Merge commit** — GitHub's `Merge pull request #<n> from …` default is fine. Leave it unless asked.
+- **Rebase** — no new message exists. Say so rather than producing one.
+
+**`Co-authored-by:` is transcribed here, never invented.** A squash collapses the branch into one commit and credits only the PR author, so when `--json commits` shows more than one distinct author, carry each across as `Co-authored-by: Name <email>`, copied exactly from the real commit metadata. This is the one place an attribution trailer is emitted unasked, and it is still not inference — it preserves authorship the squash would otherwise destroy. Add `Closes #<n>` when the PR genuinely links an issue. Nothing else changes: no agent identity, no `Reviewed-by:` unless asked, never a name or address that did not come from a real commit or from the user.
+
+## Mode 7: Repository operations (only when asked)
+
+This runs **when the user asks for git work that is not a message** — "get this commit onto main", "this rebase is stuck", "I lost a commit", "clean up these commits before review". This mode covers branches, integration, history editing, undo, moving work, recovery, and conflict resolution.
+
+**The posture matches modes 1–3, 5, and 6.** Read the real state — `git status`, `git log --oneline --graph -15`, `git branch -vv`, and `git fetch` when a remote matters. Name the operation in progress if there is one. Say what the situation is before you propose a command. Then present the exact commands, and state the reflog entry or the branch name that recovers the work **before** any command that can lose it. Execute only under the explicit autonomous request that mode 4 needs.
+
+**Hard limits:**
+
+- **NEVER rewrite published history on a shared branch.** Rebase, amend, squash, and reset apply to unpublished work, or to the user's own feature branch after the user says the branch is theirs alone. `git branch -r --contains <sha>` reports whether a commit is published.
+- **NEVER force-push.** Where the user explicitly asks to update their own already-pushed branch after a rebase, use `--force-with-lease --force-if-includes` and state what it protects: it refuses when the remote branch moved since the last fetch, so it catches a commit someone else pushed there.
+- **NEVER discard uncommitted work without explicit confirmation** — `reset --hard`, `checkout -- <path>`, `restore` without `--staged`, `clean`, and `stash drop`.
+- **NEVER resolve a conflict by choosing a side to make the sequence continue.** Read both sides, decide from the intent of each change, and say what you decided and why.
+- **NEVER leave a rebase, merge, cherry-pick, or bisect part-way through** without telling the user the exact state and the command that ends it.
+- Under an autonomous request, the attribution checks in "Proof of completion" apply to every commit this mode makes.
 
 ## The format
 
