@@ -1,4 +1,4 @@
-[#TST-071, item, role=test, verifies=REQ-128, title="The coverage report counts a superseded requirement apart from a current one"]
+[#TST-071, item, role=test, verifies=REQ-301 REQ-302, title="The coverage report counts a superseded requirement apart from a current one"]
 --
 Test method: Run `node --test --test-name-pattern="coverage" test/change-status.test.js`, which builds throwaway projects under the system temporary directory and runs `tspec coverage` against each. The relevant cases are `coverage counts current requirements a test verifies, not superseded ones`, `coverage counts a superseded requirement a test verifies apart from a current one`, and `coverage uses the playbook by default`.
 

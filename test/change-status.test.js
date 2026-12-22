@@ -281,6 +281,10 @@ relations:
   const missing = spawnSync(process.execPath, [cli, 'check', 'CHG-X'], { cwd: directory, encoding: 'utf8' })
   assert.equal(missing.status, 1)
   assert.match(missing.stderr, /records no design item/)
+  // REQ-300 asks the report to name the change. The identifier also appears in
+  // the checklist path the message quotes, so the assertion reads the message's
+  // opening rather than the identifier anywhere in the output.
+  assert.match(missing.stderr, /Error: CHG-X has /)
 
   // The change records its design through the authorable `records` direction;
   // `recorded_by` on the design is the derived name and is not authorable.

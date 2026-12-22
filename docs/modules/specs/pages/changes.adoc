@@ -206,4 +206,6 @@ include::partial$changes/CHG-099-refine-feature-gates.adoc[]
 
 include::partial$changes/CHG-100-superseded-coverage-count.adoc[]
 
+include::partial$changes/CHG-101-split-the-last-multi-obligation-requirements.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

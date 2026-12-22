@@ -53,18 +53,32 @@ WHEN validation runs on a graph of 1000 items, the system SHALL report its resul
 Example: Given a graph of 1000 items, when `antora-tracer validate` runs, then it completes in under one second.
 --
 
-[#REQ-127, item, role=requirement, level=software, status=approved, refines=REQ-091, title="Check that a change with tasks records a design"]
+[#REQ-299, item, role=requirement, level=software, status=approved, refines=REQ-091, supersedes=REQ-127, title="Verify that a change with tasks records a design"]
 --
-WHEN a change has a temporary task checklist, the system SHALL verify that the graph records a durable design item for it, and SHALL report a nonzero result naming the change when it does not.
+WHEN a change has a temporary task checklist, the system SHALL verify that the graph records a durable design item for it.
 
-Example: Given `tspec/CHG-001/tasks.md` exists and no design item carries `recorded_by:CHG-001[]`, when `tspec check CHG-001` runs, then it exits nonzero and names `CHG-001`.
+Example: Given `tspec/CHG-001/tasks.md` exists and a design item carries `records:DSN-X[]`, when `tspec check CHG-001` runs, then it reports that design and exits zero.
 --
 
-[#REQ-128, item, role=requirement, level=software, status=approved, title="Report requirement test coverage from the graph"]
+[#REQ-300, item, role=requirement, level=software, status=approved, refines=REQ-091, supersedes=REQ-127, title="Report a change whose tasks record no design"]
 --
-WHEN coverage is requested, the system SHALL report the number of current requirements that no test item verifies, alongside the total, and SHALL account for a superseded requirement separately from a current one.
+WHEN no durable design item records a change whose temporary task checklist exists, the system SHALL report a nonzero result naming the change.
+
+Example: Given `tspec/CHG-001/tasks.md` exists and no design item records `CHG-001`, when `tspec check CHG-001` runs, then it exits nonzero and names `CHG-001`.
+--
+
+[#REQ-301, item, role=requirement, level=software, status=approved, supersedes=REQ-128, title="Report the current requirements no test item verifies"]
+--
+WHEN coverage is requested, the system SHALL report the number of current requirements that no test item verifies, alongside the total.
 
 Example: Given 106 current requirements and 46 with a verifying test, when `tspec coverage` runs, then it reports 46 of 106 covered and lists the uncovered requirement IDs.
+--
+
+[#REQ-302, item, role=requirement, level=software, status=approved, supersedes=REQ-128, title="Account for a superseded requirement apart from a current one"]
+--
+WHEN coverage is requested, the system SHALL account for a superseded requirement separately from a current one.
+
+Example: Given a superseded requirement and a current one each carry a verifying test, when `tspec coverage` runs, then the superseded requirement counts in neither the total nor the covered figure.
 --
 
 [#REQ-132, item, role=requirement, level=software, status=approved, refines=REQ-004, title="Keep the temporary task directory out of version control"]

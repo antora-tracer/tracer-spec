@@ -333,4 +333,8 @@ include::partial$designs/DSN-083-refine-feature-gates.adoc[]
 
 include::partial$designs/DSN-084-superseded-coverage-count.adoc[]
 
+== CHG-101 — Supersede the last two multi-obligation requirements with atomic successors
+
+include::partial$designs/DSN-085-split-the-last-multi-obligation-requirements.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
