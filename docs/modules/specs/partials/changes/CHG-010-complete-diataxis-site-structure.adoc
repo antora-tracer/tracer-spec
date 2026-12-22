@@ -1,4 +1,4 @@
-[#CHG-010, item, role=change, status=closed, addresses=REQ-021 REQ-022 REQ-023 REQ-024, records=DEC-013 DEC-014, title="Complete Diátaxis site structure with CLI and skills documentation"]
+[#CHG-010, item, role=change, status=closed, addresses=REQ-021 REQ-522 REQ-023 REQ-523, records=DEC-013 DEC-014, title="Complete Diátaxis site structure with CLI and skills documentation"]
 --
 Rationale:: The site explains the workflow and its traceability.
 The CLI and workflow skills still need task-oriented guides and reference pages.

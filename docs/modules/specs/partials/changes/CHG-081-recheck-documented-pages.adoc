@@ -1,4 +1,4 @@
-[#CHG-081, item, role=change, status=closed, addresses=REQ-034 REQ-022, records=DSN-064, updates=ARC-002, title="Recheck the pages a change's addressed requirements document"]
+[#CHG-081, item, role=change, status=closed, addresses=REQ-034 REQ-522, records=DSN-064, updates=ARC-002, title="Recheck the pages a change's addressed requirements document"]
 --
 Rationale:: A change alters behaviour a prose page states, and no stage reads that page.
 Nineteen documentation items stamp the pages the site publishes, so the page behind a requirement is known; the only rule that reads the mapping is `stale-link`, which reports a documentation item when the requirement it documents is superseded and no successor carries the link.

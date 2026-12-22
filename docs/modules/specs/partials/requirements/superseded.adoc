@@ -347,3 +347,20 @@ WHEN a version tag is pushed, the release workflow SHALL verify the release inva
 
 Example: Given `package.json` holds `0.2.0` while the pushed tag is `v0.2.1`, when the release workflow runs, then it reports the missing tag and stages nothing.
 --
+
+[#REQ-022, item, role=requirement, level=component, status=superseded, title="Document all nine workflow skills in the site"]
+--
+The system SHALL document every workflow skill — `tspec-explore`, `tspec-refine-feature`, `tspec-new-change`, `tspec-refine-change`, `tspec-apply-change`, `tspec-archive`, `tspec-validate`, `tspec-write-item`, and `tspec-track` — in the site, with a task-oriented how-to and exhaustive reference entry naming each skill's trigger, arguments, operations, and configuration.
+--
+
+[#REQ-024, item, role=requirement, level=component, status=superseded, title="Name all nine skills in the README"]
+--
+The system SHALL list all nine workflow skills, including `tspec-refine-feature` and `tspec-refine-change`, in the README wherever the skill set is enumerated.
+--
+
+[#REQ-258, item, role=requirement, level=software, status=superseded, refines=REQ-022, title="State each skill entry's trigger, arguments, operations, and configuration"]
+--
+The site SHALL state, for each of the nine workflow skills, when to use it, the arguments it accepts, the operations it performs, and the configuration it reads.
+
+Scenario:: Given the `tspec-archive` entry, when a reader opens it, then it names when to use the skill, its `<change-id>` argument, the operations it performs, and the configuration it reads.
+--

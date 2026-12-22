@@ -1,4 +1,4 @@
-[#TST-057, item, role=test, verifies=REQ-257 REQ-258 REQ-259, title="The site reference states the validate options, every skill's four facts, and every page's mode"]
+[#TST-057, item, role=test, verifies=REQ-257 REQ-524 REQ-259, title="The site reference states the validate options, every skill's four facts, and every page's mode"]
 --
 Test method: Compare `docs/modules/specs/pages/reference/validation.adoc`&#8217;s option tables with `antora-tracer validate --help` and the root `antora-tracer --help`, and with the resolution order in `node_modules/@antora-tracer/core/lib/src/cli.js` (`createExtension`). Read `docs/modules/specs/pages/reference/skills.adoc` and confirm every one of the nine skill sections states a trigger, arguments, operations, and configuration. Read `docs/modules/specs/pages/reference/documentation-modes.adoc` and confirm every page under `docs/modules/specs/pages/` appears exactly once with a mode. Run `npm run validate` and `npm run build`.
 

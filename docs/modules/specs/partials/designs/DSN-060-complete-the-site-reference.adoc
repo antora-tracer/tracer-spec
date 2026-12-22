@@ -1,4 +1,4 @@
-[#DSN-060, item, role=design, status=proposed, architecture=none, recorded_by=CHG-073, realizes=REQ-257 REQ-258 REQ-259, references=DEC-013 DEC-014 DEC-022 DEC-037, title="Design for CHG-073: complete the site reference"]
+[#DSN-060, item, role=design, status=proposed, architecture=none, recorded_by=CHG-073, realizes=REQ-257 REQ-524 REQ-259, references=DEC-013 DEC-014 DEC-022 DEC-037, title="Design for CHG-073: complete the site reference"]
 --
 Context:: Three approved requirements ask the site for reference depth it does not have, and one closed change declared that depth delivered.
 `CHG-010` claimed exhaustive CLI, skills, roles, and configuration references and put the full `antora-tracer` CLI out of scope beyond `validate`, so `validate` was in scope and never got its own flags, options, and arguments.

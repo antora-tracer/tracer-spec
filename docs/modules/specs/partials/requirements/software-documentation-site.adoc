@@ -17,13 +17,6 @@ The site SHALL state every flag, option, and argument of `antora-tracer validate
 Scenario:: Given `antora-tracer validate` takes its graph from either `-i, --input <path>` or a playbook and refuses both together, when a reader opens the validation reference, then the entry names every option, states that neither source has a default, and states the effect of each.
 --
 
-[#REQ-258, item, role=requirement, level=software, status=approved, refines=REQ-022, title="State each skill entry's trigger, arguments, operations, and configuration"]
---
-The site SHALL state, for each of the nine workflow skills, when to use it, the arguments it accepts, the operations it performs, and the configuration it reads.
-
-Scenario:: Given the `tspec-archive` entry, when a reader opens it, then it names when to use the skill, its `<change-id>` argument, the operations it performs, and the configuration it reads.
---
-
 [#REQ-259, item, role=requirement, level=software, status=approved, refines=REQ-023, title="State the documentation mode of every published page"]
 --
 The site SHALL state the documentation mode of every page it publishes, including the home page and the top-level listing pages.
@@ -31,7 +24,7 @@ The site SHALL state the documentation mode of every page it publishes, includin
 Scenario:: Given the home page and the nine listing pages under `pages/`, when a reader asks which documentation mode they belong to, then the site names it rather than leaving it to the directory tree.
 --
 
-[#REQ-266, item, role=requirement, level=software, status=approved, refines=REQ-022, title="State the documentation recheck in the refine-a-change how-to and the skills reference"]
+[#REQ-266, item, role=requirement, level=software, status=approved, refines=REQ-522, title="State the documentation recheck in the refine-a-change how-to and the skills reference"]
 --
 The refine-a-change how-to and the skills reference SHALL state that refining a change rechecks every page a documentation item documents from an addressed requirement, or records that no page is affected.
 --
@@ -57,7 +50,7 @@ WHEN a reference page names the runner or its scenario suites, the page SHALL st
 Example: Given a reader who reaches the runner's name through the CLI or skills reference, when they read the sentence that names it, then the same sentence says the runner is repository content a scaffolded project does not have.
 --
 
-[#REQ-280, item, role=requirement, level=software, status=approved, refines=REQ-258, title="State the coverage branch in the explore entry's operations"]
+[#REQ-280, item, role=requirement, level=software, status=approved, refines=REQ-524, title="State the coverage branch in the explore entry's operations"]
 --
 The skills reference SHALL state the coverage branch and its hand-off in the operations it lists for the explore stage.
 --
@@ -67,4 +60,11 @@ The skills reference SHALL state the coverage branch and its hand-off in the ope
 WHEN a page of the published site is built, the site SHALL render each inline literal in the page's text as one code element that ends where the literal ends, so the text following the literal reaches the reader as prose.
 
 Example: Given the CLI reference's sentence that names `tspec.yml` and then `playbook`, when the page is built, then each name is its own code element, the possessive between them reads as prose, and no code element holds a backtick.
+--
+
+[#REQ-524, item, role=requirement, level=software, status=draft, supersedes=REQ-258, refines=REQ-522, externalId=9, title="State each of the ten skill entries' trigger, arguments, operations, and configuration"]
+--
+The site SHALL state, for each of the ten workflow skills, when to use it, the arguments it accepts, the operations it performs, and the configuration it reads.
+
+Scenario:: Given the `tspec-archive` entry, when a reader opens it, then it names when to use the skill, its `<change-id>` argument, the operations it performs, and the configuration it reads.
 --
