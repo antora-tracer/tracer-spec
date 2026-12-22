@@ -60,3 +60,32 @@ Related graph items may share optional `externalId=<id>` metadata when associate
   the allocator when more than one author or agent may write items at the same
   time, or two authors can compute the same next ID and one will overwrite the
   other.
+
+## Git authoring conventions
+
+Commit-message, pull-request, release-note, and repository-work conventions
+live in the `git-authoring` skill
+(`.agents/skills/git-authoring/SKILL.md`). Load it before writing a commit
+message, choosing which files to stage, writing a pull request, writing a
+release note, reviewing a pull request, or doing branch, rebase, or conflict
+work.
+
+These invariants hold whether or not that skill is loaded:
+
+- **Never infer execution.** A request for a message, commands, file selection,
+  PR content, a review, or repository work stays read-only. Stage, commit,
+  push, merge, tag, or publish only when the user asks for that action.
+- **Never commit or push directly on `main`.** Start from the requested base
+  (normally `origin/develop`) and use `feature/<name>` or `bugfix/<name>`; stage
+  only task files.
+- **Fetch and rebase before pushing**, with the branch checked out:
+  `git fetch origin`, then `git rebase origin/<base>`. If the branch is already
+  on origin, push with `git push --force-with-lease --force-if-includes`, never
+  a plain `--force`. A rejected push is reported to the user, not retried with
+  other force options.
+- **Never bypass a hook.** No `--no-verify`; never disable, move, or delete a
+  hook. A failing hook is a finding: report its output verbatim and stop.
+- **No attribution trailers by default.** No `Co-authored-by:`,
+  `Signed-off-by:`, `Reviewed-by:`, or agent/model identity, in commits or pull
+  requests, unless the user asked for it in the session. Never pass `--author`,
+  `-c user.name`, or `-c user.email`.
