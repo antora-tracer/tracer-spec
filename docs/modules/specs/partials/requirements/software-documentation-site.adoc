@@ -62,7 +62,7 @@ WHEN a page of the published site is built, the site SHALL render each inline li
 Example: Given the CLI reference's sentence that names `tspec.yml` and then `playbook`, when the page is built, then each name is its own code element, the possessive between them reads as prose, and no code element holds a backtick.
 --
 
-[#REQ-524, item, role=requirement, level=software, status=draft, supersedes=REQ-258, refines=REQ-522, externalId=9, title="State each of the ten skill entries' trigger, arguments, operations, and configuration"]
+[#REQ-524, item, role=requirement, level=software, status=reviewed, supersedes=REQ-258, refines=REQ-522, externalId=9, title="State each of the ten skill entries' trigger, arguments, operations, and configuration"]
 --
 The site SHALL state, for each of the ten workflow skills, when to use it, the arguments it accepts, the operations it performs, and the configuration it reads.
 
