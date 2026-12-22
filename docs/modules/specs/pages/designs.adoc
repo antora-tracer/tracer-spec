@@ -313,4 +313,8 @@ include::partial$designs/DSN-078-guarded-release-pipeline.adoc[]
 
 include::partial$designs/DSN-079-feature-refinement-attribution.adoc[]
 
+== CHG-093 — Make the tracker credential rules falsifiable
+
+include::partial$designs/DSN-080-tracker-credential-tests.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

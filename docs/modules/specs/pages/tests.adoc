@@ -97,6 +97,12 @@ include::partial$tests/TST-062-eval-tooling-scope-statements.adoc[]
 
 include::partial$tests/TST-066-inline-literal-rendering.adoc[]
 
+== Issue Tracker (external)
+
+=== External tracker integration
+
+include::partial$tests/TST-068-tracker-credentials.adoc[]
+
 == Harness Installation
 
 include::partial$tests/TST-006-install-harness-files.adoc[]
