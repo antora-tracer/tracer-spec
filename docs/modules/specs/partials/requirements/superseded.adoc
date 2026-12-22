@@ -364,3 +364,13 @@ The site SHALL state, for each of the nine workflow skills, when to use it, the 
 
 Scenario:: Given the `tspec-archive` entry, when a reader opens it, then it names when to use the skill, its `<change-id>` argument, the operations it performs, and the configuration it reads.
 --
+
+[#REQ-513, item, role=requirement, level=software, status=superseded, refines=REQ-502, externalId=9, title="Name the feedback entry a scenario came from"]
+--
+Each scenario in a skill's evaluation suite SHALL name the feedback entry it was derived from.
+--
+
+[#REQ-520, item, role=requirement, level=software, status=superseded, refines=REQ-506, externalId=9, title="Modify no skill text or evaluation suite"]
+--
+The capture skill and the evaluation runner SHALL NOT modify a skill's text or its evaluation suite.
+--

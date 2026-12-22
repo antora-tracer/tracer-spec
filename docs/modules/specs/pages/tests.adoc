@@ -122,3 +122,9 @@ include::partial$tests/TST-057-site-reference-completeness.adoc[]
 == Validation Command
 
 include::partial$tests/TST-069-validate-command.adoc[]
+
+== Skill Improvement
+
+include::partial$tests/TST-076-runner-reports-a-review-case.adoc[]
+
+include::partial$tests/TST-077-runner-reports-regressions.adoc[]

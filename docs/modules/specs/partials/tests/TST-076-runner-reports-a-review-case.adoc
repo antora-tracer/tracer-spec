@@ -1,0 +1,10 @@
+[#TST-076, item, role=test, verifies=REQ-521, title="The evaluation report states a review case and keeps its transcript"]
+--
+Test method: Run `node scripts/evaluate-skills.js --skill tspec-capture-feedback`, whose third scenario declares no expectation, then read the report it writes under `eval-results/tspec-capture-feedback-<timestamp>/`.
+
+Expected evidence: `benchmark.json` carries `reviewCase` true for the case that declares no expectation and false for the cases that declare some, and every case carries a `feedback` field; `benchmark.md` states that the review case carries no machine-checkable expectation and that its transcript must be read; and every run keeps its `transcript.jsonl` and `stderr.txt`. Measured on the run of 2026-12-22: `reviewCase=true` for the expectation-free case and `false` for the other two, one review-case line in the markdown, and a transcript pair retained per run.
+
+The same run recorded a limitation, and it is the reason this item verifies only the report: every model call failed with `Credit balance is too low`, so `transcript.jsonl` holds that failure rather than a skill run, and the expectations the copy of the skill was meant to satisfy were decided against a failed run. The skill's own behaviour stays unverified until the run is repeated on a CLI with credit; `tspec/CHG-107/tasks.md` records the gap.
+
+Automated test path: `node scripts/evaluate-skills.js --skill tspec-capture-feedback`.
+--

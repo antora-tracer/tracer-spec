@@ -96,11 +96,6 @@ WHEN a user's correction is captured, the capture skill SHALL record it in the f
 WHEN a captured correction names no shipped stage skill, the capture skill SHALL record the entry as unmatched and report it apart from the entries that name a skill.
 --
 
-[#REQ-513, item, role=requirement, level=software, status=approved, refines=REQ-502, externalId=9, title="Name the feedback entry a scenario came from"]
---
-Each scenario in a skill's evaluation suite SHALL name the feedback entry it was derived from.
---
-
 [#REQ-514, item, role=requirement, level=software, status=approved, refines=REQ-507, externalId=9, title="Decide when two corrections are the same"]
 --
 The capture skill SHALL treat two entries for a skill as the same correction when their correction text matches after case folding and whitespace normalization, or when one entry names the other.
@@ -131,12 +126,17 @@ WHEN an evaluation run is compared with a previous run for the same skill, the r
 WHEN a skill change is evaluated against a previous run, the report SHALL list every scenario the change turns from pass to fail.
 --
 
-[#REQ-520, item, role=requirement, level=software, status=approved, refines=REQ-506, externalId=9, title="Modify no skill text or evaluation suite"]
---
-The capture skill and the evaluation runner SHALL NOT modify a skill's text or its evaluation suite.
---
-
 [#REQ-521, item, role=requirement, level=software, status=approved, refines=REQ-510, externalId=9, title="Retain the transcript of a scenario with no expectation"]
 --
 WHEN an added scenario declares no expectation, the evaluation report SHALL retain its transcript and state that the scenario carries no machine-checkable expectation.
+--
+
+[#REQ-525, item, role=requirement, level=software, status=approved, supersedes=REQ-513, refines=REQ-502, externalId=9, title="Name the feedback entry a scenario added for a correction came from"]
+--
+WHEN the maintainer adds a scenario for a recorded correction, the capture skill SHALL name in that scenario the feedback entry the correction came from.
+--
+
+[#REQ-526, item, role=requirement, level=software, status=approved, supersedes=REQ-520, refines=REQ-506, externalId=9, title="Modify no skill text or evaluation suite from the evaluation runner"]
+--
+The evaluation runner SHALL NOT modify a skill's text or its evaluation suite.
 --
