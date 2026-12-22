@@ -217,3 +217,10 @@ validation:
   change:
     accepted:
       requiresRoles: [requirement]
+
+# The shared allocator hands out the next ID per prefix, so two worktrees or
+# two authors cannot compute the same number. Stop the checkout's own scan
+# with `antora-tracer next-id --local`.
+idAllocation:
+  endpoint: https://tracerid.conemso.de
+  token: ${TRACER_ID_TOKEN}

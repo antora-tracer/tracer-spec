@@ -261,6 +261,11 @@ docsRoot: docs          # AsciiDoc content root
 # atomicityReview:
 #   - REQ-NNN
 
+# Whether `tspec status` appends each change's title to its lines. A boolean,
+# off by default; `-t, --titles` overrides it.
+# status:
+#   titles: true
+
 tracker:
   provider: none        # none | github | jira | forgejo
 
@@ -283,6 +288,7 @@ tracker:
 | `scaffoldedWith` | The workflow revision the project was scaffolded from. `tspec init` writes it from the version of the CLI that ran, or from the commit of the checkout when the package declares no version. Nothing compares it; it is the record a reader or a later command starts from.
 | `playbook` | The Antora playbook the graph-reading commands harvest, relative to the project root. Optional: when it is absent the default playbook at the project root applies, and `--playbook` overrides both. Name it when the project keeps more than one playbook and one of them is canonical for the graph.
 | `docsRoot` | The AsciiDoc content root, relative to the project root. Defaults to `docs`. It applies only when no playbook resolves: with a playbook, the commands take the root from its `content.sources[].start_path`, and `--docs` overrides both. It is what the workflow skills write under, so it must name a directory the playbook harvests.
+| `status.titles` | Whether `tspec status` appends each change's title to every reported line. A boolean, `false` by default. `-t` and `--titles` override it. The title is the stored one with its leading `<ID> — ` prefix removed, because the parser writes that prefix on every title.
 | `stageSkills` | Technique skills the project attaches to a workflow stage, keyed by the name of the shipped skill that owns the stage (`tspec-explore`, `tspec-refine-feature`, `tspec-new-change`, `tspec-refine-change`, `tspec-apply-change`, `tspec-archive`). Each value is a skill name or a list of them. The stage skill loads every attached skill the project holds in a project harness directory; an attached skill informs how the stage's work is done and writes no traceability item of its own. `tspec check --all` reports a stage key no shipped stage skill reads, a stage skill the project does not hold, an attached name no project harness directory holds, and an attached skill whose frontmatter declares a different stage. A key names one of the six skills above, each of which declares `loads: stageSkills` in its frontmatter, so a key naming any other shipped skill is reported rather than accepted in silence. The workflow ships no technique skill: install the ones a project attaches, so a checkout resolves them.
 | `atomicityReview` | Requirement ids the check must not report although their text uses more than one `SHALL`. Naming one records a decision to leave it unsplit, so each name is a debt a review settles rather than an approval. A `SHALL` inside an `Example:` paragraph illustrates the rule rather than stating an obligation, so the count reads the text outside every such paragraph, its wrapped lines included. `tspec check --all` reports a live requirement that states several obligations and is not named here, and a name here that is no longer such a requirement, so the list cannot go stale unnoticed. Optional: absent, the rule reports neither. `DEC-048` records why the count moved into the check.
 | `tracker.provider` | The issue-ticket provider: `none` (default), `github`, `jira`, or `forgejo`. `none` disables external ticket access.

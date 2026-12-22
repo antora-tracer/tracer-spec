@@ -1,5 +1,17 @@
 == Superseded items
 
+[#REQ-039, item, role=requirement, level=component, status=superseded, refines=REQ-035, title="Limit change status output fields"]
+--
+WHEN a user requests a change's status, the CLI SHALL report only the change ID, stored lifecycle status, actionable result, and finished result.
+--
+
+[#REQ-041, item, role=requirement, level=software, status=superseded, refines=REQ-035, title="Report one change status record"]
+--
+WHEN a user runs `tspec status <change-id>` from a project root and the ID resolves to a change, the system SHALL emit one status line containing only the change ID, persisted lifecycle status, actionable result, and finished result.
+
+Example: Given `CHG-014` has status `proposed`, when the user runs `tspec status CHG-014`, the output is `CHG-014 status=proposed actionable=false finished=false`.
+--
+
 [#REQ-209, item, role=requirement, level=software, status=superseded, refines=REQ-133, title="Report an item whose block body holds no line"]
 --
 WHEN `tspec check --all` runs, the system SHALL report every item header under a loaded content root whose block body holds no line, naming the item identifier, its role, and its source file, and SHALL exit nonzero.

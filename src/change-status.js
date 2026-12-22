@@ -1260,6 +1260,19 @@ function resolveOne(graph, id) {
   return matches[0];
 }
 
+/**
+ * The title to display, with the stored ID prefix removed.
+ *
+ * The parser stores a title ID-prefixed, as `<ID> — <title>`, so a line that
+ * already prints the ID would repeat it. An item the parser stored under its
+ * bare ID is returned unchanged.
+ */
+function displayTitle(item) {
+  const stored = item.title ?? item.id;
+  const prefix = `${item.id} — `;
+  return stored.startsWith(prefix) ? stored.slice(prefix.length) : stored;
+}
+
 export async function readChangeStatus(projectDirectory, changeId, options = {}) {
   const { graph } = await loadGraph(projectDirectory, options);
   assertAcyclicChangeRefinements(graph);
@@ -1271,6 +1284,7 @@ export async function readChangeStatus(projectDirectory, changeId, options = {})
     status: item.status ?? "unknown",
     actionable: isActionable(item, graph),
     finished: item.status === "closed",
+    title: displayTitle(item),
   };
 }
 
@@ -1304,6 +1318,7 @@ export async function readChangeOverview(projectDirectory, options = {}) {
       status: item.status ?? "unknown",
       actionable: isActionable(item, graph),
       next: NEXT_ACTION[item.status] ?? "?",
+      title: displayTitle(item),
     }));
 }
 

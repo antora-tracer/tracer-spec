@@ -149,6 +149,7 @@ tspec status --all [options]
 | `--playbook <path>` | Antora playbook to harvest for the graph. Defaults to the playbook `tspec.yml` names, then `antora-playbook.yml` at the project root.
 | `--docs <path>` | Read one AsciiDoc directory instead of the playbook. Overrides the playbook and the configured `docsRoot`.
 | `--all` | Report every change that is neither closed nor rejected, instead of one change.
+| `-t, --titles` | Append `title=<title>` to each reported line, naming the change&#8217;s stored title with its leading `<ID> — ` prefix removed. `tspec.yml`&#8217;s `status.titles` sets it for the project, and the flag overrides that setting.
 |===
 
 Pass one change ID, or `--all`; passing neither, or both, is an error.
@@ -163,7 +164,7 @@ The graph source is chosen so the graph is the one the site publishes:
 
 A playbook harvest needs a git worktree with at least one commit. The workflow asserts this itself rather than relying on Antora: a content source outside a git worktree, or one whose repository has no commit at `HEAD`, exits nonzero before the graph is built. A harvest that resolves to a commit but yields no items exits nonzero naming the playbook, rather than reporting an empty pass.
 
-The command reads the selected graph and prints one line containing only the change ID, its stored lifecycle status, and `actionable` and `finished` results. It never writes graph or task files or contacts a tracker.
+The command reads the selected graph and prints one line containing only the change ID, its stored lifecycle status, and `actionable` and `finished` results, plus the change title once titles are requested. It never writes graph or task files or contacts a tracker.
 
 With `--all` it prints one line per change that can still move, in the order `workflow.change.states` declares, then by ID:
 
@@ -171,6 +172,13 @@ With `--all` it prints one line per change that can still move, in the order `wo
 ----
 CHG-028 status=refined actionable=true next=accept
 CHG-030 status=proposed actionable=false next=refine-change
+----
+
+With `-t` or `--titles`, each line ends with the change title and its `ID — ` prefix removed:
+
+[source,bash]
+----
+CHG-030 status=proposed actionable=false next=refine-change title=Overview every unclosed change and its next action
 ----
 
 The terminal states are read from `workflow.change.transitions`: a state with no outgoing transition cannot move, so `closed` and `rejected` changes are the archive rather than the queue. `next` names the workflow action that advances the change, derived from its state:

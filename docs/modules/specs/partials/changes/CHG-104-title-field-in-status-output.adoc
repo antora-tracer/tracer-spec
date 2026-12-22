@@ -1,0 +1,8 @@
+[#CHG-104, item, role=change, status=closed, addresses=REQ-035 REQ-142 REQ-494 REQ-495 REQ-496, updates=DSP-009 DSP-013, externalId=4, title="Show the change title in the status output on request"]
+--
+Rationale:: `tspec status` prints the change ID beside the lifecycle fields, so a reader of `--all` must open the graph to learn what each change is. The graph holds the title already: `@antora-tracer/core` stores it ID-prefixed as `<ID> — <title>` on every item, and no command prints it. `REQ-039` and `REQ-142` fix the fields of the two status lines.
+
+Outcome:: `tspec status <change-id> -t` and `tspec status --all -t` append `title=<title>` to each line, with the stored `ID — ` prefix removed. `tspec.yml` gains a `status` block whose `titles` key defaults to off. An explicit `-t` or `--titles` overrides the setting, and the setting overrides the default. The CLI reference documents the option, the setting, and the two output shapes, and the configuration reference documents the key.
+
+Out-of-scope:: The stored title format, which stays ID-prefixed in the graph and in the pinned core. The default output, which keeps its fields and their order. Every command other than `status`, and every field other than the title. The wording of `REQ-039` and `REQ-041`, which say the status line holds only the ID, the status, `actionable`, and `finished`: refinement decides whether their successors restate that clause as the default field set.
+--

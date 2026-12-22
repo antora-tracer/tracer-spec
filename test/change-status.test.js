@@ -1540,3 +1540,42 @@ test('check --all reports nothing empty about a root that declares an item', (t)
   assert.equal(result.status, 0, result.stderr)
   assert.doesNotMatch(result.stderr, /empty-graph|unrecognized-declaration/)
 })
+
+test('reports the change title only when the flag or the project configuration asks for it', (t) => {
+  const directory = project(t, [
+    '[#CHG-TITLED, item, role=change, status=proposed, title="Draw the pi destination"]\n--\n\n--\n',
+    '[#CHG-UNTITLED, item, role=change, status=proposed]\n--\n\n--\n',
+    change('CHG-FLAT', 'proposed')
+  ].join('\n'))
+  const titled = 'CHG-TITLED status=proposed actionable=false finished=false title=Draw the pi destination'
+
+  const plain = run(directory, 'CHG-TITLED')
+  assert.equal(plain.status, 0, plain.stderr)
+  assert.equal(plain.stdout.trim(), 'CHG-TITLED status=proposed actionable=false finished=false')
+
+  const flagged = spawnSync(process.execPath, [cli, 'status', 'CHG-TITLED', '-t'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(flagged.status, 0, flagged.stderr)
+  assert.equal(flagged.stdout.trim(), titled)
+
+  const overview = spawnSync(process.execPath, [cli, 'status', '--all', '--titles'], { cwd: directory, encoding: 'utf8' })
+  assert.equal(overview.status, 0, overview.stderr)
+  assert.equal(
+    overview.stdout.trim().split('\n').join('|'),
+    'CHG-FLAT status=proposed actionable=false next=refine-change title=CHG-FLAT|'
+      + 'CHG-TITLED status=proposed actionable=false next=refine-change title=Draw the pi destination|'
+      + 'CHG-UNTITLED status=proposed actionable=false next=refine-change title=CHG-UNTITLED'
+  )
+
+  const plainOverview = spawnSync(process.execPath, [cli, 'status', '--all'], { cwd: directory, encoding: 'utf8' })
+  assert.match(plainOverview.stdout, /^CHG-TITLED status=proposed actionable=false next=refine-change$/m)
+
+  writeFileSync(join(directory, 'tspec.yml'), 'status:\n  titles: true\n')
+  const configured = run(directory, 'CHG-TITLED')
+  assert.equal(configured.status, 0, configured.stderr)
+  assert.equal(configured.stdout.trim(), titled)
+
+  writeFileSync(join(directory, 'tspec.yml'), 'status:\n  titles: "true"\n')
+  const quoted = run(directory, 'CHG-TITLED')
+  assert.equal(quoted.status, 0, quoted.stderr)
+  assert.equal(quoted.stdout.trim(), 'CHG-TITLED status=proposed actionable=false finished=false')
+})

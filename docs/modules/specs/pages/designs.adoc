@@ -345,4 +345,12 @@ include::partial$designs/DSN-086-atomicity-count-in-a-reviewed-set.adoc[]
 
 include::partial$designs/DSN-087-split-the-eleven-multi-obligation-requirements.adoc[]
 
+== CHG-104 — Show the change title in the status output on request
+
+include::partial$designs/DSN-088-title-field-in-status-output.adoc[]
+
+== CHG-106 — Align the status line field requirements with the title field
+
+include::partial$designs/DSN-089-status-line-field-requirements.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

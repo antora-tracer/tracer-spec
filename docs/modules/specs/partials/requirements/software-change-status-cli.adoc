@@ -1,11 +1,4 @@
-[#REQ-041, item, role=requirement, level=software, status=approved, refines=REQ-035 REQ-039, title="Report one change status record"]
---
-WHEN a user runs `tspec status <change-id>` from a project root and the ID resolves to a change, the system SHALL emit one status line containing only the change ID, persisted lifecycle status, actionable result, and finished result.
-
-Example: Given `CHG-014` has status `proposed`, when the user runs `tspec status CHG-014`, the output is `CHG-014 status=proposed actionable=false finished=false`.
---
-
-[#REQ-042, item, role=requirement, level=software, status=approved, refines=REQ-035 REQ-039, title="Reject IDs that do not identify changes"]
+[#REQ-042, item, role=requirement, level=software, status=approved, refines=REQ-035 REQ-494, title="Reject IDs that do not identify changes"]
 --
 IF the supplied ID does not resolve to exactly one item with role `change`, THEN the command SHALL exit with a nonzero status and write an error to standard error without writing a status line to standard output.
 
@@ -40,41 +33,41 @@ The status query SHALL NOT write to traceability graph files, temporary task fil
 Example: Running the status command leaves the project's graph and task files unchanged and performs no tracker operation.
 --
 
-[#REQ-047, item, role=requirement, level=software, status=approved, refines=REQ-039, title="Reject status results from duplicate item IDs"]
+[#REQ-047, item, role=requirement, level=software, status=approved, refines=REQ-494, title="Reject status results from duplicate item IDs"]
 --
 IF the project graph contains more than one definition for any item ID, THEN the status command SHALL exit nonzero and emit no status line.
 
 Example: Given a child change is defined twice in one document and the second definition contains a parent link, when the parent status is queried, the command exits nonzero without a status line.
 --
 
-[#REQ-306, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Resolve the status options relative to the invocation's working directory"]
+[#REQ-306, item, role=requirement, level=software, status=approved, refines=REQ-494, supersedes=REQ-048, title="Resolve the status options relative to the invocation's working directory"]
 --
 WHEN a user invokes `tspec status`, the system SHALL resolve `--config` or `-c`, `--docs`, and `--playbook` independently relative to the invocation's working directory.
 
 Example: From outside the project, when the user runs `tspec status CHG-004 --config project/traceability.yml --docs project/docs`, the result matches running the command from the project root with defaults.
 --
 
-[#REQ-307, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Select the local walk when `--docs` is explicit"]
+[#REQ-307, item, role=requirement, level=software, status=approved, refines=REQ-494, supersedes=REQ-048, title="Select the local walk when `--docs` is explicit"]
 --
 WHEN `tspec status` is given an explicit `--docs`, the system SHALL select the local walk over that directory in place of the playbook.
 --
 
-[#REQ-308, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Harvest the playbook that resolves"]
+[#REQ-308, item, role=requirement, level=software, status=approved, refines=REQ-494, supersedes=REQ-048, title="Harvest the playbook that resolves"]
 --
 WHEN `tspec status` gets no explicit `--docs`, the system SHALL harvest the playbook that resolves — the explicit `--playbook`, else `tspec.yml`&#8217;s `playbook`, else `antora-playbook.yml` when it exists.
 --
 
-[#REQ-309, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Fall back to the configured content root when no playbook resolves"]
+[#REQ-309, item, role=requirement, level=software, status=approved, refines=REQ-494, supersedes=REQ-048, title="Fall back to the configured content root when no playbook resolves"]
 --
 WHEN no playbook resolves, the system SHALL fall back to the local walk over `tspec.yml`&#8217;s `docsRoot`, else `docs`.
 --
 
-[#REQ-310, item, role=requirement, level=software, status=approved, refines=REQ-039, supersedes=REQ-048, title="Resolve the traceability configuration path"]
+[#REQ-310, item, role=requirement, level=software, status=approved, refines=REQ-494, supersedes=REQ-048, title="Resolve the traceability configuration path"]
 --
 The configuration path SHALL be the explicit `--config` when given, otherwise the path the resolved playbook declares, otherwise `traceability.yml`.
 --
 
-[#REQ-049, item, role=requirement, level=software, status=approved, refines=REQ-039, title="Reject unreadable status input paths"]
+[#REQ-049, item, role=requirement, level=software, status=approved, refines=REQ-494, title="Reject unreadable status input paths"]
 --
 IF the selected configuration or docs path cannot be read, THEN the command SHALL exit nonzero without printing a status line.
 
@@ -94,4 +87,33 @@ WHEN `tspec check <change-id>` runs over a change whose design realizes a requir
 [#REQ-249, item, role=requirement, level=software, status=approved, refines=REQ-247, title="Report an identifier a task names that the graph does not hold"]
 --
 WHEN `tspec check <change-id>` reads a task checklist, the system SHALL report each `REQ` or `DSN` identifier a task line names that the graph does not hold, and exit nonzero.
+--
+
+[#REQ-490, item, role=requirement, level=software, status=reviewed, refines=REQ-035 REQ-494, title="Append the change title to a requested status line"]
+--
+WHEN a user runs `tspec status <change-id> --titles` and the ID resolves to a change, the system SHALL append `title=<title>` to the status line, naming the change's stored title with a leading `<change-id> — ` removed.
+
+Example: Given `CHG-104` carries the stored title `CHG-104 — Show the change title in the status output on request`, when the user runs `tspec status CHG-104 --titles`, the output is `CHG-104 status=proposed actionable=false finished=false title=Show the change title in the status output on request`.
+--
+
+[#REQ-491, item, role=requirement, level=software, status=reviewed, refines=REQ-142 REQ-495, title="Append the change title to every line of the status overview"]
+--
+WHEN a user runs `tspec status --all --titles`, the system SHALL append `title=<title>` to every line it prints, naming that change's stored title with a leading `<change-id> — ` removed.
+--
+
+[#REQ-492, item, role=requirement, level=software, status=reviewed, refines=REQ-494, title="Print the change title when the project configuration asks for it"]
+--
+WHEN a user runs `tspec status` without `--titles` and `tspec.yml` holds a `status` block whose `titles` key is `true`, the system SHALL append `title=<title>` to every line it prints.
+--
+
+[#REQ-493, item, role=requirement, level=software, status=reviewed, refines=REQ-494, title="Print no title when neither the flag nor the configuration asks for one"]
+--
+WHEN a user runs `tspec status` without `--titles` and `tspec.yml` holds no `status.titles` key or holds it with a value other than `true`, the system SHALL print no `title=` field.
+--
+
+[#REQ-496, item, role=requirement, level=software, status=approved, supersedes=REQ-041, refines=REQ-035 REQ-494, title="Report one change status record"]
+--
+WHEN a user runs `tspec status <change-id>` from a project root and the ID resolves to a change, the system SHALL emit one status line containing the change ID, persisted lifecycle status, actionable result, and finished result, and the change's title only when the `--titles` option or a project `status.titles: true` setting asks for it.
+
+Example: Given `CHG-014` has status `proposed`, when the user runs `tspec status CHG-014`, the output is `CHG-014 status=proposed actionable=false finished=false`, and `title=Draw the pi destination` joins it only when the option or the setting asks for it.
 --

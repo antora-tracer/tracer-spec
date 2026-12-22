@@ -212,4 +212,8 @@ include::partial$changes/CHG-102-atomicity-count-in-a-reviewed-set.adoc[]
 
 include::partial$changes/CHG-103-split-the-eleven-multi-obligation-requirements.adoc[]
 
+include::partial$changes/CHG-104-title-field-in-status-output.adoc[]
+
+include::partial$changes/CHG-106-status-line-field-requirements.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]
