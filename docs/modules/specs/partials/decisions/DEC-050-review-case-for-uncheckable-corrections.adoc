@@ -1,4 +1,4 @@
-[#DEC-050, item, role=decision, kind=business, status=proposed, recorded_by=CHG-107, leads_to=REQ-504 REQ-510, title="Keep a correction no expectation covers as a review case"]
+[#DEC-050, item, role=decision, kind=business, status=proposed, recorded_by=CHG-107, leads_to=REQ-510, title="Keep a correction no expectation covers as a review case"]
 --
 Context:: The scenario runner checks a fixed vocabulary of expectations (`assistant_contains`, `file_contains`, `workspace_changed_under`, `exit_code`, and others). Many corrections are about reasoning or wording, which no matcher in that vocabulary can tell apart.
 Options::
