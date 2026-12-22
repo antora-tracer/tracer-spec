@@ -30,6 +30,10 @@ Implement an accepted change.
 - Do not modify requirements in place; if a requirement's meaning changes, supersede it.
 - Do not mark the arc42 baseline as current until the implemented architecture has been reconciled during archive.
 
+## Corrections
+
+When the user corrects how this stage behaves, invoke `tspec-capture-feedback` before the stage finishes: it records the correction and its evidence in the feedback log, and it is the only writer of that log.
+
 ## Attached technique skills
 
 When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.

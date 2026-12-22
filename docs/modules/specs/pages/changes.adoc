@@ -216,4 +216,6 @@ include::partial$changes/CHG-104-title-field-in-status-output.adoc[]
 
 include::partial$changes/CHG-106-status-line-field-requirements.adoc[]
 
+include::partial$changes/CHG-107-improve-skills-from-feedback.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

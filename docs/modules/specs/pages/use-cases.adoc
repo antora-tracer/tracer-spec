@@ -47,4 +47,8 @@ include::partial$use-cases/UC-007-refine-change-traces-tasks.adoc[]
 
 include::partial$use-cases/UC-008-allocate-identifiers-from-an-allocator.adoc[]
 
+include::partial$use-cases/UC-033-capture-user-correction.adoc[]
+
+include::partial$use-cases/UC-034-improve-skill-from-feedback.adoc[]
+
 include::partial$use-cases/superseded.adoc[opts=optional]

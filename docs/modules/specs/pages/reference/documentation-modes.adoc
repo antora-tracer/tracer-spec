@@ -18,6 +18,9 @@ DEC-022 records the authoring-guidance pages as reference mode, which is why the
 | `how-to/refine-a-change.adoc` — xref:how-to/refine-a-change.adoc[Refine a Change] | How-to
 | `how-to/drive-the-workflow.adoc` — xref:how-to/drive-the-workflow.adoc[Drive the Workflow] | How-to
 | `how-to/evaluate-workflow-skills.adoc` — xref:how-to/evaluate-workflow-skills.adoc[Evaluate Workflow Skills] | How-to
+| `how-to/improve-a-skill-from-feedback.adoc` — xref:how-to/improve-a-skill-from-feedback.adoc[Improve a Skill from Feedback] | How-to
+| `how-to/attach-a-technique-skill.adoc` — xref:how-to/attach-a-technique-skill.adoc[Attach a Technique Skill] | How-to
+| `how-to/release-the-package.adoc` — xref:how-to/release-the-package.adoc[Release the Package] | How-to
 
 | `reference/cli.adoc` — xref:reference/cli.adoc[CLI] | Reference
 | `reference/config.adoc` — xref:reference/config.adoc[Configuration] | Reference

@@ -1,0 +1,29 @@
+[#UC-034, item, role=use_case, leads_to=REQ-503 REQ-504 REQ-505 REQ-506 REQ-507 REQ-508 REQ-509 REQ-510, realizes=REQ-503 REQ-504 REQ-505 REQ-506 REQ-507 REQ-508 REQ-509 REQ-510, externalId=9, title="Skill maintainer improves a skill from a recorded correction"]
+--
+.Use Case: Skill maintainer improves a skill from a recorded correction
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-034
+| Title | Skill maintainer improves a skill from a recorded correction
+| Goal | The maintainer changes a shipped skill only when the change answers a recorded correction and costs no evaluated behaviour
+| Primary Actor | Skill maintainer (assumption: the person who improves the shipped workflow skills)
+| Preconditions | A recorded feedback entry names a shipped skill whose scenario suite exists
+| Trigger | A recorded correction for that skill recurs, or the maintainer selects a recorded entry to act on
+| Basic Flow |
+. The maintainer selects the recorded correction to act on
+. The workflow adds one scenario for the corrected behaviour to the skill's suite and reports whether the skill's current text passes it
+. The maintainer changes the skill text
+. The workflow compares each scenario's result under the change with its result for the skill's previous version, and reports the scenarios the change turns from pass to fail
+. The maintainer keeps the change or revises it
+| Alternate Flows |
+. The current text already passes the new scenario — the workflow reports the correction as already covered and no skill file changes
+. No declared expectation covers the correction — the workflow adds it as a review case and a person reads its transcript when the skill changes
+| Exception Flows |
+. The skill's scenario suite cannot run — the workflow reports the failure and no skill file changes
+| Success Postconditions | The skill text carries the correction, the new scenario carries a declared expectation or is a review case, and no earlier scenario regressed
+| Minimal Guarantee | A change that turns a scenario from pass to fail is not presented as an improvement
+| Priority | High
+| Frequency | For each skill change made from recorded feedback
+| Notes | The maintainer approves the change; the workflow supplies the evidence. Open at refinement (2026-12-22): what makes two recorded corrections the same for REQ-507, and where entries live
+|===
+--

@@ -40,6 +40,10 @@ Archive (close) a verified change.
 - The conformance verification is read-only and independent of the proposing and implementing agent; never close on a NOT-satisfied verdict, a STALE design specification, or a stale architecture baseline.
 - The durable residue of the change (its items and relations) stays in the graph; only `tspec/` is removed.
 
+## Corrections
+
+When the user corrects how this stage behaves, invoke `tspec-capture-feedback` before the stage finishes: it records the correction and its evidence in the feedback log, and it is the only writer of that log.
+
 ## Attached technique skills
 
 When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.

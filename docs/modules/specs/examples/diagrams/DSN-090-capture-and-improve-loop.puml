@@ -1,0 +1,35 @@
+@startuml
+title capture a correction and improve the skill it names
+skinparam defaultTextAlignment center
+
+start
+:tspec-capture-feedback reads the session,
+after a stage hands a correction off to it
+or the user invokes it;
+if (the correction names a shipped stage skill?) then (no)
+  :record the entry as unmatched
+  and report it apart from the entries that name a skill;
+  stop
+else (yes)
+endif
+:append one entry to evals/feedback/entries.jsonl:
+the stage skill, the correction, the evidence, and the date;
+if (an entry for that skill records the same correction,
+after normalization or through a link?) then (no)
+  stop
+else (yes)
+endif
+:report the entry as a candidate scenario;
+:append to skills/<skill>/evals/evals.json one case
+carrying the corrected behaviour and feedback=<entry>;
+if (the case declares an expectation?) then (no)
+  :report the case as carrying no machine-checkable
+  expectation, with its transcript retained;
+else (yes)
+endif
+:the maintainer edits skills/<skill>/SKILL.md;
+:run node scripts/evaluate-skills.js --skill <name> --compare <previous report>;
+:report each scenario's result beside the previous run's,
+and list the scenarios turned from pass to fail;
+stop
+@enduml

@@ -14,7 +14,7 @@ This repository holds `asd-ste100` at `.agents/skills/asd-ste100/` and pins its 
 Keep technique skills at project scope.
 `tspec check --all` probes the project harness directories, so an attachment a teammate's checkout cannot resolve fails the check.
 
-Install the nine workflow skills at project scope as well, because the check reports a stage key that no project harness directory holds.
+Install the ten workflow skills at project scope as well, because the check reports a stage key that no project harness directory holds.
 For a project driven through the shared `.agents` directory:
 
 [source,bash]
@@ -22,7 +22,7 @@ For a project driven through the shared `.agents` directory:
 npx tspec install --scope project --tools agents
 ----
 
-`tspec install` writes the nine workflow skills only, so `--force` never replaces a technique skill.
+`tspec install` writes the ten workflow skills only, so `--force` never replaces a technique skill.
 
 == Declare the attachment
 

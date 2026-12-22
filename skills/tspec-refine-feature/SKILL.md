@@ -46,6 +46,10 @@ Per-item writing rules (specific actor, one SHALL, the `Solution prescription` c
 - Ticket description summarizes graph references; it does not replace the graph or carry a second full copy of the requirements.
 - Never create a feature ticket, set estimates, or change backlog/status state.
 
+## Corrections
+
+When the user corrects how this stage behaves, invoke `tspec-capture-feedback` before the stage finishes: it records the correction and its evidence in the feedback log, and it is the only writer of that log.
+
 ## Attached technique skills
 
 When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.

@@ -1,0 +1,23 @@
+[#UC-033, item, role=use_case, leads_to=REQ-500 REQ-501 REQ-502, realizes=REQ-500 REQ-501 REQ-502, externalId=9, title="Skill maintainer captures a user correction of a workflow stage"]
+--
+.Use Case: Skill maintainer captures a user correction of a workflow stage
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-033
+| Title | Skill maintainer captures a user correction of a workflow stage
+| Goal | The maintainer keeps what a user corrected while running a stage, so a later skill change can rest on that correction and its evidence
+| Primary Actor | Skill maintainer (assumption: the person who improves the shipped workflow skills)
+| Preconditions | A shipped stage skill is running, and the user has corrected how the agent followed it
+| Trigger | The user corrects an agent that is running a workflow stage
+| Basic Flow |
+. The workflow records the correction as a feedback entry that names the stage skill, the correction, and the evidence of the corrected behaviour
+. The maintainer reviews the recorded entries and the corrections they carry
+| Alternate Flows | The user withdraws a correction — the entry is removed and nothing downstream refers to it
+| Exception Flows | The correction applies to no shipped stage skill — the workflow reports it as unmatched feedback for triage instead of attaching it to a skill
+| Success Postconditions | Every correction the maintainer keeps is recorded with the evidence of the corrected behaviour, and each scenario a suite later gains names the entry it came from
+| Minimal Guarantee | A correction that is not recorded leaves the shipped skills and their scenario suites unchanged
+| Priority | High
+| Frequency | For each correction a user makes during a workflow stage
+| Notes | Capture is a dedicated workflow skill, invoked directly and handed off to by the stage that received the correction, so each of the six stage skills that load `stageSkills` gains a handoff line (assumption, 2026-12-22). The entry log, not the capture trigger, is what the loop reads, so unattended capture can be added later behind the same log. Where entries live, and what makes two corrections the same, stay open for the change that implements this. The tenth shipped skill made the "nine workflow skills" statements stale, so the change that added it superseded REQ-022 and REQ-024 with REQ-522 and REQ-523. The ticket is external issue 9
+|===
+--

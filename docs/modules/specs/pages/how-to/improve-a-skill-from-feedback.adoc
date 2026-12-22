@@ -1,0 +1,53 @@
+= How to Improve a Skill from Feedback
+
+include::partial$documentation/DOC-023-improve-a-skill-from-feedback.adoc[]
+
+A correction from a user is evidence about a shipped skill: the behaviour the stage prescribes is not the behaviour the user expected. This guide records that correction, turns it into a scenario, and keeps a skill change only when the suite accepts it.
+
+== 1. Record the correction
+
+Run the capture skill at the end of the session that received the correction, or let the stage that received it hand the correction off:
+
+[source,bash]
+----
+tspec-capture-feedback tspec-refine-change
+----
+
+It appends one entry to `evals/feedback/entries.jsonl`, naming the stage skill, the correction in the user's own words, the evidence of the corrected behaviour, and the date. A correction that applies to no shipped workflow skill takes `skill: null` and is reported apart as unmatched.
+
+== 2. Read the candidates
+
+Run the same skill with no argument to group the log and report what it holds:
+
+[source,bash]
+----
+tspec-capture-feedback
+----
+
+An entry whose correction repeats an earlier entry for the same skill — the text matches after case folding and whitespace normalization, or one entry's `id` names the other — is reported as a candidate scenario. A paraphrase is not matched automatically, so act on it by selecting it.
+
+== 3. Add the scenario
+
+Selecting an entry makes the skill append one case to that skill's suite, `skills/<skill>/evals/evals.json`:
+
+* `prompt` carries the correction.
+* `expectations` lists expectation objects the runner declares — `configuration`, `type`, `value`, and `text` — or stays empty when no declared expectation covers the correction. An empty list makes the case a review case, whose transcript is the evidence a person reads.
+* `feedback` names the entry the case came from.
+
+The skill writes the log and that suite; it never edits a skill's `SKILL.md`.
+
+== 4. Change the skill and compare
+
+Edit the skill, run its suite, and compare the new report with the report from before the edit:
+
+[source,bash]
+----
+node scripts/evaluate-skills.js --skill <skill> --output eval-results/<skill>-before
+node scripts/evaluate-skills.js --skill <skill> --compare eval-results/<skill>-before
+----
+
+The comparison states every scenario's result beside the previous run's and lists the scenarios the change turns from pass to fail. A change that regresses a scenario is not an improvement; revise it or drop it.
+
+== 5. Refresh the installed copies
+
+`tspec install --tools <ids>` copies the changed skill into each harness directory. The installed copies are not tracked, so they are refreshed rather than edited, and `tspec install --dry-run` reports one that differs from the shipped source.

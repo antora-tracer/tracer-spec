@@ -1,0 +1,17 @@
+[#DEC-049, item, role=decision, kind=business, status=proposed, recorded_by=CHG-107, leads_to=REQ-500 REQ-502, title="Capture corrections in a workflow skill rather than a harness hook"]
+--
+Context:: REQ-500 records a correction as a feedback entry, but nothing fixes where that capture happens, and the repository installs its skills into up to five harness directories whose hook formats differ.
+Options::
+* Let each stage skill carry the capture step.
+** Good: no new skill and no new command.
+** Bad: nine skill bodies change, and the entry format, recurrence count, and triage live in six places.
+* Ship a tenth workflow skill that owns capture, invoked directly and handed off to by the stages.
+** Good: one owner with one eval suite, harness-neutral, installed and drift-reported like the other skills.
+** Bad: a tenth skill to document, install, and evaluate; the "nine workflow skills" statements go stale; capture still needs invocation.
+* Install a hook per harness, so capture does not depend on an agent deciding to record.
+** Good: capture independent of the agent.
+** Bad: harness-specific code and settings merges in the install path, and no coverage from the repository's scenario runner.
+Decision:: Ship a tenth workflow skill that owns capture, invoked directly and handed off to by the stage skills that received the correction.
+Rationale:: The repository's installation and evaluation discipline rests on harness-neutral data files; a hook would be its first per-harness code and would fall outside the scenario runner. The entry log, not the capture trigger, is what the loop reads, so a hook can be added later behind the same log.
+Consequences:: `tspec install` must install the tenth skill; the site and the README statements that name nine skills were superseded with REQ-022 and REQ-024 by REQ-522 and REQ-523; each of the six `stageSkills`-loading stage skills gains a handoff line; unattended capture stays unavailable until a hook is added.
+--

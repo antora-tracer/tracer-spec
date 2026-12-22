@@ -51,6 +51,10 @@ The one rule still to be written lives in the pinned engine, tracked in `plans/r
 - Do not create external tickets, update ticket descriptions/status/estimates, or require epics/stories.
 - Keep behavior scenarios in requirement prose; use distinct test items only when requested.
 
+## Corrections
+
+When the user corrects how this stage behaves, invoke `tspec-capture-feedback` before the stage finishes: it records the correction and its evidence in the feedback log, and it is the only writer of that log.
+
 ## Attached technique skills
 
 When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.

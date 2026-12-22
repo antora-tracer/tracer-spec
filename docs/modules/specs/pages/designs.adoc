@@ -353,4 +353,8 @@ include::partial$designs/DSN-088-title-field-in-status-output.adoc[]
 
 include::partial$designs/DSN-089-status-line-field-requirements.adoc[]
 
+== CHG-107 — Capture user corrections and improve the shipped skills from them
+
+include::partial$designs/DSN-090-capture-and-improve-loop.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]
