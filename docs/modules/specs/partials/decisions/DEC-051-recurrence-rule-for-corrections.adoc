@@ -1,0 +1,17 @@
+[#DEC-051, item, role=decision, kind=business, status=proposed, recorded_by=CHG-107, leads_to=REQ-514, title="Count a correction as recurring on normalized text or a declared link"]
+--
+Context:: The recurrence count that REQ-507 asks for cannot be computed without a rule for when two recorded corrections are the same, and a rule that is not decidable makes the candidate list a reader cannot check.
+Options::
+* Compare the correction text after case folding and whitespace normalization only.
+** Good: decidable, cheap, reproducible.
+** Bad: a paraphrase is never counted, so a correction that recurs in new words stays unrecognized.
+* Compare normalized text, and treat two entries as the same when one names the other.
+** Good: decidable and reproducible, with an explicit route for a paraphrase the maintainer recognizes.
+** Bad: the route depends on the maintainer noticing the repetition.
+* Ask a model to judge sameness when a correction is captured.
+** Good: catches paraphrases without the maintainer.
+** Bad: the count stops being reproducible, so the same log can yield different candidate sets.
+Decision:: Compare normalized text, and treat two entries as the same correction when one names the other.
+Rationale:: The count feeds a candidate list that a person reviews, so the rule must be explainable and reproducible; the declared link covers the paraphrase without making the count depend on a model verdict.
+Consequences:: The normalization becomes part of the capture skill's contract; the declared link is the loop's only manual step; an unlinked paraphrase stays uncounted, so a candidate scenario can be missed.
+--

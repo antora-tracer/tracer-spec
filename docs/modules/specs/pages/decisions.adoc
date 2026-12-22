@@ -110,4 +110,8 @@ include::partial$decisions/DEC-049-capture-corrections-in-a-workflow-skill.adoc[
 
 include::partial$decisions/DEC-050-review-case-for-uncheckable-corrections.adoc[]
 
+include::partial$decisions/DEC-051-recurrence-rule-for-corrections.adoc[]
+
+include::partial$decisions/DEC-052-feedback-log-in-the-repository.adoc[]
+
 include::partial$decisions/superseded.adoc[opts=optional]
