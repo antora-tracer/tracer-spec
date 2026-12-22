@@ -6,5 +6,5 @@ Out-of-scope:: A harness hook that captures corrections without an agent decidin
 
 Superseded Requirements::
 
-* REQ-022 and REQ-024 state "nine workflow skills"; a tenth skill makes both stale, so the change supersedes each with a successor that states the set it documents.
+* REQ-022 and REQ-024 state "nine workflow skills"; a tenth skill makes both stale, so the change supersedes each with a successor that states the set it documents. Change refinement records the successors, together with the documentation statements that name nine skills: `reference/skills.adoc`, `how-to/scaffold-project.adoc`, and `how-to/attach-a-technique-skill.adoc`.
 --
