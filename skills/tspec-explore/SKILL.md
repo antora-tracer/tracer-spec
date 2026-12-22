@@ -38,6 +38,10 @@ If no change is warranted, state why. Distinguish an existing item that already 
 
 Do not write anything durable.
 
+## Corrections
+
+When the user corrects how this stage behaves, invoke `tspec-capture-feedback` before the stage finishes: it records the correction and its evidence in the feedback log, and it is the only writer of that log.
+
 ## Attached technique skills
 
 When the project attaches technique skills to this stage under `stageSkills` in `tspec.yml`, load each attached skill the project holds before doing the stage's work.
