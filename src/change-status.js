@@ -1009,6 +1009,85 @@ export async function checkGraphRules(projectDirectory, options = {}) {
     }
   }
 
+  // A requirement states one obligation so a single verdict decides it. A body
+  // that states several SHALLs is not by itself wrong — "and" can join two
+  // aspects of one outcome — so the count is a ratchet rather than a verdict:
+  // every live offender must be named in `atomicityReview` before the graph
+  // passes, and a name that is no longer an offender must come out, so the
+  // reviewed set lives where a check reads it instead of in prose that rots
+  // when the graph moves. A project that declares no list gets no report, the
+  // same opt-in shape `stageSkills` has. REQ-303 states the obligation.
+  const atomicityReview = readTspecConfig(projectDirectory)?.atomicityReview;
+  if (Array.isArray(atomicityReview)) {
+    const contentByPath = new Map();
+    for (const file of files ?? []) {
+      contentByPath.set(
+        resolve(file.sourceRoot ?? docsRoot, file.path),
+        String(file.content ?? ""),
+      );
+    }
+    const liveRequirements = graph
+      .getItemsByRole("requirement")
+      .filter((item) => item.status !== "superseded");
+    const offenders = new Set();
+    for (const item of liveRequirements) {
+      const content = item.sourceFile
+        ? contentByPath.get(resolve(item.sourceRoot ?? docsRoot, item.sourceFile))
+        : undefined;
+      // `itemBlockBoundsAtLine` reads the block the parser read, so a header it
+      // dropped yields no body here rather than a neighbouring item's body.
+      const body = content ? itemBlockBoundsAtLine(content, item.sourceLine)?.bodyText : undefined;
+      // An `Example:` paragraph illustrates the obligation, so a SHALL in one
+      // talks about the rule rather than stating a second obligation. Counting
+      // the whole body would make a one-obligation item an offender that no
+      // reviewed set can honestly name, so the count reads the text outside
+      // every such paragraph — the labelled line and the lines it runs on, up
+      // to the blank line that ends it.
+      const normative = [];
+      let inExample = false;
+      for (const line of (body ?? "").split("\n")) {
+        if (/^\s*Example:/.test(line)) {
+          inExample = true;
+        } else if (inExample && line.trim() !== "") {
+          continue;
+        } else {
+          inExample = false;
+          normative.push(line);
+        }
+      }
+      if ((normative.join("\n").match(/\bSHALL\b/g) ?? []).length > 1) offenders.add(item.id);
+    }
+    const liveIds = new Set(liveRequirements.map((item) => item.id));
+    const acknowledged = new Set(
+      atomicityReview.map((id) => String(id).trim()).filter(Boolean),
+    );
+    for (const id of offenders) {
+      if (acknowledged.has(id)) continue;
+      violations.push({
+        rule: "requirement-atomicity",
+        id,
+        message:
+          "states more than one obligation; split it into atomic successors, or name it in 'atomicityReview' in tspec.yml to record the decision to leave it unsplit",
+      });
+    }
+    for (const id of acknowledged) {
+      if (!liveIds.has(id)) {
+        violations.push({
+          rule: "requirement-atomicity",
+          id,
+          message:
+            "'atomicityReview' names it, but the graph holds no live requirement with that id; remove the name",
+        });
+      } else if (!offenders.has(id)) {
+        violations.push({
+          rule: "requirement-atomicity",
+          id,
+          message: "'atomicityReview' names it, but its body states one obligation; remove the name",
+        });
+      }
+    }
+  }
+
   // A project attaches its own technique skills to a workflow stage, and the
   // stage skills are the only readers of that mapping: a name the project does
   // not hold, a skill that declares another stage, a stage key that names no

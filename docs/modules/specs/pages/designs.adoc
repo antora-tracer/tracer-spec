@@ -337,4 +337,8 @@ include::partial$designs/DSN-084-superseded-coverage-count.adoc[]
 
 include::partial$designs/DSN-085-split-the-last-multi-obligation-requirements.adoc[]
 
+== CHG-102 — Keep the multi-obligation count in a reviewed set the check reads
+
+include::partial$designs/DSN-086-atomicity-count-in-a-reviewed-set.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

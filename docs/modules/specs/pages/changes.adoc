@@ -208,4 +208,6 @@ include::partial$changes/CHG-100-superseded-coverage-count.adoc[]
 
 include::partial$changes/CHG-101-split-the-last-multi-obligation-requirements.adoc[]
 
+include::partial$changes/CHG-102-atomicity-count-in-a-reviewed-set.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

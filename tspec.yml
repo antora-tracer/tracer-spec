@@ -23,6 +23,26 @@ stageSkills:
   tspec-apply-change: [asd-ste100]
   tspec-archive: [asd-ste100]
 
+# Requirement ids the check must not report although they state more than one
+# obligation. Naming one records a decision to leave it unsplit, so each name is
+# a debt a review settles rather than an approval. `tspec check --all` reports a
+# live requirement that states several obligations and is not named here, and a
+# name here that is no longer such a requirement, so the list cannot go stale
+# unnoticed. Optional: a project that declares none gets no report.
+# DEC-047 records why the count moved into the check.
+atomicityReview:
+  - REQ-016
+  - REQ-048
+  - REQ-180
+  - REQ-210
+  - REQ-255
+  - REQ-283
+  - REQ-284
+  - REQ-288
+  - REQ-289
+  - REQ-292
+  - REQ-294
+
 tracker:
   # none | github | jira | forgejo
   provider: none

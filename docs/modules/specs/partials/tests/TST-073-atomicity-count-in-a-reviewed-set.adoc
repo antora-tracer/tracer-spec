@@ -1,0 +1,8 @@
+[#TST-073, item, role=test, verifies=REQ-303, title="Report a multi-obligation requirement the reviewed set does not name"]
+--
+Test method: Run `tspec check --all` in a throwaway project that declares `atomicityReview` in `tspec.yml` and holds requirement items with one and with two `SHALL`s. Compare the reported identifiers and the exit status against the set. Then remove a name from the set, and change a named item to one `SHALL`, and run again.
+
+Expected evidence: A live requirement that states two `SHALL`s and is not in the set is reported as `requirement-atomicity`, and the command exits nonzero. A name in the set that the graph does not hold is reported, and a name in the set whose body now states one `SHALL` is reported. A set that agrees with the graph prints `graph rules=ok` and exits 0. A project with no `atomicityReview` key reports nothing, whatever its requirements state. A `superseded` requirement that states two `SHALL`s is not reported. A requirement that states one `SHALL` and mentions `SHALL` again inside its `Example:` paragraph, on a wrapped line as well as on the labelled one, is not reported, because a mention is not an obligation. `test/requirement-atomicity.test.js` carries one case per direction.
+
+Automated test path: `node --test test/requirement-atomicity.test.js`; `tspec check --all` in this repository, which declares the eleven items in `atomicityReview`.
+--

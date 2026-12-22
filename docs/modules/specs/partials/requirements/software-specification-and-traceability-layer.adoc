@@ -468,3 +468,10 @@ The repository and the scaffold SHALL exclude an installed copy of a shipped wor
 
 Example: Given the CLI declares `.omp/skills`, `.claude/skills`, `.agents/skills`, and `.pi/skills` as project-scope skill destinations, when a reader runs `tspec install --scope project --tools all` in the repository and in a freshly scaffolded project, then `git status` names no installed copy.
 --
+
+[#REQ-303, item, role=requirement, level=software, status=approved, refines=REQ-069, title="Keep the reviewed multi-obligation set in agreement with the graph"]
+--
+WHEN `tspec check --all` reads a project that declares an `atomicityReview` set, the system SHALL report each live requirement that states more than one obligation and is not in the set, and each name in the set that is no longer such a requirement, and exit nonzero.
+
+Example: Given `tspec.yml` declares `atomicityReview: [REQ-001]`, and the graph holds a two-SHALL `REQ-001` beside a two-SHALL `REQ-002`, when `tspec check --all` runs, it names `REQ-002` as unreviewed, then exits nonzero. When a later change splits `REQ-001`, the same run names `REQ-001` as no longer multi-obligation.
+--
