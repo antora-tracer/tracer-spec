@@ -1,0 +1,17 @@
+[#DEC-050, item, role=decision, kind=business, status=proposed, recorded_by=CHG-107, leads_to=REQ-504 REQ-510, title="Keep a correction no expectation covers as a review case"]
+--
+Context:: The scenario runner checks a fixed vocabulary of expectations (`assistant_contains`, `file_contains`, `workspace_changed_under`, `exit_code`, and others). Many corrections are about reasoning or wording, which no matcher in that vocabulary can tell apart.
+Options::
+* Record the correction as unsettled and change no skill text.
+** Good: the loop never claims evidence it does not have.
+** Bad: a recurring correction is recorded and never acted on.
+* Add it as a review case with no machine-checkable expectation, and let its transcript be the evidence a person reads.
+** Good: no runner change, and the correction stays visible where the skill changes.
+** Bad: the evidence is judgement rather than a pass or fail.
+* Extend the expectation vocabulary until prose corrections become machine-checkable.
+** Good: more corrections gain machine evidence.
+** Bad: real runner work that does not converge for a correction about reasoning.
+Decision:: Add such a correction as a review case whose evidence is its transcript, and report it for review.
+Rationale:: The transcript already exists — the runner executes the case and retains it in either configuration — and extending the vocabulary cannot decide a question about reasoning, so the effort would buy no evidence.
+Consequences:: A review case passes vacuously, so a person reads its transcript when the skill changes; REQ-510 states the obligation.
+--

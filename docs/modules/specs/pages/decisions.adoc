@@ -106,4 +106,8 @@ include::partial$decisions/DEC-041-delivered-states-declared.adoc[]
 
 include::partial$decisions/DEC-042-in-progress-verdict.adoc[]
 
+include::partial$decisions/DEC-049-capture-corrections-in-a-workflow-skill.adoc[]
+
+include::partial$decisions/DEC-050-review-case-for-uncheckable-corrections.adoc[]
+
 include::partial$decisions/superseded.adoc[opts=optional]
