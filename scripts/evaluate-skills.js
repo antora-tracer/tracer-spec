@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { spawn, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const configurations = ["with_skill", "without_skill"];
@@ -27,8 +27,8 @@ function parseArgs(argv) {
   const options = {};
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (!["--skill", "--scenario", "--output", "--model", "--claude"].includes(arg) || !argv[i + 1]) {
-      throw new Error("Usage: node scripts/evaluate-skills.js --skill <name> [--scenario <file>] [--output <dir>] [--model <id>] [--claude <executable>]");
+    if (!["--skill", "--scenario", "--output", "--model", "--claude", "--compare"].includes(arg) || !argv[i + 1]) {
+      throw new Error("Usage: node scripts/evaluate-skills.js --skill <name> [--scenario <file>] [--output <dir>] [--model <id>] [--claude <executable>] [--compare <report-dir>]");
     }
     options[arg.slice(2)] = argv[++i];
   }
@@ -175,6 +175,44 @@ function checkExpectation(expectation, run, workspace) {
   throw new Error(`Unsupported expectation type: ${type}`);
 }
 
+export function compareRuns(previous, current) {
+  const previousCases = new Map((previous?.evaluations ?? []).map((item) => [item.id, item]));
+  const deltas = [];
+  const regressions = [];
+  for (const item of current?.evaluations ?? []) {
+    const before = previousCases.get(item.id);
+    if (!before) {
+      deltas.push({ id: item.id, name: item.name, configuration: null, text: null, from: null, to: null, note: "absent from the previous report" });
+      continue;
+    }
+    for (const configuration of configurations) {
+      const beforeByText = new Map((before.configurations?.[configuration]?.expectations ?? []).map((check) => [check.text, check.passed]));
+      for (const check of item.configurations?.[configuration]?.expectations ?? []) {
+        const from = beforeByText.has(check.text) ? beforeByText.get(check.text) : null;
+        if (from === check.passed) continue;
+        const delta = { id: item.id, name: item.name, configuration, text: check.text, from, to: check.passed, note: null };
+        deltas.push(delta);
+        if (from === true && check.passed === false) regressions.push(delta);
+      }
+    }
+  }
+  return { deltas, regressions };
+}
+
+export function renderComparison(comparison, previousLabel) {
+  const word = (value) => (value === null ? "no previous result" : value ? "pass" : "fail");
+  const line = (delta) => `- ${delta.name} [${delta.configuration ?? "-"}]: ${delta.text ?? delta.note} — ${word(delta.from)} -> ${word(delta.to)}`;
+  return [
+    `## Comparison with ${previousLabel}`,
+    "",
+    comparison.regressions.length ? "Scenarios turned from pass to fail:" : "No scenario turned from pass to fail.",
+    ...comparison.regressions.map(line),
+    "",
+    comparison.deltas.length ? "Every result that changed against the previous run:" : "No result changed against the previous run.",
+    ...comparison.deltas.map(line),
+  ].join("\n");
+}
+
 function writeJson(file, value) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
@@ -221,7 +259,7 @@ async function main() {
     const fixture = safePath(repo, evaluation.fixture);
     if (!existsSync(fixture) || !statSync(fixture).isDirectory()) throw new Error(`Fixture directory not found: ${fixture}`);
     const evalRoot = join(outputRoot, `eval-${evaluation.id}`);
-    const caseResult = { id: evaluation.id, name: evaluation.name, prompt: evaluation.prompt, expected_output: evaluation.expected_output ?? "", configurations: {} };
+    const caseResult = { id: evaluation.id, name: evaluation.name, prompt: evaluation.prompt, expected_output: evaluation.expected_output ?? "", feedback: evaluation.feedback ?? null, reviewCase: evaluation.expectations.length === 0, configurations: {} };
     for (const configuration of configurations) {
       const tempRoot = mkdtempSync(join(tmpdir(), `tspec-eval-${options.skill}-`));
       try {
@@ -265,12 +303,24 @@ async function main() {
   }));
   const benchmark = { metadata: { skillName: options.skill, scenarioFile: relative(repo, scenarioFile), model: options.model ?? results[0]?.configurations.with_skill?.model ?? "CLI default", claudeVersion: version.stdout.trim(), timestamp }, summary, evaluations: results };
   writeJson(join(outputRoot, "benchmark.json"), benchmark);
+  if (options.compare) {
+    const previousRoot = resolve(options.compare);
+    const previousFile = join(previousRoot, "benchmark.json");
+    if (!existsSync(previousFile)) throw new Error(`Previous report has no benchmark.json: ${previousFile}`);
+    const comparison = compareRuns(JSON.parse(readFileSync(previousFile, "utf8")), benchmark);
+    writeJson(join(outputRoot, "comparison.json"), comparison);
+    const rendered = renderComparison(comparison, relative(repo, previousRoot) || previousRoot);
+    writeFileSync(join(outputRoot, "comparison.md"), `${rendered}\n`);
+    console.log(rendered);
+  }
   const markdown = [
     `# Skill evaluation: ${options.skill}`, "", `Model: ${benchmark.metadata.model} (${benchmark.metadata.claudeVersion})`, `Started: ${timestamp}`, "",
     "| Configuration | Passed | Failed | Pass rate | Runtime (s) |", "|---|---:|---:|---:|---:|",
     ...configurations.map((configuration) => { const item = summary[configuration]; return `| ${configuration} | ${item.passed} | ${item.failed} | ${item.passRate === null ? "n/a" : `${(item.passRate * 100).toFixed(0)}%`} | ${(item.durationMs / 1000).toFixed(1)} |`; }),
     "", ...results.flatMap((item) => [`## ${item.name}`, "", item.expected_output, "", `Prompt: ${item.prompt}`, "", ...configurations.flatMap((configuration) => { const run = item.configurations[configuration]; return [`### ${configuration}`, "", ...run.expectations.map((check) => `- ${check.passed ? "PASS" : "FAIL"}: ${check.text} — ${check.evidence}`), `- Exit code: ${run.exitCode}; runtime: ${(run.durationMs / 1000).toFixed(1)}s`, ""]; })]),
     "Qualitative review: compare the saved transcripts; automated checks do not assess reasoning quality.\n",
+    ...results.filter((item) => item.reviewCase).map((item) => `Review case: ${item.name} carries no machine-checkable expectation; read its saved transcript.\n`),
+    ...results.filter((item) => item.feedback).map((item) => `Feedback entry: ${item.name} came from ${item.feedback}.\n`),
   ].join("\n");
   writeFileSync(join(outputRoot, "benchmark.md"), markdown);
   console.log(`Results: ${outputRoot}`);
@@ -278,4 +328,6 @@ async function main() {
   if (Object.values(summary).some((item) => item.failed > 0)) process.exitCode = 1;
 }
 
-main().catch((error) => { console.error(`Evaluation failed: ${error.message}`); process.exitCode = 1; });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => { console.error(`Evaluation failed: ${error.message}`); process.exitCode = 1; });
+}
