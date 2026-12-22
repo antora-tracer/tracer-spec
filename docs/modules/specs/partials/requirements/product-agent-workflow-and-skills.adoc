@@ -1,0 +1,29 @@
+[#REQ-500, item, role=requirement, level=product, status=draft, externalId=9, title="Record a user's correction of a workflow stage"]
+--
+WHEN a user corrects an agent that is running a workflow stage, the workflow SHALL record the correction as a feedback entry that names the stage skill, the correction, and the evidence of the corrected behaviour.
+--
+
+[#REQ-501, item, role=requirement, level=product, status=draft, externalId=9, title="Report a correction that applies to no shipped skill"]
+--
+IF a user's correction applies to no shipped stage skill, THEN the workflow SHALL report it as unmatched feedback rather than record it against a skill.
+--
+
+[#REQ-503, item, role=requirement, level=product, status=draft, externalId=9, title="Report a recurring correction as a scenario candidate"]
+--
+WHEN a correction recorded for a shipped skill recurs, the workflow SHALL report it as a candidate scenario for that skill.
+--
+
+[#REQ-504, item, role=requirement, level=product, status=draft, externalId=9, title="Add a scenario for the correction the maintainer acts on"]
+--
+WHEN a maintainer selects a recorded correction to act on for a skill, the workflow SHALL add to that skill's scenario suite one scenario whose declared expectation covers the corrected behaviour.
+--
+
+[#REQ-505, item, role=requirement, level=product, status=draft, externalId=9, title="Report the scenarios a skill change turns from pass to fail"]
+--
+WHEN a maintainer changes a shipped skill, the workflow SHALL report every scenario in that skill's suite that the change turns from pass to fail.
+--
+
+[#REQ-506, item, role=requirement, level=product, status=draft, externalId=9, title="Change no skill text or scenario suite without approval"]
+--
+The workflow SHALL NOT change a shipped skill's text or its scenario suite without the maintainer's approval.
+--

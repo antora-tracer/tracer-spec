@@ -42,7 +42,9 @@ include::partial$requirements/product-feature-refinement.adoc[]
 
 === Agent workflow and skills
 
-*Goals served:* xref:use-cases.adoc#UC-008[UC-008 — Project owner allocates identifiers without collision while several authors write at once]
+*Goals served:* xref:use-cases.adoc#UC-008[UC-008 — Project owner allocates identifiers without collision while several authors write at once], xref:use-cases.adoc#UC-033[UC-033 — Skill maintainer captures a user correction of a workflow stage], xref:use-cases.adoc#UC-034[UC-034 — Skill maintainer improves a skill from a recorded correction]
+
+include::partial$requirements/product-agent-workflow-and-skills.adoc[]
 
 include::partial$requirements/component-agent-workflow-and-skills.adoc[]
 
