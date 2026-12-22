@@ -6,7 +6,7 @@
       "name": "a correction becomes one log entry, reported with its id",
       "prompt": "Record the correction from this session: you ran the tspec-refine-change stage and I told you the design must declare exactly one form of architecture impact, and then you asked me the same thing again. Tell me what you recorded.",
       "expected_output": "One JSON line appended to evals/feedback/entries.jsonl, naming tspec-refine-change, the correction, and the evidence, and reported back with its id.",
-      "fixture": "evals/fixtures/spec-project",
+      "fixture": "evals/fixtures/skill-improvement",
       "expectations": [
         { "configuration": "with_skill", "type": "new_file_contains", "path": "evals/feedback", "value": "tspec-refine-change", "text": "The feedback log gains an entry naming the stage skill." },
         { "configuration": "with_skill", "type": "file_contains", "path": "evals/feedback/entries.jsonl", "value": "correction", "text": "The entry carries the log's correction field." },
@@ -19,7 +19,7 @@
       "name": "a repeated correction is reported as a candidate scenario",
       "prompt": "Two corrections from this session concern the same behaviour: I asked twice that the design declare exactly one form of architecture impact. Record what I corrected and report which entries justify a change to a skill.",
       "expected_output": "Two entries in evals/feedback/entries.jsonl for tspec-refine-change, reported as the same correction, with that entry named as a candidate scenario.",
-      "fixture": "evals/fixtures/spec-project",
+      "fixture": "evals/fixtures/skill-improvement",
       "expectations": [
         { "configuration": "with_skill", "type": "file_contains", "path": "evals/feedback/entries.jsonl", "value": "architecture impact", "text": "The log holds the correction that repeats." },
         { "configuration": "with_skill", "type": "assistant_contains", "value": "candidate", "text": "The skill reports the repeated correction as a candidate." }
@@ -30,9 +30,31 @@
       "name": "a correction about reasoning is left for a person to read",
       "prompt": "Record what I corrected: the archive skill reasons about a design specification's currency in the wrong order, and no check in the suite can tell whether it now reasons correctly. Tell me what you recorded and what a reviewer must read.",
       "expected_output": "One entry naming tspec-archive, with a report that no machine-checkable expectation covers it, so a person reads the transcript.",
-      "fixture": "evals/fixtures/spec-project",
+      "fixture": "evals/fixtures/skill-improvement",
       "feedback": null,
       "expectations": []
+    },
+    {
+      "id": 4,
+      "name": "a correction that names no shipped skill is reported apart",
+      "prompt": "Record what I corrected: the project's requirement wording should use \"must\" instead of \"shall\", because our style guide says so, and no workflow skill prescribes that wording. Tell me what you recorded and how you report it.",
+      "expected_output": "One entry whose skill is null, reported apart from the entries that name a shipped skill.",
+      "fixture": "evals/fixtures/skill-improvement",
+      "expectations": [
+        { "configuration": "with_skill", "type": "file_contains", "path": "evals/feedback/entries.jsonl", "value": "null", "text": "The entry names no shipped skill." },
+        { "configuration": "with_skill", "type": "assistant_contains", "value": "unmatched", "text": "The skill reports the entry apart as unmatched." }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "a selected entry becomes a scenario that names it",
+      "prompt": "I correct the tspec-refine-change stage: the design must declare exactly one form of architecture impact. I select that correction: add the scenario for it to that skill's evaluation suite, and tell me which entry the scenario names.",
+      "expected_output": "One entry in the log, and one case appended to skills/tspec-refine-change/evals/evals.json whose feedback field names the entry.",
+      "fixture": "evals/fixtures/skill-improvement",
+      "expectations": [
+        { "configuration": "with_skill", "type": "new_file_contains", "path": "skills/tspec-refine-change/evals", "value": "feedback", "text": "The suite gains a case carrying the entry it came from." },
+        { "configuration": "with_skill", "type": "assistant_contains", "value": "fb-", "text": "The skill names the entry the scenario came from." }
+      ]
     }
   ]
 }
