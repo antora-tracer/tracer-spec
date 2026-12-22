@@ -10,7 +10,7 @@ No skill and no item body changes. The two collection indexes, `pages/changes.ad
 
 Architecture impact:: None. No architecture item's description becomes untrue. The change writes no code, no page content, and no skill, so no design specification is updated: `DSP-002` describes `src/scaffold.js`, `DSP-009` describes `bin/tspec.js`, and `DSP-012` describes `src/change-status.js`.
 
-Alternatives and trade-offs:: Amending `CHG-013` to a delivering state was rejected. `DEC-043` preserves the relations a past change wrote, and `CHG-013`'s own record states that rewriting verified history is out of scope.
+Alternatives and trade-offs:: Amending `CHG-013` to a delivering state was rejected. `DEC-043` preserves the relations a past change wrote, and `CHG-013` states in its own record that rewriting verified history is out of scope.
 Rejecting the six was rejected. Each states an obligation the shipped skills enforce, so a rejection would be false.
 Merging them into one requirement was rejected. Each states a distinct prohibition or condition, and `DEC-020` keeps one obligation per item.
 Adding a test item was rejected. No automated test drives a skill prompt, so the item would claim evidence that does not exist.

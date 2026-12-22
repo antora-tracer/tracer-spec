@@ -1,0 +1,13 @@
+[#CHG-095, item, role=change, status=proposed, addresses=REQ-149, updates=ARC-005, title="Declare the published specification site as the structure that handles the inline-literal requirement"]
+--
+Rationale:: `REQ-149` requires the workflow to record, for every approved requirement, how it participates in externally observable behaviour: a use case that realizes it, or the architecture, decision, or external structure that handles it.
+`REQ-290` is approved and delivered by `CHG-087`, and no durable item carries it.
+Its only inbound link is `DSN-074`, a design the closed change recorded, and a design is not the structure that handles the requirement.
+The published site is that structure: `ARC-005` is the deployment element whose build renders the pages the requirement speaks of, and it already realizes `REQ-063` and `REQ-104`, the two diagram-rendering duties of the same kind.
+The refinement of `CHG-087` passed its review without recording the disposition, so nothing reports the gap.
+
+Outcome:: `ARC-005` declares `realizes=REQ-290`, and the requirement keeps a disposition that outlives `CHG-087`.
+
+Out-of-scope:: The rendering behaviour itself, which `CHG-087` implemented, and the text of `REQ-290`, which stays as approved.
+No `ARC-005` body text changes; the change adds one trace link and the `updated_by` link that records it.
+--

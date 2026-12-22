@@ -4,13 +4,13 @@ Context:: `TST-041` records the evidence for `REQ-208`, and it named a total. A 
 
 Approach:: Move the claim from a count to a relation, and put a test behind it.
 `test/tests-page.test.js` parses `pages/tests.adoc` once, tracking the nearest `==` and `===` heading above each include, and then asserts five things: every partial under `partials/tests/` is included exactly once, no include names a partial that does not exist, every include sits under a `==` heading, and no `==` or `===` heading stands without a test under it.
-`TST-041`'s expected evidence states those five assertions and names no number. Its automated path gains `node --test test/tests-page.test.js` beside the build and the validation run.
+The expected evidence of `TST-041` states those five assertions and names no number. Its automated path gains `node --test test/tests-page.test.js` beside the build and the validation run.
 The page is unchanged. The test asserts the property `REQ-208` states — one presentation, under a container heading — and leaves the heading layout to the author.
 
 Architecture impact:: None. No architecture item's description becomes untrue. The change adds one test file and rewrites one test item's evidence. No design specification describes the site's page structure: `DSP-002` describes `src/scaffold.js`, `DSP-009` describes `bin/tspec.js`, and `DSP-012` describes `src/change-status.js`. `ARC-005` still describes the published site, whose build is untouched.
 
 Alternatives and trade-offs:: Updating the count to 68 and the heading count to six was rejected. The same drift follows the next test that lands, and the item carries no test to catch it.
 Dropping the count and leaving the item prose-only was rejected. The claim would then still rest on a reading, and dropping an include would go unreported, which is the silence this change removes.
-Asserting "at least two tests per `===`" in the test was rejected. `REQ-208` asks for one presentation under a container heading, and a floor of two is a layout preference three headings already contradict.
+Asserting a minimum of two tests under each `===` heading was rejected. `REQ-208` asks for one presentation under a container heading, and a floor of two is a layout preference three headings already contradict.
 Reading the built page instead of the source was rejected. The build output is a rendered document, and the include structure it came from is what `REQ-208` constrains.
 --
