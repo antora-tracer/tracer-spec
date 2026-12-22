@@ -44,6 +44,7 @@ tspec status CHG-001                   # report lifecycle, actionable, finished
 tspec-archive CHG-001                          # validate and close
 tspec-validate                                 # check the graph
 tspec-write-item decision DEC-001              # author one item of any role
+tspec-track --read <feature-ticket-id>        # read or update an existing feature ticket
 tspec-capture-feedback                        # record what the user corrected as a feedback entry
 ----
 

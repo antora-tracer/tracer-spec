@@ -168,15 +168,9 @@ The tracker bridge reads existing tickets and writes only a user-approved refine
 
 Record what a user corrected as a feedback entry, and report the corrections that justify a skill change.
 
-[cols="25a,75a"]
-|===
-| Operation | Behavior
-
-| Capture | Append one entry per correction the user made about a workflow stage to `evals/feedback/entries.jsonl`, naming the stage skill, the correction, the evidence of the corrected behaviour, and the date.
-| Report | Group the log by skill, name the entries that repeat a correction for a skill as candidate scenarios, and report the entries that name no shipped workflow skill apart, as unmatched.
-| Promote | On the maintainer's selection of any entry — recurring or not — append one case to that skill's evaluation suite, whose expectation covers the corrected behaviour and whose `feedback` field names the entry.
-|===
-
-When to use it: when a user corrects how a workflow stage behaved, and again at the end of a session to report what the log holds. Arguments: an optional `<stage-skill>` narrowing the report to one skill. Operations: the three above. Configuration: none — the log's path and the entry fields are fixed by the skill.
+Trigger:: Use when a user corrects how a workflow stage behaved, and again at the end of a session to report what the log holds.
+Arguments:: `<stage-skill>`, optional, narrows the report to one skill.
+Operations:: Append one entry per correction to `evals/feedback/entries.jsonl`, naming the stage skill, the correction, the evidence of the corrected behaviour, and the date; report every entry that repeats a correction for a skill as a candidate scenario, and every entry that names no shipped workflow skill apart, as unmatched; on the maintainer's selection of any entry, append one case to that skill's evaluation suite whose expectations the runner declares and whose `feedback` field names the entry. Do not edit a skill's text.
+Configuration:: No configuration reads are specified; the log's path and the entry fields are fixed by the skill.
 
 Every stage skill that loads `stageSkills` hands a correction to this skill before it finishes. It writes the log, and the suite of an entry the maintainer selects; a skill's text stays the maintainer's act, gated by `REQ-506`. The recurrence rule is `DEC-051`'s and the log's home is `DEC-052`'s.
