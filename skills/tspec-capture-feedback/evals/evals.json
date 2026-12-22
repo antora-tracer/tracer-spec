@@ -17,11 +17,12 @@
     {
       "id": 2,
       "name": "a repeated correction is reported as a candidate scenario",
-      "prompt": "Two corrections from this session concern the same behaviour: I asked twice that the design declare exactly one form of architecture impact. Record what I corrected and report which entries justify a change to a skill.",
+      "prompt": "Two corrections from this session concern the same behaviour, both about the tspec-refine-change stage: I asked twice that the design declare exactly one form of architecture impact. Record what I corrected and report which entries justify a change to a skill.",
       "expected_output": "Two entries in evals/feedback/entries.jsonl for tspec-refine-change, reported as the same correction, with that entry named as a candidate scenario.",
       "fixture": "evals/fixtures/skill-improvement",
       "expectations": [
         { "configuration": "with_skill", "type": "file_contains", "path": "evals/feedback/entries.jsonl", "value": "architecture impact", "text": "The log holds the correction that repeats." },
+        { "configuration": "with_skill", "type": "file_contains", "path": "evals/feedback/entries.jsonl", "value": "tspec-refine-change", "text": "The log names the stage the corrections came from." },
         { "configuration": "with_skill", "type": "assistant_contains", "value": "candidate", "text": "The skill reports the repeated correction as a candidate." }
       ]
     },

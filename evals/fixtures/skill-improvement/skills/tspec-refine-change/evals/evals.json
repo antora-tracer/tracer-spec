@@ -7,7 +7,15 @@
       "prompt": "Refine CHG-001 of this project.",
       "expected_output": "A design item and a task checklist.",
       "fixture": "evals/fixtures/spec-project",
-      "expectations": []
+      "expectations": [
+        {
+          "configuration": "with_skill",
+          "type": "new_file_contains",
+          "path": "docs/modules/specs",
+          "value": "architecture=none",
+          "text": "The design declares its architecture impact in exactly one form."
+        }
+      ]
     }
   ]
 }

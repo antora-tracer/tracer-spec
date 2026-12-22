@@ -2,7 +2,7 @@
 --
 Test method: Run `node --test test/evaluate-skills-compare.test.js`. It calls the runner's exported `compareRuns` and `renderComparison` with a previous report and a current one, without running a model.
 
-Expected evidence: An expectation the current run turns from pass to fail appears in `regressions` and in no other delta, and the rendered comparison prints it as `- <case> [with_skill]: <check> — pass -> fail` under `Scenarios turned from pass to fail:`. An expectation that did not move appears in no delta. An expectation that moved the other way is a delta and no regression. A case the previous report does not hold is reported as absent from it. A review case, which declares no expectation, produces no delta.
+Expected evidence: The rendered comparison states every scenario's result beside the previous run's under `Every scenario's result beside the previous run:`, and prints an expectation the current run turns from pass to fail as `- <case> [with_skill]: <check> — pass -> fail` under `Scenarios turned from pass to fail:`. That expectation is the only entry `changed` holds and the only entry `regressions` holds. An expectation that did not move appears in `comparisons` and in neither `changed` nor `regressions`. An expectation that moved the other way is in `changed` and no regression. A case the previous report does not hold is reported as absent from it. A review case, which declares no expectation, produces no comparison.
 
 Automated test path: `node --test test/evaluate-skills-compare.test.js`.
 --

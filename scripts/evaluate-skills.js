@@ -177,26 +177,26 @@ function checkExpectation(expectation, run, workspace) {
 
 export function compareRuns(previous, current) {
   const previousCases = new Map((previous?.evaluations ?? []).map((item) => [item.id, item]));
-  const deltas = [];
+  const comparisons = [];
   const regressions = [];
   for (const item of current?.evaluations ?? []) {
     const before = previousCases.get(item.id);
     if (!before) {
-      deltas.push({ id: item.id, name: item.name, configuration: null, text: null, from: null, to: null, note: "absent from the previous report" });
+      comparisons.push({ id: item.id, name: item.name, configuration: null, text: null, from: null, to: null, note: "absent from the previous report" });
       continue;
     }
     for (const configuration of configurations) {
       const beforeByText = new Map((before.configurations?.[configuration]?.expectations ?? []).map((check) => [check.text, check.passed]));
       for (const check of item.configurations?.[configuration]?.expectations ?? []) {
         const from = beforeByText.has(check.text) ? beforeByText.get(check.text) : null;
-        if (from === check.passed) continue;
-        const delta = { id: item.id, name: item.name, configuration, text: check.text, from, to: check.passed, note: null };
-        deltas.push(delta);
-        if (from === true && check.passed === false) regressions.push(delta);
+        const comparison = { id: item.id, name: item.name, configuration, text: check.text, from, to: check.passed, note: null };
+        comparisons.push(comparison);
+        if (from === true && check.passed === false) regressions.push(comparison);
       }
     }
   }
-  return { deltas, regressions };
+  const changed = comparisons.filter((comparison) => comparison.from !== comparison.to);
+  return { comparisons, changed, regressions };
 }
 
 export function renderComparison(comparison, previousLabel) {
@@ -208,8 +208,11 @@ export function renderComparison(comparison, previousLabel) {
     comparison.regressions.length ? "Scenarios turned from pass to fail:" : "No scenario turned from pass to fail.",
     ...comparison.regressions.map(line),
     "",
-    comparison.deltas.length ? "Every result that changed against the previous run:" : "No result changed against the previous run.",
-    ...comparison.deltas.map(line),
+    "Every scenario's result beside the previous run:",
+    ...comparison.comparisons.map(line),
+    "",
+    comparison.changed.length ? "Results that changed against the previous run:" : "No result changed against the previous run.",
+    ...comparison.changed.map(line),
   ].join("\n");
 }
 
