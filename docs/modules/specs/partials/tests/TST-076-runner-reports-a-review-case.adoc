@@ -1,4 +1,4 @@
-[#TST-076, item, role=test, verifies=REQ-500 REQ-501 REQ-502 REQ-503 REQ-504 REQ-506 REQ-507 REQ-510 REQ-511 REQ-512 REQ-514 REQ-515 REQ-516 REQ-521 REQ-525 REQ-526, title="The capture skill records corrections, reports recurrences and unmatched entries, and adds the scenario a selection names"]
+[#TST-076, item, role=test, verifies=REQ-500 REQ-501 REQ-502 REQ-503 REQ-504 REQ-506 REQ-507 REQ-509 REQ-510 REQ-511 REQ-512 REQ-514 REQ-515 REQ-516 REQ-517 REQ-521 REQ-525 REQ-526, title="The capture skill records corrections, reports recurrences and unmatched entries, and adds the scenario a selection names"]
 --
 Test method: Run `node scripts/evaluate-skills.js --skill tspec-capture-feedback`. Five scenarios run against `evals/fixtures/skill-improvement` twice, once with the skill installed and once with skill commands disabled, and every transcript and workspace-change summary is kept.
 
