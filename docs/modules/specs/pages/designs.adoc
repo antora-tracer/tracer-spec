@@ -317,4 +317,8 @@ include::partial$designs/DSN-079-feature-refinement-attribution.adoc[]
 
 include::partial$designs/DSN-080-tracker-credential-tests.adoc[]
 
+== CHG-096 — Hold the verification-tests page to one include per test and no empty heading
+
+include::partial$designs/DSN-081-tests-page-evidence.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

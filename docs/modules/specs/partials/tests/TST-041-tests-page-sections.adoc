@@ -1,9 +1,9 @@
 [#TST-041, item, role=test, verifies=REQ-208, title="Every verification test appears once under a requirement container heading"]
 --
-Test method: read `pages/tests.adoc`; count its includes and the item files under `docs/modules/specs/partials/tests/`; read the `==` and `===` headings; check each include target exists.
+Test method: run `node --test test/tests-page.test.js`, which reads `pages/tests.adoc` and the partials under `docs/modules/specs/partials/tests/` and compares them, tracking the nearest `==` and `===` heading above each include.
 
-Expected evidence: the page presents 41 includes, one per test item file, with none repeated and none missing; every include sits under one of the five `==` headings, so no test appears above the first heading or after the last one; every `===` heading holds at least two tests; the page includes no partial that does not exist.
+Expected evidence: every test partial is included exactly once; no include names a partial that does not exist; every include sits under a `==` heading, so no test appears above the first heading; and no `==` or `===` heading stands without a test under it. No count is stated, because a total drifts with every test that lands while the relation the page must satisfy does not.
 `npm run build` renders `tests.html` and exits 0.
 
-Automated test path: `npm run build`; `npm run validate`.
+Automated test path: `node --test test/tests-page.test.js`; `npm run build`; `npm run validate`.
 --
