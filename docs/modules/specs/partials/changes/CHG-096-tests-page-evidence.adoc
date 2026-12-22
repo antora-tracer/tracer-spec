@@ -1,4 +1,4 @@
-[#CHG-096, item, role=change, status=verified, addresses=REQ-208, records=DSN-081, title="Hold the verification-tests page to one include per test and no empty heading"]
+[#CHG-096, item, role=change, status=closed, addresses=REQ-208, records=DSN-081, title="Hold the verification-tests page to one include per test and no empty heading"]
 --
 Rationale:: `TST-041` is the evidence for `REQ-208`, which requires the page to present each test exactly once under a heading named for a requirement container. Its expected evidence named three quantities: 41 includes, five `==` headings, and at least two tests under every `===` heading. The page now carries 68 includes and six `==` headings, and three `===` headings hold one test each. No test read the page, so all three drifted unnoticed and a reader could not tell a stale record from a live one.
 
