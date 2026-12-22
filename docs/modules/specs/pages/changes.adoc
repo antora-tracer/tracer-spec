@@ -194,4 +194,6 @@ include::partial$changes/CHG-093-tracker-credential-tests.adoc[]
 
 include::partial$changes/CHG-096-tests-page-evidence.adoc[]
 
+include::partial$changes/CHG-098-validate-command-evidence.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]
