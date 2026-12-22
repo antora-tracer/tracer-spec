@@ -118,4 +118,4 @@ The site publishes to `build/site/` with the traceability matrices and coverage 
 
 == Next
 
-xref:how-to/drive-the-workflow.adoc[Drive the workflow] with the nine skills.
+xref:how-to/drive-the-workflow.adoc[Drive the workflow] with the ten skills.

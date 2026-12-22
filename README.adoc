@@ -44,6 +44,7 @@ tspec status CHG-001                   # report lifecycle, actionable, finished
 tspec-archive CHG-001                          # validate and close
 tspec-validate                                 # check the graph
 tspec-write-item decision DEC-001              # author one item of any role
+tspec-capture-feedback                        # record what the user corrected as a feedback entry
 ----
 
 Install the workflow skills at project scope when the project attaches a technique skill under `stageSkills` in `tspec.yml`: `tspec check --all` resolves each stage key in the project's harness directories, so the mapping needs the shipped skills beside the project. See `docs/modules/specs/pages/how-to/attach-a-technique-skill.adoc`.
