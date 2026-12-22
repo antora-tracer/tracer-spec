@@ -86,57 +86,57 @@ IF no approved requirement covers the explored need, THEN the explore stage SHAL
 WHEN a declared check carries the pattern comparison type, the runner SHALL decide the check by matching its `value` as a case-insensitive regular expression against the final assistant response.
 --
 
-[#REQ-511, item, role=requirement, level=software, status=reviewed, refines=REQ-500, externalId=9, title="Record a captured correction in the feedback log"]
+[#REQ-511, item, role=requirement, level=software, status=approved, refines=REQ-500, externalId=9, title="Record a captured correction in the feedback log"]
 --
 WHEN a user's correction is captured, the capture skill SHALL record it in the feedback log as one entry that names the stage skill, the correction, and the evidence of the corrected behaviour.
 --
 
-[#REQ-512, item, role=requirement, level=software, status=reviewed, refines=REQ-501, externalId=9, title="Mark a correction that names no shipped skill as unmatched"]
+[#REQ-512, item, role=requirement, level=software, status=approved, refines=REQ-501, externalId=9, title="Mark a correction that names no shipped skill as unmatched"]
 --
 WHEN a captured correction names no shipped stage skill, the capture skill SHALL record the entry as unmatched and report it apart from the entries that name a skill.
 --
 
-[#REQ-513, item, role=requirement, level=software, status=reviewed, refines=REQ-502, externalId=9, title="Name the feedback entry a scenario came from"]
+[#REQ-513, item, role=requirement, level=software, status=approved, refines=REQ-502, externalId=9, title="Name the feedback entry a scenario came from"]
 --
 Each scenario in a skill's evaluation suite SHALL name the feedback entry it was derived from.
 --
 
-[#REQ-514, item, role=requirement, level=software, status=reviewed, refines=REQ-507, externalId=9, title="Decide when two corrections are the same"]
+[#REQ-514, item, role=requirement, level=software, status=approved, refines=REQ-507, externalId=9, title="Decide when two corrections are the same"]
 --
 The capture skill SHALL treat two entries for a skill as the same correction when their correction text matches after case folding and whitespace normalization, or when one entry names the other.
 --
 
-[#REQ-515, item, role=requirement, level=software, status=reviewed, refines=REQ-503, externalId=9, title="Report a recurring correction as a candidate scenario"]
+[#REQ-515, item, role=requirement, level=software, status=approved, refines=REQ-503, externalId=9, title="Report a recurring correction as a candidate scenario"]
 --
 WHEN an entry repeats a correction already recorded for a shipped stage skill, the capture skill SHALL report that entry as a candidate scenario for that skill.
 --
 
-[#REQ-516, item, role=requirement, level=software, status=reviewed, refines=REQ-504, externalId=9, title="Append a scenario for the entry the maintainer selects"]
+[#REQ-516, item, role=requirement, level=software, status=approved, refines=REQ-504, externalId=9, title="Append a scenario for the entry the maintainer selects"]
 --
 WHEN the maintainer selects a feedback entry to act on, the capture skill SHALL append one scenario to that skill's evaluation suite, carrying the corrected behaviour as its declared expectation.
 --
 
-[#REQ-517, item, role=requirement, level=software, status=reviewed, refines=REQ-509, externalId=9, title="Report whether the current skill text passes a new scenario"]
+[#REQ-517, item, role=requirement, level=software, status=approved, refines=REQ-509, externalId=9, title="Report whether the current skill text passes a new scenario"]
 --
 WHEN a scenario is added for a recorded correction, the evaluation report SHALL state whether the skill's current text passes it.
 --
 
-[#REQ-518, item, role=requirement, level=software, status=reviewed, refines=REQ-508, externalId=9, title="Report each scenario's result beside the previous run's"]
+[#REQ-518, item, role=requirement, level=software, status=approved, refines=REQ-508, externalId=9, title="Report each scenario's result beside the previous run's"]
 --
 WHEN an evaluation run is compared with a previous run for the same skill, the report SHALL state each scenario's result beside the result the previous run gave it.
 --
 
-[#REQ-519, item, role=requirement, level=software, status=reviewed, refines=REQ-505, externalId=9, title="List the scenarios a change turns from pass to fail"]
+[#REQ-519, item, role=requirement, level=software, status=approved, refines=REQ-505, externalId=9, title="List the scenarios a change turns from pass to fail"]
 --
 WHEN a skill change is evaluated against a previous run, the report SHALL list every scenario the change turns from pass to fail.
 --
 
-[#REQ-520, item, role=requirement, level=software, status=reviewed, refines=REQ-506, externalId=9, title="Modify no skill text or evaluation suite"]
+[#REQ-520, item, role=requirement, level=software, status=approved, refines=REQ-506, externalId=9, title="Modify no skill text or evaluation suite"]
 --
 The capture skill and the evaluation runner SHALL NOT modify a skill's text or its evaluation suite.
 --
 
-[#REQ-521, item, role=requirement, level=software, status=reviewed, refines=REQ-510, externalId=9, title="Retain the transcript of a scenario with no expectation"]
+[#REQ-521, item, role=requirement, level=software, status=approved, refines=REQ-510, externalId=9, title="Retain the transcript of a scenario with no expectation"]
 --
 WHEN an added scenario declares no expectation, the evaluation report SHALL retain its transcript and state that the scenario carries no machine-checkable expectation.
 --
