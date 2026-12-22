@@ -7,15 +7,18 @@ Keep the flow at a business level; requirements state detailed system obligation
 
 A use case may link to one or more requirements with `leads_to=REQ-NNN`.
 The inverse relation is `is_derived_from` when linking from a requirement to a use case.
-`leads_to` records provenance: the requirement exists because of this use case's goal.
-It is not a claim that the use case's flow fulfills the requirement, so pair it with a semantic association, which says how the requirement participates in the behaviour:
+`leads_to` is provenance, not a claim that the flow fulfills the requirement. Pair it with a semantic association, which is a separate link:
 
-| Association | Relation | Meaning |
-|---|---|---|
-| Realization | `realizes=REQ-NNN` | The flow describes externally observable behaviour that fulfills the requirement |
-| Constraint | `constrained_by=REQ-NNN` | The requirement bounds execution: a quality, security, reliability, or interface limit |
-| Governance | `governed_by=REQ-NNN` | A business, legal, regulatory, or policy requirement controls permitted behaviour |
-| Dependency | `relies_on=REQ-NNN` | Execution depends on an interface, data contract, external resource, or prerequisite |
+[width=100%, cols="15a,30a,55a"]
+|===
+| Link | Relation | Meaning
+
+| Provenance | `leads_to=REQ-NNN` | The requirement exists because of this use case's goal
+| Realization | `realizes=REQ-NNN` | The flow describes externally observable behaviour that fulfills the requirement
+| Constraint | `constrained_by=REQ-NNN` | The requirement bounds execution: a quality, security, reliability, or interface limit
+| Governance | `governed_by=REQ-NNN` | A business, legal, regulatory, or policy requirement controls permitted behaviour
+| Dependency | `relies_on=REQ-NNN` | Execution depends on an interface, data contract, external resource, or prerequisite
+|===
 
 A requirement that no use case flow can reach — a regulatory, conformance, or resource requirement — is not associated by force; trace it through the architecture element, decision, or external structure that handles it instead.
 A more detailed requirement does not inherit its parent's association: a latency bound or a regulatory restriction under a functional parent constrains rather than realizes, so record the association the child has.
@@ -52,7 +55,7 @@ Record realistic priority, frequency, and any open assumptions or references.
 
 [source,asciidoc]
 ----
-[#UC-001, item, role=use_case, leads_to=REQ-NNN, title="<Specific actor> <action> <outcome>"]
+[#UC-001, item, role=use_case, leads_to=REQ-NNN, realizes=REQ-NNN, title="<Specific actor> <action> <outcome>"]
 --
 .Use Case: <title>
 [width=100%, cols="25h,75a"]
