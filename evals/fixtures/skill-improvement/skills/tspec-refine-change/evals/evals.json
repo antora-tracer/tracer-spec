@@ -1,0 +1,13 @@
+{
+  "skill_name": "tspec-refine-change",
+  "evals": [
+    {
+      "id": 1,
+      "name": "a change is refined into a design and a checklist",
+      "prompt": "Refine CHG-001 of this project.",
+      "expected_output": "A design item and a task checklist.",
+      "fixture": "evals/fixtures/spec-project",
+      "expectations": []
+    }
+  ]
+}
