@@ -83,27 +83,27 @@ WHEN a project configures an identifier allocator, the workflow SHALL obtain eac
 WHEN the configured identifier allocator cannot be reached, the workflow SHALL fail rather than allocate an identifier locally.
 --
 
-[#REQ-502, item, role=requirement, level=component, status=reviewed, externalId=9, title="Keep the feedback entry a scenario came from"]
+[#REQ-502, item, role=requirement, level=component, status=approved, externalId=9, title="Keep the feedback entry a scenario came from"]
 --
 The workflow SHALL retain, for each scenario in a skill's scenario suite, the feedback entry that scenario came from.
 --
 
-[#REQ-507, item, role=requirement, level=component, status=reviewed, refines=REQ-503, externalId=9, title="Count a correction as recurring per skill"]
+[#REQ-507, item, role=requirement, level=component, status=approved, refines=REQ-503, externalId=9, title="Count a correction as recurring per skill"]
 --
 The workflow SHALL count a correction as recurring for a skill when the same correction is recorded for that skill more than once.
 --
 
-[#REQ-508, item, role=requirement, level=component, status=reviewed, refines=REQ-505, externalId=9, title="Compare each scenario's result with the previous version's"]
+[#REQ-508, item, role=requirement, level=component, status=approved, refines=REQ-505, externalId=9, title="Compare each scenario's result with the previous version's"]
 --
 WHEN the workflow reports a change to a shipped skill, the system SHALL compare each scenario's result under the change with the same scenario's result for the skill's previous version.
 --
 
-[#REQ-509, item, role=requirement, level=component, status=reviewed, refines=REQ-504, externalId=9, title="Report whether the current skill text passes a new scenario"]
+[#REQ-509, item, role=requirement, level=component, status=approved, refines=REQ-504, externalId=9, title="Report whether the current skill text passes a new scenario"]
 --
 WHEN the workflow adds a scenario for a recorded correction, the system SHALL report whether the skill's current text passes that scenario.
 --
 
-[#REQ-510, item, role=requirement, level=component, status=reviewed, refines=REQ-504, externalId=9, title="Add a correction no declared expectation covers as a review case"]
+[#REQ-510, item, role=requirement, level=component, status=approved, refines=REQ-504, externalId=9, title="Add a correction no declared expectation covers as a review case"]
 --
 WHEN a recorded correction has no declared expectation that covers it, the workflow SHALL add it to the skill's scenario suite as a case whose evidence is its transcript rather than a declared expectation.
 --
