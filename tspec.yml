@@ -36,11 +36,11 @@ atomicityReview: []
 
 tracker:
   # none | github | jira | forgejo
-  provider: none
+  provider: github
 
   # GitHub: reach the tracker via the `gh` CLI.
-  # github:
-  #   repo: owner/repo
+  github:
+    repo: antora-tracer/tracer-spec
 
   # Jira: reach the tracker via its REST API.
   # jira:
