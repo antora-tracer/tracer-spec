@@ -1,8 +1,9 @@
 name: tracer-spec
-version: ~
+version: true
 title: Tracer Spec
 nav:
   - modules/specs/nav.adoc
+start_page: specs/index.adoc
 
 asciidoc:
   attributes:
