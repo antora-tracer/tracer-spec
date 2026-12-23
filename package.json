@@ -1,6 +1,6 @@
 {
   "name": "@antora-tracer/tspec",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Tracer Spec Workflow — scaffold a project and install the workflow skills",
   "license": "MIT",
   "repository": {
