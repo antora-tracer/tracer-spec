@@ -357,4 +357,8 @@ include::partial$designs/DSN-089-status-line-field-requirements.adoc[]
 
 include::partial$designs/DSN-090-capture-and-improve-loop.adoc[]
 
+== CHG-108 — Follow the core write-item skill and report a prerequisite the project cannot reach
+
+include::partial$designs/DSN-091-follow-the-core-write-item-skill.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

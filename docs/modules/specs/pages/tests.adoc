@@ -24,6 +24,7 @@ include::partial$tests/TST-033-decision-role-collapse.adoc[]
 include::partial$tests/TST-039-relation-table-spelling.adoc[]
 include::partial$tests/TST-042-dropped-item-header-rule.adoc[]
 include::partial$tests/TST-048-empty-graph-and-unrecognized-declaration.adoc[]
+include::partial$tests/TST-078-skill-requires-rule.adoc[]
 
 === Items, relations, and templates
 

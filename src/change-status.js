@@ -1094,16 +1094,17 @@ export async function checkGraphRules(projectDirectory, options = {}) {
   // stage skill, and a stage skill the project does not hold are all silent
   // otherwise. REQ-261, REQ-262, and REQ-263 state the first three obligations
   // (DEC-040), and REQ-296 states which keys can be a stage at all.
+  // The project-scope harness directories a project's skills live in, taken
+  // from the table the installers write through; harnesses can share a path.
+  const harnessDirs = [...new Set(Object.values(TOOLS).map((tool) => tool.dir))];
+  const probed = harnessDirs.join(", ");
+  const skillFile = (name) =>
+    harnessDirs
+      .map((dir) => resolve(projectDirectory, dir, name, "SKILL.md"))
+      .find((path) => existsSync(path));
+
   const stageSkills = readTspecConfig(projectDirectory)?.stageSkills;
   if (stageSkills && typeof stageSkills === "object" && !Array.isArray(stageSkills)) {
-    // The project-scope harness directories a project's skills live in, taken
-    // from the table the installers write through; harnesses can share a path.
-    const harnessDirs = [...new Set(Object.values(TOOLS).map((tool) => tool.dir))];
-    const probed = harnessDirs.join(", ");
-    const skillFile = (name) =>
-      harnessDirs
-        .map((dir) => resolve(projectDirectory, dir, name, "SKILL.md"))
-        .find((path) => existsSync(path));
     // A stage key names a shipped skill that owns the stage, so the packaged
     // stage set is one question and the project's directories are the other: a
     // key naming a technique skill the project holds, or a packaged command
@@ -1150,6 +1151,42 @@ export async function checkGraphRules(projectDirectory, options = {}) {
           });
         }
       }
+    }
+  }
+
+  // A skill a project holds can name a prerequisite it needs at hand
+  // (`requires:` in its frontmatter, an array of skill names). The workflow
+  // ships one such skill: `tspec-write-item` follows the antora-tracer
+  // `write-item` skill, which lives in the package the workflow depends on.
+  // Nothing else reads the declaration, so a prerequisite the project cannot
+  // reach stays silent until the skill runs and finds the gap. A name
+  // resolves in a project harness directory or in the `skills/` directory of
+  // the @antora-tracer/core package the project installed.
+  const heldSkills = new Map();
+  for (const dir of harnessDirs) {
+    let entries;
+    try {
+      entries = readdirSync(resolve(projectDirectory, dir));
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      const path = resolve(projectDirectory, dir, entry, "SKILL.md");
+      if (existsSync(path)) heldSkills.set(entry, path);
+    }
+  }
+  for (const [name, path] of heldSkills) {
+    const declared = skillFrontmatter(path)?.requires;
+    if (declared === undefined || declared === null) continue;
+    for (const dependency of Array.isArray(declared) ? declared : [declared]) {
+      const required = typeof dependency === "string" ? dependency.trim() : "";
+      if (!required || skillFile(required)) continue;
+      if (packageSkillFile(projectDirectory, required)) continue;
+      violations.push({
+        rule: "skill-requires",
+        id: `${name}/${required}`,
+        message: `requires a skill the project does not hold: no harness directory (probed ${probed}) holds it, and the installed @antora-tracer/core package does not ship it`,
+      });
     }
   }
 
@@ -1588,4 +1625,23 @@ function skillFrontmatter(skillFile) {
 function skillStageAttribute(skillFile) {
   const stage = skillFrontmatter(skillFile)?.stage;
   return typeof stage === "string" && stage.trim() !== "" ? stage.trim() : undefined;
+}
+
+/**
+ * The file a skill the installed @antora-tracer/core package ships, or
+ * `undefined`.
+ *
+ * A prerequisite a project installs into no harness directory is still at
+ * hand when the package that ships it is present: an agent reads the file by
+ * path. The probe is the project's own `node_modules`, so a project that
+ * vendored the executable without the package's skills directory is reported.
+ */
+function packageSkillFile(projectDirectory, name) {
+  const path = resolve(
+    projectDirectory,
+    "node_modules/@antora-tracer/core/skills",
+    name,
+    "SKILL.md",
+  );
+  return existsSync(path) ? path : undefined;
 }

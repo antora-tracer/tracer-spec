@@ -3,8 +3,9 @@
 include::partial$documentation/DOC-007-skills-reference.adoc[]
 
 The Tracer Spec Workflow ships ten skills.
-Each is a self-contained instruction file; this page catalogs every skill's trigger, argument, and tool access.
+Each is an instruction file; this page catalogs every skill's trigger, argument, and tool access.
 The `SKILL.md` files are the source of truth — this page mirrors their frontmatter.
+A skill that needs another one at hand declares it in its frontmatter (`requires`), and `tspec check --all` reports a name that resolves in neither a project harness directory nor the `skills/` directory of the installed `@antora-tracer/core` package.
 
 [width=100%, cols="20a,45a,15a,20a"]
 |===

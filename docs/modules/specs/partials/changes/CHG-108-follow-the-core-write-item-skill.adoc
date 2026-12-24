@@ -1,0 +1,10 @@
+[#CHG-108, item, role=change, status=proposed, addresses=REQ-527, records=DSN-091, updates=DSP-014, title="Follow the core write-item skill and report a prerequisite the project cannot reach"]
+--
+Rationale:: The shipped `tspec-write-item` skill restated the item-write procedure the antora-tracer `write-item` skill owns — the ID step, the review step, the confirmation gate — and hard-coded each role's prefix and initial status in a table. Two copies of one procedure drift, and the table duplicated the vocabulary `roleMetadata` declares. The skill also honoured no declaration of the second skill it needs at hand, so a project holding it without the package's `write-item` skill met the gap only when the skill ran and the check stayed silent.
+Outcome:: `tspec-write-item` follows the core `write-item` skill for the procedure and keeps only what a Tracer Spec project adds: where an item and its include go, the relation vocabulary, and the `requires` declaration naming the core skill. It reads the item's prefix and initial status from `antora-tracer role-guidance <role> --json` and holds no per-role status table. A new `skill-requires` rule reports each required name a held skill declares that resolves in neither a project harness directory nor the `skills/` directory of the installed `@antora-tracer/core` package; `test/skill-requires.test.js` pins its five cases. `traceability.yml` and the template a scaffolded project receives declare those initial statuses under `roleMetadata`, and `DSP-014` records the check engine as built.
+Out-of-scope:: Installing the core skills into an agent harness, which `antora-tracer skills install` owns. Resolving a prerequisite in a user-scope harness directory, which the project-scope probe leaves out. A `requires` declaration in a technique skill a project attaches to a stage, which `REQ-260` states as a load obligation instead.
+
+Added Requirements::
+
+* `REQ-527` — the check reports a held skill's required skill that resolves in neither a project harness directory nor the installed package.
+--

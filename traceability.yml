@@ -39,6 +39,24 @@ roleGuidance:
     page: docs/modules/specs/pages/guidance/documentation.adoc
     idPrefix: DOC
 
+# The initial status a new item of a role carries. The tspec-write-item skill
+# reads it with `antora-tracer role-guidance <role> --json`; core stores and
+# reports these values and interprets none of them. A role that declares no
+# `initialStatus` carries no status attribute at all.
+roleMetadata:
+  change:
+    initialStatus: proposed
+  requirement:
+    initialStatus: draft
+  decision:
+    initialStatus: proposed
+  architecture:
+    initialStatus: accepted
+  design:
+    initialStatus: proposed
+  design_spec:
+    initialStatus: accepted
+
 relations:
   change:
     requirement:
