@@ -113,7 +113,7 @@ repository adds the rules that reach further:
 | An item whose `status` is outside `workflow.<role>.states` | `antora-tracer lint`
 | `accepted-requires-role`, for every state reachable from `accepted` | `tspec check --all`
 | `status-state`, which duplicates `antora-tracer lint` | `tspec check --all`
-| `empty-graph`, `unrecognized-declaration`, `undeclared-level`, `refines-narrower`, `relations-documented`, `states-documented`, `guidance-page`, `stale-link`, `design-architecture-impact`, `use-case-association`, `transition-declared`, `design-spec-drift`, `stage-skill`, `item-header-dropped`, `requirement-atomicity` | `tspec check --all`
+| `empty-graph`, `unrecognized-declaration`, `undeclared-level`, `refines-narrower`, `relations-documented`, `states-documented`, `guidance-page`, `stale-link`, `design-architecture-impact`, `use-case-association`, `transition-declared`, `design-spec-drift`, `stage-skill`, `skill-requires`, `item-header-dropped`, `requirement-atomicity` | `tspec check --all`
 |===
 
 `tspec check --all` reads the same `traceability.yml` and reports every item
@@ -129,6 +129,11 @@ project's `atomicityReview` set nor split into atomic successors, is reported as
 `requirement-atomicity`. A name in that set the graph no longer holds, or no
 longer finds multi-obligation, is reported the same way. A project that declares
 no set is not reported.
+A skill the project holds that declares a prerequisite it cannot reach — a name
+in the `requires` frontmatter field that neither a project harness directory nor
+the `skills/` directory of the installed `@antora-tracer/core` package holds — is
+reported as `skill-requires`, and a stage mapping no project harness directory
+resolves is reported as `stage-skill`.
 A graph source that declares no items is reported as `empty-graph`, naming the
 source and, for a playbook, each content source the harvest read; a block that
 declares an item through `id` and `role` attributes is reported as

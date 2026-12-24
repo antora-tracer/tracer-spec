@@ -31,6 +31,12 @@ writes scaffold files. The skills:
 | `tspec-archive` | Validate and close a verified change |
 | `tspec-validate` | Validate the traceability graph |
 | `tspec-write-item` | Write one item of any declared role |
+| `tspec-capture-feedback` | Record what a user corrected, and report the corrections that justify a skill change |
+
+A skill that needs another one at hand declares it in its frontmatter
+(`requires`); `tspec check --all` reports a name that resolves in neither a
+project harness directory nor the `skills/` directory of the installed
+`@antora-tracer/core` package.
 
 ## Workflow
 

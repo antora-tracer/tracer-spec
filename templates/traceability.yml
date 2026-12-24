@@ -31,17 +31,29 @@ roleGuidance:
     page: {{docsRoot}}/modules/specs/pages/guidance/adr.adoc
     idPrefix: ADR
 
-# The ordered requirement levels this project uses, broad to narrow, plus any
-# other per-role vocabulary the workflow should read. The workflow skills and
-# `tspec check --all` resolve a requirement's `level` from here. The merge keeps
-# a project's override for one role without restating the rest, so a preset may
-# declare the same key. Absent, the ladder is `product`, `component`,
-# `software`, with the narrowest level owned by change refinement and the
-# broader levels by feature refinement. Uncomment to declare your own:
+# The initial status a new item of a role carries. The tspec-write-item skill
+# reads it with `antora-tracer role-guidance <role> --json`; core stores and
+# reports these values and interprets none of them. A role that declares no
+# `initialStatus` carries no status attribute at all.
 #
-# roleMetadata:
-#   requirement:
-#     levels: [product, component, software]
+# The ordered requirement levels this project uses, broad to narrow, live under
+# the same key (`roleMetadata.requirement.levels`); the workflow skills and
+# `tspec check --all` resolve a requirement's `level` from there. The merge keeps
+# a project's override for one role without restating the rest, so a preset may
+# declare the same key. Absent, the ladder is `product`, `component`, `software`,
+# with the narrowest level owned by change refinement and the broader levels by
+# feature refinement.
+roleMetadata:
+  change:
+    initialStatus: proposed
+  requirement:
+    initialStatus: draft
+  decision:
+    initialStatus: proposed
+  architecture:
+    initialStatus: accepted
+  design:
+    initialStatus: proposed
 
 relations:
   change:
