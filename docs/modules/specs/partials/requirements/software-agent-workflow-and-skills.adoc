@@ -140,3 +140,10 @@ WHEN the maintainer adds a scenario for a recorded correction, the capture skill
 --
 The evaluation runner SHALL NOT modify a skill's text or its evaluation suite.
 --
+
+[#REQ-528, item, role=requirement, level=software, status=draft, refines=REQ-250, title="Resolve a role's identifier prefix and initial status from the configuration"]
+--
+WHEN a workflow skill writes an item of a role, it SHALL take the role's identifier prefix and the item's initial status from the project's declared configuration rather than from a value the skill states.
+
+Example: Given `traceability.yml` declares `roleGuidance.change.idPrefix: CHG` and `roleMetadata.change.initialStatus: proposed`, when a change item is written, then its identifier carries the `CHG` prefix and its header states `status=proposed`.
+--
