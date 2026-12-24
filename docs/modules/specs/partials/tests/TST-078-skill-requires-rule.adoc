@@ -1,0 +1,8 @@
+[#TST-078, item, role=test, verifies=REQ-527, title="Check reports a held skill's required skill the project cannot reach"]
+--
+Test method: Run `node --test test/skill-requires.test.js`, which covers five cases: a prerequisite the project holds in a harness directory, one only the installed `@antora-tracer/core` package ships, a bare name standing for a one-item list, a skill that declares no prerequisite, and a prerequisite neither place holds. Each case builds a temporary project holding `.omp/skills/<name>/SKILL.md` and a `traceability.yml`, then runs `tspec check --all` from its root.
+
+Expected evidence: The first four cases exit 0 and print `graph rules=ok`. The last exits nonzero with one `[skill-requires]` violation naming the held skill, the required name, the probed project harness directories, and the package that does not ship it.
+
+Automated test path: `node --test test/skill-requires.test.js`; `node bin/tspec.js check --all` in the repository root, which exits 0 printing `graph rules=ok`.
+--

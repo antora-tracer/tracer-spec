@@ -218,4 +218,6 @@ include::partial$changes/CHG-106-status-line-field-requirements.adoc[]
 
 include::partial$changes/CHG-107-improve-skills-from-feedback.adoc[]
 
+include::partial$changes/CHG-108-follow-the-core-write-item-skill.adoc[]
+
 include::partial$changes/superseded.adoc[opts=optional]

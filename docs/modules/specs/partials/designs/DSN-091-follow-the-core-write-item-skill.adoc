@@ -1,0 +1,14 @@
+[#DSN-091, item, role=design, status=proposed, recorded_by=CHG-108, realizes=REQ-527, architecture=none, title="Design for CHG-108: follow the core write-item skill and report a prerequisite the project cannot reach"]
+--
+Context:: `REQ-527` asks the check to report a prerequisite a held skill names and the project cannot reach. The workflow ships ten skills, `tspec-write-item` among them, and the antora-tracer `write-item` skill owns the item-write procedure the shipped skill restated. `checkGraphRules` already reports a stage skill's contract (`REQ-260` to `REQ-263`, `REQ-293`, `REQ-296`) by reading a skill's frontmatter, and the role table `tspec-write-item` carried duplicated what `roleMetadata` declares.
+
+Approach:: `tspec-write-item` keeps three things and delegates the rest: the placement of the item and its include, the relation vocabulary a Tracer Spec project uses, and the `requires` declaration naming the core skill. Its procedure step names `antora-tracer role-guidance <role> --config traceability.yml --json` as the source of `idPrefix` and `metadata.initialStatus`, so a project that names a different initial status for a role gets it.
+`skill-requires` reads a held skill's leading frontmatter with the same `skillFrontmatter` reader `stage-skill` uses, takes `requires` as a bare name or a list, and probes each name against the project-scope harness directories the installer table declares and then the `skills/` directory of the installed `@antora-tracer/core` package. A name that resolves in neither place is one finding naming the held skill and the required name, and a skill that declares no `requires` is left alone.
+
+Architecture impact:: None. This change edits no architecture item's description: `ARC-006` already states that a stage skill loads the techniques a project attaches, and a command skill's prerequisite is not that contract. `DSP-013` is the current specification of `src/change-status.js`, and a specification is frozen in `accepted`, so this change writes its successor `DSP-014` and retires `DSP-013` unchanged.
+
+Alternatives and trade-offs:: Resolving a prerequisite in a project harness directory alone was rejected: the core skills are not installed at project scope, so the shipped `tspec-write-item` would be reported in every project that holds it. The installed package's `skills/` directory is therefore a second source, being the file an agent can read by path.
+Reading the requirement from the skill body's prose was rejected, as `DSN-076` rejected it for the stage contract: this module reads contracts from frontmatter.
+Keeping the per-role status table in the skill was rejected: the configuration already declares the role vocabulary, and the skill's copy had no reader to keep it true.
+Declaring `requires` mandatory for every skill was left out. Only `tspec-write-item` needs a second skill today, and a skill that declares nothing stays silent.
+--

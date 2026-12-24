@@ -81,3 +81,10 @@ WHEN the how-to page states where a project puts a technique skill, the page SHA
 
 Example: Given the CLI reference lists four project-scope skill destinations, when a reader opens the how-to page, then the page names the same four.
 --
+
+[#REQ-527, item, role=requirement, level=software, status=draft, refines=REQ-239, title="Report a held skill whose required skill the project cannot reach"]
+--
+WHEN `tspec check --all` reads a project that holds a skill naming another skill it requires, the system SHALL report each required name that resolves in neither a project harness directory nor the skills the installed `@antora-tracer/core` package ships, and exit nonzero.
+
+Example: Given `.omp/skills/tspec-write-item/SKILL.md` declares `requires: [write-item]` and neither a project harness directory nor the installed package holds a skill of that name, when `tspec check --all` runs, it names the held skill and the required name and exits nonzero.
+--
