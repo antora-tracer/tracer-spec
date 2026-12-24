@@ -1,0 +1,8 @@
+[#TST-079, item, role=test, verifies=REQ-528, title="Role guidance reports the configured identifier prefix and initial status"]
+--
+Test method: Run `node --test test/role-guidance-config.test.js`, which reads `traceability.yml` and runs `antora-tracer role-guidance <role> --config traceability.yml --json` — the command the shipped `tspec-write-item` procedure names as the source of both fields — for every role the project declares in `roles`, `roleGuidance`, or `roleMetadata`.
+
+Expected evidence: Each role's report carries a non-empty `idPrefix`, equal to the declared one wherever the project declares it. `metadata.initialStatus` equals the status the configuration declares for every role that declares one, and is absent for a role that declares none, so a report cannot invent a status the configuration does not state.
+
+Automated test path: `node --test test/role-guidance-config.test.js`; `npm run validate` in the repository root, which exits 0.
+--
