@@ -4,7 +4,8 @@
 Every review comment left on this site, gathered in one place.
 Each entry links to the comment on the page it was left on.
 *Export all comments* saves the whole set as one file; *Import comments*
-merges such a file back, keeping each comment on the page it records.
+merges such a file back, keeping each comment on the page it records;
+*Delete all comments* empties the set for the site.
 
 This page is provided by the `antora-tracer-ui` theme: the markup below is the
 mount point, and the theme's `js/comments-overview.js` renders into it.
