@@ -1,6 +1,9 @@
 site:
   title: Tracer Spec
   start_page: tracer-spec:specs:index.adoc
+  keys:
+    annotatejs: opt-out
+    annotatejsProject: Tracer Spec
 content:
   sources:
     - url: .
