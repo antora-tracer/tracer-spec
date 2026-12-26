@@ -48,3 +48,6 @@
 .Traceability
 * xref:attachment$traceability/overview.html[Traceability overview]
 * xref:attachment$traceability/graph.json[Graph snapshot (JSON)]
+
+.Tools
+* xref:comments.adoc[Comment Overview]

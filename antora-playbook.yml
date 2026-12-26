@@ -1,6 +1,9 @@
 site:
   title: Tracer Spec
   start_page: tracer-spec:specs:index.adoc
+  keys:
+    annotatejs: opt-out
+    annotatejsProject: Tracer Spec
 content:
   sources:
     - url: .
@@ -27,6 +30,6 @@ asciidoc:
     kroki-fetch-diagram: true
 ui:
   bundle:
-    url: https://github.com/rattermeyer/antora-ui-conemso/releases/download/v1.2.4/ui-bundle.zip
+    url: https://github.com/antora-tracer/antora-tracer-ui/releases/download/v1.4.0/ui-bundle.zip
 output:
   dir: ./build/site
