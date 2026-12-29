@@ -4,7 +4,7 @@
 
 Requirements are grouped by architectural container, then by functional area.
 The containers are those of the xref:architecture.adoc[Building Block View]; each area is one grouped partial.
-An area whose requirements are led to by a use case names it under *Goals served*.
+An area opens with a short paragraph stating what it achieves, and an area whose requirements are led to by a use case embeds it with `tracer:embed[UC-NNN]`.
 
 == Traceability Graph
 
@@ -12,21 +12,27 @@ The durable graph: the items it holds, their roles, and the artefact they trace 
 
 === Traceability foundations and governance
 
-*Goals served:* xref:use-cases.adoc#UC-003[UC-003 — Requirement reviewer reviews a requirement before its approval]
+The graph is the source of truth, so its items must be durable and its history honest: an approved requirement is superseded rather than edited in place, execution tasks stay temporary, and a requirement reaches approval only after a review.
 
+tracer:embed[UC-003]
 include::partial$requirements/product-traceability-foundations-and-governance.adoc[]
 
 === Architecture model
 
-*Goals served:* xref:use-cases.adoc#UC-004[UC-004 — Project owner adopts the workflow in a project whose content already exists]
+Architecture is the baseline the as-built system is measured against, so each element is a durable item in an arc42-aligned baseline and a change to a baselined item's meaning writes a successor rather than overwriting its predecessor.
 
+tracer:embed[UC-004]
 include::partial$requirements/component-architecture-model.adoc[]
 
 === Specification and traceability layer
 
+This layer makes the graph usable: items carry their trace links, a change records its design before its execution tasks, and validation reports a malformed configuration quickly and with its location.
+
 include::partial$requirements/software-specification-and-traceability-layer.adoc[]
 
 === Architecture understanding
+
+A reader must be able to see the architecture and what a change touches, so the layer presents the baseline and its change impact rather than raw items.
 
 include::partial$requirements/product-architecture-understanding.adoc[]
 
@@ -36,14 +42,18 @@ The workflow stages an agent runs, one change per stage.
 
 === Feature refinement
 
-*Goals served:* xref:use-cases.adoc#UC-001[UC-001 — Feature owner refines an existing ticket into traceable product requirements]
+A feature ticket must become scope clear enough to estimate, so the stage turns it into use cases and traceable requirements and stops short of approving anything the user has not confirmed.
 
+tracer:embed[UC-001]
 include::partial$requirements/product-feature-refinement.adoc[]
 
 === Agent workflow and skills
 
-*Goals served:* xref:use-cases.adoc#UC-008[UC-008 — Project owner allocates identifiers without collision while several authors write at once], xref:use-cases.adoc#UC-033[UC-033 — Skill maintainer captures a user correction of a workflow stage], xref:use-cases.adoc#UC-034[UC-034 — Skill maintainer improves a skill from a recorded correction]
+The stages are agent instructions that change with the workflow, so a user correction is recorded with its evidence before any skill is changed, and a skill change is measured against the scenarios it would turn from pass to fail.
 
+tracer:embed[UC-008]
+tracer:embed[UC-033]
+tracer:embed[UC-034]
 include::partial$requirements/product-agent-workflow-and-skills.adoc[]
 
 include::partial$requirements/component-agent-workflow-and-skills.adoc[]
@@ -56,22 +66,27 @@ The command surface: scaffolding, harness installation, and change status.
 
 === Change status reporting
 
-*Goals served:* xref:use-cases.adoc#UC-002[UC-002 — Change owner checks actionability and completion]
+A change owner must know whether a change is actionable or finished and what its next step is, so status reporting answers exactly that and nothing more.
 
+tracer:embed[UC-002]
 include::partial$requirements/product-change-status-reporting.adoc[]
 
 === Change status CLI
 
-*Goals served:* xref:use-cases.adoc#UC-002[UC-002 — Change owner checks actionability and completion], xref:use-cases.adoc#UC-007[UC-007 — Change owner refines a change whose task checklist traces to its requirements]
+The command answers the change owner's question from the graph alone, read-only: it reports each unclosed change with its next action and refuses input it cannot resolve.
 
+tracer:embed[UC-002]
+tracer:embed[UC-007]
 include::partial$requirements/component-change-status-cli.adoc[]
 
 include::partial$requirements/software-change-status-cli.adoc[]
 
 === Workflow CLI
 
-*Goals served:* xref:use-cases.adoc#UC-004[UC-004 — Project owner adopts the workflow in a project whose content already exists], xref:use-cases.adoc#UC-005[UC-005 — Project owner keeps an adopted project in step with the workflow]
+Adopting the workflow must not disturb a project's existing content, so the CLI installs only into the selected harness directories, records the revision it scaffolded from, and writes nothing on a dry run.
 
+tracer:embed[UC-004]
+tracer:embed[UC-005]
 include::partial$requirements/component-workflow-cli.adoc[]
 
 include::partial$requirements/software-workflow-cli.adoc[]
@@ -82,15 +97,21 @@ The rendered documentation: pages, matrices, and diagrams.
 
 === Documentation site
 
+The site is how the workflow is read, so every page has one documentation mode, each role's item template is declared where its guidance lives, and the reference states every flag, rule, and skill the tool ships.
+
 include::partial$requirements/component-documentation-site.adoc[]
 
 include::partial$requirements/software-documentation-site.adoc[]
 
 === Architecture diagrams
 
+Architecture reads best as a picture, so each view carries a rendered diagram and the build embeds it without a runtime service, falling back to the diagram source rather than failing.
+
 include::partial$requirements/software-architecture-diagrams.adoc[]
 
 === Architecture documentation
+
+A diagram is maintainable only if its source is a first-class file, so each diagram lives in its own file and the view includes it rather than inlining the source.
 
 include::partial$requirements/component-architecture-documentation.adoc[]
 
@@ -99,6 +120,8 @@ include::partial$requirements/component-architecture-documentation.adoc[]
 The optional ticket system the workflow associates items with.
 
 === External tracker integration
+
+The tracker is external and optional, so the workflow reads an existing ticket and writes only a user-approved summary section, keeping ticket state, estimates, and credentials out of the graph.
 
 include::partial$requirements/component-external-tracker-integration.adoc[]
 
@@ -110,8 +133,9 @@ Where installed skills, commands, and agents live.
 
 === Project bootstrapper and harness integration
 
-*Goals served:* xref:use-cases.adoc#UC-006[UC-006 — Project owner scaffolds a project whose validation checks what the workflow checks]
+A scaffolded project must validate what the workflow validates, so its entrypoint chains the workflow's own hygiene checks and its configuration records the revision it came from.
 
+tracer:embed[UC-006]
 include::partial$requirements/component-project-bootstrapper-and-harness-integration.adoc[]
 
 include::partial$requirements/software-project-bootstrapper-and-harness-integration.adoc[]

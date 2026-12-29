@@ -35,8 +35,8 @@ Write each use case as its own partial under `docs/modules/specs/partials/use-ca
 A superseded use case moves to `partials/use-cases/superseded.adoc` instead of staying among the live items.
 
 A use case leads to requirements rather than being filed with them; keep it out of the requirement areas.
-When it leads to requirements in a functional area, name it in that area's `*Goals served:*` line on the requirements page, so the goal is visible beside the requirements it produced.
-An area with no use case leading to it carries no `Goals served` line.
+When it leads to requirements in a functional area, embed it there with `tracer:embed[UC-NNN]` on the requirements page, so the goal is visible beside the requirements it produced without a second definition or anchor.
+An area with no use case leading to it carries no embed.
 
 == Writing a use case
 
