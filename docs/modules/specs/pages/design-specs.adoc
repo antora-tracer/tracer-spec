@@ -22,6 +22,4 @@ include::partial$design-specs/DSP-009-cli-command-surface.adoc[]
 
 `src/docs-root.js` has no item: it is a single resolver with no internal structure to state.
 
-== Superseded
-
 include::partial$design-specs/superseded.adoc[opts=optional]
