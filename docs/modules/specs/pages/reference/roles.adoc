@@ -47,7 +47,7 @@ The listing page's section structure depends on the role:
 |===
 
 Requirements group further into one partial per level and functional area, named `<level>-<area>.adoc`.
-When a use case leads to requirements in an area, that area names the use case in a `*Goals served:*` line, so the actor goal is visible beside the requirements it produced.
+When a use case leads to requirements in an area, that area embeds the use case with `tracer:embed[UC-NNN]`, so the actor goal is visible beside the requirements it produced without a second definition or anchor.
 Every other role keeps one partial per item, except `documentation`, whose items live with the prose they describe.
 
 == Requirements
