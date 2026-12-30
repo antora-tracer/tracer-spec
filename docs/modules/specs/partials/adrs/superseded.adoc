@@ -1,3 +1,5 @@
+== Superseded items
+
 [#ADR-001, item, role=adr, status=superseded, title="Harness files install through a dedicated command, not an init flag"]
 --
 Context:: `tspec init` scaffolds a project and installs harness files in one command. Refreshing harness files on an existing project must not write scaffold files, so the workflow needs a surface that installs harness files alone.
