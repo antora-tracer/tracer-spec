@@ -5,6 +5,12 @@ Antora Tracer). Durable artifacts are traceable Antora/AsciiDoc items written
 as partials under `{{docsRoot}}/modules/specs/partials/`, included by their role page
 under `{{docsRoot}}/modules/specs/pages/`, and validated with `antora-tracer`.
 
+## Asking
+
+Ask in plain prose, in the reply text: state the question and its options as
+sentences. Do not use the `ask` tool's cards (`<booldeck>`) or forms to put a
+confirmation to the user, and do not ask when the repository already answers.
+
 ## Durable Artifacts Directory
 
 Durable artifacts (requirements, changes, architecture items, change designs, and decisions) are written to

@@ -8,7 +8,7 @@ eval-results/
 .DS_Store
 .idea/
 .tspec-baseline/
-tspec/
+/tspec/
 # Workflow skills installed at project scope by `tspec install`. They are copies
 # of `skills/`; regenerate them instead of committing them.
 .agents/skills/tspec-*/
