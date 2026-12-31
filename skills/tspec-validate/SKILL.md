@@ -21,5 +21,5 @@ Validate the traceability graph.
 ## Notes
 
 - `antora-tracer validate` checks roles, relations, and dangling references.
-- The pinned `@antora-tracer/core` `^0.43.0` reads both declarations: `validate` enforces `validation.<role>.<status>.requiresRoles` for the declared state, and `lint` reports a status outside `workflow.<role>.states`. Run `tspec check --all` for the rules they leave uncovered. A scaffolded project's `npm run validate` chains the three commands, and the budget its `lint` step carries is that project's choice, not this stage's.
+- The pinned `@antora-tracer/core` `^0.43.0` reads both declarations: `validate` enforces `validation.<role>.<status>.requiresRoles` for the declared state, and `lint` reports a status outside `workflow.<role>.states`. Run `tspec check --all` for the rules they leave uncovered. A scaffolded project's `validate` script chains the three commands, and the budget its `lint` step carries is that project's choice, not this stage's.
 - No command here changes item state.

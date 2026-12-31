@@ -8,6 +8,11 @@
     "url": "git+https://github.com/antora-tracer/tracer-spec.git"
   },
   "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=12.15.0"
+  },
   "bin": {
     "tspec": "bin/tspec.js"
   },
@@ -22,7 +27,7 @@
   ],
   "scripts": {
     "validate": "ok=0; antora-tracer validate -i docs --config traceability.yml || ok=1; antora-tracer lint -i docs --config traceability.yml --max-warnings 0 || ok=1; tspec check --all || ok=1; exit $ok",
-    "build": "npx antora antora-playbook.yml",
+    "build": "antora antora-playbook.yml",
     "test": "node --test",
     "lint:prose": "command -v vale >/dev/null || { echo 'vale not installed: https://vale.sh'; exit 1; } && vale --config=node_modules/@antora-tracer/core/lib/src/vale/.vale.ini --minAlertLevel=warning --output=JSON docs | node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d).on(\"end\",()=>{const o=JSON.parse(s||\"{}\");const n=Object.values(o).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0);if(n){console.error(n+\" prose finding(s)\");process.exit(1)}})'"
   },

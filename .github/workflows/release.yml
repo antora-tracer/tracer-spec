@@ -27,11 +27,14 @@ jobs:
           node-version: '26'
           registry-url: 'https://registry.npmjs.org'
 
+      - name: Enable corepack
+        run: corepack enable
+
       - name: Install
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Test
-        run: npm test
+        run: pnpm test
 
       # Guards the publish: the tag must agree with package.json, and the
       # maintenance branch that carries the versioned docs must exist and
@@ -40,6 +43,11 @@ jobs:
       - name: Release consistency check
         run: node scripts/release-check.js
 
+      # Staged with npm rather than pnpm: `npm stage publish` holds the version
+      # for maintainer approval, and npm generates provenance from this run's
+      # OIDC identity. It packs the package from `files`, so a pnpm-installed
+      # tree is fine.
+      #
       # Stage rather than publish: npm holds the version for maintainer
       # approval (`npm stage approve`), and provenance is generated from this
       # run's OIDC identity. Requires the package to be configured with this

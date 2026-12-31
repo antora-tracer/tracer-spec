@@ -226,11 +226,11 @@ program
     }
     console.log("");
     console.log("Next steps:");
-    console.log("  1. Install dependencies:  npm install");
+    console.log("  1. Install dependencies:  pnpm install");
     console.log('  2. Record a change:       tspec-new-change "your feature"');
-    console.log("  3. Build docs:            npm run build");
+    console.log("  3. Build docs:            pnpm run build");
     console.log("");
-    console.log("npm run validate gates the content. On a graph with no items it reports");
+    console.log("pnpm run validate gates the content. On a graph with no items it reports");
     console.log("the empty graph and an empty matrix per declared role, and it goes green");
     console.log("once the graph holds an item of each role those matrices name.");
   });
