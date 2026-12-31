@@ -1,4 +1,5 @@
 @startuml
+!$NEW_C4_STYLE=1
 !include <C4/C4_Container>
 title Container View — Tracer Spec Workflow
 Person(contributor, "Project Contributor")

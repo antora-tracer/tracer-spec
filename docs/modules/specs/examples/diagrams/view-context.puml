@@ -1,4 +1,5 @@
 @startuml
+!$NEW_C4_STYLE=1
 !include <C4/C4_Context>
 title System Context — Tracer Spec Workflow
 Person(contributor, "Project Contributor", "Records and reviews changes")
