@@ -1,0 +1,5 @@
+#!/bin/sh
+# Reject a commit that leaves a design-spec describing a file it did not update.
+# The check lives in scripts/ so CI and a person can run the same one.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+exec sh "$root/scripts/check-design-spec-drift.sh"
