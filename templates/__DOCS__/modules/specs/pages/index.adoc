@@ -20,5 +20,5 @@ This project stores durable requirements, changes, architecture items, per-chang
 
 * Use `tspec-explore`, then `tspec-refine-feature` for existing feature tickets
 * Use `tspec-new-change`, then `tspec-refine-change` to create the detailed requirements, durable design, and temporary tasks
-* Validate with `npm run validate`; with no items it reports the empty graph and an empty matrix per declared role
-* Build with `npm run build`
+* Validate with `pnpm run validate`; with no items it reports the empty graph and an empty matrix per declared role
+* Build with `pnpm run build`

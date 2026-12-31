@@ -6,7 +6,7 @@ A Tracer Spec Workflow project (spec-driven development on Antora Tracer).
 
 [source,bash]
 ----
-npm install
+pnpm install
 antora-tracer validate -i {{docsRoot}} --config traceability.yml
 ----
 
@@ -35,5 +35,5 @@ The arc42-aligned architecture baseline holds independently meaningful `architec
 
 [source,bash]
 ----
-npm run build
+pnpm run build
 ----
