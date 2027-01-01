@@ -1,0 +1,11 @@
+[#DEC-095, item, role=decision, status=proposed, kind=architecture, recorded_by=CHG-170, leads_to=REQ-975 REQ-976, title="Grant a run of identifiers in one request"]
+--
+Context:: An author who records several items needs several identifiers. The allocator answers one identifier per request. The choice is where a run comes from, and it fixes a contract every repository that shares the allocator uses.
+Options::
+. The allocator grants a run in one request, and its counter advances by the whole run. One exchange and one atomic step. A caller that uses fewer identifiers leaves the rest unused.
+. The command asks for one identifier per item. No contract change, and a failure part-way through leaves the earlier identifiers granted.
+. The allocator records each run as a reservation and holds its identifiers until the caller uses them. One exchange and one record per run.
+Decision:: The allocator grants a run in one request, and its counter advances by the whole run in one step.
+Rationale:: An author who records several items must not derive an identifier by hand. One exchange removes the reason to do so. The counter is one value in one allocator process, so one step grants the run as a unit and keeps no state to reconcile. Holes in a sequence stay accepted, as `DEC-033` records.
+Consequences:: Every repository that shares the allocator may ask for a run. A caller that uses fewer identifiers than it asked for leaves the rest unused, and the sequence keeps a hole. The old form of the request stays valid.
+--
