@@ -52,7 +52,9 @@ Run `tspec-refine-change` to create detailed requirements and a durable design i
   (or its `extends:` preset) — never invent them.
 - Allocate every identifier with `antora-tracer next-id --prefix <PREFIX> <playbook>`
   (or `--config traceability.yml -i {{docsRoot}}` when there is no playbook); never
-  assign one by hand or by incrementing a known ID. Pass the playbook or
+  assign one by hand or by incrementing a known ID. When you record several items in
+  one pass, request their identifiers together with `--count <N>`, sized to the items
+  you will write. Pass the playbook or
   `--config` so the project configuration loads: a bare `-i {{docsRoot}}` scan
   reads configuration only from the working directory, can miss an
   `idAllocation.endpoint`, and silently returns a local ID. When

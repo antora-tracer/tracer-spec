@@ -475,3 +475,23 @@ WHEN `tspec check --all` reads a project that declares an `atomicityReview` set,
 
 Example: Given `tspec.yml` declares `atomicityReview: [REQ-001]`, and the graph holds a two-SHALL `REQ-001` beside a two-SHALL `REQ-002`, when `tspec check --all` runs, it names `REQ-002` as unreviewed, then exits nonzero. When a later change splits `REQ-001`, the same run names `REQ-001` as no longer multi-obligation.
 --
+
+[#REQ-975, item, role=requirement, level=software, status=approved, refines=REQ-250, title="Obtain a run of identifiers in one exchange"]
+--
+WHEN an author records several items in one pass, the workflow SHALL obtain all their identifiers from the allocator in one exchange.
+--
+
+[#REQ-976, item, role=requirement, level=software, status=approved, refines=REQ-250, title="Return a run of identifiers without a gap"]
+--
+The identifiers of a run the workflow returns SHALL be consecutive.
+--
+
+[#REQ-977, item, role=requirement, level=software, status=approved, refines=REQ-251, title="Allocate no identifier when the allocator cannot answer a run"]
+--
+WHEN the allocator cannot answer a request for a run of identifiers, the workflow SHALL allocate no identifier of that run.
+--
+
+[#REQ-978, item, role=requirement, level=software, status=approved, refines=REQ-245, title="Name the run request in the shipped instructions"]
+--
+The agent instructions a scaffolded project receives SHALL tell an author who records several items to obtain their identifiers in one exchange.
+--

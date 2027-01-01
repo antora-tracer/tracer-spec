@@ -1,0 +1,8 @@
+[#TST-276, item, role=test, verifies=REQ-978, title="The shipped instructions name the run request"]
+--
+Test method: Run `node --test test/tracker-scaffold.test.js`. Initialize a project, then read the `AGENTS.md` it receives.
+
+Expected evidence: The instructions tell an author who records several items to request their identifiers together with `--count <N>`.
+
+Automated test path: `test/tracker-scaffold.test.js`.
+--

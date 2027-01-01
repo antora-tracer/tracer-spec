@@ -120,3 +120,11 @@ include::partial$tests/TST-057-site-reference-completeness.adoc[]
 == Validation Command
 
 include::partial$tests/TST-069-validate-command.adoc[]
+
+== Skill Improvement
+
+include::partial$tests/TST-274-a-run-of-identifiers-in-one-request.adoc[]
+
+include::partial$tests/TST-275-a-run-the-allocator-cannot-answer.adoc[]
+
+include::partial$tests/TST-276-the-shipped-instructions-name-the-run-request.adoc[]

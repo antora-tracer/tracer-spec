@@ -1,0 +1,13 @@
+[#TST-274, item, role=test, verifies=REQ-975 REQ-976, title="A run of identifiers in one allocator request"]
+--
+Test method: Run `cd ../core/id-server && npm test` and `cd ../core && npm test`.
+The store case asks for a run of three on a fresh counter and then for one identifier.
+The server case requests a run over HTTP and then one identifier.
+The CLI case runs `next-id --count 6` against a stubbed allocator and records the path it requested.
+
+Expected evidence: The store returns the last identifier of the run, and the following single identifier continues after it.
+The server answers one request with the run, first identifier first and consecutive.
+The CLI makes exactly one request, the path carries `count=6`, and the output holds six consecutive identifiers.
+
+Automated test path: `core/id-server/test/store.test.ts`, `core/id-server/test/server.test.ts`, `core/test/cli.test.ts`.
+--

@@ -1,0 +1,14 @@
+@startuml
+participant "Author workflow" as W
+participant "Allocator" as A
+W -> A : request a run of N identifiers
+alt the allocator answers
+  A --> W : N consecutive identifiers, counter advanced by N
+  W -> W : write one item per identifier
+else the allocator refuses the request
+  A --> W : no identifiers
+  W -> W : report the failure, write no item
+else the allocator is unreachable
+  W -> W : report the failure, write no item
+end
+@enduml

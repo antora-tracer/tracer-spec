@@ -106,4 +106,6 @@ include::partial$decisions/DEC-041-delivered-states-declared.adoc[]
 
 include::partial$decisions/DEC-042-in-progress-verdict.adoc[]
 
+include::partial$decisions/DEC-095-grant-a-run-of-identifiers-in-one-request.adoc[]
+
 include::partial$decisions/superseded.adoc[opts=optional]

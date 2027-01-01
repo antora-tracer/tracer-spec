@@ -341,4 +341,8 @@ include::partial$designs/DSN-085-split-the-last-multi-obligation-requirements.ad
 
 include::partial$designs/DSN-086-atomicity-count-in-a-reviewed-set.adoc[]
 
+== CHG-170 — Allocate a run of identifiers in one request
+
+include::partial$designs/DSN-177-identifier-run-in-one-exchange.adoc[]
+
 include::partial$designs/superseded.adoc[opts=optional]

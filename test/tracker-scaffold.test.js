@@ -34,6 +34,17 @@ test('the shipped agent instructions allocate identifiers with the playbook form
   assert.doesNotMatch(agents, /next-id --prefix <PREFIX> -i/)
 })
 
+test('the shipped agent instructions request a run for several items', (t) => {
+  const directory = projectDir(t)
+  assert.equal(init(directory, []).status, 0)
+
+  // An author who records several items takes the whole run from the allocator in
+  // one request, so no author needs to increment an ID by hand.
+  const agents = readFileSync(join(directory, 'AGENTS.md'), 'utf8')
+  assert.match(agents, /--count <N>/)
+  assert.match(agents, /request their identifiers together/)
+})
+
 test('init installs tracker helper CLIs runnable from the project root', (t) => {
   const directory = projectDir(t)
   const result = init(directory, ['--link'])
