@@ -1,4 +1,5 @@
 @startuml
+!$NEW_C4_STYLE=1
 !include <C4/C4_Context>
 Person(user, "User")
 System(system, "System", "What it does")

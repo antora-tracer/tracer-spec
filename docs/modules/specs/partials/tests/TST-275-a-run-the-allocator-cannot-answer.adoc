@@ -1,0 +1,11 @@
+[#TST-275, item, role=test, verifies=REQ-977, title="A run the allocator cannot answer allocates nothing"]
+--
+Test method: Run `cd ../core && npm test`, and `cd ../core/id-server && npm test`.
+The CLI case points `idAllocation.endpoint` at a stub that answers 500 to the run request and asks for a run of six.
+The server case sends a count of zero and a count that is not a number.
+
+Expected evidence: The command exits nonzero, reports the allocator failure, and prints no identifier.
+The server answers 400 for both bad counts and leaves the counter where it was, so the next valid request receives the identifier the rejected request would have consumed.
+
+Automated test path: `core/test/cli.test.ts`, `core/id-server/test/server.test.ts`.
+--

@@ -114,4 +114,6 @@ include::partial$decisions/DEC-051-recurrence-rule-for-corrections.adoc[]
 
 include::partial$decisions/DEC-052-feedback-log-in-the-repository.adoc[]
 
+include::partial$decisions/DEC-095-grant-a-run-of-identifiers-in-one-request.adoc[]
+
 include::partial$decisions/superseded.adoc[opts=optional]

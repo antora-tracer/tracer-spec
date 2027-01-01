@@ -1,0 +1,20 @@
+[#DSN-177, item, role=design, status=proposed, architecture=none, recorded_by=CHG-170, realizes=REQ-975 REQ-976 REQ-977 REQ-978, references=DEC-033 DEC-095, updates=DSP-002, title="Design for CHG-170: obtain a run of identifiers in one exchange"]
+--
+Context:: The allocator answers one identifier per request. An author who records several items needs several identifiers. An author who takes one identifier and increments it by hand leaves the counter behind the graph. The next author then receives identifiers the graph already holds. One counter serves every repository that shares the allocator. `DEC-033` accepts holes in a sequence and the local default with an opt-in allocator, and it records no shape for a run.
+Approach:: A request states how many identifiers it needs. The allocator grants a run in one request, and its counter advances by the whole run in one step. The allocator returns consecutive identifiers, and the caller writes one item per identifier.
+When the allocator cannot answer, the command reports the failure and writes no item, so no identifier of the run reaches the graph.
+The instructions a scaffolded project receives name the run request for an author who records several items. They keep the rule that no identifier is derived from another.
+`DOC-005` documents `REQ-250` and `REQ-251`. A run adds no configuration key, so no page changes.
+Architecture impact:: None, and the header states `architecture=none`. No architecture item describes the allocator, and a run adds no element, relation, or deployment unit. `DSP-002` describes the instructions a scaffolded project receives, and the change edits their text, so the design names it.
+Alternatives and trade-offs:: *Where a run comes from*: the allocator grants it in one request, or the command asks once per identifier. The second was rejected, because a failure part-way through leaves the earlier identifiers granted and an author still needs a value to write. *How a run is booked*: the counter advances by the whole run in one step, or the allocator records a reservation per run. The first was chosen, because one counter step grants the run as a unit and leaves no state to reconcile. `DEC-095` records both choices. *What the instructions owe*: they require one exchange for a group, or they name it as an option. `REQ-978` states the first, because the drift came from an author who found no rule.
+
+.The identifier run request
+[plantuml]
+----
+include::example$diagrams/DSN-177-identifier-run-allocation.puml[]
+----
+
+|Participant |Role in this run
+|Author workflow |Requests a run of identifiers and writes one item per identifier.
+|Allocator |Grants the run as consecutive identifiers, or refuses it with no identifiers. An unreachable allocator answers nothing.
+--

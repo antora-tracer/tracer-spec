@@ -130,3 +130,9 @@ include::partial$tests/TST-069-validate-command.adoc[]
 include::partial$tests/TST-076-runner-reports-a-review-case.adoc[]
 
 include::partial$tests/TST-077-runner-reports-regressions.adoc[]
+
+include::partial$tests/TST-274-a-run-of-identifiers-in-one-request.adoc[]
+
+include::partial$tests/TST-275-a-run-the-allocator-cannot-answer.adoc[]
+
+include::partial$tests/TST-276-the-shipped-instructions-name-the-run-request.adoc[]
