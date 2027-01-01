@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@antora-tracer/core':
-        specifier: ^0.43.0
-        version: 0.43.0
+        specifier: ^0.46.0
+        version: 0.46.0
       '@inquirer/prompts':
         specifier: ^7.3.2
         version: 7.10.1
@@ -191,8 +191,8 @@ importers:
 
 packages:
 
-  '@antora-tracer/core@0.43.0':
-    resolution: {integrity: sha512-t9lYMX4CUVJE8809Q/biNjwZrbVc6S62TaIjceL4HG7yAtRUflCMT9fcLBnlxcPNf3+YBJ+XRlc+9bYKwqIz7A==}
+  '@antora-tracer/core@0.46.0':
+    resolution: {integrity: sha512-BQ/jF6QRKtKFsN2rkRSs8XA+o6SxRBF0EH1AGPDtLNUcnb6ER4dw5GaNyU5iUmRBRHolfbgXlnhBSqhu8FXohQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -1014,7 +1014,7 @@ packages:
 
 snapshots:
 
-  '@antora-tracer/core@0.43.0':
+  '@antora-tracer/core@0.46.0':
     dependencies:
       '@asciidoctor/core': 2.2.9
       chalk: 6.0.1

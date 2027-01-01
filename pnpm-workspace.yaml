@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@antora-tracer/core@0.46.0'
