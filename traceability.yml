@@ -217,3 +217,10 @@ validation:
   change:
     accepted:
       requiresRoles: [requirement]
+
+# The shared allocator: one ID space across the family, so an identifier is
+# unique everywhere and two writers cannot compute the same next ID.
+# `next-id` fails closed when the endpoint is unreachable.
+idAllocation:
+  endpoint: https://tracerid.conemso.de
+  token: ${TRACER_ID_TOKEN}
